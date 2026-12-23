@@ -108,12 +108,17 @@
     /* o dilin sürümüne git. Türkçe kökte, diğerleri /<kod>/ altında.
        Hazır olmayan dil için sayfa değişmez; seçim görsel kalır. */
     var HAZIR = ['tr','en','sv','no','da','fi','ru','de'];
+    /* Yalnız bu dört sayfanın dil sürümü var. Başka bir sayfadaysak
+       (index.html, fiyat.html gibi) o dilin ana sayfasına gideriz —
+       yoksa 404'e düşüyordu. */
+    var CEVRILI = ['anasayfa.html','portfolyo.html','hijyen.html','randevu.html'];
     var yeni = b.dataset.kod;
     if(HAZIR.indexOf(yeni) === -1) return;
     var yol = location.pathname.split('/'),
-        dosya = yol.pop() || 'anasayfa.html',
+        dosya = yol.pop(),
         mevcut = yol[yol.length-1];
-    if(['tr','en','sv','no','da','fi','ru','de'].indexOf(mevcut) > -1) yol.pop();
+    if(HAZIR.indexOf(mevcut) > -1) yol.pop();
+    if(CEVRILI.indexOf(dosya) === -1) dosya = 'anasayfa.html';
     if(yeni !== 'tr') yol.push(yeni);
     location.href = yol.join('/') + '/' + dosya;
   });

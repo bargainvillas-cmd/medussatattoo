@@ -359,9 +359,11 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
 .uyg-banner{background:#1A0B4E;border-top:1px solid rgba(255,255,255,.14);
   padding:var(--s6) 0;}
 
-.uyg-et{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;
-  text-transform:uppercase;background:var(--gold);color:#1A0B4E;
-  border-radius:999px;padding:4px 13px;margin-bottom:var(--s3);}
+/* 23.12: rozet başlığa yapışıyordu — kendi satırına alındı */
+.uyg-et{display:block;width:-moz-fit-content;width:fit-content;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--gold);color:#1A0B4E;border-radius:999px;padding:5px 14px;
+  margin:0 0 var(--s3);}
 
 /* alt şerit */
 .ft-alt{background:#140840;padding:var(--s4) 0;}
@@ -391,17 +393,19 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
    MÜŞTERİ YORUMLARI — Google'dan çekilen 78 metinli yorum
    ===================================================================== */
 .yorumlar{background:var(--bg-soft);}
-.yrm{display:grid;grid-template-columns:260px 1fr;gap:var(--s6);align-items:start;}
+.yrm{display:grid;grid-template-columns:260px 1fr;gap:var(--s5);align-items:stretch;}
 
 /* --- sol: puan özeti --- */
+/* 23.12: mor bant kartlarla aynı hizada başlar ve aynı yerde biter */
 .yrm-ozet{background:var(--violet-deep);border-radius:var(--r);
-  padding:var(--s6) var(--s5);text-align:center;color:#fff;
+  padding:var(--s5);color:#fff;text-align:center;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16), var(--shadow-up);
-  position:sticky;top:96px;}
-.yo-puan{display:block;font-size:52px;font-weight:700;line-height:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:var(--s2);align-self:start;height:var(--yk-y,299px);}
+.yo-puan{display:block;font-size:46px;font-weight:700;line-height:1;
   letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
 .yrm-ozet .yz{margin:var(--s3) 0 var(--s2);}
-.yo-adet{display:block;font-size:13px;color:#D8CEFF;margin-bottom:var(--s5);}
+.yo-adet{display:block;font-size:13px;color:#D8CEFF;margin-bottom:var(--s3);}
 .yo-btn{width:100%;justify-content:center;}
 
 /* --- yıldızlar --- */
@@ -411,14 +415,16 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
 .yz svg.bos{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.45;}
 
 /* --- sağ: kaydırmalı ray --- */
-.yrm-sag{min-width:0;}
+.yrm-sag{min-width:0;display:flex;flex-direction:column;gap:var(--s3);}
 .yrm-ray{display:flex;gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;
   scroll-behavior:smooth;padding:var(--s1) var(--s1) var(--s4);
   scrollbar-width:none;-ms-overflow-style:none;}
 .yrm-ray::-webkit-scrollbar{display:none;}
 .yrm-ray:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:var(--r);}
 
-.yk{flex:0 0 332px;min-width:0;scroll-snap-align:start;
+/* üç kart bir ekranda tam görünür: ray genişliğinin üçte biri eksi boşluk */
+.yk{flex:0 0 calc((100% - var(--s4) * 2) / 3);min-width:232px;scroll-snap-align:start;
+  height:var(--yk-y,299px);
   display:flex;flex-direction:column;
   background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
   padding:var(--s5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);}
@@ -470,17 +476,20 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
 .yrm-say{font-size:13px;font-weight:600;color:var(--muted);
   font-variant-numeric:tabular-nums;}
 
+@media (max-width:1100px){
+  .yk{flex-basis:calc((100% - var(--s4)) / 2);}
+}
 @media (max-width:900px){
-  .yrm{grid-template-columns:1fr;gap:var(--s5);}
-  .yrm-ozet{position:static;display:flex;align-items:center;justify-content:center;
-    gap:var(--s4);flex-wrap:wrap;padding:var(--s4) var(--s5);text-align:left;}
+  .yrm{grid-template-columns:1fr;gap:var(--s4);}
+  .yrm-ozet{height:auto;flex-direction:row;flex-wrap:wrap;
+    gap:var(--s4);padding:var(--s4) var(--s5);text-align:left;}
   .yo-puan{font-size:38px;}
   .yrm-ozet .yz{margin:0;}
   .yo-adet{margin:0;}
   .yo-btn{width:auto;}
 }
 @media (max-width:520px){
-  .yk{flex-basis:84vw;}
+  .yk{flex-basis:84vw;min-width:0;}
   .yrm-ozet{flex-direction:column;text-align:center;gap:var(--s2);padding:var(--s5);}
   .yo-btn{width:100%;margin-top:var(--s3);}
 }
@@ -541,15 +550,15 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
 .qr-logo img{border-radius:999px;box-shadow:0 0 0 4px #fff;display:block;}
 .qr-alt{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A99BD8;}
 .uyg-mt{min-width:0;}
-.uyg-magaza{display:flex;gap:var(--s3);flex-wrap:wrap;}
-.mg{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 var(--s4);
+.uyg-magaza{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);}
+.mg{display:inline-flex;align-items:center;gap:11px;height:54px;padding:0 var(--s5) 0 var(--s4);min-width:168px;
   border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14);cursor:default;}
 .mg-ic{width:24px;height:24px;flex:0 0 auto;}
 .mg-ic svg{width:24px;height:24px;display:block;stroke:#fff;stroke-width:1.5;fill:none;
   stroke-linecap:round;stroke-linejoin:round;opacity:.78;}
 .mg-yz{display:flex;flex-direction:column;line-height:1.15;}
-.mg-yz small{font-size:10.5px;color:#A99BD8;letter-spacing:.06em;text-transform:uppercase;}
+.mg-yz small{font-size:10px;color:#A99BD8;letter-spacing:.06em;text-transform:uppercase;}
 .mg-yz b{font-size:14px;font-weight:600;color:#fff;}
 @media (max-width:760px){
   .uyg-in{grid-template-columns:1fr;justify-items:center;text-align:center;}
@@ -570,6 +579,19 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
 .btn.wa:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 1px 1px rgba(10,70,36,.26);}
 .btn.wa .ic svg{fill:#fff;stroke:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));}
 .btn.wa:focus-visible{outline:2px solid #0E6B33;outline-offset:2px;}
+
+
+/* 23.12 — üst menü randevu düğmesine ikon */
+.cta-top .ic{width:17px;height:17px;flex:0 0 auto;display:block;margin-right:7px;}
+.cta-top .ic svg{width:17px;height:17px;display:block;stroke:currentColor;stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* yorum rozeti: beş yıldız, sayfadaki yorumlara iner */
+.trust .yildiz{display:inline-flex;gap:2px;align-items:center;}
+.trust .nk{color:var(--muted);opacity:.7;font-weight:600;}
+.trust .yildiz svg{width:14px;height:14px;display:block;fill:var(--gold);stroke:none;}
+a.trust .dis{width:15px;height:15px;opacity:.85;}
+a.trust .dis svg{stroke-width:2;}
 
 /* ================= KIRILIM ================= */
 @media (max-width:1100px){ .temalar{grid-template-columns:repeat(3,1fr);} .isler{grid-template-columns:repeat(2,1fr);} .guven{grid-template-columns:repeat(2,1fr);} }
