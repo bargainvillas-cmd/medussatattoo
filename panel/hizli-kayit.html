@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hızlı Kayıt · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+/* ===== HIZLI KAYIT ekranı ===== */
+.hk{display:grid;grid-template-columns:1fr 330px;gap:var(--s4);align-items:start;position:relative;}
+.hk-sol{display:flex;flex-direction:column;gap:var(--s4);min-width:0;}
+
+.adim{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:var(--s4) var(--s5) var(--s5);}
+.adim-ust{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4);flex-wrap:wrap;}
+.adim-ust .no{width:26px;height:26px;flex:0 0 auto;border-radius:999px;
+  background:var(--violet);color:#fff;font-size:13px;font-weight:700;
+  display:grid;place-items:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26), var(--shadow);}
+.adim-ust h2{margin:0;font-size:var(--f-lg);font-weight:700;letter-spacing:-.01em;}
+.ipuc{margin-left:auto;font-size:12px;color:var(--muted);}
+
+/* alanlar */
+.alanlar{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);}
+.alanlar.ikinci{margin-top:var(--s4);}
+.alan{display:block;min-width:0;}
+.alan.genis{grid-column:span 1;}
+.et{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px;}
+.alan input,.alan select{
+  width:100%;height:46px;padding:0 var(--s3);
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--bg-soft);
+  font-family:inherit;font-size:var(--f-md);color:var(--ink);
+  outline:none;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;}
+.alan select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6880' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:15px;
+  padding-right:34px;}
+.alan input:focus,.alan select:focus{border-color:var(--violet);background:var(--surface);
+  box-shadow:0 0 0 3px rgba(83,19,174,.10);}
+.alan input::placeholder{color:#A6A2B8;}
+
+.bulgu{display:flex;align-items:center;gap:var(--s2);margin:var(--s3) 0 0;
+  font-size:13px;color:var(--violet-deep);background:var(--violet-wash);
+  border-radius:9px;padding:var(--s2) var(--s3);}
+.bulgu .ic{width:17px;height:17px;flex:0 0 auto;display:block;transform:translateY(-0.5px);}
+.bulgu .ic svg{width:17px;height:17px;display:block;stroke:var(--violet);stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* seçenek düğmeleri — dokunmatik için büyük */
+.secenekler{display:flex;gap:var(--s2);flex-wrap:wrap;}
+.secenekler .sec{
+  flex:1 1 118px;min-height:76px;padding:var(--s3) var(--s2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);
+  box-shadow:var(--shadow);font-family:inherit;color:var(--ink);cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease;}
+.secenekler .sec:hover{background:var(--violet-wash);border-color:#C6B9E2;
+  transform:translateY(-2px);box-shadow:var(--shadow-hover);}
+.secenekler .sec:active{transform:translateY(0);box-shadow:var(--shadow-press);}
+.secenekler .sec.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.secenekler .sec b{font-size:var(--f-sm);font-weight:600;}
+.secenekler .sec small{font-size:11px;color:var(--muted);}
+.secenekler .sec.on small{color:rgba(255,255,255,.82);}
+.secenekler .sec .ic{width:24px;height:24px;display:block;}
+.secenekler .sec .ic svg{width:24px;height:24px;display:block;stroke:var(--violet);
+  stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.secenekler .sec.on .ic svg{stroke:#fff;}
+.secenekler.kucuk{margin-bottom:var(--s3);}
+.secenekler.kucuk:last-child{margin-bottom:0;}
+.secenekler.kucuk .sec{min-height:58px;}
+
+/* --- sağ: özet --- */
+.hk-sag{position:sticky;top:var(--s4);}
+.ozet{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow-up);padding:var(--s4) var(--s4) var(--s4);}
+.ozet h3{margin:0 0 var(--s3);font-size:var(--f-md);font-weight:700;letter-spacing:-.01em;}
+.satirlar{margin:0 0 var(--s4);padding:0;}
+.satirlar > div{display:flex;align-items:baseline;gap:var(--s2);padding:5px 0;
+  border-bottom:1px solid var(--line);}
+.satirlar > div:last-child{border-bottom:0;}
+.satirlar dt{font-size:12.5px;color:var(--muted);flex:0 0 68px;}
+.satirlar dd{margin:0;font-size:13.5px;font-weight:600;flex:1;min-width:0;text-align:right;}
+
+.para-kutu{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;
+  padding:var(--s3);margin-bottom:var(--s3);}
+.para-satir{display:flex;align-items:baseline;justify-content:space-between;
+  font-size:13px;color:var(--muted);margin-bottom:var(--s3);}
+.para-satir b{font-size:var(--f-lg);font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums;}
+.para-satir.kalan{margin:var(--s3) 0 var(--s3);padding-top:var(--s3);
+  border-top:1px solid var(--line);}
+.para-satir.kalan b{color:var(--violet-deep);}
+.tutar-gir{position:relative;}
+.tutar-gir input{width:100%;height:46px;padding:0 30px 0 var(--s3);
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);
+  font-family:inherit;font-size:var(--f-md);font-weight:600;color:var(--ink);
+  font-variant-numeric:tabular-nums;outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;}
+.tutar-gir input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(83,19,174,.10);}
+.tutar-gir .birim{position:absolute;right:11px;top:50%;transform:translateY(-50%);
+  font-size:var(--f-md);font-weight:600;color:var(--muted);pointer-events:none;}
+
+.odeme-yolu{display:flex;gap:5px;margin-top:var(--s3);}
+.yol{flex:1;height:36px;border:1px solid var(--line-strong);border-radius:9px;
+  background:var(--surface);box-shadow:var(--shadow);
+  font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.yol:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.yol.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+
+.onay{margin-bottom:var(--s4);}
+.kutucuk{display:flex;align-items:flex-start;gap:var(--s2);cursor:pointer;
+  font-size:12.5px;color:var(--ink);margin-bottom:var(--s2);line-height:1.45;}
+.kutucuk:last-child{margin-bottom:0;}
+.kutucuk input{width:17px;height:17px;flex:0 0 auto;margin:1px 0 0;accent-color:var(--violet);
+  cursor:pointer;}
+
+.kaydet{width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:var(--s2);
+  border:1px solid var(--violet);border-radius:11px;background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow-up);
+  font-family:inherit;font-size:var(--f-md);font-weight:700;cursor:pointer;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;}
+.kaydet:hover{background:var(--violet-deep);transform:translateY(-1px);}
+.kaydet:active{transform:translateY(0);box-shadow:var(--shadow-press);}
+.kaydet .ic{width:19px;height:19px;display:block;transform:translateY(-0.5px);}
+.kaydet .ic svg{width:19px;height:19px;display:block;stroke:#fff;stroke-width:2;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.kisa{margin:var(--s2) 0 0;font-size:11.5px;color:var(--muted);text-align:center;}
+
+/* kayıt onayı */
+.basarili[hidden]{display:none;}
+.basarili{position:absolute;inset:0;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);
+  background:rgba(255,255,255,.95);border-radius:var(--r);}
+.basarili .tik{width:62px;height:62px;border-radius:999px;background:#E8F3EB;display:grid;
+  place-items:center;}
+.basarili .tik svg{width:30px;height:30px;stroke:#1F7A3A;stroke-width:2.4;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.basarili b{font-size:var(--f-xl);font-weight:700;}
+.basarili .ref{font-size:var(--f-md);color:var(--muted);font-variant-numeric:tabular-nums;}
+
+/* --- kırılım --- */
+@media (max-width:1180px){
+  .hk{grid-template-columns:1fr;}
+  .hk-sag{position:static;}
+}
+@media (max-width:760px){
+  .alanlar{grid-template-columns:1fr;}
+  .adim{padding:var(--s3) var(--s4) var(--s4);}
+  .secenekler .sec{flex:1 1 100px;min-height:70px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="collapse" id="tog" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><g transform="translate(1.0 0.0)"><path d="M14 6l-6 6 6 6"/></g></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-mark"><img src="foto/logo.png" alt="Medussa"></div>
+      <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Hızlı Kayıt</h1>
+        <div class="meta">
+          <span id="bugun">—</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>3 Artist Çalışıyor</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>4 Boş Slot</span>
+        </div>
+      </div>
+      <div class="mark">
+        <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+        <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+      </div>
+    </header>
+
+    <form class="hk" id="hkForm" autocomplete="off">
+
+      <div class="hk-sol">
+
+        <!-- 1. MÜŞTERİ -->
+        <section class="adim">
+          <div class="adim-ust"><span class="no">1</span><h2>Müşteri</h2>
+            <span class="ipuc">Telefon yeterli, kalanı sonra</span></div>
+          <div class="alanlar">
+            <label class="alan genis">
+              <span class="et">Ad Soyad</span>
+              <input type="text" id="ad" name="ad" placeholder="Anna Weber" required>
+            </label>
+            <label class="alan">
+              <span class="et">Telefon</span>
+              <input type="tel" id="tel" name="tel" placeholder="+90 5XX XXX XX XX" required>
+            </label>
+            <label class="alan">
+              <span class="et">Ülke</span>
+              <select id="ulke" name="ulke">
+                <option value="TR">Türkiye</option>
+                <option value="SE">İsveç</option>
+                <option value="NO">Norveç</option>
+                <option value="DK">Danimarka</option>
+                <option value="FI">Finlandiya</option>
+                <option value="RU">Rusya</option>
+                <option value="GB">İngiltere</option>
+                <option value="DE">Almanya</option>
+                <option value="XX">Diğer</option>
+              </select>
+            </label>
+          </div>
+          <p class="bulgu" id="eskiMusteri" hidden>
+            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 8v4.6M12 15.6v.1"/></svg></span>
+            Bu telefon kayıtlı: <b>3 önceki işlem</b> · son geliş 14.08.2026
+          </p>
+        </section>
+
+        <!-- 2. İŞ -->
+        <section class="adim">
+          <div class="adim-ust"><span class="no">2</span><h2>Ne Yapılacak</h2></div>
+          <div class="secenekler" id="hizmet">
+            <button type="button" class="sec on" data-hizmet="dovme" data-dk="90">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 19l2.5-7L16 3.5a2.1 2.1 0 0 1 3 3L10.5 15z"/><path d="M14 5.5l4 4"/></svg></span>
+              <b>Dövme</b></button>
+            <button type="button" class="sec" data-hizmet="piercing" data-dk="20">
+              <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 3v3.5M12 17.5V21"/></svg></span>
+              <b>Piercing</b></button>
+            <button type="button" class="sec" data-hizmet="gecici" data-dk="30">
+              <span class="ic"><svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M8.5 12h7M12 8.5v7"/></svg></span>
+              <b>Geçici</b></button>
+            <button type="button" class="sec" data-hizmet="kapatma" data-dk="150">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 15 0 7.5 7.5 0 0 1-15 0z"/><path d="M7 7l10 10"/></svg></span>
+              <b>Kapatma</b></button>
+            <button type="button" class="sec" data-hizmet="rotus" data-dk="45">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="8.4"/></svg></span>
+              <b>Rötuş</b></button>
+          </div>
+
+          <div class="alanlar ikinci">
+            <label class="alan">
+              <span class="et">Boyut</span>
+              <select id="boyut" name="boyut">
+                <option value="xs">Çok Küçük · avuç içinden küçük</option>
+                <option value="s" selected>Küçük · avuç içi</option>
+                <option value="m">Orta · el ayası</option>
+                <option value="l">Büyük · yarım kol</option>
+                <option value="xl">Çok Büyük · tam kol / sırt</option>
+              </select>
+            </label>
+            <label class="alan">
+              <span class="et">Bölge</span>
+              <select id="bolge" name="bolge">
+                <option>Ön Kol</option><option>Üst Kol</option><option>Omuz</option>
+                <option>Bilek</option><option>El</option><option>Sırt (Üst)</option>
+                <option>Sırt (Alt)</option><option>Göğüs</option><option>Kaburga</option>
+                <option>Uyluk</option><option>Baldır</option><option>Ayak Bileği</option>
+                <option>Boyun</option><option>Ense</option><option>Diğer</option>
+              </select>
+            </label>
+            <label class="alan">
+              <span class="et">Renk</span>
+              <select id="renk" name="renk">
+                <option>Siyah – Gri</option><option>Renkli</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. KİM, NE ZAMAN -->
+        <section class="adim">
+          <div class="adim-ust"><span class="no">3</span><h2>Kim, Ne Zaman</h2></div>
+          <div class="secenekler kucuk" id="artist">
+            <button type="button" class="sec on" data-artist="enis"><b>Enis</b><small>3 / 4 dolu</small></button>
+            <button type="button" class="sec" data-artist="kaan"><b>Kaan</b><small>2 / 4 dolu</small></button>
+            <button type="button" class="sec" data-artist="derya"><b>Derya</b><small>2 / 4 dolu</small></button>
+          </div>
+          <div class="secenekler kucuk" id="zaman">
+            <button type="button" class="sec on" data-zaman="simdi"><b>Şimdi</b><small>walk-in</small></button>
+            <button type="button" class="sec" data-zaman="bugun"><b>Bugün</b><small>boş slot: 4</small></button>
+            <button type="button" class="sec" data-zaman="ileri"><b>İleri Tarih</b><small>takvimden seç</small></button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SAĞ: özet ve kaydet -->
+      <aside class="hk-sag">
+        <div class="ozet">
+          <h3>Özet</h3>
+
+          <dl class="satirlar">
+            <div><dt>Müşteri</dt><dd id="oMusteri">—</dd></div>
+            <div><dt>İşlem</dt><dd id="oIslem">Dövme · Küçük · Ön Kol</dd></div>
+            <div><dt>Artist</dt><dd id="oArtist">Enis</dd></div>
+            <div><dt>Zaman</dt><dd id="oZaman">Şimdi</dd></div>
+            <div><dt>Süre</dt><dd id="oSure">90 dk</dd></div>
+          </dl>
+
+          <div class="para-kutu">
+            <div class="para-satir">
+              <span>Tahmini Tutar</span>
+              <b id="oTutar">2.500 ₺</b>
+            </div>
+            <label class="alan">
+              <span class="et">Kapora</span>
+              <div class="tutar-gir">
+                <input type="text" id="kapora" inputmode="numeric" value="500">
+                <span class="birim">₺</span>
+              </div>
+            </label>
+            <div class="para-satir kalan">
+              <span>Kalan</span>
+              <b id="oKalan">2.000 ₺</b>
+            </div>
+            <div class="odeme-yolu" id="odemeYolu">
+              <button type="button" class="yol on" data-yol="nakit">Nakit</button>
+              <button type="button" class="yol" data-yol="kart">Kart</button>
+              <button type="button" class="yol" data-yol="sonra">Sonra</button>
+            </div>
+          </div>
+
+          <div class="onay">
+            <label class="kutucuk">
+              <input type="checkbox" id="muvafakat" checked>
+              <span>Muvafakat tablette imzalanacak</span>
+            </label>
+            <label class="kutucuk">
+              <input type="checkbox" id="aftercareIzin" checked>
+              <span>Aftercare WhatsApp'tan gönderilsin</span>
+            </label>
+          </div>
+
+          <button type="submit" class="kaydet" id="kaydetDugme">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            Kaydet ve Başlat
+          </button>
+          <p class="kisa">Kayıt bugünün akışına düşer, müşteriye SMS gider.</p>
+        </div>
+      </aside>
+
+      <div class="basarili" id="basarili" hidden>
+        <span class="tik"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <b>Kayıt alındı</b>
+        <span class="ref">MD-2312-0044</span>
+      </div>
+
+    </form>
+
+
+  </main>
+</div>
+<script src="panel.js"></script>
+<script>
+/* ===== Hızlı Kayıt: canlı özet ve fiyat =====
+   Fiyatlar Enis'in cevabı gelene kadar GEÇİCİ. service_prices tablosu
+   dolunca bu tablo oradan gelecek. */
+(function(){
+  var FIYAT = {                        // hizmet -> boyut -> TL
+    dovme:   {xs:1200, s:2500, m:5000, l:9000,  xl:16000},
+    piercing:{xs:800,  s:1200, m:1600, l:2200,  xl:2800},
+    gecici:  {xs:400,  s:700,  m:1100, l:1800,  xl:2600},
+    kapatma: {xs:2500, s:4500, m:8000, l:14000, xl:22000},
+    rotus:   {xs:500,  s:900,  m:1500, l:2500,  xl:4000}
+  };
+  var BOLGE_CARPAN = {'Kaburga':1.30,'Boyun':1.30,'El':1.25,'Ayak Bileği':1.15,
+    'Göğüs':1.15,'Ense':1.15,'Bilek':1.10,'Sırt (Alt)':1.05,'Baldır':1.05};
+  var HIZMET_AD = {dovme:'Dövme',piercing:'Piercing',gecici:'Geçici Dövme',
+    kapatma:'Kapatma',rotus:'Rötuş'};
+  var BOYUT_AD = {xs:'Çok Küçük',s:'Küçük',m:'Orta',l:'Büyük',xl:'Çok Büyük'};
+  var ZAMAN_AD = {simdi:'Şimdi',bugun:'Bugün',ileri:'İleri tarih'};
+
+  var secili = {hizmet:'dovme', dk:90, artist:'Enis', zaman:'simdi', yol:'nakit'};
+  var $ = function(i){ return document.getElementById(i); };
+  function para(n){ return n.toLocaleString('tr-TR') + ' ₺'; }
+
+  function hesapla(){
+    var boyut=$('boyut').value, bolge=$('bolge').value, renk=$('renk').value;
+    var taban=(FIYAT[secili.hizmet]||FIYAT.dovme)[boyut] || 0;
+    var tutar=Math.round(taban * (BOLGE_CARPAN[bolge]||1) * (renk==='Renkli'?1.15:1));
+    tutar=Math.round(tutar/50)*50;
+    var kaporaGir=parseInt(($('kapora').value||'0').replace(/[^0-9]/g,''),10) || 0;
+    if(kaporaGir>tutar) kaporaGir=tutar;
+    $('oTutar').textContent=para(tutar);
+    $('oKalan').textContent=para(tutar-kaporaGir);
+
+    var ad=$('ad').value.trim(), tel=$('tel').value.trim();
+    $('oMusteri').textContent = ad || tel || '—';
+    $('oIslem').textContent = HIZMET_AD[secili.hizmet]+' · '+BOYUT_AD[boyut]+' · '+bolge;
+    $('oArtist').textContent = secili.artist;
+    $('oZaman').textContent = ZAMAN_AD[secili.zaman];
+    $('oSure').textContent = secili.dk + ' dk';
+  }
+
+  /* seçenek grupları */
+  function grup(kapsayici, isle){
+    var k=document.getElementById(kapsayici); if(!k) return;
+    k.addEventListener('click', function(e){
+      var b=e.target.closest('.sec,.yol'); if(!b) return;
+      k.querySelectorAll('.sec,.yol').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); isle(b); hesapla();
+    });
+  }
+  grup('hizmet', function(b){ secili.hizmet=b.dataset.hizmet; secili.dk=+b.dataset.dk; });
+  grup('artist', function(b){ secili.artist=b.querySelector('b').textContent; });
+  grup('zaman',  function(b){ secili.zaman=b.dataset.zaman; });
+  grup('odemeYolu', function(b){ secili.yol=b.dataset.yol; });
+
+  ['boyut','bolge','renk','kapora','ad','tel'].forEach(function(i){
+    var e=$(i); if(e) e.addEventListener('input', hesapla);
+    if(e && e.tagName==='SELECT') e.addEventListener('change', hesapla);
+  });
+
+  /* kayıtlı müşteri uyarısı — gerçek sistemde telefondan sorgulanacak */
+  $('tel').addEventListener('input', function(){
+    var temiz=this.value.replace(/[^0-9]/g,'');
+    $('eskiMusteri').hidden = !(temiz.length>=10 && temiz.slice(-2)==='72');
+  });
+
+  /* kaydet */
+  $('hkForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!$('ad').value.trim() && !$('tel').value.trim()){ $('tel').focus(); return; }
+    var b=$('basarili');
+    var d=new Date(), ik=function(n){ return ('0'+n).slice(-2); };
+    b.querySelector('.ref').textContent='MD-' + ik(d.getDate()) + ik(d.getMonth()+1) +
+      '-' + String(Math.floor(Math.random()*9000)+1000);
+    b.hidden=false;
+    setTimeout(function(){ b.hidden=true; }, 2600);
+  });
+
+  hesapla();
+})();
+</script>
+</body>
+</html>

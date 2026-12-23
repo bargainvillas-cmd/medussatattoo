@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medussa Tattoo Alanya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violet:#5313AE; --violet-deep:#2E109B; --violet-ink:#481890; --violet-wash:#F3F0F9;
+  --surface:#FFFFFF; --bg:#FFFFFF; --bg-soft:#FAF8FD;
+  --ink:#1F1B2E; --muted:#6B6880; --line:#E3DCF0; --line-strong:#D3C8E8;
+  --gold:#F2A20C;
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --r:12px; --tap:48px;
+  --shadow:0 1px 1px rgba(31,27,46,.04), 0 1px 3px rgba(31,27,46,.07);
+  --shadow-hover:0 1px 2px rgba(31,27,46,.05), 0 4px 10px rgba(31,27,46,.10);
+  --shadow-press:0 1px 1px rgba(31,27,46,.06);
+  --shadow-up:0 2px 4px rgba(31,27,46,.05), 0 8px 20px rgba(31,27,46,.12);
+
+  --f-xs:12.5px; --f-sm:14px; --f-md:15px; --f-lg:17px; --f-xl:23px;
+  --f-hero:clamp(28px,4.4vw,46px);
+  --f-sec:clamp(21px,2.4vw,29px);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:Montserrat,system-ui,-apple-system,sans-serif;
+  font-size:var(--f-sm);line-height:1.55;color:var(--ink);background:var(--bg);
+}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s5);}
+
+/* ================= ÜST BAR ================= */
+.nav{
+  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--line);
+}
+.nav .in{max-width:1200px;margin:0 auto;padding:var(--s3) var(--s5);display:flex;align-items:center;}
+.logo{display:flex;align-items:center;text-decoration:none;}
+.logo .sig{width:34px;height:34px;flex:0 0 auto;display:block;}
+.logo .sig img{width:34px;height:34px;display:block;border-radius:999px;}
+.logo .nm{margin-left:10px;line-height:1.1;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--violet-deep);}
+.logo .nm small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.16em;color:var(--muted);margin-top:2px;}
+.links{margin-left:auto;display:flex;align-items:center;}
+.links a{
+  height:40px;display:inline-flex;align-items:center;padding:0 var(--s3);
+  color:var(--ink);font-size:var(--f-sm);font-weight:500;text-decoration:none;border-radius:10px;
+  transition:background .15s ease;
+}
+.links a:hover{background:var(--violet-wash);}
+.lang{
+  margin-left:var(--s2);height:40px;display:inline-flex;align-items:center;padding:0 var(--s3);
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);
+  box-shadow:var(--shadow);font-family:inherit;font-size:var(--f-sm);font-weight:600;cursor:pointer;
+  transition:background .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.lang:hover{background:var(--bg-soft);box-shadow:var(--shadow-hover);}
+.lang:active{transform:translateY(1px);box-shadow:var(--shadow-press);}
+/* --- Bayraklı dil seçimi --- */
+.lang-sar{position:relative;margin-left:var(--s2);}
+.lang-sar .lang{margin-left:0;}
+.bayrak{
+  width:21px;height:14px;flex:0 0 auto;display:block;margin-right:8px;
+  border-radius:2.5px;overflow:hidden;transform:translateY(-0.5px);
+  box-shadow:0 0 0 1px rgba(31,27,46,.13), 0 1px 2px rgba(31,27,46,.12);
+}
+.bayrak svg{width:21px;height:14px;display:block;}
+.lang .ok{width:12px;height:12px;margin-left:7px;display:block;transform:translateY(-0.3px);
+  transition:transform .18s ease;}
+.lang .ok svg{width:12px;height:12px;display:block;stroke:var(--muted);stroke-width:1.8;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.lang[aria-expanded="true"] .ok{transform:translateY(-0.3px) rotate(180deg);}
+.lang-list{
+  position:absolute;right:0;top:46px;min-width:182px;z-index:40;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow-up);padding:6px;display:none;
+}
+.lang-list.acik{display:block;}
+.lang-list button{
+  width:100%;height:38px;display:flex;align-items:center;padding:0 9px;
+  border:0;border-radius:9px;background:transparent;cursor:pointer;
+  font-family:inherit;font-size:var(--f-sm);font-weight:500;color:var(--ink);text-align:left;
+  transition:background .13s ease;
+}
+.lang-list button:hover{background:var(--violet-wash);}
+.lang-list button[aria-current="true"]{background:var(--violet-wash);font-weight:600;color:var(--violet-deep);}
+.lang-list .kod{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.05em;}
+.cta-top{
+  margin-left:var(--s2);height:40px;display:inline-flex;align-items:center;padding:0 var(--s4);
+  border:1px solid var(--violet);border-radius:10px;background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);
+  font-family:inherit;font-size:var(--f-sm);font-weight:600;cursor:pointer;text-decoration:none;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;
+}
+.cta-top:hover{background:var(--violet-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.26), var(--shadow-hover);}
+.cta-top:active{background:var(--violet-deep);transform:translateY(1px);box-shadow:var(--shadow-press);}
+
+/* ================= SLIDER ================= */
+.slider{position:relative;background:var(--violet-deep);overflow:hidden;}
+.track{position:relative;height:560px;}
+.slide{
+  position:absolute;inset:0;opacity:0;visibility:hidden;
+  transition:opacity .5s ease,visibility .5s ease;
+}
+.slide.on{opacity:1;visibility:visible;}
+@media (prefers-reduced-motion:reduce){.slide{transition:none;}}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;}
+.veil{position:absolute;inset:0;background:rgba(21,10,58,.62);}
+.slide.solid{background:var(--violet-deep);}
+.slide.solid .veil{background:none;}
+
+.copy{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  max-width:1200px;margin:0 auto;padding:0 var(--s5);
+}
+.copy .inner{max-width:640px;}
+.kicker{
+  display:inline-flex;align-items:center;align-self:flex-start;
+  height:30px;padding:0 var(--s3);margin-bottom:var(--s4);
+  border-radius:999px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+  color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+}
+.kicker.gold{background:var(--gold);border-color:var(--gold);color:#3A2600;}
+/* --- Hero'da logo --- */
+.slide .hero-logo{
+  position:static;width:76px;height:76px;min-width:0;object-fit:contain;
+  display:block;margin:0 0 var(--s4);inset:auto;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.45));
+}
+/* --- Slider 2: minimalist takvim --- */
+.takvim{
+  position:absolute;right:56px;top:50%;transform:translateY(-50%);z-index:3;
+  width:126px;border-radius:14px;overflow:hidden;text-align:center;
+  background:var(--surface);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 2px 6px rgba(0,0,0,.18), 0 12px 30px rgba(0,0,0,.26);
+}
+.takvim .ay{
+  display:block;background:var(--gold);color:#3A2600;
+  font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 0 6px;
+}
+.takvim .gun{
+  display:block;font-size:46px;font-weight:700;line-height:1;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:-.025em;padding:13px 0 2px;
+}
+.takvim .not{
+  display:block;font-size:11.5px;font-weight:600;color:var(--muted);
+  letter-spacing:.04em;padding:0 0 13px;
+}
+@media (max-width:980px){ .takvim{display:none;} .hero-logo{width:60px;margin-bottom:var(--s3);} }
+.slide h2{
+  font-size:var(--f-hero);font-weight:700;letter-spacing:-.02em;line-height:1.12;
+  color:#fff;margin:0 0 var(--s3);text-shadow:0 2px 12px rgba(0,0,0,.35);
+}
+.slide p.sub{
+  font-size:var(--f-lg);color:#E6DEFF;margin:0 0 var(--s5);max-width:520px;
+  text-shadow:0 1px 8px rgba(0,0,0,.30);
+}
+.acts{display:flex;flex-wrap:wrap;gap:var(--s3);}
+.btn{
+  height:52px;display:inline-flex;align-items:center;padding:0 var(--s5);
+  border-radius:var(--r);border:1px solid rgba(255,255,255,.30);
+  background:rgba(255,255,255,.12);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px rgba(0,0,0,.22);
+  font-family:inherit;font-size:var(--f-md);font-weight:600;cursor:pointer;text-decoration:none;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;
+}
+.btn .ic{width:17px;height:17px;display:block;margin-right:9px;transform:translateY(-0.4px);}
+.btn .ic svg{width:17px;height:17px;display:block;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.btn:hover{background:rgba(255,255,255,.20);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 5px 14px rgba(0,0,0,.28);}
+.btn:active{transform:translateY(0);box-shadow:var(--shadow-press);}
+.btn.white{background:#fff;border-color:#fff;color:var(--violet-deep);box-shadow:inset 0 1px 0 #fff, 0 2px 8px rgba(0,0,0,.26);}
+.btn.white:hover{background:#F6F2FF;}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#3A2600;box-shadow:inset 0 1px 0 rgba(255,255,255,.40), 0 2px 8px rgba(0,0,0,.26);}
+.btn.gold:hover{background:#FFB224;}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+
+/* kontroller */
+.ctrl{
+  position:absolute;left:0;right:0;bottom:var(--s5);z-index:4;
+  max-width:1200px;margin:0 auto;padding:0 var(--s5);
+  display:flex;align-items:center;
+}
+.dots{display:flex;align-items:center;gap:var(--s2);}
+.dot{
+  width:44px;height:4px;padding:0;border:0;border-radius:999px;
+  background:rgba(255,255,255,.30);cursor:pointer;position:relative;overflow:hidden;
+  transition:background .15s ease;
+}
+.dot:hover{background:rgba(255,255,255,.46);}
+.dot i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;border-radius:999px;}
+.dot.on{background:rgba(255,255,255,.34);}
+.dot:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.pause{
+  margin-left:var(--s4);width:34px;height:34px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;padding:0;
+  border:1px solid rgba(255,255,255,.30);border-radius:999px;
+  background:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  cursor:pointer;transition:background .15s ease;
+}
+.pause:hover{background:rgba(255,255,255,.22);}
+.pause svg{width:13px;height:13px;display:block;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.pause:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.trust{margin-left:auto;display:flex;align-items:center;color:#E6DEFF;font-size:var(--f-xs);font-weight:600;}
+.trust .st{width:14px;height:14px;display:block;margin-right:6px;transform:translateY(-.5px);}
+.trust .st svg{width:14px;height:14px;display:block;fill:var(--gold);stroke:none;}
+.trust .sep{width:1px;height:12px;background:rgba(255,255,255,.30);margin:0 var(--s3);}
+
+/* ================= BÖLÜMLER ================= */
+.sec{padding:var(--s7) 0;}
+.sec.soft{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.sec-head{margin-bottom:var(--s5);}
+.sec-head h2{font-size:var(--f-sec);font-weight:700;letter-spacing:-.015em;margin:0;}
+.sec-head p{font-size:var(--f-md);color:var(--muted);margin:var(--s1) 0 0;}
+
+/* --- Tema kartı: fotoğraf + alttan gradyan + ikon/başlık --- */
+.temalar{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s3);}
+.tema{
+  position:relative;display:block;aspect-ratio:16/11;overflow:hidden;
+  border:1px solid var(--line-strong);border-radius:var(--r);
+  background:#17102C;box-shadow:var(--shadow);
+  text-decoration:none;color:inherit;cursor:pointer;
+  transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;
+}
+.tema:hover{transform:translateY(-3px);box-shadow:var(--shadow-up);border-color:#C6B9E2;}
+.tema:active{transform:translateY(-1px);box-shadow:var(--shadow-press);}
+.tema > img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s cubic-bezier(.2,.7,.3,1);
+}
+.tema:hover > img{transform:scale(1.06);}
+/* gradyan: alt %55'te okunur koyuluk, üstte tamamen şeffaf */
+.tema .perde{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,
+    rgba(12,6,28,.93) 0%, rgba(12,6,28,.86) 16%, rgba(12,6,28,.62) 36%,
+    rgba(12,6,28,.26) 58%, rgba(12,6,28,0) 80%);
+}
+.tema .alt{position:absolute;left:11px;right:11px;bottom:10px;}
+.tema .sayi{
+  display:block;font-size:11px;font-weight:600;letter-spacing:.06em;
+  color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;
+  margin:0 0 3px 1px;text-shadow:0 1px 3px rgba(0,0,0,.5);
+}
+.tema .sira{display:flex;align-items:center;}
+.tema .ic{width:19px;height:19px;flex:0 0 auto;display:block;margin-right:7px;transform:translateY(1.3px);}
+.tema .ic svg{width:19px;height:19px;display:block;stroke:#fff;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));}
+.tema b{font-size:var(--f-md);font-weight:700;color:#fff;letter-spacing:-.005em;
+  text-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap;}
+
+.isler{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);}
+.is{
+  border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden;
+  background:var(--surface);box-shadow:var(--shadow);text-decoration:none;color:inherit;cursor:pointer;
+  transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;
+}
+.is:hover{transform:translateY(-3px);box-shadow:var(--shadow-up);border-color:#C6B9E2;}
+.is .pic{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);}
+.is .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease;}
+.is:hover .pic img{transform:scale(1.04);}
+.is .in{padding:var(--s3) var(--s4) var(--s4);}
+.is b{display:block;font-size:var(--f-md);font-weight:600;letter-spacing:-.01em;}
+.is span{display:block;font-size:var(--f-xs);color:var(--muted);margin-top:2px;}
+
+.guven{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);}
+.gv{
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:var(--s5) var(--s4);text-align:center;
+  transition:box-shadow .15s ease,transform .15s ease;
+}
+.gv:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);}
+.gv .ic{width:28px;height:28px;display:block;margin:0 auto var(--s3);}
+.gv .ic svg{width:28px;height:28px;display:block;stroke:var(--violet);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.gv b{display:block;font-size:var(--f-md);font-weight:600;}
+.gv span{display:block;font-size:var(--f-xs);color:var(--muted);margin-top:var(--s1);}
+
+/* ================= ALT ŞERİT ================= */
+.son{background:var(--violet-deep);color:#fff;padding:var(--s7) 0;}
+.son .in{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s5);}
+.son h2{font-size:var(--f-sec);font-weight:700;letter-spacing:-.015em;margin:0 0 var(--s2);}
+.son p{font-size:var(--f-md);color:#D8CEFF;margin:0;}
+.son .acts{margin-left:auto;}
+
+.foot{padding:var(--s5) 0;border-top:1px solid var(--line);}
+.foot p{font-size:var(--f-xs);color:var(--muted);margin:0;text-align:center;}
+
+/* ================= KIRILIM ================= */
+@media (max-width:1100px){ .temalar{grid-template-columns:repeat(4,1fr);} .isler{grid-template-columns:repeat(2,1fr);} .guven{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:767px){
+  .wrap,.nav .in,.copy,.ctrl{padding-left:var(--s4);padding-right:var(--s4);}
+  .links a{display:none;}
+  .track{height:520px;}
+  .temalar{grid-template-columns:repeat(2,1fr);}
+  .isler{grid-template-columns:1fr;}
+  .acts{width:100%;}
+  .btn{flex:1;justify-content:center;}
+  .trust{display:none;}
+  .son .acts{margin-left:0;width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ÜST BAR -->
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#">
+      <span class="sig">
+        <img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34">
+      </span>
+      <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+    </a>
+    <nav class="links">
+      <a href="#">Katalog</a>
+      <a href="#">Artistler</a>
+      <a href="#">Piercing</a>
+      <a href="#">Fiyat</a>
+      <a href="#">Hijyen</a>
+    </nav>
+    <div class="lang-sar">
+      <button class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil seçimi">
+        <span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#E30A17"/><circle cx="8.1" cy="7" r="3.2" fill="#fff"/><circle cx="9.1" cy="7" r="2.55" fill="#E30A17"/><path d="M12.25 7l2.5-.82-1.55 2.12V5.7l1.55 2.12z" fill="#fff"/></svg></span><span id="langKod">TR</span>
+        <span class="ok"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></span>
+      </button>
+      <div class="lang-list" id="langList" role="listbox" aria-label="Diller">
+        <button type="button" data-kod="tr" aria-current="true"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#E30A17"/><circle cx="8.1" cy="7" r="3.2" fill="#fff"/><circle cx="9.1" cy="7" r="2.55" fill="#E30A17"/><path d="M12.25 7l2.5-.82-1.55 2.12V5.7l1.55 2.12z" fill="#fff"/></svg></span>Türkçe<span class="kod">TR</span></button>
+        <button type="button" data-kod="sv"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#006AA7"/><rect x="6.3" width="2.6" height="14" fill="#FECC00"/><rect y="5.7" width="21" height="2.6" fill="#FECC00"/></svg></span>Svenska<span class="kod">SV</span></button>
+        <button type="button" data-kod="no"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#BA0C2F"/><rect x="5.3" width="4.6" height="14" fill="#fff"/><rect y="4.7" width="21" height="4.6" fill="#fff"/><rect x="6.5" width="2.2" height="14" fill="#00205B"/><rect y="5.9" width="21" height="2.2" fill="#00205B"/></svg></span>Norsk<span class="kod">NO</span></button>
+        <button type="button" data-kod="da"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#C8102E"/><rect x="6.3" width="2.6" height="14" fill="#fff"/><rect y="5.7" width="21" height="2.6" fill="#fff"/></svg></span>Dansk<span class="kod">DA</span></button>
+        <button type="button" data-kod="fi"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect x="6.1" width="3" height="14" fill="#003580"/><rect y="5.5" width="21" height="3" fill="#003580"/></svg></span>Suomi<span class="kod">FI</span></button>
+        <button type="button" data-kod="ru"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect y="4.667" width="21" height="4.666" fill="#0039A6"/><rect y="9.333" width="21" height="4.667" fill="#D52B1E"/></svg></span>Русский<span class="kod">RU</span></button>
+        <button type="button" data-kod="en"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#012169"/><path d="M0 0l21 14M21 0L0 14" stroke="#fff" stroke-width="2.6"/><path d="M0 0l21 14M21 0L0 14" stroke="#C8102E" stroke-width="1.5"/><path d="M10.5 0v14M0 7h21" stroke="#fff" stroke-width="4.2"/><path d="M10.5 0v14M0 7h21" stroke="#C8102E" stroke-width="2.4"/></svg></span>English<span class="kod">EN</span></button>
+        <button type="button" data-kod="de"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg></span>Deutsch<span class="kod">DE</span></button>
+      </div>
+    </div>
+    <a class="cta-top" href="#">Randevu Al</a>
+  </div>
+</header>
+
+<!-- SLIDER -->
+<section class="slider" id="slider" aria-roledescription="carousel" aria-label="Öne çıkanlar">
+  <div class="track">
+
+    <article class="slide on" data-sure="6000">
+      <img src="foto/slider-1.jpg" alt="Medussa Tattoo stüdyosunda çalışma">
+      <div class="veil"></div>
+      <div class="copy"><div class="inner">
+        <img class="hero-logo" src="foto/logo.png" alt="Medussa Tattoo Studio">
+        <span class="kicker">Since 2002 · Alanya</span>
+        <h2>Kalıcı Bir İş, Ustasına Yakışır</h2>
+        <p class="sub">Yirmi üç yıldır Alanya'da. Üç artist, kendi stilinde uzman. Önce tasarım, sonra iğne.</p>
+        <div class="acts">
+          <a class="btn white" href="#">
+            <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.6"/><circle cx="9" cy="10" r="1.6"/><path d="M4 16.5l4.5-4 3.5 3 2.8-2.6L20 17"/></svg></span>
+            Modelleri İncele
+          </a>
+          <a class="btn" href="#">
+            <span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 -0.95)"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></g></svg></span>
+            Randevu Al
+          </a>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="slide solid" data-sure="8000">
+      <div class="veil"></div>
+      <div class="takvim" aria-hidden="true">
+        <span class="ay">Aralık</span>
+        <span class="gun">27</span>
+        <span class="not">Son Gün</span>
+      </div>
+      <div class="copy"><div class="inner">
+        <span class="kicker gold">Bu Hafta · 27 Aralık'a Kadar</span>
+        <h2>Fine Line Dövmelerde %10 İndirim</h2>
+        <p class="sub">Kuponu telefonuna al, randevu saatini seç. İndirim işlem sonunda kalan ödemeden düşer.</p>
+        <div class="acts">
+          <a class="btn gold" href="#">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9.5V7a1.8 1.8 0 0 1 1.8-1.8h12.4A1.8 1.8 0 0 1 20 7v2.5a2.5 2.5 0 0 0 0 5V17a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 17v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14 8.5l-4 7"/></svg></span>
+            Kuponu Al
+          </a>
+          <a class="btn" href="#">Koşulları Gör</a>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="slide" data-sure="6000">
+      <img src="foto/slider-2.jpg" alt="Medussa Tattoo stüdyosu">
+      <div class="veil"></div>
+      <div class="copy"><div class="inner">
+        <span class="kicker">Walk-in</span>
+        <h2>Bugün Yer Var</h2>
+        <p class="sub">Randevusuz gel, modelini seç, aynı gün yaptır. Gece 02:00'ye kadar açığız.</p>
+        <div class="acts">
+          <a class="btn white" href="#">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M20.5 16.9v2.6a1.7 1.7 0 0 1-1.9 1.7 16.6 16.6 0 0 1-7.2-2.6 16.3 16.3 0 0 1-5-5A16.6 16.6 0 0 1 3.8 6.3 1.7 1.7 0 0 1 5.5 4.4h2.6a1.7 1.7 0 0 1 1.7 1.5c.1.8.3 1.6.6 2.4a1.7 1.7 0 0 1-.4 1.8l-1.1 1.1a13.4 13.4 0 0 0 5 5l1.1-1.1a1.7 1.7 0 0 1 1.8-.4c.8.3 1.6.5 2.4.6a1.7 1.7 0 0 1 1.5 1.7z"/></svg></span>
+            Hemen Ara
+          </a>
+          <a class="btn" href="#">Yol Tarifi</a>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="slide solid" data-sure="6000">
+      <div class="veil"></div>
+      <div class="copy"><div class="inner">
+        <span class="kicker">Artistler</span>
+        <h2>Her Stil İçin Ayrı Usta</h2>
+        <p class="sub">Realistik, fine line, kapatma, piercing. İşi kim yapacaksa önce onunla tanış.</p>
+        <div class="acts">
+          <a class="btn white" href="#">
+            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>
+            Artistleri Gör
+          </a>
+        </div>
+      </div></div>
+    </article>
+
+  </div>
+
+  <div class="ctrl">
+    <div class="dots" id="dots"></div>
+    <button class="pause" id="pause" aria-label="Geçişi durdur">
+      <svg viewBox="0 0 24 24" id="picon"><path d="M9.5 5.5v13M14.5 5.5v13"/></svg>
+    </button>
+    <div class="trust">
+      <span class="st"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.62l-5.1 2.68.98-5.68L3.75 9.6l5.7-.83z"/></svg></span>
+      4,7 · 118 Yorum
+      <span class="sep"></span>
+      Since 2002
+    </div>
+  </div>
+</section>
+
+<!-- TEMALAR -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ne Yaptırmak İstiyorsun?</h2>
+      <p>Konuya göre başla, sonra stili daralt. Stil adı bilmene gerek yok.</p>
+    </div>
+    <div class="temalar">
+      <a class="tema" href="#">
+        <img src="foto/tema-hayvanlar.jpg" alt="Aslan dövmesi">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">42 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 0.75)"><path d="M5.5 11.5c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6c0 2.4-1.4 4-3 5.2-1 .8-1.4 1.6-1.5 2.8h-4c-.1-1.2-.5-2-1.5-2.8-1.6-1.2-3-2.8-3-5.2z"/><path d="M8 5.2L6.4 3M16 5.2L17.6 3"/></g></svg></span><b>Hayvanlar</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-cicekler.jpg" alt="Kolda çiçek dövmesi">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">36 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 -0.2)"><circle cx="12" cy="10.5" r="2.4"/><path d="M12 8.1c0-2.4 1.2-4.1 2.8-4.1 1.3 0 2 1.1 2 2.4 0 2-1.9 3.3-4.8 4.1"/><path d="M12 8.1c0-2.4-1.2-4.1-2.8-4.1-1.3 0-2 1.1-2 2.4 0 2 1.9 3.3 4.8 4.1"/><path d="M12 12.9v7.5"/></g></svg></span><b>Çiçekler</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-mitoloji.jpg" alt="Sırtta mandala dövmesi">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">28 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 -1.05)"><path d="M7.5 9.8a4.5 4.5 0 0 1 9 0c0 2-1 3-1 4.4v1.3h-7v-1.3c0-1.4-1-2.4-1-4.4z"/><path d="M9.5 18.5h5M10 20.8h4"/><circle cx="10" cy="10" r=".9"/><circle cx="14" cy="10" r=".9"/></g></svg></span><b>Mitoloji</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-semboller.jpg" alt="Ensede geometrik dövme">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">51 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.8l7 4v5.2c0 3.6-2.9 6.2-7 7.2-4.1-1-7-3.6-7-7.2V7.8z"/><path d="M9.4 12.2l1.9 1.9 3.4-3.6"/></svg></span><b>Semboller</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-yazi.jpg" alt="Kolda yazı dövmesi">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">24 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 -0.5)"><path d="M5 18.5c2.4-1.6 4.1-4 5-7.1.9 3.1 2.6 5.5 5 7.1"/><path d="M4.5 12.5h15"/><path d="M8 6.5h8"/></g></svg></span><b>Yazı</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-portre.jpg" alt="Portre dövmesi">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">19 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 -0.6)"><circle cx="12" cy="9.2" r="4.4"/><path d="M5.5 20.4c.6-3.4 3.3-5.4 6.5-5.4s5.9 2 6.5 5.4"/></g></svg></span><b>Portre</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-deniz.jpg" alt="Deniz dalgası">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">31 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 -1.004)"><path d="M3.8 15.5c1.6-1.4 3.1-1.4 4.6 0s3.1 1.4 4.6 0 3.1-1.4 4.6 0 2 1.2 2.6.6"/><path d="M3.8 10.5c1.6-1.4 3.1-1.4 4.6 0s3.1 1.4 4.6 0 3.1-1.4 4.6 0 2 1.2 2.6.6"/></g></svg></span><b>Deniz</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-kuslar.jpg" alt="Kuş">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">22 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 3.69)"><path d="M4.5 13.5c3.5 0 6-1.4 7.8-4.2 1.3-2 3-2.9 5.1-2.9h2.1l-1.8 2.4c-.9 1.2-1.3 2.4-1.5 4-.3 2.9-2.4 5-5.3 5-2.6 0-4.5-1.3-6.4-4.3z"/><circle cx="17.3" cy="7.4" r=".8" fill="#fff" stroke="none"/></g></svg></span><b>Kuşlar</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-spor.jpg" alt="Dövme çalışması">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">17 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v16.4M3.8 12h16.4"/><path d="M6.2 6.2l11.6 11.6M17.8 6.2L6.2 17.8"/></svg></span><b>Spor</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-muzik.jpg" alt="Gitarlar">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">14 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 -0.55)"><g transform="translate(0.62 0)"><path d="M9 18.2V6.4l9-1.8v11.8"/><circle cx="7" cy="18.4" r="2.1"/><circle cx="16" cy="16.4" r="2.1"/></g></g></svg></span><b>Müzik</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-ani.jpg" alt="Aile">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">26 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 -0.361)"><path d="M12 19.8s-7.3-4.6-7.3-9.5A3.9 3.9 0 0 1 12 7.4a3.9 3.9 0 0 1 7.3 2.9c0 4.9-7.3 9.5-7.3 9.5z"/></g></svg></span><b>Anı &amp; Aile</b></span></span>
+      </a>
+      <a class="tema" href="#">
+        <img src="foto/tema-fantastik.jpg" alt="Sırtta büyük dövme">
+        <span class="perde"></span>
+        <span class="alt"><span class="sayi">23 Model</span><span class="sira"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.3 4.4 4.9.7-3.6 3.4.9 4.9-4.5-2.4-4.5 2.4.9-4.9-3.6-3.4 4.9-.7z"/><path d="M12 17v3.4"/></svg></span><b>Fantastik</b></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GERÇEK İŞLER -->
+<section class="sec soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Medussa'da Yapılmış İşler</h2>
+      <p>Hepsi bizim stüdyoda, bizim artistlerimiz tarafından. Hazır çizim değil.</p>
+    </div>
+    <div class="isler">
+      <a class="is" href="#"><div class="pic"><img src="foto/08-portfolyo.jpg" alt="Blackwork kol" loading="lazy"></div><div class="in"><b>Blackwork · Kol</b><span>Artist A · 2 Seans</span></div></a>
+      <a class="is" href="#"><div class="pic"><img src="foto/10-hizmet.jpg" alt="Renkli sırt" loading="lazy"></div><div class="in"><b>Renkli · Sırt</b><span>Artist B · Tek Seans</span></div></a>
+      <a class="is" href="#"><div class="pic"><img src="foto/06-aftercare.jpg" alt="Fine line bilek" loading="lazy"></div><div class="in"><b>Fine Line · Bilek</b><span>Artist C · 1 Saat</span></div></a>
+      <a class="is" href="#"><div class="pic"><img src="foto/02-musteriler.jpg" alt="Realistik ön kol" loading="lazy"></div><div class="in"><b>Realistik · Ön Kol</b><span>Artist A · 3 Seans</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- GÜVEN -->
+<section class="sec">
+  <div class="wrap">
+    <div class="guven">
+      <div class="gv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.6l7.2 3.2v5.4c0 3.8-3 6.6-7.2 7.8-4.2-1.2-7.2-4-7.2-7.8V6.8z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></span><b>Tek Kullanımlık İğne</b><span>Her İşlemde Yeni, Önünüzde Açılır</span></div>
+      <div class="gv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4.5" y="7.5" width="15" height="11" rx="2.4"/><path d="M9 7.5V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8v1.7"/><path d="M12 11v4M10 13h4"/></svg></span><b>Sertifikalı Sterilizasyon</b><span>Otoklav ile, Kayıt Altında</span></div>
+      <div class="gv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.2v5l3.2 1.9"/></svg></span><b>Gece 02:00'ye Kadar</b><span>Yaz Boyunca Her Gün Açık</span></div>
+      <div class="gv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.4 12h15.2"/><path d="M12 4.4c2 2.1 3.1 4.8 3.1 7.6S14 17.5 12 19.6c-2-2.1-3.1-4.8-3.1-7.6S10 6.5 12 4.4z"/><circle cx="12" cy="12" r="8.2"/></svg></span><b>8 Dilde Hizmet</b><span>Onay Formu Kendi Dilinizde</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SON ÇAĞRI -->
+<section class="son">
+  <div class="wrap in">
+    <div>
+      <h2>Aklında Bir Şey mi Var?</h2>
+      <p>Fotoğrafını gönder, aynı gün fiyat ve çizim taslağı alırsın.</p>
+    </div>
+    <div class="acts">
+      <a class="btn white" href="#">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-11.9 7.6L4 20.5l1.4-4.4A8.4 8.4 0 1 1 20.5 11.6z"/></svg></span>
+        WhatsApp'tan Yaz
+      </a>
+      <a class="btn" href="#">Randevu Formu</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap"><p>Örnek tasarım · görseller Pexels'ten geçici · Medussa'nın kendi arşiviyle değişecek</p></div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var dotsBox=document.getElementById('dots');
+  var pauseBtn=document.getElementById('pause');
+  var picon=document.getElementById('picon');
+  var slider=document.getElementById('slider');
+  var i=0, timer=null, raf=null, basla=0, duruk=false;
+  var azalt=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach(function(_,n){
+    var b=document.createElement('button');
+    b.className='dot'+(n===0?' on':'');
+    b.setAttribute('aria-label',(n+1)+'. görsele git');
+    b.innerHTML='<i></i>';
+    b.addEventListener('click',function(){ git(n); });
+    dotsBox.appendChild(b);
+  });
+  var dots=[].slice.call(dotsBox.children);
+
+  function sure(){ return parseInt(slides[i].getAttribute('data-sure'),10)||6000; }
+
+  function cizgi(){
+    cancelAnimationFrame(raf);
+    dots.forEach(function(d){ d.querySelector('i').style.width='0'; });
+    if(azalt||duruk) return;
+    basla=performance.now();
+    (function adim(t){
+      var o=Math.min((t-basla)/sure(),1);
+      dots[i].querySelector('i').style.width=(o*100)+'%';
+      if(o<1) raf=requestAnimationFrame(adim);
+    })(basla);
+  }
+
+  function goster(n){
+    slides[i].classList.remove('on');
+    dots[i].classList.remove('on');
+    i=n;
+    slides[i].classList.add('on');
+    dots[i].classList.add('on');
+    cizgi();
+  }
+
+  function git(n){ goster(n); kur(); }
+  function sonraki(){ goster((i+1)%slides.length); }
+
+  function kur(){
+    clearInterval(timer);
+    if(duruk||azalt) return;
+    timer=setInterval(function(){ sonraki(); kur(); }, sure());
+  }
+
+  function durdur(d){
+    duruk=d;
+    picon.innerHTML = d ? '<path d="M8.5 5.5l9 6.5-9 6.5z"/>' : '<path d="M9.5 5.5v13M14.5 5.5v13"/>';
+    pauseBtn.setAttribute('aria-label', d ? 'Geçişi başlat' : 'Geçişi durdur');
+    if(d){ clearInterval(timer); cancelAnimationFrame(raf); }
+    else { kur(); cizgi(); }
+  }
+
+  pauseBtn.addEventListener('click',function(){ durdur(!duruk); });
+
+  /* fare üzerindeyken ve odaklanınca durur */
+  slider.addEventListener('mouseenter',function(){ if(!duruk){ clearInterval(timer); cancelAnimationFrame(raf);} });
+  slider.addEventListener('mouseleave',function(){ if(!duruk){ kur(); cizgi(); } });
+  slider.addEventListener('focusin',function(){ if(!duruk) clearInterval(timer); });
+  slider.addEventListener('focusout',function(){ if(!duruk) kur(); });
+
+  /* parmakla kaydırma */
+  var x0=null;
+  slider.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+  slider.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var f=e.changedTouches[0].clientX-x0;
+    if(Math.abs(f)>45) git(f<0 ? (i+1)%slides.length : (i-1+slides.length)%slides.length);
+    x0=null;
+  },{passive:true});
+
+  cizgi(); kur();
+})();
+
+/* ---------- Dil seçimi ---------- */
+(function(){
+  var btn=document.getElementById('langBtn'),
+      list=document.getElementById('langList'),
+      kod=document.getElementById('langKod');
+  if(!btn||!list) return;
+  function kapat(){ list.classList.remove('acik'); btn.setAttribute('aria-expanded','false'); }
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var acik=list.classList.toggle('acik');
+    btn.setAttribute('aria-expanded', acik?'true':'false');
+  });
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-kod]'); if(!b) return;
+    list.querySelectorAll('button[data-kod]').forEach(function(x){ x.removeAttribute('aria-current'); });
+    b.setAttribute('aria-current','true');
+    var bay=b.querySelector('.bayrak');
+    if(bay) btn.querySelector('.bayrak').innerHTML=bay.innerHTML;
+    kod.textContent=b.querySelector('.kod').textContent;
+    kapat();
+  });
+  document.addEventListener('click',kapat);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') kapat(); });
+})();
+</script>
+</body>
+</html>

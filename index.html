@@ -1,0 +1,175 @@
+<title>Medussa önizleme</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Medussa Tattoo Alanya için hazırlanan dijital sistemin önizleme sayfası. Üç ekranı açar: müşterilere görünen web sitesi ana sayfası, stüdyonun yönetim paneli ve işletme bilgilerinin toplandığı görüşme formu. Mor ve beyaz kurumsal renklerle, kart düzeninde bir giriş sayfası. Dövme stüdyosu randevu sistemi, CRM paneli tanıtımı.">
+<style>
+/* Düzen: dar tek sütun, üç büyük kart; Medussa kilitli tasarım sistemi */
+:root{
+  --violet:#5313AE; --violet-deep:#2E109B; --violet-wash:#F3F0F9;
+  --surface:#FFFFFF; --bg:#FFFFFF; --bg-soft:#FAF8FD;
+  --ink:#1F1B2E; --muted:#6B6880; --line:#E3DCF0; --line-strong:#D3C8E8;
+  --gold:#E0B252; --on-gold:#3A2600;
+  --shadow:0 1px 1px rgba(31,27,46,.04), 0 1px 3px rgba(31,27,46,.07);
+  --shadow-up:0 2px 4px rgba(31,27,46,.05), 0 8px 20px rgba(31,27,46,.12);
+  --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --r:12px;
+  --font:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --violet:#9B6BE8; --violet-deep:#B494F0; --violet-wash:#241B3B;
+    --surface:#1A1528; --bg:#120E1F; --bg-soft:#17122A;
+    --ink:#EDE9F7; --muted:#A49FBC; --line:#2E2745; --line-strong:#3B3357;
+    --gold:#E7C274; --on-gold:#2A1C00;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 1px 3px rgba(0,0,0,.3);
+    --shadow-up:0 4px 8px rgba(0,0,0,.45), 0 12px 28px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --violet:#9B6BE8; --violet-deep:#B494F0; --violet-wash:#241B3B;
+  --surface:#1A1528; --bg:#120E1F; --bg-soft:#17122A;
+  --ink:#EDE9F7; --muted:#A49FBC; --line:#2E2745; --line-strong:#3B3357;
+  --gold:#E7C274; --on-gold:#2A1C00;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 1px 3px rgba(0,0,0,.3);
+  --shadow-up:0 4px 8px rgba(0,0,0,.45), 0 12px 28px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums}
+.in{max-width:760px;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+/* --- hero --- */
+.hero{background:var(--violet-deep);color:#fff;
+  margin-top:calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top:calc(env(safe-area-inset-top, 0px) + var(--s6));
+  padding-bottom:var(--s6)}
+.hero .in{display:flex;align-items:center;gap:var(--s4)}
+.hero img{width:72px;height:72px;flex:0 0 auto;display:block;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.42))}
+.hero h1{margin:0 0 4px;font-size:23px;font-weight:700;letter-spacing:-.015em;
+  text-wrap:balance;line-height:1.2}
+.hero p{margin:0;font-size:14px;color:#D8CEFF}
+.dmy{display:inline-block;margin-top:var(--s3);font-size:11.5px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:var(--on-gold);
+  border-radius:999px;padding:4px 11px}
+
+main{padding-block:var(--s6)}
+.giris{margin:0 0 var(--s5);font-size:15px;color:var(--muted);max-width:60ch}
+
+/* --- ekran kartları --- */
+.kartlar{display:grid;gap:var(--s4);margin-bottom:var(--s6)}
+.ek{display:block;text-decoration:none;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+.ek:hover{transform:translateY(-3px);box-shadow:var(--shadow-up);border-color:var(--violet)}
+.ek:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.ek .ust{aspect-ratio:16/7;background:var(--bg-soft);overflow:hidden;position:relative;
+  border-bottom:1px solid var(--line)}
+.ek .ust img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+  max-width:100%}
+.ek .gov{padding:var(--s4) var(--s5) var(--s5);display:flex;align-items:flex-start;gap:var(--s3)}
+.ek .yazi{flex:1;min-width:0}
+.ek .ic{width:21px;height:21px;flex:0 0 auto;display:block;margin-top:2px}
+.ek .ic svg{width:21px;height:21px;display:block;stroke:var(--violet);stroke-width:1.5;
+  fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ek b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:3px}
+.ek p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.ek .ok{margin-left:auto;align-self:center;width:19px;height:19px;flex:0 0 auto}
+.ek .ok svg{width:19px;height:19px;stroke:var(--muted);stroke-width:1.8;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s, transform .15s}
+.ek:hover .ok svg{stroke:var(--violet);transform:translateX(2px)}
+
+/* --- durum notu --- */
+.not{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--r);
+  padding:var(--s5)}
+.not h2{margin:0 0 var(--s3);font-size:15px;font-weight:700}
+.not ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:13.5px;line-height:1.75}
+.not li{margin-bottom:2px}
+.not strong{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:var(--s6);
+  padding-block:var(--s5);color:var(--muted);font-size:12.5px}
+@media (max-width:520px){
+  .hero .in{gap:var(--s3)}
+  .hero img{width:56px;height:56px}
+  .hero h1{font-size:20px}
+  .ek .gov{padding:var(--s3) var(--s4) var(--s4)}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important}
+}
+</style>
+
+<header class="hero">
+  <div class="in">
+    <img src="foto/logo.png" alt="Medussa Tattoo Studio">
+    <div>
+      <h1>Medussa Tattoo · Dijital Sistem</h1>
+      <p>Tasarım önizlemesi · 23 Aralık 2026</p>
+      <span class="dmy">Çalışan örnek</span>
+    </div>
+  </div>
+</header>
+
+<main class="in">
+  <p class="giris">Aşağıdaki üç ekran gerçek çalışıyor — tıklayın, gezin, düğmelere basın.
+    Görseller geçici; Medussa'nın kendi iş fotoğrafları girince yerlerini alacak.</p>
+
+  <div class="kartlar">
+
+    <a class="ek" href="anasayfa.html">
+      <div class="ust"><img src="onizleme-anasayfa.jpg" alt="Web sitesi ana sayfası önizlemesi"></div>
+      <div class="gov">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5"/><path d="M6 9.8V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.8"/><path d="M10 20v-5.5h4V20"/></svg></span>
+        <div class="yazi"><b>Web Sitesi</b>
+          <p>Müşterinin gördüğü sayfa. Kayan tanıtım alanı, kampanya kuponu,
+            konu kartları, artistler ve gerçek işler. Sekiz dil hazır.</p>
+        </div>
+        <span class="ok"><svg viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></span>
+      </div>
+    </a>
+
+    <a class="ek" href="panel/bolumler.html">
+      <div class="ust"><img src="onizleme-panel.jpg" alt="Yönetim paneli önizlemesi"></div>
+      <div class="gov">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2.6"/><path d="M4 9.5h16"/><path d="M9 9.5v10"/></svg></span>
+        <div class="yazi"><b>Yönetim Paneli</b>
+          <p>Stüdyonun kendi ekranı. Dört bölüm çalışır durumda: Bölümler, Bugün,
+            Hızlı Kayıt, Randevular, Müşteriler. Menüdeki her yere gidilir.</p>
+        </div>
+        <span class="ok"><svg viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></span>
+      </div>
+    </a>
+
+    <a class="ek" href="form.html">
+      <div class="ust"><img src="onizleme-form.jpg" alt="Görüşme formu önizlemesi"></div>
+      <div class="gov">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M8 4.5h8a2 2 0 0 1 2 2V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V6.5a2 2 0 0 1 2-2z"/><path d="M9.5 9.5h5M9.5 13h5M9.5 16.5h3"/></svg></span>
+        <div class="yazi"><b>Görüşme Formu</b>
+          <p>Bugün doldurulacak 26 soru. Cevaplar yazıldıkça altta tek metin
+            halinde toplanır, kopyalanıp sisteme işlenir.</p>
+        </div>
+        <span class="ok"><svg viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="not">
+    <h2>Bu önizlemede ne var, ne yok</h2>
+    <ul>
+      <li><strong>Var:</strong> ekran tasarımları, 47 tablolu veritabanı,
+        sekiz dilin yapısı, kupon ve randevu akışı.</li>
+      <li><strong>Geçici:</strong> bütün fotoğraflar ve model sayıları.
+        Medussa'nın kendi arşivi girince değişecek.</li>
+      <li><strong>Bekleyen:</strong> fiyatlar, kapora kuralı, çalışma saatleri,
+        artist bilgileri — bugünkü görüşmede alınacak.</li>
+      <li><strong>Henüz yok:</strong> arka plan yazılımı. Ekranlar onaylanınca başlıyor.</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="in">Medussa Tattoo · Alanya · Since 2002</footer>

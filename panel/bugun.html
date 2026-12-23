@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bugün · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+/* ===== BUGÜN ekranı ===== */
+.gun{display:grid;grid-template-columns:1fr 316px;gap:var(--s4);align-items:start;}
+
+/* --- günün akışı --- */
+.akis{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;}
+.akis-ust{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;
+  padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
+.akis-ust h2{margin:0;font-size:var(--f-lg);font-weight:700;letter-spacing:-.01em;}
+.suz{margin-left:auto;display:flex;gap:6px;}
+.sz{height:32px;padding:0 var(--s3);border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow);
+  font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;
+  transition:background .15s ease,box-shadow .15s ease,transform .15s ease,border-color .15s ease;}
+.sz:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.sz.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+
+.cizelge{list-style:none;margin:0;padding:0;}
+.iz{display:flex;align-items:flex-start;gap:var(--s4);
+  padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);
+  transition:background .15s ease;}
+.iz:last-child{border-bottom:0;}
+.iz:hover{background:var(--bg-soft);}
+
+/* saat sütunu — sol kenarda durum çubuğu */
+.saat{width:62px;flex:0 0 auto;text-align:right;padding-right:var(--s3);
+  border-right:3px solid var(--line-strong);}
+.saat b{display:block;font-size:var(--f-md);font-weight:700;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;}
+.saat span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
+.iz.bitti .saat{border-right-color:#8FBF9C;}
+.iz.simdi .saat{border-right-color:var(--violet);}
+.iz.uyari .saat{border-right-color:#D9A441;}
+.iz.bitti .saat b,.iz.bitti .kim{color:var(--muted);}
+
+.is{flex:1;min-width:0;}
+.is-ust{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-bottom:3px;}
+.kim{font-size:var(--f-md);font-weight:700;letter-spacing:-.005em;}
+.ne{margin:0 0 4px;font-size:var(--f-sm);color:var(--ink);}
+.ayr{color:var(--line-strong);margin:0 2px;}
+.is-alt{font-size:12.5px;color:var(--muted);}
+.kucuk{font-size:12.5px;color:var(--muted);}
+.para{font-weight:600;}
+.para.tamam{color:#1F7A3A;}
+.para.eksik{color:#A8431F;}
+
+/* ülke rozeti */
+.bayrak-ul{font-size:10.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--violet-deep);background:var(--violet-wash);
+  border-radius:4px;padding:2px 5px;}
+
+/* durum rozetleri — hepsi beyaz üstünde 4,5:1 üzeri */
+.rz{font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 9px;
+  white-space:nowrap;}
+.rz.bitti{background:#E8F3EB;color:#1F7A3A;}
+.rz.simdi{background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);}
+.rz.onayli{background:var(--violet-wash);color:var(--violet-deep);}
+.rz.bekliyor{background:#FBF0DC;color:#7E5F39;}
+
+.eylem{flex:0 0 auto;align-self:center;}
+.mini{height:34px;padding:0 var(--s4);border:1px solid var(--line-strong);border-radius:9px;
+  background:var(--surface);box-shadow:var(--shadow);
+  font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;
+  transition:background .15s ease,box-shadow .15s ease,transform .15s ease,border-color .15s ease;}
+.mini:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);
+  box-shadow:var(--shadow-hover);}
+.mini:active{transform:translateY(0);box-shadow:var(--shadow-press);}
+.mini.birincil{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.mini.birincil:hover{background:var(--violet-deep);border-color:var(--violet-deep);}
+
+/* --- yan sütun --- */
+.yan{display:flex;flex-direction:column;gap:var(--s4);}
+.kutu{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:var(--s4) var(--s4) var(--s4);}
+.kutu h3{margin:0 0 var(--s3);font-size:var(--f-md);font-weight:700;letter-spacing:-.01em;}
+
+.hizli{display:flex;align-items:center;gap:var(--s3);text-decoration:none;color:inherit;
+  padding:var(--s2) var(--s3);border-radius:10px;margin-bottom:5px;
+  border:1px solid transparent;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.hizli:last-child{margin-bottom:0;}
+.hizli:hover{background:var(--violet-wash);border-color:#DCD2EF;transform:translateX(2px);}
+.hizli .ic{width:20px;height:20px;flex:0 0 auto;display:block;transform:translateY(0.6px);}
+.hizli .ic svg{width:20px;height:20px;display:block;stroke:var(--violet);stroke-width:1.5;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.hz{min-width:0;}
+.hz b{display:block;font-size:var(--f-sm);font-weight:600;}
+.hz small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
+
+.uyarilar{list-style:none;margin:0;padding:0;}
+.uyarilar li{padding:var(--s2) 0 var(--s2) var(--s3);border-left:3px solid var(--line-strong);
+  margin-bottom:var(--s2);}
+.uyarilar li:last-child{margin-bottom:0;}
+.uyarilar b{display:block;font-size:13px;font-weight:600;}
+.uyarilar span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
+.u-kirmizi{border-left-color:#C0552B;}
+.u-sari{border-left-color:#D9A441;}
+.u-mor{border-left-color:var(--violet);}
+
+.artistler{list-style:none;margin:0 0 var(--s3);padding:0;}
+.artistler li{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s2);}
+.artistler li:last-child{margin-bottom:0;}
+.artistler .ad{width:46px;flex:0 0 auto;font-size:13px;font-weight:600;}
+.artistler .cubuk{flex:1;height:5px;background:var(--violet-wash);border-radius:999px;
+  overflow:hidden;}
+.artistler .cubuk i{display:block;height:100%;background:var(--violet);border-radius:999px;}
+.artistler .sayi{width:36px;flex:0 0 auto;text-align:right;font-size:12px;font-weight:600;
+  color:var(--muted);font-variant-numeric:tabular-nums;}
+.dipnot{margin:0;font-size:11.5px;color:var(--muted);}
+
+/* --- kırılım --- */
+@media (max-width:1180px){
+  .gun{grid-template-columns:1fr;}
+  .yan{flex-direction:row;flex-wrap:wrap;}
+  .yan .kutu{flex:1 1 260px;}
+}
+@media (max-width:760px){
+  .iz{flex-wrap:wrap;gap:var(--s3);padding:var(--s3) var(--s4);}
+  .saat{width:54px;}
+  .eylem{width:100%;}
+  .mini{width:100%;}
+  .akis-ust{padding:var(--s3) var(--s4);}
+  .suz{margin-left:0;width:100%;overflow-x:auto;padding-bottom:2px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="collapse" id="tog" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><g transform="translate(1.0 0.0)"><path d="M14 6l-6 6 6 6"/></g></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-mark"><img src="foto/logo.png" alt="Medussa"></div>
+      <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Bugün</h1>
+        <div class="meta">
+          <span id="bugun">—</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>3 Artist Çalışıyor</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>7 Randevu · 4 Boş Slot</span>
+        </div>
+      </div>
+      <div class="mark">
+        <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+        <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><p class="l">Bugünkü Randevu</p><p class="v">7</p></div>
+      <div class="stat"><p class="l">Tamamlanan</p><p class="v">2</p></div>
+      <div class="stat"><p class="l">Kapora Bekleyen</p><p class="v">2</p></div>
+      <div class="stat"><p class="l">Bugünkü Tahsilat</p><p class="v">6.800 ₺</p></div>
+      <div class="stat"><p class="l">Boş Slot</p><p class="v">4</p></div>
+    </div>
+
+    <div class="gun">
+
+      <!-- SOL: günün akışı -->
+      <section class="akis">
+        <div class="akis-ust">
+          <h2>Günün Akışı</h2>
+          <div class="suz" role="tablist" aria-label="Artist süzgeci">
+            <button class="sz on" data-artist="hepsi" role="tab" aria-selected="true">Hepsi</button>
+            <button class="sz" data-artist="enis" role="tab" aria-selected="false">Enis</button>
+            <button class="sz" data-artist="kaan" role="tab" aria-selected="false">Kaan</button>
+            <button class="sz" data-artist="derya" role="tab" aria-selected="false">Derya</button>
+          </div>
+        </div>
+
+        <ol class="cizelge" id="cizelge">
+
+          <li class="iz bitti" data-artist="enis">
+            <div class="saat"><b>10:00</b><span>90 dk</span></div>
+            <div class="is">
+              <div class="is-ust">
+                <b class="kim">Anna Weber</b>
+                <span class="bayrak-ul" title="Almanya">DE</span>
+                <span class="rz bitti">Bitti</span>
+              </div>
+              <p class="ne">Fine Line · Çiçek · Ön Kol <span class="ayr">·</span> Enis</p>
+              <div class="is-alt">
+                <span class="para tamam">4.000 ₺ tahsil edildi</span>
+                <span class="ayr">·</span>
+                <span class="kucuk">Aftercare gönderildi</span>
+              </div>
+            </div>
+            <div class="eylem">
+              <button class="mini" type="button">Detay</button>
+            </div>
+          </li>
+
+          <li class="iz bitti" data-artist="kaan">
+            <div class="saat"><b>11:30</b><span>45 dk</span></div>
+            <div class="is">
+              <div class="is-ust">
+                <b class="kim">Mert Yılmaz</b>
+                <span class="rz bitti">Bitti</span>
+              </div>
+              <p class="ne">Piercing · Kulak (2 adet) <span class="ayr">·</span> Kaan</p>
+              <div class="is-alt">
+                <span class="para tamam">2.800 ₺ tahsil edildi</span>
+                <span class="ayr">·</span>
+                <span class="kucuk">Aftercare gönderildi</span>
+              </div>
+            </div>
+            <div class="eylem">
+              <button class="mini" type="button">Detay</button>
+            </div>
+          </li>
+
+          <li class="iz simdi" data-artist="enis">
+            <div class="saat"><b>13:00</b><span>120 dk</span></div>
+            <div class="is">
+              <div class="is-ust">
+                <b class="kim">Lars Johansson</b>
+                <span class="bayrak-ul" title="İsveç">SE</span>
+                <span class="rz simdi">Devam Ediyor</span>
+              </div>
+              <p class="ne">Realistik · Aslan · Üst Kol <span class="ayr">·</span> Enis</p>
+              <div class="is-alt">
+                <span class="para tamam">Kapora 2.000 ₺ alındı</span>
+                <span class="ayr">·</span>
+                <span class="kucuk">Kalan 6.000 ₺</span>
+              </div>
+            </div>
+            <div class="eylem">
+              <button class="mini birincil" type="button">Bitir</button>
+            </div>
+          </li>
+
+          <li class="iz" data-artist="derya">
+            <div class="saat"><b>15:00</b><span>60 dk</span></div>
+            <div class="is">
+              <div class="is-ust">
+                <b class="kim">Selin Kaya</b>
+                <span class="rz onayli">Kapora Alındı</span>
+              </div>
+              <p class="ne">Minimal · Yazı · Bilek <span class="ayr">·</span> Derya</p>
+              <div class="is-alt">
+                <span class="para tamam">Kapora 500 ₺ alındı</span>
+                <span class="ayr">·</span>
+                <span class="kucuk">Kalan 1.500 ₺</span>
+              </div>
+            </div>
+            <div class="eylem">
+              <button class="mini birincil" type="button">Başlat</button>
+            </div>
+          </li>
+
+          <li class="iz uyari" data-artist="kaan">
+            <div class="saat"><b>16:30</b><span>90 dk</span></div>
+            <div class="is">
+              <div class="is-ust">
+                <b class="kim">Ingrid Nilsen</b>
+                <span class="bayrak-ul" title="Norveç">NO</span>
+                <span class="rz bekliyor">Kapora Bekliyor</span>
+              </div>
+              <p class="ne">Dotwork · Mandala · Sırt <span class="ayr">·</span> Kaan</p>
+              <div class="is-alt">
+                <span class="para eksik">Kapora alınmadı · 1.500 ₺</span>
+                <span class="ayr">·</span>
+                <span class="kucuk">Muvafakat imzalanmadı</span>
+              </div>
+            </div>
+            <div class="eylem">
+              <button class="mini birincil" type="button">Kapora Al</button>
+            </div>
+          </li>
+
+          <li class="iz" data-artist="enis">
+            <div class="saat"><b>18:00</b><span>150 dk</span></div>
+            <div class="is">
+              <div class="is-ust">
+                <b class="kim">Daniel Schmidt</b>
+                <span class="bayrak-ul" title="Almanya">DE</span>
+                <span class="rz onayli">Kapora Alındı</span>
+              </div>
+              <p class="ne">Blackwork · Kapatma · Kaburga <span class="ayr">·</span> Enis</p>
+              <div class="is-alt">
+                <span class="para tamam">Kapora 3.000 ₺ alındı</span>
+                <span class="ayr">·</span>
+                <span class="kucuk">Kalan 9.000 ₺ · 2. seans</span>
+              </div>
+            </div>
+            <div class="eylem">
+              <button class="mini" type="button">Detay</button>
+            </div>
+          </li>
+
+          <li class="iz uyari" data-artist="derya">
+            <div class="saat"><b>20:30</b><span>45 dk</span></div>
+            <div class="is">
+              <div class="is-ust">
+                <b class="kim">Emma Lindqvist</b>
+                <span class="bayrak-ul" title="Finlandiya">FI</span>
+                <span class="rz bekliyor">Kapora Bekliyor</span>
+              </div>
+              <p class="ne">Fine Line · Kuş · Omuz <span class="ayr">·</span> Derya</p>
+              <div class="is-alt">
+                <span class="para eksik">Kapora alınmadı · 800 ₺</span>
+                <span class="ayr">·</span>
+                <span class="kucuk">Walk-in</span>
+              </div>
+            </div>
+            <div class="eylem">
+              <button class="mini birincil" type="button">Kapora Al</button>
+            </div>
+          </li>
+
+        </ol>
+      </section>
+
+      <!-- SAĞ: yan sütun -->
+      <aside class="yan">
+
+        <div class="kutu">
+          <h3>Hemen Yap</h3>
+          <a class="hizli" href="hizli-kayit.html">
+            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>
+            <span class="hz"><b>Hızlı Kayıt</b><small>Walk-in müşteri</small></span>
+          </a>
+          <a class="hizli" href="randevular.html">
+            <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/><circle cx="8.4" cy="14.4" r="1.15"/><path d="M11.8 14.4h4.6"/></svg></span>
+            <span class="hz"><b>Randevu Ver</b><small>Boş slot: 4</small></span>
+          </a>
+          <a class="hizli" href="odemeler.html">
+            <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10.5h16M7.5 14.5h3.5"/></svg></span>
+            <span class="hz"><b>Tahsilat</b><small>2 kapora bekliyor</small></span>
+          </a>
+        </div>
+
+        <div class="kutu">
+          <h3>Dikkat Edilecekler</h3>
+          <ul class="uyarilar">
+            <li class="u-kirmizi">
+              <b>2 randevu kaporasız</b>
+              <span>Ingrid Nilsen · Emma Lindqvist</span>
+            </li>
+            <li class="u-sari">
+              <b>1 muvafakat imzalanmadı</b>
+              <span>Ingrid Nilsen · 16:30 işlemi</span>
+            </li>
+            <li class="u-mor">
+              <b>3 aftercare bugün gidecek</b>
+              <span>7. gün takibi</span>
+            </li>
+            <li class="u-mor">
+              <b>4 lead cevaplanmadı</b>
+              <span>En eskisi 2 gün önce</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="kutu">
+          <h3>Artistler</h3>
+          <ul class="artistler">
+            <li>
+              <span class="ad">Enis</span>
+              <span class="cubuk"><i style="width:75%"></i></span>
+              <span class="sayi">3 / 4</span>
+            </li>
+            <li>
+              <span class="ad">Kaan</span>
+              <span class="cubuk"><i style="width:50%"></i></span>
+              <span class="sayi">2 / 4</span>
+            </li>
+            <li>
+              <span class="ad">Derya</span>
+              <span class="cubuk"><i style="width:50%"></i></span>
+              <span class="sayi">2 / 4</span>
+            </li>
+          </ul>
+          <p class="dipnot">Günlük kapasite: 20–30 iş</p>
+        </div>
+
+      </aside>
+    </div>
+
+
+  </main>
+</div>
+<script src="panel.js"></script>
+<script>
+/* Bugün: artist süzgeci */
+(function(){
+  var dugmeler=document.querySelectorAll('.sz'), satirlar=document.querySelectorAll('#cizelge .iz');
+  if(!dugmeler.length) return;
+  document.querySelector('.suz').addEventListener('click',function(e){
+    var b=e.target.closest('.sz'); if(!b) return;
+    dugmeler.forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+    b.classList.add('on'); b.setAttribute('aria-selected','true');
+    var kim=b.dataset.artist;
+    satirlar.forEach(function(s){
+      s.hidden = !(kim==='hepsi' || s.dataset.artist===kim);
+    });
+  });
+})();
+</script>
+</body>
+</html>

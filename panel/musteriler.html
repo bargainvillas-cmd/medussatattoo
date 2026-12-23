@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Müşteriler · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+/* ===== MÜŞTERİLER ekranı ===== */
+.ms{display:grid;grid-template-columns:336px 1fr;gap:var(--s4);align-items:start;}
+
+/* --- sol: arama + liste --- */
+.ms-liste{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;}
+.ara-kutu{position:relative;padding:var(--s3);border-bottom:1px solid var(--line);}
+.ara-ic{position:absolute;left:calc(var(--s3) + 11px);top:50%;transform:translateY(-50%);
+  width:16px;height:16px;display:block;pointer-events:none;}
+.ara-ic svg{width:16px;height:16px;display:block;stroke:var(--muted);stroke-width:1.7;
+  fill:none;stroke-linecap:round;}
+.ara-kutu input{width:100%;height:42px;padding:0 var(--s3) 0 36px;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--bg-soft);
+  font-family:inherit;font-size:var(--f-sm);color:var(--ink);outline:none;
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;}
+.ara-kutu input:focus{border-color:var(--violet);background:var(--surface);
+  box-shadow:0 0 0 3px rgba(83,19,174,.10);}
+
+.suzgec{display:flex;gap:5px;flex-wrap:wrap;padding:var(--s3);
+  border-bottom:1px solid var(--line);}
+.suzgec .sz{height:30px;padding:0 10px;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow);
+  font-family:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.suzgec .sz:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.suzgec .sz.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.adet{font-size:11px;opacity:.72;font-variant-numeric:tabular-nums;}
+
+.kisiler{list-style:none;margin:0;padding:0;max-height:620px;overflow-y:auto;}
+.kisi{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);
+  border-bottom:1px solid var(--line);cursor:pointer;
+  border-left:3px solid transparent;
+  transition:background .15s ease,border-left-color .15s ease;}
+.kisi:last-child{border-bottom:0;}
+.kisi:hover{background:var(--bg-soft);}
+.kisi:focus-visible{outline:2px solid var(--violet);outline-offset:-2px;}
+.kisi.on{background:var(--violet-wash);border-left-color:var(--violet);}
+.kisi[hidden]{display:none;}
+
+.bas{width:36px;height:36px;flex:0 0 auto;border-radius:999px;
+  background:var(--violet-wash);color:var(--violet-deep);
+  display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.02em;}
+.bas.buyuk{width:54px;height:54px;font-size:17px;}
+.kisi.on .bas{background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26);}
+.kg{flex:1;min-width:0;}
+.kg b{display:block;font-size:var(--f-sm);font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.kg small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sag{flex:0 0 auto;text-align:right;}
+.sag .sayi{display:block;font-size:var(--f-md);font-weight:700;
+  font-variant-numeric:tabular-nums;line-height:1.1;}
+.sag small{display:block;font-size:10.5px;color:var(--muted);}
+.bos-sonuc{margin:0;padding:var(--s5);text-align:center;color:var(--muted);font-size:13.5px;}
+
+/* --- sağ: müşteri kartı --- */
+.ms-kart{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;min-width:0;}
+.mk-ust{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;
+  padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
+.mk-kim{flex:1;min-width:0;}
+.mk-kim h2{margin:0;font-size:var(--f-xl);font-weight:700;letter-spacing:-.015em;}
+.mk-kim p{margin:2px 0 0;font-size:13.5px;color:var(--muted);}
+.mk-eylem{display:flex;gap:var(--s2);}
+
+.mk-ozet{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+  background:var(--line);border-bottom:1px solid var(--line);}
+.mk-ozet > div{background:var(--surface);padding:var(--s3) var(--s4);text-align:center;}
+.mk-ozet .l{margin:0 0 3px;font-size:11.5px;color:var(--muted);font-weight:600;}
+.mk-ozet .v{margin:0;font-size:var(--f-lg);font-weight:700;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;}
+.mk-ozet .v.sifir{color:#1F7A3A;}
+.mk-ozet .v.kucuk{font-size:var(--f-sm);font-weight:600;}
+
+.mk-not{display:flex;align-items:flex-start;gap:var(--s3);margin:var(--s4) var(--s5) 0;
+  padding:var(--s3) var(--s4);border-radius:10px;
+  background:#FBF0DC;border:1px solid #E8D5AE;}
+.mk-not .ic{width:19px;height:19px;flex:0 0 auto;display:block;margin-top:1px;}
+.mk-not .ic svg{width:19px;height:19px;display:block;stroke:#7E5F39;stroke-width:1.7;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.mk-not span:last-child{font-size:13px;color:#6E5130;line-height:1.5;}
+.mk-not b{font-weight:700;}
+
+.sekmeler{display:flex;gap:var(--s4);padding:var(--s4) var(--s5) 0;
+  border-bottom:1px solid var(--line);overflow-x:auto;}
+.sk{padding:0 0 var(--s3);border:0;background:transparent;border-bottom:2px solid transparent;
+  font-family:inherit;font-size:var(--f-sm);font-weight:600;color:var(--muted);cursor:pointer;
+  white-space:nowrap;transition:color .15s ease,border-color .15s ease;}
+.sk:hover{color:var(--ink);}
+.sk.on{color:var(--violet-deep);border-bottom-color:var(--violet);}
+
+.sekme-icerik{padding:var(--s4) var(--s5) var(--s5);}
+.sekme-icerik[hidden]{display:none;}
+
+/* geçmiş işlemler */
+.gecmis{list-style:none;margin:0;padding:0;}
+.gecmis li{display:flex;align-items:flex-start;gap:var(--s4);
+  padding:var(--s3) 0;border-bottom:1px solid var(--line);}
+.gecmis li:last-child{border-bottom:0;}
+.tarih{width:46px;flex:0 0 auto;text-align:center;
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:9px;
+  padding:5px 0;}
+.tarih b{display:block;font-size:var(--f-md);font-weight:700;line-height:1.1;
+  font-variant-numeric:tabular-nums;}
+.tarih small{display:block;font-size:10px;color:var(--muted);margin-top:1px;}
+.gc{flex:1;min-width:0;}
+.gc b{display:block;font-size:var(--f-sm);font-weight:600;}
+.gc small{display:block;font-size:12px;color:var(--muted);margin-top:1px;}
+.etiketler{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.etiketler i{font-style:normal;font-size:10.5px;font-weight:600;border-radius:5px;
+  padding:2px 7px;}
+.et-ok{background:#E8F3EB;color:#1F7A3A;}
+.et-gri{background:var(--bg-soft);color:var(--muted);border:1px solid var(--line);}
+.tut{flex:0 0 auto;font-size:var(--f-sm);font-weight:700;
+  font-variant-numeric:tabular-nums;align-self:center;}
+
+/* ödemeler tablosu */
+.tablo.kucuk{min-width:0;}
+.tablo.kucuk th,.tablo.kucuk td{padding:var(--s2) var(--s3);font-size:13px;}
+.tablo.kucuk th:first-child,.tablo.kucuk td:first-child{padding-left:0;}
+.tablo.kucuk th:last-child,.tablo.kucuk td:last-child{padding-right:0;text-align:right;}
+
+/* belgeler */
+.belgeler{list-style:none;margin:0;padding:0;}
+.belgeler li{display:flex;align-items:center;gap:var(--s3);
+  padding:var(--s3) 0;border-bottom:1px solid var(--line);}
+.belgeler li:last-child{border-bottom:0;}
+.bg-ad{flex:1;min-width:0;font-size:var(--f-sm);font-weight:600;}
+.bg-tar{flex:0 0 auto;font-size:12px;color:var(--muted);}
+
+/* notlar */
+.not-yaz{display:flex;gap:var(--s2);align-items:flex-start;margin-bottom:var(--s4);}
+.not-yaz textarea{flex:1;min-width:0;padding:var(--s3);
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--bg-soft);
+  font-family:inherit;font-size:var(--f-sm);color:var(--ink);resize:vertical;outline:none;
+  transition:border-color .15s ease,background .15s ease;}
+.not-yaz textarea:focus{border-color:var(--violet);background:var(--surface);}
+.not-yaz .mini{flex:0 0 auto;height:42px;}
+.notlar{list-style:none;margin:0;padding:0;}
+.notlar li{padding:var(--s3) 0 var(--s3) var(--s3);border-left:3px solid var(--violet-wash);
+  margin-bottom:var(--s3);}
+.notlar li:last-child{margin-bottom:0;}
+.notlar b{font-size:13px;font-weight:600;}
+.notlar small{font-size:11.5px;color:var(--muted);margin-left:var(--s2);}
+.notlar p{margin:3px 0 0;font-size:13.5px;line-height:1.5;}
+
+/* --- kırılım --- */
+@media (max-width:1180px){
+  .ms{grid-template-columns:1fr;}
+  .kisiler{max-height:320px;}
+  .mk-ozet{grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width:620px){
+  .mk-ozet{grid-template-columns:repeat(2,1fr);}
+  .mk-ust{padding:var(--s3) var(--s4);}
+  .sekme-icerik,.sekmeler{padding-left:var(--s4);padding-right:var(--s4);}
+  .mk-not{margin-left:var(--s4);margin-right:var(--s4);}
+  .gecmis li{gap:var(--s3);}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="collapse" id="tog" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><g transform="translate(1.0 0.0)"><path d="M14 6l-6 6 6 6"/></g></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-mark"><img src="foto/logo.png" alt="Medussa"></div>
+      <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Müşteriler</h1>
+        <div class="meta">
+          <span id="bugun">—</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>248 Kayıtlı Müşteri</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>19 Bu Ay</span>
+        </div>
+      </div>
+      <div class="mark">
+        <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+        <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+      </div>
+    </header>
+
+    <div class="ms">
+
+      <!-- SOL: arama ve liste -->
+      <section class="ms-liste">
+        <div class="ara-kutu">
+          <span class="ara-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L20 20"/></svg></span>
+          <input type="search" id="ara" placeholder="Ad, telefon veya kayıt no ile ara" aria-label="Müşteri ara">
+        </div>
+
+        <div class="suzgec" id="suzgec">
+          <button class="sz on" data-f="hepsi" type="button">Hepsi <span class="adet">248</span></button>
+          <button class="sz" data-f="bu-ay" type="button">Bu Ay <span class="adet">19</span></button>
+          <button class="sz" data-f="borclu" type="button">Bakiyeli <span class="adet">6</span></button>
+          <button class="sz" data-f="yabanci" type="button">Yurt Dışı <span class="adet">94</span></button>
+        </div>
+
+        <ul class="kisiler" id="kisiler">
+          <li class="kisi on" data-f="bu-ay yabanci" tabindex="0">
+            <span class="bas">AW</span>
+            <span class="kg">
+              <b>Anna Weber</b>
+              <small>+49 176 •• •• 45 · Almanya</small>
+            </span>
+            <span class="sag"><span class="sayi">4</span><small>işlem</small></span>
+          </li>
+          <li class="kisi" data-f="bu-ay yabanci borclu" tabindex="0">
+            <span class="bas">LJ</span>
+            <span class="kg"><b>Lars Johansson</b><small>+46 70 •• •• 12 · İsveç</small></span>
+            <span class="sag"><span class="sayi">1</span><small>işlem</small></span>
+          </li>
+          <li class="kisi" data-f="bu-ay" tabindex="0">
+            <span class="bas">MY</span>
+            <span class="kg"><b>Mert Yılmaz</b><small>+90 532 •• •• 18 · Türkiye</small></span>
+            <span class="sag"><span class="sayi">7</span><small>işlem</small></span>
+          </li>
+          <li class="kisi" data-f="bu-ay borclu yabanci" tabindex="0">
+            <span class="bas">IN</span>
+            <span class="kg"><b>Ingrid Nilsen</b><small>+47 91 •• •• 33 · Norveç</small></span>
+            <span class="sag"><span class="sayi">2</span><small>işlem</small></span>
+          </li>
+          <li class="kisi" data-f="bu-ay" tabindex="0">
+            <span class="bas">SK</span>
+            <span class="kg"><b>Selin Kaya</b><small>+90 505 •• •• 77 · Türkiye</small></span>
+            <span class="sag"><span class="sayi">3</span><small>işlem</small></span>
+          </li>
+          <li class="kisi" data-f="yabanci borclu" tabindex="0">
+            <span class="bas">DS</span>
+            <span class="kg"><b>Daniel Schmidt</b><small>+49 160 •• •• 90 · Almanya</small></span>
+            <span class="sag"><span class="sayi">5</span><small>işlem</small></span>
+          </li>
+          <li class="kisi" data-f="bu-ay yabanci" tabindex="0">
+            <span class="bas">EL</span>
+            <span class="kg"><b>Emma Lindqvist</b><small>+358 40 •• •• 21 · Finlandiya</small></span>
+            <span class="sag"><span class="sayi">1</span><small>işlem</small></span>
+          </li>
+          <li class="kisi" data-f="yabanci" tabindex="0">
+            <span class="bas">PK</span>
+            <span class="kg"><b>Pavel Kuznetsov</b><small>+7 916 •• •• 04 · Rusya</small></span>
+            <span class="sag"><span class="sayi">2</span><small>işlem</small></span>
+          </li>
+        </ul>
+        <p class="bos-sonuc" id="bosSonuc" hidden>Aramaya uyan müşteri yok.</p>
+      </section>
+
+      <!-- SAĞ: müşteri kartı -->
+      <section class="ms-kart">
+
+        <header class="mk-ust">
+          <span class="bas buyuk">AW</span>
+          <div class="mk-kim">
+            <h2>Anna Weber</h2>
+            <p>+49 176 •• •• 45 <span class="ayr">·</span> Almanya <span class="ayr">·</span> Almanca</p>
+          </div>
+          <div class="mk-eylem">
+            <button class="mini" type="button">Düzenle</button>
+            <button class="mini birincil" type="button">Randevu Ver</button>
+          </div>
+        </header>
+
+        <div class="mk-ozet">
+          <div><p class="l">Toplam İşlem</p><p class="v">4</p></div>
+          <div><p class="l">Harcadığı</p><p class="v">16.400 ₺</p></div>
+          <div><p class="l">Açık Bakiye</p><p class="v sifir">0 ₺</p></div>
+          <div><p class="l">İlk Geliş</p><p class="v kucuk">12.07.2025</p></div>
+          <div><p class="l">Son Geliş</p><p class="v kucuk">23.12.2026</p></div>
+        </div>
+
+        <div class="mk-not">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 8.6v4.8M12 16.4v.1"/><path d="M10.3 4.9L3.4 17.2A1.9 1.9 0 0 0 5 20h14a1.9 1.9 0 0 0 1.7-2.8L13.7 4.9a1.9 1.9 0 0 0-3.4 0z"/></svg></span>
+          <span><b>Hassasiyet:</b> Kırmızı mürekkebe karşı tepki vermiş (2025). Renkli çalışmada test yaması yapılacak.</span>
+        </div>
+
+        <div class="sekmeler" role="tablist" aria-label="Müşteri bilgileri">
+          <button class="sk on" data-sekme="islemler" role="tab" aria-selected="true">İşlemler</button>
+          <button class="sk" data-sekme="odemeler" role="tab" aria-selected="false">Ödemeler</button>
+          <button class="sk" data-sekme="belgeler" role="tab" aria-selected="false">Belgeler</button>
+          <button class="sk" data-sekme="notlar" role="tab" aria-selected="false">Notlar</button>
+        </div>
+
+        <div class="sekme-icerik" id="sekmeIslemler">
+          <ol class="gecmis">
+            <li>
+              <span class="tarih"><b>23</b><small>Ara 26</small></span>
+              <span class="gc">
+                <b>Fine Line · Çiçek · Ön Kol</b>
+                <small>Enis · 90 dk · Küçük · Siyah-gri</small>
+                <span class="etiketler"><i class="et-ok">Tamamlandı</i><i class="et-gri">Aftercare gönderildi</i></span>
+              </span>
+              <span class="tut">4.000 ₺</span>
+            </li>
+            <li>
+              <span class="tarih"><b>14</b><small>Ağu 26</small></span>
+              <span class="gc">
+                <b>Dotwork · Mandala · Omuz</b>
+                <small>Kaan · 150 dk · Orta · Siyah-gri</small>
+                <span class="etiketler"><i class="et-ok">Tamamlandı</i><i class="et-gri">5 yıldız yorum</i></span>
+              </span>
+              <span class="tut">7.500 ₺</span>
+            </li>
+            <li>
+              <span class="tarih"><b>02</b><small>Mar 26</small></span>
+              <span class="gc">
+                <b>Rötuş · Omuz</b>
+                <small>Kaan · 45 dk · Ücretsiz rötuş</small>
+                <span class="etiketler"><i class="et-ok">Tamamlandı</i></span>
+              </span>
+              <span class="tut">0 ₺</span>
+            </li>
+            <li>
+              <span class="tarih"><b>12</b><small>Tem 25</small></span>
+              <span class="gc">
+                <b>Minimal · Yazı · Bilek</b>
+                <small>Derya · 60 dk · Çok küçük</small>
+                <span class="etiketler"><i class="et-ok">Tamamlandı</i></span>
+              </span>
+              <span class="tut">4.900 ₺</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="sekme-icerik" id="sekmeOdemeler" hidden>
+          <table class="tablo kucuk">
+            <thead><tr><th scope="col">Tarih</th><th scope="col">Tür</th><th scope="col">Yol</th><th scope="col">Tutar</th></tr></thead>
+            <tbody>
+              <tr><td>23.12.2026</td><td>Bakiye</td><td>Kart</td><td class="tt">3.000 ₺</td></tr>
+              <tr><td>18.12.2026</td><td>Kapora</td><td>Havale</td><td class="tt">1.000 ₺</td></tr>
+              <tr><td>14.08.2026</td><td>Bakiye</td><td>Nakit</td><td class="tt">5.500 ₺</td></tr>
+              <tr><td>10.08.2026</td><td>Kapora</td><td>Nakit</td><td class="tt">2.000 ₺</td></tr>
+              <tr><td>12.07.2025</td><td>Tam ödeme</td><td>Nakit</td><td class="tt">4.900 ₺</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sekme-icerik" id="sekmeBelgeler" hidden>
+          <ul class="belgeler">
+            <li><span class="bg-ad">Muvafakatname · Dövme</span><span class="bg-tar">23.12.2026 · Almanca v1.0</span><button class="mini" type="button">Aç</button></li>
+            <li><span class="bg-ad">Muvafakatname · Dövme</span><span class="bg-tar">14.08.2026 · Almanca v1.0</span><button class="mini" type="button">Aç</button></li>
+            <li><span class="bg-ad">Aftercare · 14 günlük</span><span class="bg-tar">23.12.2026 · WhatsApp</span><button class="mini" type="button">Aç</button></li>
+            <li><span class="bg-ad">KVKK Aydınlatma</span><span class="bg-tar">12.07.2025 · imzalı</span><button class="mini" type="button">Aç</button></li>
+          </ul>
+        </div>
+
+        <div class="sekme-icerik" id="sekmeNotlar" hidden>
+          <div class="not-yaz">
+            <textarea placeholder="Bu müşteri hakkında not ekle..." rows="3"></textarea>
+            <button class="mini birincil" type="button">Not Ekle</button>
+          </div>
+          <ul class="notlar">
+            <li><b>Enis</b><small>23.12.2026</small><p>Yeni çalışma için ilkbaharda dönecek. Kol kapatma düşünüyor.</p></li>
+            <li><b>Kaan</b><small>14.08.2026</small><p>Kırmızı mürekkepte kızarıklık oldu, siyah-gri devam edildi.</p></li>
+            <li><b>Derya</b><small>12.07.2025</small><p>İlk dövmesi. Ağrı eşiği düşük, mola vererek çalışıldı.</p></li>
+          </ul>
+        </div>
+
+      </section>
+    </div>
+
+
+  </main>
+</div>
+<script src="panel.js"></script>
+<script>
+/* ===== Müşteriler: arama, süzgeç, seçim, sekmeler ===== */
+(function(){
+  var liste=document.getElementById('kisiler');
+  var kisiler=[].slice.call(document.querySelectorAll('.kisi'));
+  var ara=document.getElementById('ara');
+  var bos=document.getElementById('bosSonuc');
+  var aktifSuzgec='hepsi';
+  var MUSTERI = {
+    "Anna Weber": {
+      "islem": 4,
+      "harcama": "16.400 ₺",
+      "bakiye": "0 ₺",
+      "ilk": "12.07.2025",
+      "son": "23.12.2026",
+      "dil": "Almanca",
+      "not": "<b>Hassasiyet:</b> Kırmızı mürekkebe karşı tepki vermiş (2025). Renkli çalışmada test yaması yapılacak.",
+      "gecmis": [
+        [
+          "23",
+          "Ara 26",
+          "Fine Line · Çiçek · Ön Kol",
+          "Enis · 90 dk · Küçük · Siyah-gri",
+          "4.000 ₺",
+          [
+            "Tamamlandı",
+            "Aftercare gönderildi"
+          ]
+        ],
+        [
+          "14",
+          "Ağu 26",
+          "Dotwork · Mandala · Omuz",
+          "Kaan · 150 dk · Orta · Siyah-gri",
+          "7.500 ₺",
+          [
+            "Tamamlandı",
+            "5 yıldız yorum"
+          ]
+        ],
+        [
+          "02",
+          "Mar 26",
+          "Rötuş · Omuz",
+          "Kaan · 45 dk · Ücretsiz rötuş",
+          "0 ₺",
+          [
+            "Tamamlandı"
+          ]
+        ],
+        [
+          "12",
+          "Tem 25",
+          "Minimal · Yazı · Bilek",
+          "Derya · 60 dk · Çok küçük",
+          "4.900 ₺",
+          [
+            "Tamamlandı"
+          ]
+        ]
+      ]
+    },
+    "Lars Johansson": {
+      "islem": 1,
+      "harcama": "2.000 ₺",
+      "bakiye": "6.000 ₺",
+      "ilk": "23.12.2026",
+      "son": "23.12.2026",
+      "dil": "İsveççe",
+      "not": "<b>Devam eden iş:</b> Aslan çalışması 2 seans sürecek. İkinci seans Ocak'ta.",
+      "gecmis": [
+        [
+          "23",
+          "Ara 26",
+          "Realistik · Aslan · Üst Kol",
+          "Enis · 120 dk · Büyük · Siyah-gri",
+          "8.000 ₺",
+          [
+            "Devam ediyor",
+            "Kapora 2.000 ₺"
+          ]
+        ]
+      ]
+    },
+    "Mert Yılmaz": {
+      "islem": 7,
+      "harcama": "24.300 ₺",
+      "bakiye": "0 ₺",
+      "ilk": "03.05.2024",
+      "son": "23.12.2026",
+      "dil": "Türkçe",
+      "not": "<b>Düzenli müşteri:</b> Yedi işlem. Piercinglerinde iyileşme sorunsuz.",
+      "gecmis": [
+        [
+          "23",
+          "Ara 26",
+          "Piercing · Kulak (2 adet)",
+          "Kaan · 45 dk",
+          "2.800 ₺",
+          [
+            "Tamamlandı",
+            "Aftercare gönderildi"
+          ]
+        ],
+        [
+          "11",
+          "Eyl 26",
+          "Blackwork · Geometrik · Baldır",
+          "Enis · 180 dk · Büyük",
+          "9.500 ₺",
+          [
+            "Tamamlandı",
+            "5 yıldız yorum"
+          ]
+        ],
+        [
+          "28",
+          "Nis 26",
+          "Piercing · Burun",
+          "Kaan · 20 dk",
+          "1.200 ₺",
+          [
+            "Tamamlandı"
+          ]
+        ],
+        [
+          "03",
+          "May 24",
+          "Minimal · Sembol · Bilek",
+          "Derya · 45 dk · Çok küçük",
+          "1.800 ₺",
+          [
+            "Tamamlandı"
+          ]
+        ]
+      ]
+    },
+    "Ingrid Nilsen": {
+      "islem": 2,
+      "harcama": "4.200 ₺",
+      "bakiye": "1.500 ₺",
+      "ilk": "18.06.2026",
+      "son": "23.12.2026",
+      "dil": "Norveççe",
+      "not": "<b>Dikkat:</b> Bugünkü işlem için kapora alınmadı, muvafakat imzalanmadı.",
+      "gecmis": [
+        [
+          "23",
+          "Ara 26",
+          "Dotwork · Mandala · Sırt",
+          "Kaan · 90 dk · Orta",
+          "1.500 ₺",
+          [
+            "Bugün 16:30",
+            "Kapora bekliyor"
+          ]
+        ],
+        [
+          "18",
+          "Haz 26",
+          "Fine Line · Yazı · Ense",
+          "Derya · 60 dk · Küçük",
+          "4.200 ₺",
+          [
+            "Tamamlandı",
+            "Aftercare gönderildi"
+          ]
+        ]
+      ]
+    },
+    "Selin Kaya": {
+      "islem": 3,
+      "harcama": "7.400 ₺",
+      "bakiye": "1.500 ₺",
+      "ilk": "20.02.2026",
+      "son": "23.12.2026",
+      "dil": "Türkçe",
+      "not": "<b>Not:</b> Küçük ve minimal çalışmaları tercih ediyor.",
+      "gecmis": [
+        [
+          "23",
+          "Ara 26",
+          "Minimal · Yazı · Bilek",
+          "Derya · 60 dk · Çok küçük",
+          "2.000 ₺",
+          [
+            "Bugün 15:00",
+            "Kapora alındı"
+          ]
+        ],
+        [
+          "07",
+          "Eki 26",
+          "Fine Line · Çiçek · Ayak Bileği",
+          "Derya · 75 dk · Küçük",
+          "3.200 ₺",
+          [
+            "Tamamlandı"
+          ]
+        ],
+        [
+          "20",
+          "Şub 26",
+          "Minimal · Sembol · Parmak",
+          "Derya · 30 dk",
+          "2.200 ₺",
+          [
+            "Tamamlandı",
+            "4 yıldız yorum"
+          ]
+        ]
+      ]
+    },
+    "Daniel Schmidt": {
+      "islem": 5,
+      "harcama": "38.600 ₺",
+      "bakiye": "9.000 ₺",
+      "ilk": "09.09.2024",
+      "son": "23.12.2026",
+      "dil": "Almanca",
+      "not": "<b>Büyük proje:</b> Kaburga kapatma çalışması üçüncü seansında. Ağrı eşiği düşük, mola gerekiyor.",
+      "gecmis": [
+        [
+          "23",
+          "Ara 26",
+          "Blackwork · Kapatma · Kaburga",
+          "Enis · 150 dk · Çok büyük",
+          "12.000 ₺",
+          [
+            "Bugün 18:00",
+            "2. seans"
+          ]
+        ],
+        [
+          "02",
+          "Kas 26",
+          "Blackwork · Kapatma · Kaburga",
+          "Enis · 150 dk · Çok büyük",
+          "12.000 ₺",
+          [
+            "Tamamlandı",
+            "1. seans"
+          ]
+        ],
+        [
+          "15",
+          "Haz 26",
+          "Realistik · Portre · Üst Kol",
+          "Enis · 180 dk · Büyük",
+          "9.800 ₺",
+          [
+            "Tamamlandı",
+            "5 yıldız yorum"
+          ]
+        ],
+        [
+          "09",
+          "Eyl 24",
+          "Old School · Çapa · Ön Kol",
+          "Kaan · 90 dk · Orta",
+          "4.800 ₺",
+          [
+            "Tamamlandı"
+          ]
+        ]
+      ]
+    },
+    "Emma Lindqvist": {
+      "islem": 1,
+      "harcama": "0 ₺",
+      "bakiye": "800 ₺",
+      "ilk": "23.12.2026",
+      "son": "23.12.2026",
+      "dil": "Fince",
+      "not": "<b>Yeni müşteri:</b> Walk-in geldi. Kapora alınmadı.",
+      "gecmis": [
+        [
+          "23",
+          "Ara 26",
+          "Fine Line · Kuş · Omuz",
+          "Derya · 45 dk · Küçük",
+          "800 ₺",
+          [
+            "Bugün 20:30",
+            "Kapora bekliyor"
+          ]
+        ]
+      ]
+    },
+    "Pavel Kuznetsov": {
+      "islem": 2,
+      "harcama": "11.700 ₺",
+      "bakiye": "0 ₺",
+      "ilk": "14.08.2025",
+      "son": "22.07.2026",
+      "dil": "Rusça",
+      "not": "<b>Not:</b> Yazın tatilde geliyor. Bir sonraki için Temmuz'da yazacak.",
+      "gecmis": [
+        [
+          "22",
+          "Tem 26",
+          "Realistik · Kurt · Sırt",
+          "Enis · 210 dk · Çok büyük",
+          "8.500 ₺",
+          [
+            "Tamamlandı",
+            "5 yıldız yorum"
+          ]
+        ],
+        [
+          "14",
+          "Ağu 25",
+          "Yazı · Kiril · Ön Kol",
+          "Derya · 60 dk · Küçük",
+          "3.200 ₺",
+          [
+            "Tamamlandı"
+          ]
+        ]
+      ]
+    }
+  };
+
+
+  function normal(s){
+    return s.toLocaleLowerCase('tr-TR')
+            .replace(/ı/g,'i').replace(/İ/g,'i').replace(/ş/g,'s')
+            .replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c');
+  }
+  function suz(){
+    var q=normal((ara.value||'').trim()), gorunen=0;
+    kisiler.forEach(function(k){
+      var metin=normal(k.textContent);
+      var aramaUyar = !q || metin.indexOf(q)>-1;
+      var suzgecUyar = aktifSuzgec==='hepsi' ||
+        (k.dataset.f||'').split(' ').indexOf(aktifSuzgec)>-1;
+      var gor = aramaUyar && suzgecUyar;
+      k.hidden=!gor; if(gor) gorunen++;
+    });
+    bos.hidden = gorunen>0;
+  }
+  ara.addEventListener('input', suz);
+
+  document.getElementById('suzgec').addEventListener('click', function(e){
+    var b=e.target.closest('.sz'); if(!b) return;
+    this.querySelectorAll('.sz').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); aktifSuzgec=b.dataset.f; suz();
+  });
+
+  /* kişi seçimi — gerçek sistemde kartı sunucudan çeker */
+  function sec(k){
+    kisiler.forEach(function(x){ x.classList.remove('on'); });
+    k.classList.add('on');
+    var ad=k.querySelector('b').textContent;
+    var bilgi=k.querySelector('small').textContent;
+    var d=MUSTERI[ad]; if(!d) return;
+
+    document.querySelector('.mk-kim h2').textContent=ad;
+    document.querySelector('.mk-kim p').innerHTML=
+      (bilgi+' · '+d.dil).split(' · ').join(' <span class="ayr">·</span> ');
+    document.querySelector('.bas.buyuk').textContent=k.querySelector('.bas').textContent;
+
+    var oz=document.querySelectorAll('.mk-ozet .v');
+    oz[0].textContent=d.islem;
+    oz[1].textContent=d.harcama;
+    oz[2].textContent=d.bakiye;
+    oz[2].className='v'+(d.bakiye==='0 ₺'?' sifir':'');
+    oz[3].textContent=d.ilk; oz[4].textContent=d.son;
+
+    document.querySelector('.mk-not span:last-child').innerHTML=d.not;
+
+    document.querySelector('.gecmis').innerHTML = d.gecmis.map(function(g){
+      return '<li><span class="tarih"><b>'+g[0]+'</b><small>'+g[1]+'</small></span>'
+        + '<span class="gc"><b>'+g[2]+'</b><small>'+g[3]+'</small>'
+        + '<span class="etiketler">' + g[5].map(function(e,i){
+            return '<i class="'+(i===0?'et-ok':'et-gri')+'">'+e+'</i>'; }).join('')
+        + '</span></span><span class="tut">'+g[4]+'</span></li>';
+    }).join('');
+  }
+  liste.addEventListener('click', function(e){
+    var k=e.target.closest('.kisi'); if(k) sec(k);
+  });
+  liste.addEventListener('keydown', function(e){
+    var k=e.target.closest('.kisi'); if(!k) return;
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sec(k); }
+  });
+
+  /* sekmeler */
+  var SEKME={islemler:'sekmeIslemler',odemeler:'sekmeOdemeler',
+             belgeler:'sekmeBelgeler',notlar:'sekmeNotlar'};
+  document.querySelector('.sekmeler').addEventListener('click', function(e){
+    var t=e.target.closest('.sk'); if(!t) return;
+    this.querySelectorAll('.sk').forEach(function(x){
+      x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+    t.classList.add('on'); t.setAttribute('aria-selected','true');
+    Object.keys(SEKME).forEach(function(k){
+      document.getElementById(SEKME[k]).hidden = (k!==t.dataset.sekme);
+    });
+  });
+})();
+</script>
+</body>
+</html>

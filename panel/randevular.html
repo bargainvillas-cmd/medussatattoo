@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Randevular · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+/* ===== RANDEVULAR ekranı ===== */
+.rv-arac{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s4);}
+.gezin{display:flex;align-items:center;gap:var(--s2);}
+.gezin b{font-size:var(--f-lg);font-weight:700;letter-spacing:-.01em;min-width:200px;}
+.ok-d{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;
+  border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);
+  box-shadow:var(--shadow);cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.ok-d:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.ok-d svg{width:17px;height:17px;stroke:var(--ink);stroke-width:1.8;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+
+.gorunum{margin-left:auto;display:flex;gap:5px;background:var(--bg-soft);
+  border:1px solid var(--line);border-radius:10px;padding:3px;}
+.gr{height:30px;padding:0 var(--s3);border:0;border-radius:8px;background:transparent;
+  font-family:inherit;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;
+  transition:background .15s ease,color .15s ease;}
+.gr:hover{color:var(--ink);}
+.gr.on{background:var(--surface);color:var(--violet-deep);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), var(--shadow);}
+
+.rv-arac .mini .ic{width:15px;height:15px;display:block;margin-right:6px;
+  transform:translateY(-0.4px);}
+.rv-arac .mini .ic svg{width:15px;height:15px;display:block;stroke:currentColor;
+  stroke-width:2;fill:none;stroke-linecap:round;}
+.rv-arac .mini{display:inline-flex;align-items:center;}
+
+/* --- takvim ızgarası --- */
+.rv-takvim{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;}
+.tk-baslik{display:grid;grid-template-columns:62px repeat(3,1fr);
+  border-bottom:1px solid var(--line);background:var(--bg-soft);}
+.tk-artist{padding:var(--s3) var(--s3);text-align:center;border-left:1px solid var(--line);}
+.tk-artist b{display:block;font-size:var(--f-sm);font-weight:700;}
+.tk-artist span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
+
+.tk-govde{display:grid;grid-template-columns:62px repeat(3,1fr);position:relative;
+  /* 12 saat × 54px */
+  --dk:0.9;           /* 1 dakika = 0.9px → 60 dk = 54px */
+  height:648px;}
+.tk-saatler{position:relative;border-right:1px solid var(--line);}
+.tk-saatler span{position:absolute;right:8px;font-size:11px;color:var(--muted);
+  font-variant-numeric:tabular-nums;transform:translateY(-6px);}
+.tk-saatler span:nth-child(1){top:0}    .tk-saatler span:nth-child(2){top:54px}
+.tk-saatler span:nth-child(3){top:108px} .tk-saatler span:nth-child(4){top:162px}
+.tk-saatler span:nth-child(5){top:216px} .tk-saatler span:nth-child(6){top:270px}
+.tk-saatler span:nth-child(7){top:324px} .tk-saatler span:nth-child(8){top:378px}
+.tk-saatler span:nth-child(9){top:432px} .tk-saatler span:nth-child(10){top:486px}
+.tk-saatler span:nth-child(11){top:540px} .tk-saatler span:nth-child(12){top:594px}
+
+.tk-sutun{position:relative;border-left:1px solid var(--line);
+  background-image:repeating-linear-gradient(to bottom,
+    var(--line) 0 1px, transparent 1px 54px);}
+
+.rv,.bos{position:absolute;left:5px;right:5px;
+  top:calc(var(--bas) * 0.9px);height:calc(var(--sure) * 0.9px - 4px);
+  border-radius:9px;padding:6px 9px;overflow:hidden;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;}
+.rv{box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.rv:hover{transform:translateY(-2px);box-shadow:var(--shadow-up);z-index:3;}
+.rv b{display:block;font-size:12.5px;font-weight:700;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rv span{display:block;font-size:11px;line-height:1.35;opacity:.86;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rv em{display:block;font-size:10.5px;font-style:normal;opacity:.72;margin-top:2px;
+  font-variant-numeric:tabular-nums;}
+/* kısa bloklar: önce saat, sonra açıklama gizlenir */
+.rv.kisa em{display:none;}
+.rv.cok-kisa em,.rv.cok-kisa span{display:none;}
+.rv.cok-kisa{padding:4px 9px;display:flex;align-items:center;}
+.rv.cok-kisa b{font-size:11.5px;}
+
+/* durum renkleri — her biri kendi yazı rengiyle 4,5:1 üzerinde */
+.rv.bitti  {background:#E8F3EB;color:#1A5F2E;border:1px solid #BFE0C9;}
+.rv.simdi  {background:var(--violet);color:#fff;border:1px solid var(--violet-deep);}
+.rv.onayli {background:var(--violet-wash);color:var(--violet-ink);border:1px solid #D5C9EE;}
+.rv.uyari  {background:#FBF0DC;color:#6E5130;border:1px solid #E8D5AE;}
+.bos{background:repeating-linear-gradient(135deg,#FAF8FD 0 6px,#F3F0F9 6px 12px);
+  border:1px dashed var(--line-strong);display:grid;place-items:center;}
+.bos span{font-size:11px;color:var(--muted);font-weight:500;}
+.bos:hover{background:var(--violet-wash);border-color:var(--violet);}
+
+.tk-aciklama{display:flex;gap:var(--s4);flex-wrap:wrap;
+  padding:var(--s3) var(--s4);border-top:1px solid var(--line);background:var(--bg-soft);}
+.lj{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);}
+.lj i{width:11px;height:11px;border-radius:3px;display:block;}
+.k-bitti{background:#E8F3EB;border:1px solid #BFE0C9;}
+.k-simdi{background:var(--violet);}
+.k-onayli{background:var(--violet-wash);border:1px solid #D5C9EE;}
+.k-uyari{background:#FBF0DC;border:1px solid #E8D5AE;}
+.k-bos{background:#F3F0F9;border:1px dashed var(--line-strong);}
+
+/* --- liste görünümü --- */
+.rv-liste{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow-x:auto;}
+.rv-liste[hidden]{display:none;}
+.tablo{width:100%;border-collapse:collapse;min-width:760px;}
+.tablo th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted);
+  padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);background:var(--bg-soft);
+  white-space:nowrap;}
+.tablo td{padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);
+  font-size:var(--f-sm);vertical-align:middle;}
+.tablo tr:last-child td{border-bottom:0;}
+.tablo tbody tr{transition:background .15s ease;}
+.tablo tbody tr:hover{background:var(--bg-soft);}
+.tablo tr.vurgu{background:var(--violet-wash);}
+.tablo tr.vurgu:hover{background:#ECE6F7;}
+.tablo .sa{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.tablo b{display:block;font-weight:600;}
+.tablo small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
+.tablo .tt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.tablo .tt.eksik{color:#A8431F;}
+.tablo .tt small{color:#A8431F;display:inline;margin:0;}
+.gizle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+  white-space:nowrap;}
+
+/* --- kırılım --- */
+@media (max-width:980px){
+  .rv-arac{gap:var(--s3);}
+  .gezin b{min-width:0;font-size:var(--f-md);}
+  .gorunum{margin-left:0;}
+  .tk-govde,.tk-baslik{grid-template-columns:52px repeat(3,1fr);}
+  .rv b{font-size:11.5px;}
+  .rv span{display:none;}
+}
+@media (max-width:620px){
+  .rv-takvim{overflow-x:auto;}
+  .tk-baslik,.tk-govde{min-width:520px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="collapse" id="tog" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><g transform="translate(1.0 0.0)"><path d="M14 6l-6 6 6 6"/></g></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-mark"><img src="foto/logo.png" alt="Medussa"></div>
+      <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Randevular</h1>
+        <div class="meta">
+          <span id="bugun">—</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>3 Artist Çalışıyor</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>7 Randevu · 4 Boş Slot</span>
+        </div>
+      </div>
+      <div class="mark">
+        <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+        <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+      </div>
+    </header>
+
+    <div class="rv-arac">
+      <div class="gezin">
+        <button class="ok-d" type="button" id="geri" aria-label="Önceki gün">
+          <svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>
+        </button>
+        <b id="gunAdi">23 Aralık Çarşamba</b>
+        <button class="ok-d" type="button" id="ileri" aria-label="Sonraki gün">
+          <svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg>
+        </button>
+        <button class="mini" type="button" id="bugunDon">Bugün</button>
+      </div>
+
+      <div class="gorunum" role="tablist" aria-label="Görünüm">
+        <button class="gr on" data-gorunum="takvim" role="tab" aria-selected="true">Takvim</button>
+        <button class="gr" data-gorunum="liste" role="tab" aria-selected="false">Liste</button>
+      </div>
+
+      <button class="mini birincil" type="button" id="yeniRandevu">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+        Yeni Randevu
+      </button>
+    </div>
+
+    <!-- TAKVİM GÖRÜNÜMÜ -->
+    <section class="rv-takvim" id="gorunumTakvim">
+      <div class="tk-baslik">
+        <div class="tk-saat-bas"></div>
+        <div class="tk-artist"><b>Enis</b><span>3 randevu · 5,5 saat</span></div>
+        <div class="tk-artist"><b>Kaan</b><span>2 randevu · 2,2 saat</span></div>
+        <div class="tk-artist"><b>Derya</b><span>2 randevu · 1,8 saat</span></div>
+      </div>
+
+      <div class="tk-govde" id="tkGovde">
+        <div class="tk-saatler" aria-hidden="true">
+          <span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span>
+          <span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span>
+          <span>18:00</span><span>19:00</span><span>20:00</span><span>21:00</span>
+        </div>
+
+        <!-- ENİS -->
+        <div class="tk-sutun">
+          <div class="rv bitti" style="--bas:0; --sure:90">
+            <b>Anna Weber</b><span>Fine Line · Ön Kol</span><em>10:00 – 11:30</em>
+          </div>
+          <div class="rv simdi" style="--bas:180; --sure:120">
+            <b>Lars Johansson</b><span>Realistik · Üst Kol</span><em>13:00 – 15:00</em>
+          </div>
+          <div class="rv onayli" style="--bas:480; --sure:150">
+            <b>Daniel Schmidt</b><span>Blackwork · Kaburga</span><em>18:00 – 20:30</em>
+          </div>
+        </div>
+
+        <!-- KAAN -->
+        <div class="tk-sutun">
+          <div class="rv bitti" style="--bas:90; --sure:45">
+            <b>Mert Yılmaz</b><span>Piercing · Kulak</span><em>11:30 – 12:15</em>
+          </div>
+          <div class="rv uyari" style="--bas:390; --sure:90">
+            <b>Ingrid Nilsen</b><span>Dotwork · Sırt</span><em>16:30 – 18:00</em>
+          </div>
+          <div class="bos" style="--bas:180; --sure:120"><span>Boş · 2 saat</span></div>
+        </div>
+
+        <!-- DERYA -->
+        <div class="tk-sutun">
+          <div class="rv onayli" style="--bas:300; --sure:60">
+            <b>Selin Kaya</b><span>Minimal · Bilek</span><em>15:00 – 16:00</em>
+          </div>
+          <div class="rv uyari" style="--bas:630; --sure:45">
+            <b>Emma Lindqvist</b><span>Fine Line · Omuz</span><em>20:30 – 21:15</em>
+          </div>
+          <div class="bos" style="--bas:0; --sure:180"><span>Boş · 3 saat</span></div>
+          <div class="bos" style="--bas:360; --sure:150"><span>Boş · 2,5 saat</span></div>
+        </div>
+      </div>
+
+      <div class="tk-aciklama">
+        <span class="lj"><i class="k-bitti"></i>Tamamlandı</span>
+        <span class="lj"><i class="k-simdi"></i>Devam ediyor</span>
+        <span class="lj"><i class="k-onayli"></i>Kapora alındı</span>
+        <span class="lj"><i class="k-uyari"></i>Kapora bekliyor</span>
+        <span class="lj"><i class="k-bos"></i>Boş slot</span>
+      </div>
+    </section>
+
+    <!-- LİSTE GÖRÜNÜMÜ -->
+    <section class="rv-liste" id="gorunumListe" hidden>
+      <table class="tablo">
+        <thead>
+          <tr>
+            <th scope="col">Saat</th>
+            <th scope="col">Müşteri</th>
+            <th scope="col">İşlem</th>
+            <th scope="col">Artist</th>
+            <th scope="col">Tutar</th>
+            <th scope="col">Durum</th>
+            <th scope="col"><span class="gizle">Eylem</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="sa">10:00</td>
+            <td><b>Anna Weber</b><small>+49 176 •• •• 45</small></td>
+            <td>Fine Line · Çiçek · Ön Kol</td>
+            <td>Enis</td>
+            <td class="tt">4.000 ₺</td>
+            <td><span class="rz bitti">Bitti</span></td>
+            <td><button class="mini" type="button">Detay</button></td>
+          </tr>
+          <tr>
+            <td class="sa">11:30</td>
+            <td><b>Mert Yılmaz</b><small>+90 532 •• •• 18</small></td>
+            <td>Piercing · Kulak (2 adet)</td>
+            <td>Kaan</td>
+            <td class="tt">2.800 ₺</td>
+            <td><span class="rz bitti">Bitti</span></td>
+            <td><button class="mini" type="button">Detay</button></td>
+          </tr>
+          <tr class="vurgu">
+            <td class="sa">13:00</td>
+            <td><b>Lars Johansson</b><small>+46 70 •• •• 12</small></td>
+            <td>Realistik · Aslan · Üst Kol</td>
+            <td>Enis</td>
+            <td class="tt">8.000 ₺</td>
+            <td><span class="rz simdi">Devam Ediyor</span></td>
+            <td><button class="mini birincil" type="button">Bitir</button></td>
+          </tr>
+          <tr>
+            <td class="sa">15:00</td>
+            <td><b>Selin Kaya</b><small>+90 505 •• •• 77</small></td>
+            <td>Minimal · Yazı · Bilek</td>
+            <td>Derya</td>
+            <td class="tt">2.000 ₺</td>
+            <td><span class="rz onayli">Kapora Alındı</span></td>
+            <td><button class="mini birincil" type="button">Başlat</button></td>
+          </tr>
+          <tr>
+            <td class="sa">16:30</td>
+            <td><b>Ingrid Nilsen</b><small>+47 91 •• •• 33</small></td>
+            <td>Dotwork · Mandala · Sırt</td>
+            <td>Kaan</td>
+            <td class="tt eksik">1.500 ₺ <small>kaporasız</small></td>
+            <td><span class="rz bekliyor">Kapora Bekliyor</span></td>
+            <td><button class="mini birincil" type="button">Kapora Al</button></td>
+          </tr>
+          <tr>
+            <td class="sa">18:00</td>
+            <td><b>Daniel Schmidt</b><small>+49 160 •• •• 90</small></td>
+            <td>Blackwork · Kapatma · Kaburga</td>
+            <td>Enis</td>
+            <td class="tt">12.000 ₺</td>
+            <td><span class="rz onayli">Kapora Alındı</span></td>
+            <td><button class="mini" type="button">Detay</button></td>
+          </tr>
+          <tr>
+            <td class="sa">20:30</td>
+            <td><b>Emma Lindqvist</b><small>+358 40 •• •• 21</small></td>
+            <td>Fine Line · Kuş · Omuz</td>
+            <td>Derya</td>
+            <td class="tt eksik">800 ₺ <small>kaporasız</small></td>
+            <td><span class="rz bekliyor">Kapora Bekliyor</span></td>
+            <td><button class="mini birincil" type="button">Kapora Al</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+
+  </main>
+</div>
+<script src="panel.js"></script>
+<script>
+/* ===== Randevular: görünüm ve gün gezinme ===== */
+(function(){
+  var GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos',
+             'Eylül','Ekim','Kasım','Aralık'];
+  var bugun=new Date(), gosterilen=new Date(bugun);
+
+  function gunYaz(){
+    var e=document.getElementById('gunAdi'); if(!e) return;
+    var ayni = gosterilen.toDateString()===bugun.toDateString();
+    e.textContent=gosterilen.getDate()+' '+AYLAR[gosterilen.getMonth()]+' '+
+                  GUNLER[gosterilen.getDay()] + (ayni?'':'');
+    var d=document.getElementById('bugunDon');
+    if(d) d.hidden = ayni;
+  }
+  function kaydir(n){ gosterilen.setDate(gosterilen.getDate()+n); gunYaz(); }
+
+  var g=document.getElementById('geri'), i=document.getElementById('ileri'),
+      b=document.getElementById('bugunDon');
+  if(g) g.addEventListener('click', function(){ kaydir(-1); });
+  if(i) i.addEventListener('click', function(){ kaydir(1); });
+  if(b) b.addEventListener('click', function(){ gosterilen=new Date(bugun); gunYaz(); });
+
+  /* görünüm değiştirme */
+  var gorunumler=document.querySelector('.gorunum');
+  if(gorunumler){
+    gorunumler.addEventListener('click', function(e){
+      var t=e.target.closest('.gr'); if(!t) return;
+      gorunumler.querySelectorAll('.gr').forEach(function(x){
+        x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+      t.classList.add('on'); t.setAttribute('aria-selected','true');
+      var takvim=t.dataset.gorunum==='takvim';
+      document.getElementById('gorunumTakvim').hidden=!takvim;
+      document.getElementById('gorunumListe').hidden=takvim;
+    });
+  }
+
+  /* klavye: sol/sağ ok ile gün değiştir */
+  document.addEventListener('keydown', function(e){
+    if(e.target.matches('input,select,textarea')) return;
+    if(e.key==='ArrowLeft') kaydir(-1);
+    if(e.key==='ArrowRight') kaydir(1);
+  });
+
+  /* kısa bloklarda metin taşmasın: yüksekliğe göre satır gizle */
+  function blokUyarla(){
+    document.querySelectorAll('.rv').forEach(function(r){
+      var y=r.offsetHeight;
+      r.classList.toggle('cok-kisa', y<46);
+      r.classList.toggle('kisa', y>=46 && y<62);
+    });
+  }
+  blokUyarla();
+  window.addEventListener('resize', blokUyarla);
+
+  gunYaz();
+})();
+</script>
+</body>
+</html>
