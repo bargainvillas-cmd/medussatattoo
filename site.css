@@ -216,7 +216,8 @@ body{
 .sec-head p{font-size:var(--f-md);color:var(--muted);margin:var(--s1) 0 0;}
 
 /* --- Tema kartı: fotoğraf + alttan gradyan + ikon/başlık --- */
-.temalar{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s3);}
+/* 4 sutun x 3 satir = 12 tema karti (23.12 Gokhan karari) */
+.temalar{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);}
 .tema{
   position:relative;display:block;aspect-ratio:16/11;overflow:hidden;
   border:1px solid var(--line-strong);border-radius:var(--r);
@@ -284,11 +285,142 @@ body{
 .son p{font-size:var(--f-md);color:#D8CEFF;margin:0;}
 .son .acts{margin-left:auto;}
 
-.foot{padding:var(--s5) 0;border-top:1px solid var(--line);}
-.foot p{font-size:var(--f-xs);color:var(--muted);margin:0;text-align:center;}
+/* eski .foot kurallari 23.12'de kaldirildi — yeni footer kendi stilini tasiyor.
+   `.foot p{color:var(--muted)}` yeni footer ozetini eziyordu (2,35:1). */
+
+
+/* =====================================================================
+   23.12 EKLERİ — kampanya etiketi, yorum rozeti, WhatsApp, footer, uygulama
+   ===================================================================== */
+
+/* --- kampanya etiketi (büyük + takvim ikonu) --- */
+.kicker.buyuk{display:inline-flex;align-items:center;gap:9px;
+  font-size:13.5px;padding:9px 18px;letter-spacing:.06em;}
+.kicker.buyuk .ki{width:17px;height:17px;flex:0 0 auto;display:block;}
+.kicker.buyuk .ki svg{width:17px;height:17px;display:block;stroke:currentColor;
+  stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* --- yorum rozeti artık bağlantı --- */
+a.trust{text-decoration:none;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+a.trust:hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.34);
+  transform:translateY(-1px);}
+a.trust:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+a.trust .dis{width:13px;height:13px;flex:0 0 auto;display:block;margin-left:7px;opacity:.7;}
+a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke-width:1.8;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* --- WhatsApp düğmesi: markanın kendi yeşili --- */
+.btn.wa{background:#1DA851;border-color:#1DA851;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.btn.wa:hover{background:#17874180;background:#178741;border-color:#178741;}
+.btn.wa .ic svg{fill:#fff;stroke:none;}
+
+/* =============== FOOTER =============== */
+.foot{background:var(--violet-deep);color:#fff;padding:var(--s7) 0 0;
+  border-top:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);}
+.ft-ust{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s5);
+  align-items:center;padding-bottom:var(--s5);
+  border-bottom:1px solid rgba(255,255,255,.17);}
+.ft-marka{display:flex;align-items:center;gap:var(--s3);}
+.ft-marka img{border-radius:999px;flex:0 0 auto;
+  box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.ft-marka b{display:block;font-size:var(--f-md);font-weight:700;letter-spacing:.1em;}
+.ft-marka span{display:block;font-size:var(--f-xs);color:#D8CEFF;margin-top:2px;}
+.foot p{margin:0;}
+.ft-ozet{margin:0;font-size:13px;color:#D8CEFF;line-height:1.65;max-width:52ch;}
+.ft-sosyal{display:flex;gap:var(--s2);}
+.ft-sosyal a{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+  transition:background .15s ease,transform .15s ease;}
+.ft-sosyal a:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
+.ft-sosyal a:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.ft-sosyal svg{width:19px;height:19px;stroke:#fff;stroke-width:1.5;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+
+/* arama kelimeleri */
+.ft-ara{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);
+  padding:var(--s6) 0;}
+.ft-sut b{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:#fff;margin-bottom:var(--s3);}
+.ft-sut a{display:block;font-size:13px;color:#C8BCF0;text-decoration:none;
+  padding:5px 0;line-height:1.45;
+  transition:color .15s ease,padding-left .15s ease;}
+.ft-sut a:hover{color:#fff;padding-left:5px;}
+.ft-sut a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px;}
+
+.ft-dil{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;
+  padding:var(--s4) 0 var(--s6);border-top:1px solid rgba(255,255,255,.14);
+  font-size:12.5px;}
+.ft-dil span{color:#A99BD8;font-weight:600;}
+.ft-dil a{color:#D8CEFF;text-decoration:none;font-weight:600;
+  transition:color .15s ease;}
+.ft-dil a:hover{color:#fff;text-decoration:underline;}
+
+/* =============== UYGULAMA BANNER =============== */
+.uyg-banner{background:#1A0B4E;border-top:1px solid rgba(255,255,255,.14);
+  padding:var(--s6) 0;}
+.uyg-in{display:flex;align-items:center;gap:var(--s6);flex-wrap:wrap;}
+.uyg-qr{flex:0 0 auto;}
+.qr-kutu{position:relative;width:118px;height:118px;display:grid;place-items:center;
+  background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.34);
+  /* QR deseni: uygulama çıkınca gerçek kodla değişir */
+  background-image:
+    linear-gradient(90deg,#1A0B4E 25%,transparent 25%,transparent 50%,#1A0B4E 50%,#1A0B4E 75%,transparent 75%),
+    linear-gradient(0deg,#1A0B4E 25%,transparent 25%,transparent 50%,#1A0B4E 50%,#1A0B4E 75%,transparent 75%);
+  background-size:13px 13px;background-color:#fff;
+}
+.qr-logo{width:44px;height:44px;border-radius:999px;position:relative;z-index:1;
+  box-shadow:0 0 0 5px #fff;}
+.qr-kilit{position:absolute;right:-7px;bottom:-7px;width:32px;height:32px;
+  border-radius:999px;background:var(--gold);display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.36);z-index:2;}
+.qr-kilit svg{width:16px;height:16px;stroke:#1A0B4E;stroke-width:1.9;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+
+.uyg-mt{flex:1;min-width:0;}
+.uyg-et{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;background:var(--gold);color:#1A0B4E;
+  border-radius:999px;padding:4px 13px;margin-bottom:var(--s3);}
+.uyg-mt b{display:block;font-size:var(--f-lg);font-weight:700;color:#fff;
+  letter-spacing:-.015em;margin-bottom:6px;}
+.uyg-mt p{margin:0 0 var(--s4);font-size:13.5px;color:#C8BCF0;line-height:1.65;
+  max-width:56ch;}
+.uyg-magaza{display:flex;gap:var(--s3);flex-wrap:wrap;}
+.mg{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 var(--s5);
+  border-radius:10px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  font-size:13px;font-weight:600;color:#fff;opacity:.72;cursor:default;}
+.mg svg{width:18px;height:18px;fill:#fff;stroke:none;flex:0 0 auto;}
+
+/* alt şerit */
+.ft-alt{background:#140840;padding:var(--s4) 0;}
+.ft-alt-in{display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s4);flex-wrap:wrap;font-size:12px;color:#A99BD8;}
+.ft-not{color:#8678BC;}
+
+/* kırılım */
+@media (max-width:980px){
+  .ft-ust{grid-template-columns:1fr;gap:var(--s4);}
+  .ft-ara{grid-template-columns:repeat(2,1fr);gap:var(--s5) var(--s4);}
+}
+@media (max-width:600px){
+  .ft-ara{grid-template-columns:1fr;gap:var(--s4);}
+  /* 23.12: QR yan yana dizilince sol kenardan tasiyordu — alt alta ve ortali */
+  .uyg-in{flex-direction:column;align-items:center;text-align:center;gap:var(--s4);}
+  .qr-kutu{width:104px;height:104px;}
+  .uyg-mt{flex:none;width:100%;}
+  .uyg-mt p{max-width:none;}
+  .uyg-magaza{justify-content:center;}
+  .mg{height:42px;padding:0 var(--s4);font-size:12.5px;}
+  .ft-alt-in{flex-direction:column;align-items:flex-start;gap:6px;}
+}
 
 /* ================= KIRILIM ================= */
-@media (max-width:1100px){ .temalar{grid-template-columns:repeat(4,1fr);} .isler{grid-template-columns:repeat(2,1fr);} .guven{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:1100px){ .temalar{grid-template-columns:repeat(3,1fr);} .isler{grid-template-columns:repeat(2,1fr);} .guven{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:767px){
   .wrap,.nav .in,.copy,.ctrl{padding-left:var(--s4);padding-right:var(--s4);}
   .links a{display:none;}

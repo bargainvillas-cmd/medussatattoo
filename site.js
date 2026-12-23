@@ -67,9 +67,8 @@
 
   pauseBtn.addEventListener('click',function(){ durdur(!duruk); });
 
-  /* fare üzerindeyken ve odaklanınca durur */
-  slider.addEventListener('mouseenter',function(){ if(!duruk){ clearInterval(timer); cancelAnimationFrame(raf);} });
-  slider.addEventListener('mouseleave',function(){ if(!duruk){ kur(); cizgi(); } });
+  /* Yalnız klavyeyle gezilirken durur. Fare üzerindeyken DURMAZ —
+     23.12: fare slider üstündeyken akmıyor sanılıyordu. */
   slider.addEventListener('focusin',function(){ if(!duruk) clearInterval(timer); });
   slider.addEventListener('focusout',function(){ if(!duruk) kur(); });
 
