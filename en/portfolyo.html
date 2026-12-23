@@ -22,6 +22,14 @@
       --menu-y değişkenine yazıyor, çubuk ona oturuyor.
    2) Aşağı kaydırınca çubuk yukarı kayıp gizleniyor (tam ekran görüntü),
       yukarı kaydırınca geri geliyor. Sayfanın en üstünde hep açık. */
+/* 24.12: "Browse Designs" sayfanın tepesine düşüyor, ilk kart
+   satırı ekranın altında yarım kalıyordu. Çapa artık ızgarada ve
+   üstünde menü + süzgeç çubuğu kadar boşluk bırakıyor. */
+#isler{scroll-margin-top:calc(var(--menu-y, 65px) + var(--suz-y, 60px) + 16px);}
+/* Dar ekranda süzgeç etiketleri alt alta sarıyor ve çubuk 340 px'e çıkıyor;
+   o kadar boşluk bırakılınca ilk kart yine ekranın altında kalıyordu.
+   Çubuk zaten aşağı kaydırınca gizleniyor, bu yüzden mobilde sayılmıyor. */
+@media (max-width:860px){ #isler{scroll-margin-top:calc(var(--menu-y, 65px) + 12px);} }
 .suz-bar{position:sticky;top:var(--menu-y,65px);z-index:50;
   background:var(--surface);
   border-bottom:1px solid var(--line);padding:var(--s4) 0;margin-bottom:var(--s5);
@@ -152,16 +160,6 @@
 /* 23.12 — "Takip Et": Instagram'ın kendi "Profili gör" düğmesi gömmenin
    içinde ve başka alan adında, dokunamıyoruz. Bu bizim kartımızda,
    onun hizasında duruyor ve doğrudan profili açıyor. */
-.is-takip{position:absolute;top:10px;right:10px;z-index:3;
-  display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 9px;
-  border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 2px 6px rgba(31,27,46,.16);
-  font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;
-  transition:transform .15s ease, box-shadow .15s ease;}
-.is-takip img{width:17px;height:17px;display:block;border-radius:4px;}
-.is-takip:hover{transform:translateY(-1px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 10px rgba(31,27,46,.2);}
-.is-takip:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
 .is-et i{font-style:normal;font-size:11px;font-weight:600;line-height:1;
   display:inline-flex;align-items:center;height:26px;padding:0 11px;
   border-radius:999px;background:var(--surface);color:var(--ink);
@@ -276,7 +274,7 @@
 
   <section class="pf-alan">
     <div class="wrap">
-      <div class="izgara" id="izgara" data-takip="Takip Et"></div>
+      <div class="izgara" id="isler"></div>
       <p class="bos" id="bos" hidden>Nothing Added Under This Subject Yet. Have a Look at the Others.</p>
       <div class="yukle-ucu" id="yukleUcu" aria-hidden="true"></div>
       <p class="yukle-bitti" id="yukleBitti" hidden>That's all of them — <a href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener">the latest work is on Instagram</a>.</p>
@@ -289,7 +287,7 @@
       <p>Recent Work, Process Videos and Shots from the Studio are on Our Instagram. Send Us the Piece You Like and Your Artist Will Draw Something in That Spirit.</p>
       <a class="ig-dg" href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener">
         <img src="../foto/instagram-ikon-96.png" alt="" width="24" height="24" loading="lazy" decoding="async">
-        <span>@medussatattooalanya</span>
+        <span>Follow on Instagram · @medussatattooalanya</span>
       </a>
     </div>
   </section>
@@ -382,12 +380,10 @@
         <p>Track Your Appointment, Get Aftercare Reminders, Message Your Artist. For Now the Code Opens This Site; When the App Launches It Will Take You to the Store.</p>
         <div class="uyg-magaza">
           <span class="mg" aria-disabled="true">
-            <span class="mg-ic"><svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.4"/><path d="M8.2 15.6l5.2-8M10.6 7.6l5.2 8M7 13.2h10"/></svg></span>
-            <span class="mg-yz"><small>Coming Soon</small><b>App Store</b></span>
+            <img src="../foto/app-store-rozet.png" alt="Download on the App Store" width="202" height="60" loading="lazy" decoding="async">
           </span>
           <span class="mg" aria-disabled="true">
-            <span class="mg-ic"><svg viewBox="0 0 24 24"><path d="M4.6 3.4v17.2c0 .5.5.8.9.5l12-8.6c.4-.3.4-.8 0-1.1l-12-8.5c-.4-.3-.9 0-.9.5z"/><path d="M5 3.6l9.6 9.6M5 20.4l9.6-9.6"/></svg></span>
-            <span class="mg-yz"><small>Coming Soon</small><b>Google Play</b></span>
+            <img src="../foto/google-play-rozet.png" alt="Get it on Google Play" width="200" height="60" loading="lazy" decoding="async">
           </span>
         </div>
       </div>
@@ -693,7 +689,7 @@ function suzgecYaz(){
     b.addEventListener('click', function(){
       secili = this.dataset.t;
       gosterilen = 0;
-      document.getElementById('izgara').innerHTML = '';
+      document.getElementById('isler').innerHTML = '';
       suzgecYaz(); ekle();
       /* 23.12: scrollIntoView ızgaranın ortasına atıyor, ilk satır
          sticky çubuğun altında kalıyordu. Çubuğun hemen altına indir. */
@@ -714,8 +710,6 @@ function suzgecYaz(){
 
 /* --- ızgaraya iş ekle --- */
 /* düğme yazısı sayfadan okunur ki çeviri tutsun */
-var TAKIP_AD = (document.getElementById('izgara') || {}).dataset
-  ? (document.getElementById('izgara').dataset.takip || 'Takip Et') : 'Takip Et';
 
 function kutu(i){
   var tip = i.k.charAt(0) === 'r' ? 'reel' : 'p';
@@ -735,10 +729,7 @@ function kutu(i){
       '<span>Instagram\'dan yükleniyor</span>' +
       '<span class="cz"></span>' +
     '</div>' +
-    '<a class="is-takip" href="https://www.instagram.com/medussatattooalanya/"' +
-      ' target="_blank" rel="noopener">' +
-      '<img src="../foto/instagram-ikon-48.png" alt="" width="17" height="17" loading="lazy" decoding="async">' +
-      TAKIP_AD + '</a>' +
+    
     (etiketler ? '<div class="is-et">' + etiketler + '</div>' : '');
   return el;
 }
@@ -762,7 +753,7 @@ var gozlemci = new IntersectionObserver(function(girisler){
 
 function ekle(){
   var liste = uygunlar();
-  var izg = document.getElementById('izgara');
+  var izg = document.getElementById('isler');
   var son = Math.min(gosterilen + ADIM, liste.length);
   for(var n = gosterilen; n < son; n++){
     var el = kutu(liste[n]);
@@ -842,7 +833,32 @@ ekle();
 
   cubuk.addEventListener('focusin', ac);
 })();
+
+/* 24.12: süzgeç çubuğunun yüksekliği --suz-y'ye yazılır; #isler çapası
+   menü + çubuk kadar aşağıdan açılsın diye. Çubuk dile göre iki satıra
+   sarabiliyor, o yüzden sabit sayı değil ölçüm. */
+(function(){
+  var cubuk = document.querySelector('.suz-bar'); if(!cubuk) return;
+  function olc(){
+    document.documentElement.style.setProperty('--suz-y',
+      Math.round(cubuk.getBoundingClientRect().height) + 'px');
+  }
+  olc();
+  window.addEventListener('resize', olc);
+  if(window.ResizeObserver) new ResizeObserver(olc).observe(cubuk);
+  window.addEventListener('load', function(){
+    olc();
+    /* ölçü yerine oturduktan sonra çapaya tekrar git: ilk sıçrama
+       yüksekliği bilmeden yapıldıysa kartlar yarım kalıyordu */
+    if(location.hash === '#isler'){
+      var h = document.getElementById('isler');
+      if(h) setTimeout(function(){ h.scrollIntoView(); }, 60);
+    }
+  });
+})();
 </script>
-<script async src="https://www.instagram.com/embed.js"></script>
+<script async src="https://www.instagram.com/embed.js">
+
+</script>
 </body>
 </html>

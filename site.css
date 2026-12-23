@@ -481,12 +481,11 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
   font-variant-numeric:tabular-nums;}
 
 /* çeviri satırı — müşterinin kendi sözü bir tık uzakta */
-/* dil notu + "Orijinali göster": tek satırda kalsın, taşarsa kısalsın */
-.yk-cev{display:flex;align-items:baseline;gap:7px;margin-top:var(--s3);
-  min-height:17px;}
-.yk-et{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* 24.12: burada iki şey vardı — "İngilizceden çevrildi" etiketi ve
+   "Orijinali göster" düğmesi. Tek link bırakıldı: yorum zaten sayfanın
+   dilinde. Hangi dilden çevrildiği linkin aria-label'ında duruyor. */
+.yk-cev{display:flex;align-items:baseline;margin-top:var(--s3);min-height:17px;}
 .yk-ac{flex:0 0 auto;}
-.yk-et{font-size:11.5px;color:var(--muted);}
 .yk-ac{font-size:11.5px;font-weight:600;color:var(--violet);background:none;
   border:0;padding:2px 0;cursor:pointer;text-decoration:underline;
   text-underline-offset:2px;font-family:inherit;}

@@ -26,6 +26,13 @@
 .hk-k b{display:block;font-size:30px;font-weight:700;color:var(--violet-deep);
   letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
 .hk-k span{display:block;margin-top:5px;font-size:var(--f-xs);color:var(--muted);overflow-wrap:anywhere;}
+/* 24.12: dokuz dilin bayrakları. Üç sütuna sabitlenmiş ızgara — satır
+   sarsa bile bayraklar birbirinin altına tam hizalı gelir; flex-wrap
+   son satırı ortalayınca aşağıdaki bayraklar kayıyordu. */
+.hk-k .hk-bayrak{display:grid;grid-template-columns:repeat(3, 21px);
+  justify-content:center;gap:7px 9px;margin-top:var(--s3);}
+.hk-k .hk-bayrak svg{width:21px;height:14px;display:block;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(31,27,46,.16);}
 .hk-metin{background:var(--bg-soft);border-top:1px solid var(--line);padding:var(--s7) 0;}
 .hk-iki{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);}
 .hk-iki > *{min-width:0;}
@@ -143,7 +150,7 @@
       <div class="hk-izgara">
         <div class="hk-k"><b>24</b><span>Years, Same Place</span></div>
         <div class="hk-k"><b>3</b><span>Certified Artists</span></div>
-        <div class="hk-k"><b>9</b><span>Languages Spoken</span></div>
+        <div class="hk-k"><b>9</b><span>Languages Spoken</span><span class="hk-bayrak" aria-hidden="false"><svg viewBox="0 0 21 14" role="img" aria-label="Türkçe"><rect width="21" height="14" fill="#E30A17"/><circle cx="8.1" cy="7" r="3.2" fill="#fff"/><circle cx="9.1" cy="7" r="2.55" fill="#E30A17"/><path d="M12.25 7l2.5-.82-1.55 2.12V5.7l1.55 2.12z" fill="#fff"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Svenska"><rect width="21" height="14" fill="#006AA7"/><rect x="6.3" width="2.6" height="14" fill="#FECC00"/><rect y="5.7" width="21" height="2.6" fill="#FECC00"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Norsk"><rect width="21" height="14" fill="#BA0C2F"/><rect x="5.3" width="4.6" height="14" fill="#fff"/><rect y="4.7" width="21" height="4.6" fill="#fff"/><rect x="6.5" width="2.2" height="14" fill="#00205B"/><rect y="5.9" width="21" height="2.2" fill="#00205B"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Dansk"><rect width="21" height="14" fill="#C8102E"/><rect x="6.3" width="2.6" height="14" fill="#fff"/><rect y="5.7" width="21" height="2.6" fill="#fff"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Suomi"><rect width="21" height="14" fill="#fff"/><rect x="6.1" width="3" height="14" fill="#003580"/><rect y="5.5" width="21" height="3" fill="#003580"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Русский"><rect width="21" height="14" fill="#fff"/><rect y="4.667" width="21" height="4.666" fill="#0039A6"/><rect y="9.333" width="21" height="4.667" fill="#D52B1E"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="English"><rect width="21" height="14" fill="#012169"/><path d="M0 0l21 14M21 0L0 14" stroke="#fff" stroke-width="2.6"/><path d="M0 0l21 14M21 0L0 14" stroke="#C8102E" stroke-width="1.5"/><path d="M10.5 0v14M0 7h21" stroke="#fff" stroke-width="4.2"/><path d="M10.5 0v14M0 7h21" stroke="#C8102E" stroke-width="2.4"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Deutsch"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Polski"><rect width="21" height="14" fill="#fff"/><rect y="7" width="21" height="7" fill="#DC143C"/></svg></span></div>
         <div class="hk-k"><b>4,7</b><span>119 Google Reviews</span></div>
       </div>
     </div>
