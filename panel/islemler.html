@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İşlemler · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+
+.uyari{display:flex;align-items:flex-start;gap:12px;background:#FFF6E3;border:1px solid #F2D79B;
+  border-radius:var(--r);padding:14px 16px;margin-bottom:var(--s5);}
+.uyari .ic{width:20px;height:20px;flex:0 0 auto;margin-top:1px;}
+.uyari .ic svg{width:20px;height:20px;stroke:#8A5A00;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;display:block;}
+.uyari p{margin:0;font-size:13.5px;color:#6E4700;line-height:1.6;}
+.uyari b{color:#5A3A00;}
+.blok{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);
+  padding:var(--s5);margin-bottom:var(--s5);}
+.blok > h2{margin:0 0 4px;font-size:var(--f-lg);font-weight:700;letter-spacing:-.01em;}
+.blok > .ac{margin:0 0 var(--s4);font-size:13px;color:var(--muted);line-height:1.6;}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th,.tbl td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);}
+.tbl th{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;}
+.tbl td{font-variant-numeric:tabular-nums;}
+.tbl tr:last-child td{border-bottom:0;}
+.tbl tbody tr:hover{background:var(--violet-wash);}
+.tbl .sag{text-align:right;}
+.tbl-sar{overflow-x:auto;margin:0 calc(-1 * var(--s5));padding:0 var(--s5);}
+.rz{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,27,46,.07);
+  font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);
+  white-space:nowrap;}
+.rz.y{color:#146B30;} .rz.k{color:#A3111F;} .rz.m{color:var(--violet-deep);} .rz.s{color:#8A5A00;}
+
+.suzgec{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--s5);}
+.suzgec button{height:36px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);
+  font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;}
+.suzgec button:hover{background:var(--violet-wash);}
+.suzgec button.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.suzgec button .n{font-variant-numeric:tabular-nums;opacity:.72;}
+.suzgec button.on .n{opacity:.86;}
+
+.ozet{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-bottom:var(--s5);}
+.ozet > *{min-width:0;}
+.oz{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);padding:var(--s4) var(--s5);}
+.oz b{display:block;font-size:24px;font-weight:700;color:var(--violet-deep);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.oz span{display:block;margin-top:3px;font-size:12px;color:var(--muted);overflow-wrap:anywhere;}
+@media (max-width:900px){ .ozet{grid-template-columns:repeat(2,1fr);} }
+
+.tbl td .mus{font-weight:600;}
+.tbl td .alt{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);}
+.bos-satir{padding:36px 12px;text-align:center;color:var(--muted);font-size:13.5px;}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="collapse" id="tog" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><g transform="translate(1.0 0.0)"><path d="M14 6l-6 6 6 6"/></g></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-mark"><img src="foto/logo.png" alt="Medussa"></div>
+      <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>İşlemler</h1>
+        <div class="meta"><span id="bugun">23 Aralık 2026 · Çarşamba</span><span class="sep"></span><span class="grp">7 İşlem · 4 Tamamlandı</span></div>
+      </div>
+      <div class="mark">
+        <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+        <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+      </div>
+    </header>
+
+<div class="ozet">
+      <div class="oz"><b>7</b><span>Bugün Planlanan</span></div>
+      <div class="oz"><b>4</b><span>Tamamlanan</span></div>
+      <div class="oz"><b>2</b><span>Devam Eden</span></div>
+      <div class="oz"><b>1</b><span>Gelmeyen</span></div>
+    </div>
+
+    <div class="suzgec" id="suzgec">
+      <button type="button" class="on" data-f="hepsi">Hepsi <span class="n">7</span></button>
+      <button type="button" data-f="devam">Devam Eden <span class="n">2</span></button>
+      <button type="button" data-f="bitti">Tamamlanan <span class="n">4</span></button>
+      <button type="button" data-f="gelmedi">Gelmeyen <span class="n">1</span></button>
+    </div>
+
+    <div class="blok">
+      <h2>23 Aralık 2026 · İşlem Kaydı</h2>
+      <p class="ac">Her Satır Bir İşlem. Muvafakat ve Bakım Formu İmzalanmadan İşlem Kapanmaz.</p>
+      <div class="tbl-sar">
+      <table class="tbl" id="tablo">
+        <thead><tr><th>Saat</th><th>Müşteri</th><th>İşlem</th><th>Artist</th><th class="sag">Süre</th><th class="sag">Tutar</th><th>Muvafakat</th><th>Durum</th></tr></thead>
+        <tbody>
+          <tr data-d="bitti"><td>11:00</td><td><span class="mus">R. Watts</span><span class="alt">İngilizce · +44</span></td><td>Dövme · Orta · Renkli<span class="alt">Ön Kol</span></td><td>Karina</td><td class="sag">2,5 sa</td><td class="sag">11.900 ₺</td><td><span class="rz y">İmzalı</span></td><td><span class="rz y">Tamamlandı</span></td></tr>
+          <tr data-d="bitti"><td>11:30</td><td><span class="mus">M. Blankestijn</span><span class="alt">Felemenkçe · +31</span></td><td>Piercing<span class="alt">Kulak · Tragus</span></td><td>Milya</td><td class="sag">25 dk</td><td class="sag">1.800 ₺</td><td><span class="rz y">İmzalı</span></td><td><span class="rz y">Tamamlandı</span></td></tr>
+          <tr data-d="devam"><td>12:30</td><td><span class="mus">A. Nielsen</span><span class="alt">Danca · +45</span></td><td>Kapatma · Büyük<span class="alt">Sırt · Siyah-Gri</span></td><td>Karina</td><td class="sag">4 sa</td><td class="sag">16.500 ₺</td><td><span class="rz y">İmzalı</span></td><td><span class="rz m">Devam Ediyor</span></td></tr>
+          <tr data-d="bitti"><td>14:00</td><td><span class="mus">Nazlı H.</span><span class="alt">Türkçe · +90</span></td><td>Dövme · Küçük<span class="alt">Bilek · Fine Line</span></td><td>Daria</td><td class="sag">1 sa</td><td class="sag">6.500 ₺</td><td><span class="rz y">İmzalı</span></td><td><span class="rz y">Tamamlandı</span></td></tr>
+          <tr data-d="gelmedi"><td>15:30</td><td><span class="mus">J. Olsen</span><span class="alt">Norveççe · +47</span></td><td>Dövme · Orta<span class="alt">Omuz</span></td><td>Daria</td><td class="sag">—</td><td class="sag">Kapora Yandı</td><td><span class="rz k">Yok</span></td><td><span class="rz k">Gelmedi</span></td></tr>
+          <tr data-d="devam"><td>17:00</td><td><span class="mus">S. Petrov</span><span class="alt">Rusça · +7</span></td><td>Dövme · Büyük · Renkli<span class="alt">Kaburga</span></td><td>Karina</td><td class="sag">3,5 sa</td><td class="sag">18.700 ₺</td><td><span class="rz s">Bekliyor</span></td><td><span class="rz m">Devam Ediyor</span></td></tr>
+          <tr data-d="bitti"><td>18:30</td><td><span class="mus">L. Müller</span><span class="alt">Almanca · +49</span></td><td>Rötuş<span class="alt">6 Hafta Kontrolü</span></td><td>Daria</td><td class="sag">40 dk</td><td class="sag">Ücretsiz</td><td><span class="rz y">İmzalı</span></td><td><span class="rz y">Tamamlandı</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="bos-satir" id="bosSatir" hidden>Bu Durumda İşlem Yok.</p>
+    </div>
+</main>
+</div>
+<script src="panel.js"></script>
+<script>
+/* ===== İşlemler: durum süzgeci ===== */
+(function(){
+  var dugmeler = document.querySelectorAll('#suzgec button');
+  var satirlar = document.querySelectorAll('#tablo tbody tr');
+  var bos = document.getElementById('bosSatir');
+
+  dugmeler.forEach(function(d){
+    d.addEventListener('click', function(){
+      dugmeler.forEach(function(x){ x.classList.remove('on'); });
+      d.classList.add('on');
+      var f = d.dataset.f, gorunen = 0;
+      satirlar.forEach(function(s){
+        var goster = (f === 'hepsi' || s.dataset.d === f);
+        s.hidden = !goster;
+        if(goster) gorunen++;
+      });
+      bos.hidden = gorunen > 0;
+    });
+  });
+})();
+</script>
+</body>
+</html>

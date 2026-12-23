@@ -1,0 +1,21 @@
+{
+  "name": "Medussa Tattoo Alanya",
+  "short_name": "Medussa",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#5313AE",
+  "icons": [
+    {
+      "src": "/foto/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/foto/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

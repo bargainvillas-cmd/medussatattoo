@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İş Detayı · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+/* İŞ DETAYI — artistin tek bir işi baştan sona yürüttüğü ekran */
+.id-ust{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5);}
+.id-ust .geri{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 var(--s3) 0 10px;
+  border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);
+  box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;}
+.id-ust .geri svg{width:15px;height:15px;stroke:var(--muted);stroke-width:2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.id-ust .sag{margin-left:auto;display:flex;gap:var(--s2);}
+
+/* iş akışı şeridi — nerede olduğunu tek bakışta gösterir */
+.id-akis{display:flex;gap:0;margin-bottom:var(--s5);background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:var(--shadow);
+  overflow:hidden;}
+.id-akis .a{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s2);
+  padding:var(--s4) var(--s3);border-right:1px solid var(--line);position:relative;}
+.id-akis .a:last-child{border-right:0;}
+.id-akis .n{width:24px;height:24px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  font-size:11.5px;font-weight:700;background:var(--violet-wash);color:var(--violet-deep);
+  font-variant-numeric:tabular-nums;}
+.id-akis .a.ok .n{background:#1E8E4A;color:#fff;}
+.id-akis .a.simdi .n{background:var(--violet);color:#fff;}
+.id-akis .a.simdi{background:var(--violet-wash);}
+.id-akis .t{min-width:0;}
+.id-akis .t b{display:block;font-size:12.5px;font-weight:700;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.id-akis .t span{font-size:11px;color:var(--muted);}
+.id-akis .a.ok .n svg{width:13px;height:13px;stroke:#fff;stroke-width:2.6;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+@media (max-width:860px){ .id-akis{flex-direction:column;}
+  .id-akis .a{border-right:0;border-bottom:1px solid var(--line);} }
+
+.id-iki{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  gap:var(--s5);align-items:start;margin-bottom:var(--s6);}
+@media (max-width:1100px){ .id-iki{grid-template-columns:1fr;} }
+
+/* bilgi satırı: etiket solda sabit, değer sağda — her satır aynı hizada */
+.id-sat{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s3);
+  padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:13px;align-items:baseline;}
+.id-sat:last-child{border-bottom:0;padding-bottom:0;}
+.id-sat dt{color:var(--muted);font-weight:600;}
+.id-sat dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere;}
+@media (max-width:520px){ .id-sat{grid-template-columns:1fr;gap:2px;} }
+
+/* uyarı: sağlık beyanı — artist görmeden işleme başlamamalı */
+.id-saglik{display:flex;align-items:flex-start;gap:var(--s3);
+  background:#FDECEF;border:1px solid #E9A8B4;border-left:3px solid #C8102E;
+  border-radius:var(--r);padding:var(--s4);margin-bottom:var(--s5);box-shadow:var(--shadow);}
+.id-saglik .ik{width:20px;height:20px;flex:0 0 auto;margin-top:1px;}
+.id-saglik .ik svg{width:20px;height:20px;stroke:#A50D25;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.id-saglik b{display:block;font-size:13.5px;font-weight:700;color:#8C0A1F;margin-bottom:2px;}
+.id-saglik p{margin:0;font-size:12.5px;line-height:1.55;color:#9B1228;}
+
+/* ödeme kutusu */
+.id-para{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);
+  padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:13px;
+  font-variant-numeric:tabular-nums;}
+.id-para:last-of-type{border-bottom:0;}
+.id-para .et{color:var(--muted);font-weight:600;}
+.id-para .dg{font-weight:700;}
+.id-para.topl{margin-top:var(--s2);padding-top:var(--s4);border-top:2px solid var(--line-strong);
+  border-bottom:0;font-size:15px;}
+.id-para.topl .dg{color:var(--violet-deep);}
+.id-kalan{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:10px;
+  background:var(--violet-wash);font-size:12.5px;font-weight:600;color:var(--violet-deep);}
+
+/* alt eylem şeridi — her zaman ekranda */
+
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="collapse" id="tog" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><g transform="translate(1.0 0.0)"><path d="M14 6l-6 6 6 6"/></g></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-mark"><img src="foto/logo.png" alt="Medussa"></div>
+      <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
+    </div>
+  </aside>
+  <button class="perde-menu" id="perde" aria-label="Menüyü kapat"></button>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-dugme" id="menuAc" aria-label="Menüyü aç">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div>
+        <h1>İş Detayı</h1>
+        <div class="meta">
+          <span id="bugun">—</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4.6 19.4V10M9.9 19.4V5.6M15.2 19.4v-6M20.5 19.4V8"/></svg></span>2026 verileri</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6a13 13 0 0 1 0 16.8 13 13 0 0 1 0-16.8z"/></svg></span>9 ülkeden müşteri</span>
+        </div>
+      </div>
+      <div class="mark">
+        <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+        <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+      </div>
+    </header>
+    <div class="id-ust">
+      <a class="geri" href="randevular.html">
+        <svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>Randevulara Dön
+      </a>
+      <span class="rozet">İş No 2026-1184</span>
+      <div class="sag">
+        <button class="mini">Muvafakatı Aç</button>
+        <button class="mini birincil">İşi Başlat</button>
+      </div>
+    </div>
+
+    <!-- SAĞLIK BEYANI: artist görmeden iğneye geçilmez -->
+    <div class="id-saglik">
+      <span class="ik"><svg viewBox="0 0 24 24"><path d="M12 4.2l8.4 14.6H3.6z"/><path d="M12 9.6v3.9"/><circle cx="12" cy="16.3" r=".9" fill="#A50D25" stroke="none"/></svg></span>
+      <div>
+        <b>Sağlık Beyanı Var — Başlamadan Önce Okuyun</b>
+        <p>Müşteri formda kan sulandırıcı kullandığını bildirdi. Kanama daha fazla olur, mürekkep tutmayabilir ve iyileşme uzar. İşlemi onaylamadan önce artistin müşteriyle konuşması gerekir; gerekirse seans bölünür.</p>
+      </div>
+    </div>
+
+    <!-- İŞ AKIŞI -->
+    <div class="id-akis">
+      <div class="a ok"><span class="n"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t"><b>Randevu</b><span>21 Ara · Site formu</span></span></div>
+      <div class="a ok"><span class="n"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t"><b>Tasarım Onayı</b><span>22 Ara · Müşteri onayladı</span></span></div>
+      <div class="a ok"><span class="n"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t"><b>Muvafakat</b><span>Bugün 13:48 · İmzalandı</span></span></div>
+      <div class="a simdi"><span class="n">4</span><span class="t"><b>İşlem</b><span>Bugün 14:00 · Başlamadı</span></span></div>
+      <div class="a"><span class="n">5</span><span class="t"><b>Ödeme</b><span>Kapora alındı</span></span></div>
+      <div class="a"><span class="n">6</span><span class="t"><b>Bakım</b><span>2 · 7 · 30. gün</span></span></div>
+    </div>
+
+    <div class="id-iki">
+      <div>
+        <section class="pnl" style="margin-bottom:var(--s5)">
+          <div class="pnl-bas"><h2>İş Bilgisi</h2><span class="not">Randevu formundan geldi</span></div>
+          <div class="pnl-ic">
+            <dl style="margin:0">
+              <div class="id-sat"><dt>Müşteri</dt><dd>S. Petrov · Rusça</dd></div>
+              <div class="id-sat"><dt>İletişim</dt><dd>WhatsApp üzerinden · Numara müşteri kartında</dd></div>
+              <div class="id-sat"><dt>İşlem</dt><dd>Kalıcı Dövme</dd></div>
+              <div class="id-sat"><dt>Tema</dt><dd>Mitoloji · Medusa</dd></div>
+              <div class="id-sat"><dt>Boyut</dt><dd>Büyük · 15–25 cm</dd></div>
+              <div class="id-sat"><dt>Bölge</dt><dd>Ön Kol</dd></div>
+              <div class="id-sat"><dt>Renk</dt><dd>Siyah-Gri</dd></div>
+              <div class="id-sat"><dt>Artist</dt><dd>Karina <span style="color:var(--muted);font-weight:600">(sitede Mert)</span></dd></div>
+              <div class="id-sat"><dt>Süre</dt><dd>2 saat · Tek seans</dd></div>
+              <div class="id-sat"><dt>Kaynak</dt><dd>Site formu</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="pnl">
+          <div class="pnl-bas"><h2>Müşterinin Notu</h2><span class="not">Rusçadan çevrildi</span></div>
+          <div class="pnl-ic">
+            <p style="margin:0 0 var(--s4);font-size:13px;line-height:1.65;color:var(--ink)">
+              “Medusa başı istiyorum, saçlar yılan olacak ama korkutucu değil — daha çok heykel gibi, sakin bir yüz.
+              Geçen yıl buradan dövme yaptırmıştım, aynı artistle devam etmek isterim.”
+            </p>
+            <ul class="liste">
+              <li><b>Geçmiş İş Var.</b> Aynı müşteri 2025 Ağustos'ta Karina'ya bilek çalışması yaptırmış; stil tutarlılığı için eski işin fotoğrafı müşteri kartında.</li>
+              <li><b>Referans Görseli Bekleniyor.</b> Müşteri WhatsApp'tan iki örnek gönderdi, üçüncüsü gelmedi. Başlamadan önce son hâli teyit edilmeli.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="pnl" style="margin-bottom:var(--s5)">
+          <div class="pnl-bas"><h2>Ödeme</h2><span class="not">Fiyat stüdyoda belirlendi</span></div>
+          <div class="pnl-ic">
+            <div class="id-para"><span class="et">Taban · Büyük</span><span class="dg">16.000 ₺</span></div>
+            <div class="id-para"><span class="et">Bölge farkı · Ön kol</span><span class="dg">—</span></div>
+            <div class="id-para"><span class="et">Renk farkı</span><span class="dg">—</span></div>
+            <div class="id-para topl"><span class="et">Toplam</span><span class="dg">16.000 ₺</span></div>
+            <div class="id-para"><span class="et">Kapora · Alındı 22 Ara</span><span class="dg">3.200 ₺</span></div>
+            <div class="id-kalan">İşlem sonunda alınacak: <b>12.800 ₺</b></div>
+          </div>
+        </section>
+
+        <section class="pnl">
+          <div class="pnl-bas"><h2>İşlem Sonrası</h2></div>
+          <div class="pnl-ic">
+            <ul class="liste">
+              <li><b>Bakım Seti ve Talimat.</b> Müşterinin dilinde (Rusça) yazılı talimat verilir; kutu işaretlenmeden iş kapanmaz.</li>
+              <li><b>Fotoğraf.</b> İşlem biter bitmez çekilen kare kızarık görünür — yayına 30. gün fotoğrafı gider.</li>
+              <li><b>Bakım Mesajları.</b> 2. gün enfeksiyon, 7. gün kaşıntı, 30. gün rötuş kararı. Otomatik gider, iptal edilebilir.</li>
+              <li><b>Yorum İsteği.</b> Yalnız 30. gün kontrolü sorunsuz kapandıktan sonra gönderilir. Puan sorulmaz, filtre yapılmaz.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="alt-serit id-dg">
+      <button class="mini">Seansı Böl</button>
+      <button class="mini">Randevuyu Ertele</button>
+      <div class="sag">
+        <button class="mini">İptal Et</button>
+        <button class="mini birincil">İşi Başlat</button>
+      </div>
+    </div>
+
+</main>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>

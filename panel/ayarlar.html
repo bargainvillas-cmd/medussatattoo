@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayarlar & Yetkiler · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+
+.uyari{display:flex;align-items:flex-start;gap:12px;background:#FFF6E3;border:1px solid #F2D79B;
+  border-radius:var(--r);padding:14px 16px;margin-bottom:var(--s5);}
+.uyari .ic{width:20px;height:20px;flex:0 0 auto;margin-top:1px;}
+.uyari .ic svg{width:20px;height:20px;stroke:#8A5A00;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;display:block;}
+.uyari p{margin:0;font-size:13.5px;color:#6E4700;line-height:1.6;}
+.uyari b{color:#5A3A00;}
+.blok{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);
+  padding:var(--s5);margin-bottom:var(--s5);}
+.blok > h2{margin:0 0 4px;font-size:var(--f-lg);font-weight:700;letter-spacing:-.01em;}
+.blok > .ac{margin:0 0 var(--s4);font-size:13px;color:var(--muted);line-height:1.6;}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th,.tbl td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);}
+.tbl th{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;}
+.tbl td{font-variant-numeric:tabular-nums;}
+.tbl tr:last-child td{border-bottom:0;}
+.tbl tbody tr:hover{background:var(--violet-wash);}
+.tbl .sag{text-align:right;}
+.tbl-sar{overflow-x:auto;margin:0 calc(-1 * var(--s5));padding:0 var(--s5);}
+.rz{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,27,46,.07);
+  font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);
+  white-space:nowrap;}
+.rz.y{color:#146B30;} .rz.k{color:#A3111F;} .rz.m{color:var(--violet-deep);} .rz.s{color:#8A5A00;}
+
+.rol-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:var(--s4);
+  margin-bottom:var(--s5);}
+.rol-izgara > *{min-width:0;}
+.rol{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);padding:var(--s5);}
+.rol h3{margin:0 0 3px;font-size:var(--f-md);font-weight:700;}
+.rol .kim{display:block;margin-bottom:var(--s4);font-size:12.5px;color:var(--muted);}
+.rol ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.85;}
+.rol ul li::marker{color:var(--violet);}
+
+.yetki th:first-child{width:36%;}
+.yetki td{text-align:center;font-weight:700;}
+.yetki td:first-child{text-align:left;font-weight:500;font-variant-numeric:normal;}
+.e{color:#146B30;} .h{color:#B9B4C6;}
+.yetki .gr-bas td{background:var(--violet-wash);font-size:11.5px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--violet-deep);text-align:left;}
+
+.ayar-sat{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+  padding:13px 0;border-bottom:1px solid var(--line);}
+.ayar-sat:last-child{border-bottom:0;}
+.ayar-sat .sol b{display:block;font-size:13.5px;font-weight:600;}
+.ayar-sat .sol span{display:block;margin-top:2px;font-size:12px;color:var(--muted);line-height:1.5;}
+.ans{width:46px;height:26px;flex:0 0 auto;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--bg-soft);position:relative;cursor:pointer;padding:0;
+  transition:background .18s ease,border-color .18s ease;}
+.ans::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:999px;
+  background:var(--surface);box-shadow:0 1px 3px rgba(31,27,46,.26);transition:transform .18s ease;}
+.ans[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);}
+.ans[aria-pressed="true"]::after{transform:translateX(20px);}
+.ans:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="collapse" id="tog" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><g transform="translate(1.0 0.0)"><path d="M14 6l-6 6 6 6"/></g></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-mark"><img src="foto/logo.png" alt="Medussa"></div>
+      <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Ayarlar & Yetkiler</h1>
+        <div class="meta"><span>3 Rol · 5 Kişi</span><span class="sep"></span><span class="grp">Yetkiler Role Göre</span></div>
+      </div>
+      <div class="mark">
+        <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+        <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+      </div>
+    </header>
+
+<div class="uyari">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10.4" width="14" height="9" rx="2.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/></svg></span>
+      <p><b>Yetkiler Role Göre Verilir, Kişiye Göre Değil.</b> Bir Kişinin Rolünü Değiştirince
+         Yetkileri de Değişir. Fiyat ve Ciro Rakamlarını Yalnız Sahip Görür.</p>
+    </div>
+
+    <div class="rol-izgara">
+      <div class="rol">
+        <h3>Sahip</h3>
+        <span class="kim">Enis</span>
+        <ul>
+          <li>Her Sayfayı Görür ve Değiştirir</li>
+          <li>Fiyat Listesini Düzenler</li>
+          <li>Ciro ve Raporları Görür</li>
+          <li>Yetki Verir ve Alır</li>
+        </ul>
+      </div>
+      <div class="rol">
+        <h3>Ön Büro</h3>
+        <span class="kim">Ümit</span>
+        <ul>
+          <li>Randevu Açar ve Değiştirir</li>
+          <li>Müşteri Kaydı Girer</li>
+          <li>Piercing Satışı Yapar</li>
+          <li>Kapora Tahsil Eder</li>
+          <li>Ciro ve Fiyat Listesini Görmez</li>
+        </ul>
+      </div>
+      <div class="rol">
+        <h3>Artist</h3>
+        <span class="kim">Karina · Daria · Milya</span>
+        <ul>
+          <li>Yalnız Kendi Gününü Görür</li>
+          <li>İşlemi Kapatır</li>
+          <li>Muvafakat Aldırır</li>
+          <li>Bakım Formu Gönderir</li>
+          <li>Başkasının Randevusuna Dokunamaz</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blok">
+      <h2>Yetki Tablosu</h2>
+      <p class="ac">Yeşil Tik: Yapabilir. Gri Çizgi: Göremez veya Yapamaz.</p>
+      <div class="tbl-sar">
+      <table class="tbl yetki">
+        <thead><tr><th>Yetki</th><th>Sahip</th><th>Ön Büro</th><th>Artist</th></tr></thead>
+        <tbody>
+          <tr class="gr-bas"><td colspan="4">Günlük</td></tr>
+          <tr><td>Bugün Ekranını Görme</td><td class="e">✓</td><td class="e">✓</td><td class="e">✓</td></tr>
+          <tr><td>Randevu Açma ve Değiştirme</td><td class="e">✓</td><td class="e">✓</td><td class="h">—</td></tr>
+          <tr><td>Başkasının Randevusunu Değiştirme</td><td class="e">✓</td><td class="e">✓</td><td class="h">—</td></tr>
+          <tr><td>Hızlı Kayıt</td><td class="e">✓</td><td class="e">✓</td><td class="e">✓</td></tr>
+          <tr class="gr-bas"><td colspan="4">Operasyon</td></tr>
+          <tr><td>Müşteri Kartını Açma</td><td class="e">✓</td><td class="e">✓</td><td class="e">✓</td></tr>
+          <tr><td>Müşteri Telefonunu Görme</td><td class="e">✓</td><td class="e">✓</td><td class="h">—</td></tr>
+          <tr><td>İşlemi Kapatma</td><td class="e">✓</td><td class="h">—</td><td class="e">✓</td></tr>
+          <tr><td>Kapora Tahsil Etme</td><td class="e">✓</td><td class="e">✓</td><td class="h">—</td></tr>
+          <tr><td>İade Yapma</td><td class="e">✓</td><td class="h">—</td><td class="h">—</td></tr>
+          <tr class="gr-bas"><td colspan="4">Para ve Fiyat</td></tr>
+          <tr><td>Fiyat Listesini Görme</td><td class="e">✓</td><td class="h">—</td><td class="e">✓</td></tr>
+          <tr><td>Fiyat Listesini Değiştirme</td><td class="e">✓</td><td class="h">—</td><td class="h">—</td></tr>
+          <tr><td>Günlük Ciroyu Görme</td><td class="e">✓</td><td class="h">—</td><td class="h">—</td></tr>
+          <tr><td>Artist Primini Görme</td><td class="e">✓</td><td class="h">—</td><td class="h">—</td></tr>
+          <tr class="gr-bas"><td colspan="4">Yönetim</td></tr>
+          <tr><td>Raporlar</td><td class="e">✓</td><td class="h">—</td><td class="h">—</td></tr>
+          <tr><td>Artist Ekleme ve Çıkarma</td><td class="e">✓</td><td class="h">—</td><td class="h">—</td></tr>
+          <tr><td>Yetki Verme</td><td class="e">✓</td><td class="h">—</td><td class="h">—</td></tr>
+          <tr><td>Takma Ad Eşlemesi</td><td class="e">✓</td><td class="h">—</td><td class="h">—</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="blok">
+      <h2>Stüdyo Ayarları</h2>
+      <p class="ac">Bu Ayarlar Siteyi ve Randevu Formunu Doğrudan Etkiler.</p>
+      <div class="ayar-sat">
+        <span class="sol"><b>Siteden Randevu Alımı</b><span>Kapatırsan Form Yerine "Telefonla Arayın" Görünür.</span></span>
+        <button class="ans" type="button" aria-pressed="true" aria-label="Siteden randevu alımı"></button>
+      </div>
+      <div class="ayar-sat">
+        <span class="sol"><b>Aynı Gün Randevu</b><span>Müşteri Bugüne Randevu Alabilsin Mi.</span></span>
+        <button class="ans" type="button" aria-pressed="true" aria-label="Aynı gün randevu"></button>
+      </div>
+      <div class="ayar-sat">
+        <span class="sol"><b>Kapora Zorunlu</b><span>12.000 ₺ Üzeri İşlerde Kapora Alınır.</span></span>
+        <button class="ans" type="button" aria-pressed="true" aria-label="Kapora zorunlu"></button>
+      </div>
+      <div class="ayar-sat">
+        <span class="sol"><b>Bakım Hatırlatması</b><span>İşlemden 2, 7 ve 30 Gün Sonra Mesaj Gider.</span></span>
+        <button class="ans" type="button" aria-pressed="true" aria-label="Bakım hatırlatması"></button>
+      </div>
+      <div class="ayar-sat">
+        <span class="sol"><b>Yoğun Sezon Çarpanı</b><span>Haziran–Eylül Arası %15. Şu An Aralık, Kapalı.</span></span>
+        <button class="ans" type="button" aria-pressed="false" aria-label="Yoğun sezon çarpanı"></button>
+      </div>
+    </div>
+</main>
+</div>
+<script src="panel.js"></script>
+<script>
+/* ===== Ayar anahtarları ===== */
+(function(){
+  document.querySelectorAll('.ans').forEach(function(d){
+    d.addEventListener('click', function(){
+      var acik = d.getAttribute('aria-pressed') === 'true';
+      d.setAttribute('aria-pressed', acik ? 'false' : 'true');
+    });
+  });
+})();
+</script>
+</body>
+</html>

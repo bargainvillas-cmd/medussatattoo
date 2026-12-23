@@ -700,3 +700,9 @@ a.trust .dis svg{stroke-width:2;}
   gap:5px;margin-top:var(--s3);}
 .gv .bayrak-serit svg{width:19px;height:13px;display:block;border-radius:2px;
   box-shadow:0 0 0 1px rgba(31,27,46,.14);}
+
+/* 24.12: anasayfada h1 yoktu — slider başlıkları h2 (dönen içerik h1 olamaz).
+   Sayfanın gerçek konusunu taşıyan h1 ekran okuyucuya açık, göze görünmez.
+   display:none DEĞİL: o, h1'i erişilebilirlik ağacından da siler. */
+.seo-h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}

@@ -1,0 +1,4 @@
+# HAZIRLIK KOPYASI — bu site medussatattoo.com degil.
+# Yayina gecince seo.py icindeki HAZIRLIK = False yapilir.
+User-agent: *
+Disallow: /

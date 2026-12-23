@@ -43,6 +43,12 @@ var MENU = [
     "ikon": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.6\" y=\"5.4\" width=\"16.8\" height=\"15\" rx=\"3.4\"/><path d=\"M3.6 10.2h16.8\"/><path d=\"M8.3 3.6v3.5M15.7 3.6v3.5\"/><circle cx=\"8.4\" cy=\"14.4\" r=\"1.15\"/><path d=\"M11.8 14.4h4.6\"/></svg>"
    },
    {
+    "ad": "İşlemler",
+    "sayfa": "islemler.html",
+    "tag": null,
+    "ikon": "<svg viewBox=\"0 0 24 24\"><path d=\"M5 6.5h14M5 12h14M5 17.5h9\"/><circle cx=\"18.2\" cy=\"17.5\" r=\"2.3\"/></svg>"
+   },
+   {
     "ad": "Müşteriler",
     "sayfa": "musteriler.html",
     "tag": null,
@@ -59,6 +65,12 @@ var MENU = [
     "sayfa": "artistler.html",
     "tag": null,
     "ikon": "<svg viewBox=\"0 0 24 24\"><g transform=\"translate(0.0 -0.5)\"><circle cx=\"12\" cy=\"8.3\" r=\"3.8\"/><path d=\"M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3\"/></g></svg>"
+   },
+   {
+    "ad": "Hizmet & Fiyat",
+    "sayfa": "hizmet-fiyat.html",
+    "tag": null,
+    "ikon": "<svg viewBox=\"0 0 24 24\"><path d=\"M4.6 10.4V6.2A1.6 1.6 0 0 1 6.2 4.6h4.2l8.4 8.4a1.6 1.6 0 0 1 0 2.3l-4.1 4.1a1.6 1.6 0 0 1-2.3 0z\"/><circle cx=\"8.6\" cy=\"8.6\" r=\"1.3\"/></svg>"
    }
   ]
  },
@@ -84,10 +96,22 @@ var MENU = [
     "ikon": "<svg viewBox=\"0 0 24 24\"><g transform=\"translate(0.0 0.35)\"><path d=\"M12 4.3l2.4 4.85 5.35.78-3.87 3.77.91 5.33L12 16.5l-4.79 2.53.91-5.33L4.25 9.93l5.35-.78z\"/></g></svg>"
    },
    {
+    "ad": "Medya / Portfolyo",
+    "sayfa": "medya.html",
+    "tag": "6",
+    "ikon": "<svg viewBox=\"0 0 24 24\"><rect x=\"3.4\" y=\"4.6\" width=\"17.2\" height=\"14.8\" rx=\"3\"/><circle cx=\"8.8\" cy=\"9.6\" r=\"1.9\"/><path d=\"M3.4 16.2l4.6-4.1 3.4 3 3.3-2.8 5.3 4.6\"/></svg>"
+   },
+   {
     "ad": "Raporlar",
     "sayfa": "raporlar.html",
     "tag": null,
     "ikon": "<svg viewBox=\"0 0 24 24\"><g transform=\"translate(0.0 -0.25)\"><path d=\"M4.5 20V6A1.5 1.5 0 0 1 6 4.5h12A1.5 1.5 0 0 1 19.5 6v14\"/><path d=\"M4.5 20l4.8-4.8 3.8 2.9 2.9-2.9 3.5 4.8\"/></g></svg>"
+   },
+   {
+    "ad": "Ayarlar & Yetkiler",
+    "sayfa": "ayarlar.html",
+    "tag": null,
+    "ikon": "<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"10.4\" width=\"14\" height=\"9\" rx=\"2.2\"/><path d=\"M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6\"/><circle cx=\"12\" cy=\"14.9\" r=\"1.3\"/></svg>"
    }
   ]
  }
@@ -111,17 +135,14 @@ function menuKur(){
     h+='</div>';
   });
   h+='<div class="side-foot"><p class="last">Son giriş: <span id="lastLogin">—</span></p>'
-   + '<button class="out" onclick="location.href=\'giris.html\'"><span class="ic">'+CIKIS_IKON+'</span><span>Çıkış</span></button></div>';
+   + '<button class="out"><span class="ic">'+CIKIS_IKON+'</span><span>Çıkış</span></button></div>';
   yan.insertAdjacentHTML('beforeend', h);
 }
 
-/* --- canlı tarih ---
-   Gün ve ay adları fonksiyonun İÇİNDE durur. Dışarıda dururken sayfanın
-   kendi betiği aynı adı kullanınca tarih bozuluyordu
-   (23.12 — raporlar ekranı "23 Ara,486 Çarşamba" yazdı). */
+/* --- canlı tarih --- */
+var GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 function tarihYaz(){
-  var GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
-  var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   var d=new Date(), e=document.getElementById('bugun');
   if(e) e.textContent=d.getDate()+' '+AYLAR[d.getMonth()]+' '+GUNLER[d.getDay()];
   var l=document.getElementById('lastLogin');
@@ -154,11 +175,14 @@ function mobilMenuKur(){
     document.body.insertAdjacentHTML('beforeend',
       '<button class="perde-menu" id="perdeMenu" aria-label="Menüyü kapat" tabindex="-1"></button>');
   }
-  /* Sınıfla bul, id ile değil: düğme sayfada elle yazılmış olabilir.
-     (23.12 — elle yazılan düğmenin id'si farklı olduğu için menü açılmıyordu.) */
+  /* 24.12: varlık SINIFLA kontrol ediliyordu ama arama ID ileydi. Ekranda elle
+     yazılmış, id'siz bir .menu-dugme varsa enjeksiyon atlanıyor, getElementById
+     null dönüyor ve mobil menü o ekranda hiç açılmıyordu. Sınıfla ara, id'yi
+     eksikse kendimiz koy. */
   var d=document.querySelector('.menu-dugme'), perde=document.querySelector('.perde-menu');
   if(!d || !perde) return;
-  perde.tabIndex = -1;
+  if(!d.id) d.id='menuDugme';
+  if(!perde.id) perde.id='perdeMenu';
   function ac(a){
     document.body.classList.toggle('menu-acik', a);
     d.setAttribute('aria-expanded', a?'true':'false');

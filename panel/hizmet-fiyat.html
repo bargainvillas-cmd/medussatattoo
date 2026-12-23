@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hizmet & Fiyat · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+
+.uyari{display:flex;align-items:flex-start;gap:12px;background:#FFF6E3;border:1px solid #F2D79B;
+  border-radius:var(--r);padding:14px 16px;margin-bottom:var(--s5);}
+.uyari .ic{width:20px;height:20px;flex:0 0 auto;margin-top:1px;}
+.uyari .ic svg{width:20px;height:20px;stroke:#8A5A00;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;display:block;}
+.uyari p{margin:0;font-size:13.5px;color:#6E4700;line-height:1.6;}
+.uyari b{color:#5A3A00;}
+
+.blok{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);
+  padding:var(--s5);margin-bottom:var(--s5);}
+.blok > h2{margin:0 0 4px;font-size:var(--f-lg);font-weight:700;letter-spacing:-.01em;}
+.blok > .ac{margin:0 0 var(--s4);font-size:13px;color:var(--muted);line-height:1.6;}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th,.tbl td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);}
+.tbl th{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;}
+.tbl td{font-variant-numeric:tabular-nums;}
+.tbl td:first-child{font-weight:600;}
+.tbl tr:last-child td{border-bottom:0;}
+.tbl tbody tr:hover{background:var(--violet-wash);}
+.tbl .sag{text-align:right;}
+.tbl-sar{overflow-x:auto;margin:0 calc(-1 * var(--s5));padding:0 var(--s5);}
+
+.hesap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--s5);align-items:start;}
+.hesap > *{min-width:0;}
+@media (max-width:1000px){ .hesap{grid-template-columns:1fr;} }
+.gr{display:block;margin-bottom:var(--s4);}
+.gr > label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;
+  letter-spacing:.03em;color:var(--muted);text-transform:uppercase;}
+.gr select,.gr input{width:100%;height:42px;padding:0 12px;border:1px solid var(--line-strong);
+  border-radius:9px;background:var(--surface);font-family:inherit;font-size:14px;color:var(--ink);}
+.gr select:focus,.gr input:focus{outline:2px solid var(--violet);outline-offset:-2px;}
+
+.cikti{background:var(--violet-deep);border-radius:var(--r);padding:var(--s5);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), var(--shadow-up);}
+.cikti h3{margin:0 0 var(--s4);font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:#CFC2F5;}
+.cikti .sat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:13.5px;}
+.cikti .sat:last-of-type{border-bottom:0;}
+.cikti .sat .l{color:#D8CEFF;}
+/* 24.12: mor zeminde label --muted kalıyordu, 2,35:1 (AA 4,5 ister).
+   .l ile aynı açık tona alındı: 8,9:1. */
+.cikti label{color:#D8CEFF;}
+.cikti .sat .v{font-weight:700;font-variant-numeric:tabular-nums;}
+.cikti .buyuk{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid rgba(255,255,255,.26);}
+.cikti .buyuk .v{font-size:26px;letter-spacing:-.02em;}
+.cikti .not{margin:var(--s4) 0 0;font-size:11.5px;color:#C3B6EC;line-height:1.55;}
+
+.rz{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,27,46,.07);
+  font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);}
+.rz.y{color:#146B30;} .rz.k{color:#A3111F;} .rz.m{color:var(--violet-deep);}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="collapse" id="tog" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><g transform="translate(1.0 0.0)"><path d="M14 6l-6 6 6 6"/></g></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-mark"><img src="foto/logo.png" alt="Medussa"></div>
+      <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Hizmet & Fiyat</h1>
+        <div class="meta"><span>Son Güncelleme · 23 Aralık 2026</span><span class="sep"></span><span class="grp">Müşteriye Kapalı · Yalnız Panel</span></div>
+      </div>
+      <div class="mark">
+        <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+        <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+      </div>
+    </header>
+
+<div class="uyari">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.6l9 15.6H3z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/></svg></span>
+      <p><b>Bu Sayfa Müşteriye Kapalıdır.</b> Fiyatlar Siteden Kaldırıldı; Müşteri Fiyatı
+         Stüdyoda, Modeli ve Ölçüyü Netleştirdikten Sonra Artistinden Duyar.
+         Buradaki Rakamlar Yalnız Ekip İçin Referanstır.</p>
+    </div>
+
+    <div class="blok">
+      <h2>Taban Fiyat · İşlem ve Boyut</h2>
+      <p class="ac">Rakamlar Siyah-Gri Çalışma İçindir. Renkli İşte Çarpan Aşağıdaki Tabloda.</p>
+      <div class="tbl-sar">
+      <table class="tbl">
+        <thead><tr><th>İşlem</th><th class="sag">Çok Küçük<br>3 cm'e Kadar</th><th class="sag">Küçük<br>3–8 cm</th><th class="sag">Orta<br>8–15 cm</th><th class="sag">Büyük<br>15–25 cm</th><th class="sag">Çok Büyük<br>25 cm Üzeri</th><th class="sag">Süre</th></tr></thead>
+        <tbody>
+          <tr><td>Dövme</td><td class="sag">4.000 ₺</td><td class="sag">6.500 ₺</td><td class="sag">9.500 ₺</td><td class="sag">13.000 ₺</td><td class="sag">16.000 ₺</td><td class="sag">1–5 sa</td></tr>
+          <tr><td>Kapatma</td><td class="sag">—</td><td class="sag">8.500 ₺</td><td class="sag">12.000 ₺</td><td class="sag">16.500 ₺</td><td class="sag">21.000 ₺</td><td class="sag">2–6 sa</td></tr>
+          <tr><td>Rötuş</td><td class="sag">Ücretsiz</td><td class="sag">Ücretsiz</td><td class="sag">1.500 ₺</td><td class="sag">2.500 ₺</td><td class="sag">3.500 ₺</td><td class="sag">30–90 dk</td></tr>
+          <tr><td>Piercing</td><td class="sag">1.800 ₺</td><td class="sag">2.400 ₺</td><td class="sag">—</td><td class="sag">—</td><td class="sag">—</td><td class="sag">20–40 dk</td></tr>
+          <tr><td>Geçici Dövme</td><td class="sag">900 ₺</td><td class="sag">1.400 ₺</td><td class="sag">2.200 ₺</td><td class="sag">—</td><td class="sag">—</td><td class="sag">30–60 dk</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="blok">
+      <h2>Çarpanlar</h2>
+      <p class="ac">Taban Fiyat Bu Çarpanlarla Güncellenir. Birden Fazla Çarpan Varsa Çarpılarak Uygulanır.</p>
+      <div class="tbl-sar">
+      <table class="tbl">
+        <thead><tr><th>Başlık</th><th>Durum</th><th class="sag">Çarpan</th><th>Açıklama</th></tr></thead>
+        <tbody>
+          <tr><td>Renk</td><td>Siyah-Gri</td><td class="sag">1,00</td><td>Varsayılan</td></tr>
+          <tr><td>Renk</td><td>Renkli</td><td class="sag">1,25</td><td>Mürekkep ve Süre Farkı</td></tr>
+          <tr><td>Bölge</td><td>Kol, Bacak, Sırt</td><td class="sag">1,00</td><td>Standart</td></tr>
+          <tr><td>Bölge</td><td>Kaburga, Boyun, Ayak</td><td class="sag">1,15</td><td>Zor Bölge</td></tr>
+          <tr><td>Bölge</td><td>El, Parmak, Yüz</td><td class="sag">1,30</td><td>Zor Bölge · Artist Onayı Şart</td></tr>
+          <tr><td>Artist</td><td>Talep Edilen Artist</td><td class="sag">1,10</td><td>Müşteri Belirli Artist İsterse</td></tr>
+          <tr><td>Sezon</td><td>Haziran–Eylül</td><td class="sag">1,15</td><td>Yoğun Sezon</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="blok">
+      <h2>Kapora ve İptal</h2>
+      <div class="hesap">
+        <div>
+          <div class="tbl-sar">
+          <table class="tbl">
+            <thead><tr><th>Toplam Tutar</th><th class="sag">Kapora</th><th>İade Koşulu</th></tr></thead>
+            <tbody>
+              <tr><td>5.000 ₺ Altı</td><td class="sag">Alınmaz</td><td><span class="rz y">Serbest</span></td></tr>
+              <tr><td>5.000 – 12.000 ₺</td><td class="sag">1.500 ₺</td><td>48 Saat Önce İptalde İade</td></tr>
+              <tr><td>12.000 ₺ Üzeri</td><td class="sag">%20</td><td>48 Saat Önce İptalde İade</td></tr>
+              <tr><td>Gelmeyen Randevu</td><td class="sag">—</td><td><span class="rz k">Kapora Yanar</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+        <div class="cikti">
+          <h3>Hızlı Hesap</h3>
+          <div class="gr"><label for="hIslem">İşlem</label>
+            <select id="hIslem">
+              <option value="dovme">Dövme</option><option value="kapatma">Kapatma</option>
+              <option value="rotus">Rötuş</option><option value="piercing">Piercing</option>
+            </select></div>
+          <div class="gr"><label for="hBoyut">Boyut</label>
+            <select id="hBoyut">
+              <option value="0">Çok Küçük</option><option value="1">Küçük</option>
+              <option value="2" selected>Orta</option><option value="3">Büyük</option><option value="4">Çok Büyük</option>
+            </select></div>
+          <div class="gr"><label for="hRenk">Renk</label>
+            <select id="hRenk"><option value="1">Siyah-Gri</option><option value="1.25">Renkli</option></select></div>
+          <div class="gr"><label for="hBolge">Bölge</label>
+            <select id="hBolge"><option value="1">Standart</option><option value="1.15">Zor Bölge</option><option value="1.3">El · Parmak · Yüz</option></select></div>
+          <div class="sat"><span class="l">Taban</span><span class="v" id="cTaban">—</span></div>
+          <div class="sat"><span class="l">Çarpanlar</span><span class="v" id="cCarpan">—</span></div>
+          <div class="sat buyuk"><span class="l">Toplam</span><span class="v" id="cToplam">—</span></div>
+          <div class="sat"><span class="l">Kapora</span><span class="v" id="cKapora">—</span></div>
+          <p class="not">Bu Rakam Müşteriye Gösterilmez. Artist Stüdyoda Modeli Gördükten Sonra Son Fiyatı Kendisi Söyler.</p>
+        </div>
+      </div>
+    </div>
+</main>
+</div>
+<script src="panel.js"></script>
+<script>
+/* ===== Hızlı hesap — fiyat motoru yalnız panelde ===== */
+(function(){
+  var TABAN = {
+    dovme:    [4000, 6500, 9500, 13000, 16000],
+    kapatma:  [null, 8500, 12000, 16500, 21000],
+    rotus:    [0, 0, 1500, 2500, 3500],
+    piercing: [1800, 2400, null, null, null]
+  };
+  var alan = ['hIslem','hBoyut','hRenk','hBolge'].map(function(i){ return document.getElementById(i); });
+  function tl(n){ return n.toLocaleString('tr-TR') + ' \u20BA'; }
+
+  function hesapla(){
+    var islem = alan[0].value, boyut = parseInt(alan[1].value, 10);
+    var carpan = parseFloat(alan[2].value) * parseFloat(alan[3].value);
+    var taban = TABAN[islem][boyut];
+
+    if(taban === null || taban === undefined){
+      document.getElementById('cTaban').textContent = 'Yok';
+      document.getElementById('cCarpan').textContent = '—';
+      document.getElementById('cToplam').textContent = 'Bu Boyutta Yapılmaz';
+      document.getElementById('cKapora').textContent = '—';
+      return;
+    }
+    var toplam = Math.round(taban * carpan / 50) * 50;
+    var kapora = toplam < 5000 ? 0 : (toplam <= 12000 ? 1500 : Math.round(toplam * 0.2 / 50) * 50);
+
+    document.getElementById('cTaban').textContent = taban === 0 ? 'Ücretsiz' : tl(taban);
+    document.getElementById('cCarpan').textContent = '\u00D7 ' + carpan.toFixed(2).replace('.', ',');
+    document.getElementById('cToplam').textContent = toplam === 0 ? 'Ücretsiz' : tl(toplam);
+    document.getElementById('cKapora').textContent = kapora === 0 ? 'Alınmaz' : tl(kapora);
+  }
+  alan.forEach(function(e){ e.addEventListener('change', hesapla); });
+  hesapla();
+})();
+</script>
+</body>
+</html>

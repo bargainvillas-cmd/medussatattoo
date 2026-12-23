@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medya ve Portfolyo · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+/* MEDYA VE PORTFOLYO — jetonlar panel.css'ten, burada yalnız bu ekranın yerleşimi */
+.md-arac{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5);}
+.md-arac .sag{margin-left:auto;display:flex;gap:var(--s2);}
+
+.md-uyari{display:flex;align-items:flex-start;gap:var(--s3);margin-bottom:var(--s5);
+  background:#FFF6E8;border:1px solid #F2C98A;border-left:3px solid var(--gold,#F2A20C);
+  border-radius:var(--r);padding:var(--s4) var(--s4);box-shadow:var(--shadow);}
+.md-uyari .ik{width:20px;height:20px;flex:0 0 auto;margin-top:1px;}
+.md-uyari .ik svg{width:20px;height:20px;stroke:#A9700A;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.md-uyari b{display:block;font-size:13.5px;font-weight:700;color:#7A4F05;margin-bottom:2px;}
+.md-uyari p{margin:0;font-size:12.5px;line-height:1.55;color:#8A5B08;}
+
+/* ızgara: kart genişliği sabit değil, satır doldurulur */
+.md-izgara{display:grid;gap:var(--s4);
+  grid-template-columns:repeat(auto-fill,minmax(216px,1fr));margin-bottom:var(--s6);}
+.md-k{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-width:0;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
+.md-k:hover{transform:translateY(-3px);box-shadow:var(--shadow-up);border-color:#C6B9E2;}
+.md-g{position:relative;aspect-ratio:4/5;background:var(--violet-wash);overflow:hidden;}
+.md-g img{width:100%;height:100%;object-fit:cover;display:block;}
+/* görsel yoksa: tema harfi — boş kutu yerine okunur bir yer tutucu */
+.md-g .yt{position:absolute;inset:0;display:grid;place-items:center;
+  font-size:38px;font-weight:700;color:#B9A7DC;letter-spacing:-.02em;}
+.md-rozet{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:5px;
+  height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:700;
+  background:rgba(255,255,255,.95);color:var(--ink);box-shadow:0 1px 4px rgba(31,27,46,.22);}
+.md-rozet i{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
+.md-rozet.yayin i{background:#1E8E4A;} .md-rozet.bekle i{background:var(--gold,#F2A20C);}
+.md-rozet.gizli i{background:var(--muted);}
+.md-sec{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:7px;
+  border:1.5px solid rgba(255,255,255,.9);background:rgba(31,27,46,.3);cursor:pointer;
+  display:grid;place-items:center;padding:0;}
+.md-sec svg{width:14px;height:14px;stroke:#fff;stroke-width:2.4;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;opacity:0;}
+.md-k.secili .md-sec{background:var(--violet);border-color:var(--violet);}
+.md-k.secili .md-sec svg{opacity:1;}
+.md-k.secili{border-color:var(--violet);box-shadow:0 0 0 2px rgba(83,19,174,.18),var(--shadow);}
+
+.md-govde{padding:var(--s3) var(--s4) var(--s4);display:flex;flex-direction:column;flex:1;min-width:0;}
+.md-govde b{font-size:13.5px;font-weight:600;line-height:1.35;margin-bottom:5px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.md-alt{margin-top:auto;padding-top:var(--s3);border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
+  font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.md-et{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:var(--s3);}
+.md-et i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--violet-deep);
+  background:var(--violet-wash);border-radius:999px;padding:3px 8px;}
+
+/* toplu işlem şeridi — seçim varsa belirir, ekranın altına yapışır */
+
+
+.md-toplu .adet{font-size:13px;font-weight:700;}
+
+
+.md-iki{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:var(--s5);align-items:start;margin-bottom:var(--s6);}
+@media (max-width:980px){ .md-iki{grid-template-columns:1fr;} }
+.md-toplu{display:none;} .md-toplu.acik{display:flex;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="collapse" id="tog" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><g transform="translate(1.0 0.0)"><path d="M14 6l-6 6 6 6"/></g></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-mark"><img src="foto/logo.png" alt="Medussa"></div>
+      <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
+    </div>
+  </aside>
+  <button class="perde-menu" id="perde" aria-label="Menüyü kapat"></button>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-dugme" id="menuAc" aria-label="Menüyü aç">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div>
+        <h1>Medya ve Portfolyo</h1>
+        <div class="meta">
+          <span id="bugun">—</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4.6 19.4V10M9.9 19.4V5.6M15.2 19.4v-6M20.5 19.4V8"/></svg></span>2026 verileri</span>
+          <span class="sep"></span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6a13 13 0 0 1 0 16.8 13 13 0 0 1 0-16.8z"/></svg></span>9 ülkeden müşteri</span>
+        </div>
+      </div>
+      <div class="mark">
+        <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+        <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+      </div>
+    </header>
+    <!-- KAYNAK UYARISI -->
+    <div class="md-uyari">
+      <span class="ik"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 8.2v4.6"/><circle cx="12" cy="15.8" r=".9" fill="#A9700A" stroke="none"/></svg></span>
+      <div>
+        <b>Sitedeki Portfolyo Şu An Instagram Gömmesiyle Çalışıyor</b>
+        <p>Site, @medussatattooalanya hesabındaki gönderileri doğrudan gömüyor. Bu yüzden Instagram'dan silinen bir gönderi siteden de düşer, kart yükseklikleri eşitlenemez ve sayfa Instagram'ın hızına bağlı kalır. Buradan yüklenen görseller kendi sunucumuzda durur; bir temayı buraya taşımak istersen görselleri yükle, yayına al ve o temanın gömmesini kaldıralım.</p>
+      </div>
+    </div>
+
+    <!-- ARAÇ ÇUBUĞU -->
+    <div class="md-arac">
+      <div class="suzgec" role="group" aria-label="Duruma göre süz">
+        <button class="sz on" data-f="hepsi">Hepsi <span class="sy">14</span></button>
+        <button class="sz" data-f="yayin">Yayında <span class="sy">6</span></button>
+        <button class="sz" data-f="bekle">Onay Bekliyor <span class="sy">6</span></button>
+        <button class="sz" data-f="gizli">Gizli <span class="sy">2</span></button>
+      </div>
+      <div class="sag">
+        <button class="mini">Tema Ata</button>
+        <button class="mini birincil">Görsel Yükle</button>
+      </div>
+    </div>
+
+    <!-- IZGARA -->
+    <div class="md-izgara" id="izgara">
+      <article class="md-k" data-d="yayin" data-tema="Hayvanlar">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">A</span>
+          <span class="md-rozet yayin"><i></i>Yayında</span>
+          <button class="md-sec" type="button" aria-label="Aslan · Ön Kol görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Aslan · Ön Kol</b>
+          <div class="md-et"><i>Hayvanlar</i><i>Mert</i></div>
+          <div class="md-alt"><span>14 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="yayin" data-tema="Çiçek & Doğa">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">G</span>
+          <span class="md-rozet yayin"><i></i>Yayında</span>
+          <button class="md-sec" type="button" aria-label="Gül Dalı · Bilek görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Gül Dalı · Bilek</b>
+          <div class="md-et"><i>Çiçek & Doğa</i><i>Ayça</i></div>
+          <div class="md-alt"><span>14 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="yayin" data-tema="Renkli">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">R</span>
+          <span class="md-rozet yayin"><i></i>Yayında</span>
+          <button class="md-sec" type="button" aria-label="Renkli Kelebek · Omuz görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Renkli Kelebek · Omuz</b>
+          <div class="md-et"><i>Renkli</i><i>Deniz</i></div>
+          <div class="md-alt"><span>12 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="bekle" data-tema="Portre">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">P</span>
+          <span class="md-rozet bekle"><i></i>Onay Bekliyor</span>
+          <button class="md-sec" type="button" aria-label="Portre · Ön Kol görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Portre · Ön Kol</b>
+          <div class="md-et"><i>Portre</i><i>Mert</i></div>
+          <div class="md-alt"><span>18 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="yayin" data-tema="Kafatası">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">K</span>
+          <span class="md-rozet yayin"><i></i>Yayında</span>
+          <button class="md-sec" type="button" aria-label="Kafatası · Kol görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Kafatası · Kol</b>
+          <div class="md-et"><i>Kafatası</i><i>Mert</i></div>
+          <div class="md-alt"><span>11 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="yayin" data-tema="Yazı">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">Y</span>
+          <span class="md-rozet yayin"><i></i>Yayında</span>
+          <button class="md-sec" type="button" aria-label="El Yazısı · Bilek görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>El Yazısı · Bilek</b>
+          <div class="md-et"><i>Yazı</i><i>Ayça</i></div>
+          <div class="md-alt"><span>10 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="bekle" data-tema="Dövme Kapatma">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">C</span>
+          <span class="md-rozet bekle"><i></i>Onay Bekliyor</span>
+          <button class="md-sec" type="button" aria-label="Cover Up · Sırt görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Cover Up · Sırt</b>
+          <div class="md-et"><i>Dövme Kapatma</i><i>Deniz</i></div>
+          <div class="md-alt"><span>19 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="yayin" data-tema="Minimal">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">F</span>
+          <span class="md-rozet yayin"><i></i>Yayında</span>
+          <button class="md-sec" type="button" aria-label="Fine Line Dağ · Kol görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Fine Line Dağ · Kol</b>
+          <div class="md-et"><i>Minimal</i><i>Ayça</i></div>
+          <div class="md-alt"><span>9 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="bekle" data-tema="Japon">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">J</span>
+          <span class="md-rozet bekle"><i></i>Onay Bekliyor</span>
+          <button class="md-sec" type="button" aria-label="Japon Koi · Baldır görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Japon Koi · Baldır</b>
+          <div class="md-et"><i>Japon</i><i>Deniz</i></div>
+          <div class="md-alt"><span>20 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="bekle" data-tema="Mitoloji">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">M</span>
+          <span class="md-rozet bekle"><i></i>Onay Bekliyor</span>
+          <button class="md-sec" type="button" aria-label="Medusa · Ön Kol görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Medusa · Ön Kol</b>
+          <div class="md-et"><i>Mitoloji</i><i>Mert</i></div>
+          <div class="md-alt"><span>21 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="gizli" data-tema="Hayvanlar">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">K</span>
+          <span class="md-rozet gizli"><i></i>Gizli</span>
+          <button class="md-sec" type="button" aria-label="Kuş Sürüsü · Ense görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Kuş Sürüsü · Ense</b>
+          <div class="md-et"><i>Hayvanlar</i><i>Ayça</i></div>
+          <div class="md-alt"><span>Muvafakatta görsel izni yok</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="gizli" data-tema="Portre">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">P</span>
+          <span class="md-rozet gizli"><i></i>Gizli</span>
+          <button class="md-sec" type="button" aria-label="Portre · Göğüs görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Portre · Göğüs</b>
+          <div class="md-et"><i>Portre</i><i>Mert</i></div>
+          <div class="md-alt"><span>Muvafakatta görsel izni yok</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="bekle" data-tema="Manzara">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">D</span>
+          <span class="md-rozet bekle"><i></i>Onay Bekliyor</span>
+          <button class="md-sec" type="button" aria-label="Dalga · Ayak Bileği görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Dalga · Ayak Bileği</b>
+          <div class="md-et"><i>Manzara</i><i>Deniz</i></div>
+          <div class="md-alt"><span>21 Ara</span></div>
+        </div>
+      </article>
+      <article class="md-k" data-d="bekle" data-tema="Semboller">
+        <div class="md-g">
+          <span class="yt" aria-hidden="true">S</span>
+          <span class="md-rozet bekle"><i></i>Onay Bekliyor</span>
+          <button class="md-sec" type="button" aria-label="Sembol Dizisi · Parmak görselini seç" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="md-govde">
+          <b>Sembol Dizisi · Parmak</b>
+          <div class="md-et"><i>Semboller</i><i>Ayça</i></div>
+          <div class="md-alt"><span>22 Ara</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- TOPLU İŞLEM -->
+    <div class="alt-serit md-toplu" id="toplu">
+      <span class="adet" id="adet">0 görsel seçildi</span>
+      <div class="sag">
+        <button class="mini" id="temizle">Seçimi Bırak</button>
+        <button class="mini">Gizle</button>
+        <button class="mini birincil">Yayına Al</button>
+      </div>
+    </div>
+
+    <!-- TEMA DAĞILIMI + KURALLAR -->
+    <div class="md-iki">
+      <section class="pnl">
+        <div class="pnl-bas">
+          <h2>Tema Başına Görsel</h2>
+          <span class="not">Sitedeki süzgeç bu sayıları gösterir</span>
+        </div>
+        <div class="pnl-ic">
+          <table class="tablo">
+            <thead><tr><th>Tema</th><th>Yayında</th><th>Bekliyor</th><th>Sitede Görünen</th></tr></thead>
+            <tbody>
+              <tr><td>Hayvanlar</td><td>42</td><td>3</td><td>42</td></tr>
+              <tr><td>Çiçek &amp; Doğa</td><td>41</td><td>1</td><td>41</td></tr>
+              <tr><td>Renkli</td><td>38</td><td>2</td><td>38</td></tr>
+              <tr><td>Portre</td><td>36</td><td>0</td><td>36</td></tr>
+              <tr><td>Semboller</td><td>28</td><td>4</td><td>28</td></tr>
+              <tr><td>Dövme Kapatma</td><td>22</td><td>1</td><td>22</td></tr>
+              <tr><td>Kafatası</td><td>19</td><td>0</td><td>19</td></tr>
+              <tr><td>Yazı</td><td>16</td><td>2</td><td>16</td></tr>
+              <tr><td>Minimal</td><td>15</td><td>1</td><td>15</td></tr>
+              <tr><td>Japon</td><td>10</td><td>0</td><td>10</td></tr>
+              <tr><td>Mitoloji</td><td>7</td><td>1</td><td>7</td></tr>
+              <tr><td>Manzara</td><td>6</td><td>0</td><td>6</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="pnl">
+        <div class="pnl-bas"><h2>Yayın Kuralları</h2></div>
+        <div class="pnl-ic">
+          <ul class="liste">
+            <li><b>Müşteri İzni Olmadan Yayınlanmaz.</b> Muvafakat formundaki görsel kullanım kutusu işaretli değilse görsel burada <i>Gizli</i> kalır; yayına alınamaz.</li>
+            <li><b>Yüz Görünmez.</b> Portre ve boyun çalışmalarında müşterinin yüzü kadrajda kalmaz. Kalıyorsa kırpılır.</li>
+            <li><b>Taze Dövme Değil, İyileşmiş Dövme.</b> İşlem biter bitmez çekilen kare kızarık görünür; 30. gün bakım mesajında ikinci fotoğraf istenir, yayına o gider.</li>
+            <li><b>Dosya Adı Anahtar Kelime Taşır.</b> Yükleme sırasında ad otomatik <code>alanya-tattoo-&lt;tema&gt;-dovmesi.jpg</code> biçimine çevrilir.</li>
+            <li><b>Her Görselin Alt Metni Olur.</b> Dokuz dilde çevrilir; alt metni olmayan görsel yayına alınamaz.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+</main>
+</div>
+<script src="panel.js"></script>
+<script>
+/* ======================================================================
+   MEDYA VE PORTFOLYO
+   ====================================================================== */
+
+/* --- durum süzgeci: kart tabanlı, tablo satırı değil --- */
+(function(){
+  var dugme = document.querySelectorAll('.suzgec .sz');
+  var kart  = document.querySelectorAll('#izgara .md-k');
+  dugme.forEach(function(b){
+    b.addEventListener('click', function(){
+      dugme.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.dataset.f;
+      kart.forEach(function(k){
+        k.hidden = !(f === 'hepsi' || k.dataset.d === f);
+      });
+    });
+  });
+})();
+
+/* --- seçim + toplu işlem şeridi --- */
+(function(){
+  var toplu = document.getElementById('toplu');
+  var adet  = document.getElementById('adet');
+  function say(){
+    var n = document.querySelectorAll('#izgara .md-k.secili').length;
+    adet.textContent = n + (n === 1 ? ' görsel seçildi' : ' görsel seçildi');
+    toplu.classList.toggle('acik', n > 0);
+  }
+  document.querySelectorAll('#izgara .md-sec').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.closest('.md-k');
+      k.classList.toggle('secili');
+      b.setAttribute('aria-pressed', k.classList.contains('secili') ? 'true' : 'false');
+      say();
+    });
+  });
+  var t = document.getElementById('temizle');
+  if(t) t.addEventListener('click', function(){
+    document.querySelectorAll('#izgara .md-k.secili').forEach(function(k){
+      k.classList.remove('secili');
+      k.querySelector('.md-sec').setAttribute('aria-pressed','false');
+    });
+    say();
+  });
+})();
+</script>
+
+</body>
+</html>

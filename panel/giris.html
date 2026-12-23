@@ -78,7 +78,13 @@ body{background:var(--bg-soft);}
   margin-bottom:var(--s5);gap:var(--s3);flex-wrap:wrap;}
 .hatirla{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;}
 .hatirla input{width:17px;height:17px;accent-color:var(--violet);cursor:pointer;margin:0;}
-.unuttum{font-size:13px;font-weight:600;color:var(--violet-deep);text-decoration:none;}
+/* 24.12: href="#" idi, hiçbir yere gitmiyordu. Parola sıfırlama sayfası yok —
+   dolayısıyla link değil, yerinde açıklama açan bir düğme. */
+.unuttum{font-size:13px;font-weight:600;color:var(--violet-deep);text-decoration:none;
+  background:none;border:0;padding:0;font-family:inherit;cursor:pointer;}
+.unuttum-not{margin:var(--s3) 0 0;padding:var(--s3) var(--s4);border-radius:10px;
+  background:var(--violet-wash);font-size:12.5px;line-height:1.55;color:var(--violet-deep);}
+.unuttum-not b{font-weight:700;}
 .unuttum:hover{text-decoration:underline;}
 
 .gir{width:100%;height:48px;border:1px solid var(--violet);border-radius:10px;
@@ -220,8 +226,13 @@ body{background:var(--bg-soft);}
 
         <div class="satir">
           <label class="hatirla"><input type="checkbox" id="hatirla" checked> Beni hatırla</label>
-          <a class="unuttum" href="#">Parolamı unuttum</a>
+          <button type="button" class="unuttum" id="unuttum" aria-expanded="false" aria-controls="unuttumNot">Parolamı unuttum</button>
         </div>
+
+        <p class="unuttum-not" id="unuttumNot" hidden>
+          Parolanı buradan sıfırlayamazsın. Enis <b>Ayarlar &amp; Yetkiler</b> ekranından
+          hesabına yeni parola verir; ilk girişte kendin değiştirirsin.
+        </p>
 
         <button type="submit" class="gir">
           <span class="ic"><svg viewBox="0 0 24 24"><path d="M14.5 16.5L19 12l-4.5-4.5"/><path d="M19 12H9.5"/><path d="M12 19.5H6.5A1.5 1.5 0 0 1 5 18V6a1.5 1.5 0 0 1 1.5-1.5H12"/></svg></span>
@@ -253,7 +264,7 @@ body{background:var(--bg-soft);}
 
       <p class="gr-dip">
         Parolanızı mı unuttunuz? Stüdyo yöneticisi sıfırlayabilir.<br>
-        <a href="#">Yardım</a> · <a href="#">Gizlilik</a>
+        <span>Yardım</span> · <span>Gizlilik</span>
       </p>
 
     </div>
@@ -296,6 +307,18 @@ document.getElementById('form').addEventListener('submit', function(e){
 document.querySelectorAll('.rl').forEach(function(b){
   b.addEventListener('click', function(){ location.href = this.dataset.git; });
 });
+</script>
+<script>
+/* parolamı unuttum — açıklamayı yerinde aç/kapat */
+(function(){
+  var d=document.getElementById('unuttum'), n=document.getElementById('unuttumNot');
+  if(!d||!n) return;
+  d.addEventListener('click', function(){
+    var a = n.hidden;                       /* hidden -> açılacak */
+    n.hidden = !a;
+    d.setAttribute('aria-expanded', a ? 'true' : 'false');
+  });
+})();
 </script>
 </body>
 </html>
