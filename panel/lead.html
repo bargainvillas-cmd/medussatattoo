@@ -10,25 +10,139 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="panel.css">
 <style>
-.yapim{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
-  box-shadow:var(--shadow);padding:var(--s7,48px) var(--s5);text-align:center;}
-.yapim .sim{width:62px;height:62px;margin:0 auto var(--s4);border-radius:999px;
-  background:var(--violet-wash);display:grid;place-items:center;}
-.yapim .sim svg{width:28px;height:28px;stroke:var(--violet);stroke-width:1.5;fill:none;
+/* ===== LEAD ekranı ===== */
+.ld{display:grid;grid-template-columns:366px 1fr 272px;gap:var(--s4);align-items:start;}
+
+/* --- sol: lead listesi --- */
+.ld-liste{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;}
+.ld-liste .ara-kutu{padding:var(--s3);border-bottom:1px solid var(--line);}
+.ld-liste .ara-ic{left:calc(var(--s3) + 11px);}
+.ld-liste .suzgec{padding:var(--s3);border-bottom:1px solid var(--line);}
+
+.lds{list-style:none;margin:0;padding:0;max-height:640px;overflow-y:auto;}
+.ld-sat{display:flex;align-items:flex-start;gap:var(--s3);width:100%;text-align:left;
+  padding:var(--s3) var(--s4);border:0;border-bottom:1px solid var(--line);
+  border-left:3px solid transparent;background:transparent;cursor:pointer;
+  font-family:inherit;transition:background .15s ease,border-left-color .15s ease;}
+.ld-sat:last-child{border-bottom:0;}
+.ld-sat:hover{background:var(--bg-soft);}
+.ld-sat:focus-visible{outline:2px solid var(--violet);outline-offset:-2px;}
+.ld-sat.on{background:var(--violet-wash);border-left-color:var(--violet);}
+.ld-sat[hidden]{display:none;}
+
+.kyn{width:32px;height:32px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+  margin-top:1px;}
+.kyn svg{width:17px;height:17px;display:block;stroke-width:1.6;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
-.yapim h2{margin:0 0 var(--s2);font-size:var(--f-xl);font-weight:700;letter-spacing:-.015em;}
-.yapim p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);max-width:46ch;line-height:1.6;}
-.yapim .sira{display:inline-flex;align-items:center;gap:var(--s2);
-  font-size:12.5px;font-weight:600;color:var(--violet-deep);
-  background:var(--violet-wash);border-radius:999px;padding:7px 14px;}
-.yapim .geri{display:inline-block;margin-top:var(--s5);}
-</style><style>
-.mini{height:34px;padding:0 var(--s4);border:1px solid var(--line-strong);border-radius:9px;
-  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
-  font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s ease,transform .15s ease;}
-.mini.birincil{background:var(--violet);border-color:var(--violet);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
-.mini.birincil:hover{background:var(--violet-deep);transform:translateY(-1px);}
+.kyn.insta{background:#FCECF3;}  .kyn.insta svg{stroke:#C13584;}
+.kyn.wa{background:#E7F5EC;}     .kyn.wa svg{stroke:#188741;}
+.kyn.web{background:var(--violet-wash);} .kyn.web svg{stroke:var(--violet);}
+.kyn.tel{background:#EAF1FA;}    .kyn.tel svg{stroke:#2A5C96;}
+.kyn.google{background:#FDF0E4;} .kyn.google svg{stroke:#B5651D;}
+
+.ldg{flex:1;min-width:0;}
+.ldg .ust{display:flex;align-items:center;gap:6px;}
+.ldg b{font-size:var(--f-sm);font-weight:600;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;}
+.ldg .ne{display:block;font-size:12px;color:var(--muted);margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ldg .alt{display:flex;align-items:center;gap:7px;margin-top:5px;}
+.sure{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.sure.gec{color:#A8431F;font-weight:700;}
+
+/* --- orta: konuşma --- */
+.ld-detay{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;min-width:0;display:flex;flex-direction:column;}
+.dt-ust{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;
+  padding:var(--s4);border-bottom:1px solid var(--line);}
+.dt-kim{flex:1;min-width:0;}
+.dt-kim h2{margin:0;font-size:var(--f-lg);font-weight:700;letter-spacing:-.015em;}
+.dt-kim p{margin:2px 0 0;font-size:12.5px;color:var(--muted);}
+
+.mesajlar{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);
+  min-height:252px;max-height:420px;overflow-y:auto;background:var(--bg-soft);}
+.msj{max-width:76%;padding:10px var(--s4);border-radius:14px;font-size:13.5px;
+  line-height:1.55;box-shadow:var(--shadow);}
+.msj.gelen{align-self:flex-start;background:var(--surface);
+  border:1px solid var(--line-strong);border-bottom-left-radius:5px;}
+.msj.giden{align-self:flex-end;background:var(--violet);color:#fff;
+  border-bottom-right-radius:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18), var(--shadow);}
+.msj .zm{display:block;font-size:10.5px;margin-top:5px;opacity:.65;
+  font-variant-numeric:tabular-nums;}
+.msj.giden .zm{text-align:right;}
+.ceviri{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line-strong);
+  font-size:12px;color:var(--muted);font-style:italic;}
+
+/* yanıt alanı */
+.yanit{padding:var(--s4);border-top:1px solid var(--line);margin-top:auto;}
+.sablon{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:var(--s3);}
+.sb{height:28px;padding:0 10px;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:11.5px;
+  font-weight:600;color:var(--ink);cursor:pointer;
+  transition:background .15s ease,border-color .15s ease;}
+.sb:hover{background:var(--violet-wash);border-color:#C6B9E2;}
+.yz{display:flex;gap:var(--s2);align-items:flex-start;}
+.yz textarea{flex:1;min-width:0;padding:var(--s3);border:1px solid var(--line-strong);
+  border-radius:10px;background:var(--bg-soft);font-family:inherit;font-size:13.5px;
+  color:var(--ink);resize:vertical;outline:none;min-height:66px;
+  transition:border-color .15s ease,background .15s ease;}
+.yz textarea:focus{border-color:var(--violet);background:var(--surface);
+  box-shadow:0 0 0 3px rgba(83,19,174,.10);}
+.yz-dg{display:flex;flex-direction:column;gap:var(--s2);flex:0 0 auto;}
+.yz-dg .mini{height:30px;}
+
+/* --- sağ: özet + kaynak --- */
+.ld-yan{display:flex;flex-direction:column;gap:var(--s4);}
+.ozet-l{list-style:none;margin:0;padding:0;}
+.ozet-l li{display:flex;align-items:baseline;gap:var(--s3);padding:7px 0;
+  border-bottom:1px solid var(--line);}
+.ozet-l li:last-child{border-bottom:0;}
+.ozet-l .l{flex:0 0 94px;font-size:12px;color:var(--muted);font-weight:600;}
+.ozet-l .v{flex:1;min-width:0;font-size:13.5px;font-weight:600;}
+
+.kaynaklar{list-style:none;margin:0;padding:0;}
+.kaynaklar li{margin-bottom:var(--s3);}
+.kaynaklar li:last-child{margin-bottom:0;}
+.kn-ust{display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+.kn-ust .ic{width:15px;height:15px;flex:0 0 auto;display:block;}
+.kn-ust .ic svg{width:15px;height:15px;display:block;stroke:var(--violet);stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.kn-ust .ic svg circle[fill]{stroke:none;}
+.kn-ust b{flex:1;min-width:0;font-size:12.5px;font-weight:600;}
+.kn-ust span{font-size:12px;font-weight:700;color:var(--violet-deep);
+  font-variant-numeric:tabular-nums;}
+.kn-bar{height:6px;background:var(--violet-wash);border-radius:999px;overflow:hidden;}
+.kn-bar i{display:block;height:100%;border-radius:999px;background:var(--violet);}
+
+.adim{list-style:none;margin:0;padding:0;}
+.adim li{display:flex;align-items:center;gap:var(--s3);padding:8px 0;
+  border-bottom:1px solid var(--line);font-size:13px;}
+.adim li:last-child{border-bottom:0;}
+.adim .n{width:22px;height:22px;flex:0 0 auto;border-radius:999px;display:grid;
+  place-items:center;font-size:11px;font-weight:700;
+  background:var(--violet-wash);color:var(--violet-deep);}
+.adim .n.ok{background:#1F7A3A;color:#fff;}
+.adim .ad{flex:1;min-width:0;font-weight:600;}
+.adim .sy{flex:0 0 auto;font-size:12.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;color:var(--muted);}
+
+/* kırılım */
+@media (max-width:1380px){
+  .ld{grid-template-columns:330px 1fr;}
+  .ld-yan{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width:980px){
+  .ld{grid-template-columns:1fr;}
+  .ld-yan{grid-template-columns:1fr;}
+  .lds{max-height:300px;}
+}
+@media (max-width:560px){
+  .msj{max-width:88%;}
+  .yz{flex-direction:column;}
+  .yz-dg{flex-direction:row;width:100%;}
+  .yz-dg .mini{flex:1;}
+}
 </style>
 </head>
 <body>
@@ -43,17 +157,21 @@
       <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
     </div>
   </aside>
+  <button class="perde-menu" id="perde" aria-label="Menüyü kapat"></button>
 
   <main class="main">
     <header class="topbar">
+      <button class="menu-dugme" id="menuAc" aria-label="Menüyü aç">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div>
         <h1>Lead</h1>
         <div class="meta">
           <span id="bugun">—</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>4 cevaplanmamış</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><g transform="translate(0 -0.25)"><path d="M20 15.2a1.8 1.8 0 0 1-1.8 1.8H8L4 20.5V5.8A1.8 1.8 0 0 1 5.8 4h12.4A1.8 1.8 0 0 1 20 5.8z"/></g></svg></span>4 yanıt bekliyor</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>Bu hafta 11 lead</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 7.5v5l3 2"/><circle cx="12" cy="12" r="8.4"/></svg></span>Ort. yanıt 18 dk</span>
         </div>
       </div>
       <div class="mark">
@@ -62,17 +180,323 @@
       </div>
     </header>
 
-    <div class="yapim">
-      <span class="sim"><svg viewBox="0 0 24 24"><path d="M12 7.5v5l3 2"/><circle cx="12" cy="12" r="8.4"/></svg></span>
-      <h2>Lead</h2>
-      <p>Gelen istekler, cevap durumu, kaynak dağılımı</p>
-      <span class="sira">Tasarım sırada · veritabanı tabloları hazır</span>
-      <div class="geri"><a class="mini birincil" href="bolumler.html" style="text-decoration:none;display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:9px;">Bölümlere Dön</a></div>
+    <section class="stats">
+      <div class="stat"><p class="l">Bugün Gelen</p><p class="v">7</p></div>
+      <div class="stat"><p class="l">Yanıt Bekleyen</p><p class="v hl">4</p></div>
+      <div class="stat"><p class="l">Bu Hafta Dönüşen</p><p class="v">23</p></div>
+      <div class="stat"><p class="l">Dönüşüm Oranı</p><p class="v">%41</p></div>
+      <div class="stat"><p class="l">Ortalama Yanıt</p><p class="v">18 dk</p></div>
+    </section>
+
+    <div class="ld">
+
+      <!-- ===== SOL: liste ===== -->
+      <section class="ld-liste" aria-label="Gelen talepler">
+        <div class="ara-kutu">
+          <span class="ara-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.6 15.6L20 20"/></svg></span>
+          <input type="search" id="ara" placeholder="İsim veya konu ara…" aria-label="Taleplerde ara">
+        </div>
+        <div class="suzgec" role="group" aria-label="Duruma göre süz">
+          <button class="sz on" data-f="hepsi">Hepsi <span class="adet">7</span></button>
+          <button class="sz" data-f="acik">Açık <span class="adet">4</span></button>
+          <button class="sz" data-f="gec">Geciken <span class="adet">2</span></button>
+        </div>
+        <ul class="lds" id="liste"></ul>
+      </section>
+
+      <!-- ===== ORTA: konuşma ===== -->
+      <section class="ld-detay" aria-label="Talep detayı">
+        <div class="dt-ust">
+          <span class="kyn insta" id="dKyn"></span>
+          <div class="dt-kim"><h2 id="dAd">—</h2><p id="dAlt">—</p></div>
+          <div class="bl-eylem" id="dEylem"></div>
+        </div>
+        <div class="mesajlar" id="dMesaj"></div>
+        <div class="yanit">
+          <div class="sablon" id="dSablon"></div>
+          <div class="yz">
+            <label class="gizle" for="yzMetin">Yanıt metni</label>
+            <textarea id="yzMetin" placeholder="Yanıt yazın…"></textarea>
+            <div class="yz-dg">
+              <button class="mini birincil">Gönder</button>
+              <button class="mini">Çevir</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SAĞ: özet ===== -->
+      <aside class="ld-yan">
+        <div class="kutu">
+          <h3>Talep Bilgisi</h3>
+          <ul class="ozet-l" id="dBilgi"></ul>
+        </div>
+
+        <div class="kutu">
+          <h3>Kaynak · Bu Ay</h3>
+          <ul class="kaynaklar">
+            <li>
+              <div class="kn-ust">
+                <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="#C13584" stroke="none"/></svg></span>
+                <b>Instagram</b><span>%38</span>
+              </div>
+              <div class="kn-bar"><i style="width:38%"></i></div>
+            </li>
+            <li>
+              <div class="kn-ust">
+                <span class="ic"><svg viewBox="0 0 24 24"><path d="M20.3 11.6a8.3 8.3 0 0 1-12.2 7.3L3.7 20.3l1.4-4.3A8.3 8.3 0 1 1 20.3 11.6z"/><path d="M9 9.4c0 3.2 2.4 5.6 5.6 5.6"/></svg></span>
+                <b>WhatsApp</b><span>%27</span>
+              </div>
+              <div class="kn-bar"><i style="width:27%"></i></div>
+            </li>
+            <li>
+              <div class="kn-ust">
+                <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6a13 13 0 0 1 0 16.8 13 13 0 0 1 0-16.8z"/></svg></span>
+                <b>Web sitesi</b><span>%21</span>
+              </div>
+              <div class="kn-bar"><i style="width:21%"></i></div>
+            </li>
+            <li>
+              <div class="kn-ust">
+                <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></span>
+                <b>Google</b><span>%9</span>
+              </div>
+              <div class="kn-bar"><i style="width:9%"></i></div>
+            </li>
+            <li>
+              <div class="kn-ust">
+                <span class="ic"><svg viewBox="0 0 24 24"><path d="M6.8 4.4h3l1.4 3.6-1.9 1.3a10 10 0 0 0 5.4 5.4l1.3-1.9 3.6 1.4v3a1.8 1.8 0 0 1-2 1.8A15.4 15.4 0 0 1 5 6.4a1.8 1.8 0 0 1 1.8-2z"/></svg></span>
+                <b>Telefon</b><span>%5</span>
+              </div>
+              <div class="kn-bar"><i style="width:5%"></i></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="kutu">
+          <h3>Dönüşüm Hunisi</h3>
+          <ul class="adim">
+            <li><span class="n ok">1</span><span class="ad">Talep geldi</span><span class="sy">56</span></li>
+            <li><span class="n ok">2</span><span class="ad">Yanıtlandı</span><span class="sy">52</span></li>
+            <li><span class="n ok">3</span><span class="ad">Fiyat verildi</span><span class="sy">38</span></li>
+            <li><span class="n">4</span><span class="ad">Randevu oldu</span><span class="sy">23</span></li>
+            <li><span class="n">5</span><span class="ad">İşlem yapıldı</span><span class="sy">19</span></li>
+          </ul>
+        </div>
+      </aside>
     </div>
 
+    <p class="dipnot">Instagram ve WhatsApp mesajları panele otomatik düşer · Örnek veriler</p>
   </main>
 </div>
 <script src="panel.js"></script>
+<script>
+/* ======================================================================
+   LEAD — örnek veri
+   Gerçek sistemde lead + lead_mesaj tablolarından gelir.
+   ====================================================================== */
+var IKON = {
+  insta:'<svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1"/></svg>',
+  wa:'<svg viewBox="0 0 24 24"><path d="M20.3 11.6a8.3 8.3 0 0 1-12.2 7.3L3.7 20.3l1.4-4.3A8.3 8.3 0 1 1 20.3 11.6z"/><path d="M9 9.4c0 3.2 2.4 5.6 5.6 5.6"/></svg>',
+  web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6a13 13 0 0 1 0 16.8 13 13 0 0 1 0-16.8z"/></svg>',
+  tel:'<svg viewBox="0 0 24 24"><path d="M6.8 4.4h3l1.4 3.6-1.9 1.3a10 10 0 0 0 5.4 5.4l1.3-1.9 3.6 1.4v3a1.8 1.8 0 0 1-2 1.8A15.4 15.4 0 0 1 5 6.4a1.8 1.8 0 0 1 1.8-2z"/></svg>',
+  google:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>'
+};
+var KYN_AD = {insta:'Instagram', wa:'WhatsApp', web:'Web sitesi', tel:'Telefon', google:'Google'};
 
+var LEAD = {
+  lina: {
+    ad:'Lina Berg', kaynak:'insta', ulke:'İsveç', dil:'SV',
+    konu:'Kol için fiyat soruyor', sure:'12 dk', gecikti:false,
+    durum:'<span class="rz bekliyor">YENİ</span>', acik:true,
+    ilk:'23.12.2026 17:39', hesap:'@lina.berg', tel:'—',
+    ilgi:'Kol · Fine line · Orta boy', butce:'—', tarih:'Bu hafta',
+    mesaj:[
+      {y:'gelen', m:'Hej! Jag är i Alanya nästa vecka. Vad kostar en tatuering på underarmen, typ 15 cm?',
+       c:'Merhaba! Gelecek hafta Alanya\'dayım. Ön kola 15 cm civarı bir dövme ne kadar tutar?', z:'17:39'}
+    ],
+    sablon:['Fiyat aralığı','Müsait günler','Portfolyo linki','Kapora bilgisi']
+  },
+  thomas: {
+    ad:'Thomas Møller', kaynak:'web', ulke:'Danimarka', dil:'DA',
+    konu:'Sırt dövmesi · çok seanslı', sure:'2 sa', gecikti:true,
+    durum:'<span class="rz uyari">GECİKTİ</span>', acik:true,
+    ilk:'23.12.2026 15:48', hesap:'—', tel:'+45 ** ** ** 74',
+    ilgi:'Sırt · Blackwork · Büyük', butce:'1.000 € civarı', tarih:'Ocak başı',
+    mesaj:[
+      {y:'gelen', m:'Hej, jeg vil gerne have en stor rygtatovering i blackwork. Hvor mange sessioner tager det, og hvad koster det?',
+       c:'Merhaba, blackwork tarzında büyük bir sırt dövmesi istiyorum. Kaç seans sürer ve ne kadar tutar?', z:'15:48'}
+    ],
+    sablon:['Seans planı','Fiyat aralığı','Artist önerisi','Randevu öner']
+  },
+  aylin: {
+    ad:'Aylin Kaya', kaynak:'wa', ulke:'Türkiye', dil:'TR',
+    konu:'Helix piercing · fiyat verildi', sure:'Dün', gecikti:false,
+    durum:'<span class="rz onayli">FİYAT VERİLDİ</span>', acik:true,
+    ilk:'22.12.2026 19:20', hesap:'—', tel:'+90 5** *** ** 08',
+    ilgi:'Piercing · Helix', butce:'—', tarih:'Hafta sonu',
+    mesaj:[
+      {y:'gelen', m:'Merhaba, helix piercing yaptırmak istiyorum. Fiyat ne kadar, randevu gerekiyor mu?', z:'Dün 19:20'},
+      {y:'giden', m:'Merhaba Aylin Hanım, helix piercing 900 ₺. Titanyum küpe dahil. Randevu almanız iyi olur, cumartesi 14:00 ve 16:30 müsait.', z:'Dün 19:34'},
+      {y:'gelen', m:'Teşekkürler, eşimle konuşup döneceğim.', z:'Dün 19:51'}
+    ],
+    sablon:['Takip mesajı','Müsait günler','Bakım bilgisi']
+  },
+  niko: {
+    ad:'Niko Mäkinen', kaynak:'insta', ulke:'Finlandiya', dil:'FI',
+    konu:'Eski dövme kapatma', sure:'3 gün', gecikti:true,
+    durum:'<span class="rz uyari">TAKİP GEREK</span>', acik:true,
+    ilk:'20.12.2026 11:05', hesap:'@nikomakinen', tel:'—',
+    ilgi:'Kapatma · Kol üstü', butce:'—', tarih:'Belirsiz',
+    mesaj:[
+      {y:'gelen', m:'Moi! Minulla on vanha tatuointi käsivarressa, jonka haluaisin peittää. Onnistuuko?',
+       c:'Selam! Kolumda kapatmak istediğim eski bir dövme var. Mümkün mü?', z:'20.12 11:05'},
+      {y:'giden', m:'Hei Niko! Kapatma işleri uzmanlık alanımız. Mevcut dövmenin fotoğrafını gönderebilir misiniz? Boyutuna ve rengine göre plan çıkarırız.', z:'20.12 11:22'}
+    ],
+    sablon:['Fotoğraf iste','Takip mesajı','Kapatma örnekleri']
+  },
+  sarah: {
+    ad:'Sarah Johnson', kaynak:'google', ulke:'İngiltere', dil:'EN',
+    konu:'Randevu oluştu · 27 Aralık', sure:'5 gün', gecikti:false,
+    durum:'<span class="rz bitti">DÖNÜŞTÜ</span>', acik:false,
+    ilk:'18.12.2026 09:14', hesap:'—', tel:'+44 7** *** *22',
+    ilgi:'Bilek · Minimal yazı', butce:'—', tarih:'27 Aralık 15:00',
+    mesaj:[
+      {y:'gelen', m:'Hi, found you on Google. Do you do small minimal lettering? Visiting Alanya in December.', z:'18.12 09:14'},
+      {y:'giden', m:'Hi Sarah! Yes, Deniz specialises in fine line lettering. Small wrist pieces start from 2.500 ₺. Which dates are you here?', z:'18.12 09:26'},
+      {y:'gelen', m:'27th works for me. Afternoon if possible.', z:'18.12 10:40'},
+      {y:'giden', m:'Booked you for 27 December, 15:00 with Deniz. Deposit link sent to your e-mail. See you soon!', z:'18.12 10:52'}
+    ],
+    sablon:['Hatırlatma','Yol tarifi','Hazırlık bilgisi']
+  },
+  petr: {
+    ad:'Petr Volkov', kaynak:'wa', ulke:'Rusya', dil:'RU',
+    konu:'Randevu oluştu · 29 Aralık', sure:'1 hafta', gecikti:false,
+    durum:'<span class="rz bitti">DÖNÜŞTÜ</span>', acik:false,
+    ilk:'16.12.2026 14:30', hesap:'—', tel:'+7 9** *** ** 17',
+    ilgi:'Omuz · Realistik', butce:'—', tarih:'29 Aralık 12:00',
+    mesaj:[
+      {y:'gelen', m:'Здравствуйте! Хочу реалистичную татуировку на плече. Работаете ли вы в конце декабря?',
+       c:'Merhaba! Omuza realistik bir dövme istiyorum. Aralık sonunda çalışıyor musunuz?', z:'16.12 14:30'},
+      {y:'giden', m:'Здравствуйте! Да, работаем каждый день. Мерт — наш мастер по реализму. 29 декабря в 12:00 свободно.',
+       c:'Merhaba! Evet, her gün açığız. Mert realistik konusunda uzmanımız. 29 Aralık 12:00 müsait.', z:'16.12 14:41'},
+      {y:'gelen', m:'Отлично, записывайте.', c:'Harika, kaydedin.', z:'16.12 15:02'}
+    ],
+    sablon:['Hatırlatma','Yol tarifi','Hazırlık bilgisi']
+  },
+  marie: {
+    ad:'Marie Dupont', kaynak:'tel', ulke:'Fransa', dil:'EN',
+    konu:'Aradı · cevapsız', sure:'4 sa', gecikti:false,
+    durum:'<span class="rz bekliyor">ARANACAK</span>', acik:false,
+    ilk:'23.12.2026 13:50', hesap:'—', tel:'+33 6** ** ** 61',
+    ilgi:'Belirsiz', butce:'—', tarih:'—',
+    mesaj:[
+      {y:'gelen', m:'(Cevapsız çağrı · 13:50) Telefon meşgulken geldi, geri aranacak.', z:'13:50'}
+    ],
+    sablon:['Geri ara','WhatsApp yaz']
+  }
+};
+
+var SIRA = ['lina','thomas','aylin','niko','marie','sarah','petr'];
+var secili = 'lina';
+
+/* --- sol liste --- */
+function listeYaz(){
+  var h = '';
+  SIRA.forEach(function(id){
+    var l = LEAD[id];
+    h += '<li><button class="ld-sat' + (id===secili?' on':'') + '" data-id="' + id + '"' +
+      ' data-acik="' + (l.acik?1:0) + '" data-gec="' + (l.gecikti?1:0) + '"' +
+      ' data-ara="' + (l.ad + ' ' + l.konu).toLowerCase() + '">' +
+      '<span class="kyn ' + l.kaynak + '">' + IKON[l.kaynak] + '</span>' +
+      '<span class="ldg">' +
+        '<span class="ust"><b>' + l.ad + '</b><span class="dil">' + l.dil + '</span></span>' +
+        '<span class="ne">' + l.konu + '</span>' +
+        '<span class="alt">' + l.durum +
+          '<span class="sure' + (l.gecikti?' gec':'') + '">' + l.sure + '</span>' +
+        '</span>' +
+      '</span></button></li>';
+  });
+  document.getElementById('liste').innerHTML = h;
+  document.querySelectorAll('.ld-sat').forEach(function(b){
+    b.addEventListener('click', function(){ secili = this.dataset.id; listeYaz(); detayYaz(); });
+  });
+}
+
+/* --- orta + sağ --- */
+function detayYaz(){
+  var l = LEAD[secili];
+
+  var k = document.getElementById('dKyn');
+  k.className = 'kyn ' + l.kaynak;
+  k.innerHTML = IKON[l.kaynak];
+  document.getElementById('dAd').textContent = l.ad;
+  document.getElementById('dAlt').textContent = KYN_AD[l.kaynak] + ' · ' + l.ulke + ' · ' + l.konu;
+
+  document.getElementById('dEylem').innerHTML = l.acik
+    ? '<button class="mini birincil"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>Randevuya Çevir</button>'
+    : '<button class="mini"><span class="ic"><svg viewBox="0 0 24 24"><g transform="translate(0 -0.5)"><circle cx="9.5" cy="8.5" r="3.5"/><path d="M4 20c0-3.3 2.5-5.6 5.5-5.6s5.5 2.3 5.5 5.6"/></g></svg></span>Müşteri Kartı</button>';
+
+  document.getElementById('dMesaj').innerHTML = l.mesaj.map(function(m){
+    return '<div class="msj ' + m.y + '">' + m.m +
+      (m.c ? '<span class="ceviri">' + m.c + '</span>' : '') +
+      '<span class="zm">' + m.z + '</span></div>';
+  }).join('');
+
+  document.getElementById('dSablon').innerHTML = l.sablon.map(function(s){
+    return '<button class="sb">' + s + '</button>';
+  }).join('');
+
+  var B = [
+    ['Kaynak', KYN_AD[l.kaynak]],
+    ['Ülke / dil', l.ulke + ' · ' + l.dil],
+    ['İlk temas', l.ilk],
+    ['İletişim', l.hesap !== '—' ? l.hesap : l.tel],
+    ['İlgilendiği', l.ilgi],
+    ['Bütçe', l.butce],
+    ['Zaman', l.tarih]
+  ];
+  document.getElementById('dBilgi').innerHTML = B.map(function(b){
+    return '<li><span class="l">' + b[0] + '</span><span class="v">' + b[1] + '</span></li>';
+  }).join('');
+}
+
+/* --- süzgeç + arama --- */
+function suz(){
+  var f = document.querySelector('.sz.on').dataset.f;
+  var q = document.getElementById('ara').value.trim().toLowerCase()
+          .replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g')
+          .replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c');
+  var n = 0;
+  document.querySelectorAll('.ld-sat').forEach(function(b){
+    var t = b.dataset.ara
+            .replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g')
+            .replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c');
+    var uy = (f === 'hepsi')
+          || (f === 'acik' && b.dataset.acik === '1')
+          || (f === 'gec'  && b.dataset.gec  === '1');
+    var g = uy && (!q || t.indexOf(q) > -1);
+    b.parentNode.hidden = !g;
+    if(g) n++;
+  });
+  var bos = document.getElementById('bosSonuc');
+  if(!n && !bos){
+    var p = document.createElement('p');
+    p.id = 'bosSonuc'; p.className = 'bos-sonuc'; p.textContent = 'Eşleşen talep yok.';
+    document.getElementById('liste').after(p);
+  } else if(n && bos){ bos.remove(); }
+}
+
+document.querySelectorAll('.sz').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.sz').forEach(function(x){ x.classList.remove('on'); });
+    this.classList.add('on'); suz();
+  });
+});
+document.getElementById('ara').addEventListener('input', suz);
+
+listeYaz();
+detayYaz();
+</script>
 </body>
 </html>

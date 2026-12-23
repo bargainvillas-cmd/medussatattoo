@@ -10,25 +10,121 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="panel.css">
 <style>
-.yapim{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
-  box-shadow:var(--shadow);padding:var(--s7,48px) var(--s5);text-align:center;}
-.yapim .sim{width:62px;height:62px;margin:0 auto var(--s4);border-radius:999px;
-  background:var(--violet-wash);display:grid;place-items:center;}
-.yapim .sim svg{width:28px;height:28px;stroke:var(--violet);stroke-width:1.5;fill:none;
+/* ===== YORUMLAR ekranı ===== */
+.yr{display:grid;grid-template-columns:1fr 300px;gap:var(--s4);align-items:start;}
+
+/* --- sol: yorum akışı --- */
+.yr-ana{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;min-width:0;}
+.yr-arac{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;
+  padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);}
+.yr-arac .suzgec{flex:1;min-width:0;}
+
+.akis{list-style:none;margin:0;padding:0;}
+.yo{padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
+.yo:last-child{border-bottom:0;}
+.yo[hidden]{display:none;}
+.yo.dusuk{background:#FDF6F2;}
+
+.yo-ust{display:flex;align-items:flex-start;gap:var(--s3);margin-bottom:var(--s3);}
+.yo-kim{flex:1;min-width:0;}
+.yo-kim .ad{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.yo-kim b{font-size:var(--f-sm);font-weight:600;}
+.yo-kim .alt{display:flex;align-items:center;gap:var(--s3);margin-top:4px;
+  font-size:11.5px;color:var(--muted);flex-wrap:wrap;}
+.plt{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+  border-radius:5px;padding:2px 7px;white-space:nowrap;}
+.plt .ic{width:12px;height:12px;flex:0 0 auto;display:block;}
+.plt .ic svg{width:12px;height:12px;display:block;stroke-width:1.7;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
-.yapim h2{margin:0 0 var(--s2);font-size:var(--f-xl);font-weight:700;letter-spacing:-.015em;}
-.yapim p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);max-width:46ch;line-height:1.6;}
-.yapim .sira{display:inline-flex;align-items:center;gap:var(--s2);
-  font-size:12.5px;font-weight:600;color:var(--violet-deep);
-  background:var(--violet-wash);border-radius:999px;padding:7px 14px;}
-.yapim .geri{display:inline-block;margin-top:var(--s5);}
-</style><style>
-.mini{height:34px;padding:0 var(--s4);border:1px solid var(--line-strong);border-radius:9px;
-  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
-  font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s ease,transform .15s ease;}
-.mini.birincil{background:var(--violet);border-color:var(--violet);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
-.mini.birincil:hover{background:var(--violet-deep);transform:translateY(-1px);}
+.plt.google{background:#FDF0E4;color:#8A4D16;} .plt.google .ic svg{stroke:#B5651D;}
+.plt.insta{background:#FCECF3;color:#9B2A69;}  .plt.insta .ic svg{stroke:#C13584;}
+.plt.trip{background:#E7F5EC;color:#15693A;}   .plt.trip .ic svg{stroke:#188741;}
+
+.yildizlar{display:inline-flex;gap:1px;flex:0 0 auto;}
+.yildizlar span{width:14px;height:14px;display:block;}
+.yildizlar svg{width:14px;height:14px;display:block;fill:#F2A20C;stroke:none;}
+.yildizlar span.bos svg{fill:#DDD6EA;}
+
+.yo-mt{font-size:13.5px;line-height:1.6;margin:0;}
+.yo-cev{display:block;margin-top:7px;padding-top:7px;
+  border-top:1px dashed var(--line-strong);font-size:12.5px;color:var(--muted);
+  font-style:italic;line-height:1.55;}
+
+/* yanıt */
+.yo-yanit{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:10px;
+  background:var(--violet-wash);border:1px solid #DCD2EF;}
+.yo-yanit .kim{display:flex;align-items:center;gap:6px;margin-bottom:5px;
+  font-size:11px;font-weight:700;color:var(--violet-deep);letter-spacing:.04em;
+  text-transform:uppercase;}
+.yo-yanit .kim .ic{width:13px;height:13px;flex:0 0 auto;display:block;}
+.yo-yanit .kim .ic svg{width:13px;height:13px;display:block;stroke:var(--violet-deep);
+  stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.yo-yanit p{margin:0;font-size:13px;line-height:1.55;}
+
+.yo-yaz{margin-top:var(--s3);display:flex;gap:var(--s2);align-items:flex-start;}
+.yo-yaz textarea{flex:1;min-width:0;padding:var(--s3);border:1px solid var(--line-strong);
+  border-radius:10px;background:var(--bg-soft);font-family:inherit;font-size:13px;
+  color:var(--ink);resize:vertical;outline:none;min-height:56px;
+  transition:border-color .15s ease,background .15s ease;}
+.yo-yaz textarea:focus{border-color:var(--violet);background:var(--surface);
+  box-shadow:0 0 0 3px rgba(83,19,174,.10);}
+.yo-yaz .mini{flex:0 0 auto;}
+
+/* --- sağ sütun --- */
+.yr-yan{display:flex;flex-direction:column;gap:var(--s4);}
+
+.puan-buyuk{text-align:center;padding-bottom:var(--s3);
+  border-bottom:1px solid var(--line);margin-bottom:var(--s3);}
+.puan-buyuk .sayi{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1;
+  font-variant-numeric:tabular-nums;}
+.puan-buyuk .yildizlar{margin-top:7px;justify-content:center;}
+.puan-buyuk .yildizlar span{width:17px;height:17px;}
+.puan-buyuk .yildizlar svg{width:17px;height:17px;}
+.puan-buyuk small{display:block;font-size:12px;color:var(--muted);margin-top:6px;}
+
+.dagilim{list-style:none;margin:0;padding:0;}
+.dagilim li{display:flex;align-items:center;gap:var(--s3);padding:4px 0;}
+.dagilim .n{width:30px;flex:0 0 auto;font-size:12px;font-weight:600;color:var(--muted);
+  display:flex;align-items:center;gap:3px;}
+.dagilim .n svg{width:11px;height:11px;display:block;fill:#F2A20C;stroke:none;}
+.dagilim .bar{flex:1;min-width:0;height:7px;background:var(--violet-wash);
+  border-radius:999px;overflow:hidden;}
+.dagilim .bar i{display:block;height:100%;background:var(--violet);border-radius:999px;}
+.dagilim .bar i.az{background:#D9A441;}
+.dagilim .bar i.kotu{background:#C0552B;}
+.dagilim .sy{width:28px;flex:0 0 auto;text-align:right;font-size:12px;font-weight:700;
+  font-variant-numeric:tabular-nums;}
+
+.plt-liste{list-style:none;margin:0;padding:0;}
+.plt-liste li{display:flex;align-items:center;gap:var(--s3);padding:9px 0;
+  border-bottom:1px solid var(--line);}
+.plt-liste li:last-child{border-bottom:0;}
+.plt-liste .ad{flex:1;min-width:0;font-size:13.5px;font-weight:600;}
+.plt-liste .ad small{display:block;font-size:11px;color:var(--muted);font-weight:500;
+  margin-top:1px;}
+.plt-liste .pn{flex:0 0 auto;font-size:13.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;}
+
+.ilke{display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s3) var(--s4);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;
+  font-size:12.5px;color:var(--muted);line-height:1.55;}
+.ilke .ic{width:17px;height:17px;flex:0 0 auto;display:block;margin-top:1px;}
+.ilke .ic svg{width:17px;height:17px;display:block;stroke:var(--violet);stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ilke b{color:var(--ink);font-weight:700;}
+
+/* kırılım */
+@media (max-width:1180px){
+  .yr{grid-template-columns:1fr;}
+  .yr-yan{display:grid;grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:620px){
+  .yr-yan{grid-template-columns:1fr;}
+  .yo{padding:var(--s4);}
+  .yo-yaz{flex-direction:column;}
+  .yo-yaz .mini{width:100%;}
+}
 </style>
 </head>
 <body>
@@ -43,17 +139,21 @@
       <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
     </div>
   </aside>
+  <button class="perde-menu" id="perde" aria-label="Menüyü kapat"></button>
 
   <main class="main">
     <header class="topbar">
+      <button class="menu-dugme" id="menuAc" aria-label="Menüyü aç">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div>
         <h1>Yorumlar</h1>
         <div class="meta">
           <span id="bugun">—</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>4,7 ortalama</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></span>4,8 ortalama</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>118 yorum</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><g transform="translate(0 -0.25)"><path d="M20 15.2a1.8 1.8 0 0 1-1.8 1.8H8L4 20.5V5.8A1.8 1.8 0 0 1 5.8 4h12.4A1.8 1.8 0 0 1 20 5.8z"/></g></svg></span>2 yanıtlanmadı</span>
         </div>
       </div>
       <div class="mark">
@@ -62,17 +162,179 @@
       </div>
     </header>
 
-    <div class="yapim">
-      <span class="sim"><svg viewBox="0 0 24 24"><path d="M12 7.5v5l3 2"/><circle cx="12" cy="12" r="8.4"/></svg></span>
-      <h2>Yorumlar</h2>
-      <p>Google ve Instagram yorumları, cevaplama</p>
-      <span class="sira">Tasarım sırada · veritabanı tabloları hazır</span>
-      <div class="geri"><a class="mini birincil" href="bolumler.html" style="text-decoration:none;display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:9px;">Bölümlere Dön</a></div>
+    <section class="stats">
+      <div class="stat"><p class="l">Ortalama Puan</p><p class="v hl">4,8</p></div>
+      <div class="stat"><p class="l">Toplam Yorum</p><p class="v">412</p></div>
+      <div class="stat"><p class="l">Bu Ay Gelen</p><p class="v">31</p></div>
+      <div class="stat"><p class="l">Yanıtlanmadı</p><p class="v">2</p></div>
+      <div class="stat"><p class="l">Yanıt Oranı</p><p class="v">%94</p></div>
+    </section>
+
+    <div class="yr">
+
+      <!-- ===== SOL: yorum akışı ===== -->
+      <section class="yr-ana" aria-label="Yorumlar">
+        <div class="yr-arac">
+          <div class="suzgec" role="group" aria-label="Yorumları süz">
+            <button class="sz on" data-f="hepsi">Hepsi <span class="adet">7</span></button>
+            <button class="sz" data-f="yanitsiz">Yanıtlanmamış <span class="adet">2</span></button>
+            <button class="sz" data-f="dusuk">Düşük puan <span class="adet">2</span></button>
+          </div>
+          <button class="mini">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.6v10M8.4 10l3.6 3.6 3.6-3.6"/><path d="M4.6 16.4v2.2a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-2.2"/></svg></span>
+            Dışa Aktar
+          </button>
+        </div>
+        <ul class="akis" id="akis"></ul>
+      </section>
+
+      <!-- ===== SAĞ: istatistik ===== -->
+      <aside class="yr-yan">
+
+        <div class="kutu">
+          <div class="puan-buyuk">
+            <div class="sayi">4,8</div>
+            <div class="yildizlar" id="buyukYildiz" aria-label="5 üzerinden 4,8"></div>
+            <small>412 yorumun ortalaması</small>
+          </div>
+          <ul class="dagilim">
+            <li><span class="n">5<svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></span><span class="bar"><i style="width:86%"></i></span><span class="sy">354</span></li>
+            <li><span class="n">4<svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></span><span class="bar"><i style="width:9%"></i></span><span class="sy">38</span></li>
+            <li><span class="n">3<svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></span><span class="bar"><i class="az" style="width:3%"></i></span><span class="sy">13</span></li>
+            <li><span class="n">2<svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></span><span class="bar"><i class="kotu" style="width:1.5%"></i></span><span class="sy">5</span></li>
+            <li><span class="n">1<svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></span><span class="bar"><i class="kotu" style="width:0.5%"></i></span><span class="sy">2</span></li>
+          </ul>
+        </div>
+
+        <div class="kutu">
+          <h3>Platform</h3>
+          <ul class="plt-liste">
+            <li><span class="ad">Google<small>287 yorum</small></span><span class="pn">4,8</span></li>
+            <li><span class="ad">Instagram<small>84 yorum</small></span><span class="pn">4,9</span></li>
+            <li><span class="ad">Tripadvisor<small>41 yorum</small></span><span class="pn">4,7</span></li>
+          </ul>
+        </div>
+
+        <div class="kutu">
+          <h3>Artist Puanı</h3>
+          <ul class="plt-liste">
+            <li><span class="ad">Mert<small>168 yorum</small></span><span class="pn">4,9</span></li>
+            <li><span class="ad">Deniz<small>142 yorum</small></span><span class="pn">4,8</span></li>
+            <li><span class="ad">Ayça<small>102 yorum</small></span><span class="pn">4,9</span></li>
+          </ul>
+        </div>
+
+        <div class="ilke">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 11v5.4M12 7.8v.1"/><circle cx="12" cy="12" r="8.4"/></svg></span>
+          <span><b>Yorum filtrelenmez.</b> Yorum isteği her müşteriye aynı şekilde, bakım tamamlandıktan sonra gönderilir. Memnuniyete göre ayrı yönlendirme yapılmaz.</span>
+        </div>
+
+      </aside>
     </div>
 
+    <p class="dipnot">Google ve Instagram yorumları panele otomatik düşer · Örnek veriler</p>
   </main>
 </div>
 <script src="panel.js"></script>
+<script>
+/* ======================================================================
+   YORUMLAR — örnek veri
+   Gerçek sistemde yorum + yorum_yanit tablolarından gelir.
+   ====================================================================== */
+var YIL = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>';
+var PLT_IC = {
+  google:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6a13 13 0 0 1 0 16.8 13 13 0 0 1 0-16.8z"/></svg>',
+  insta:'<svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',
+  trip:'<svg viewBox="0 0 24 24"><circle cx="7.4" cy="12" r="4.2"/><circle cx="16.6" cy="12" r="4.2"/><path d="M7.4 7.8h9.2"/></svg>'
+};
+var PLT_AD = {google:'Google', insta:'Instagram', trip:'Tripadvisor'};
 
+function yildiz(p){
+  var h = '<span class="yildizlar" aria-label="5 üzerinden ' + p + '">';
+  for(var i = 1; i <= 5; i++) h += '<span' + (i > p ? ' class="bos"' : '') + '>' + YIL + '</span>';
+  return h + '</span>';
+}
+
+var YORUM = [
+  {ad:'Katja Horn', p:2, plt:'google', dil:'DE', z:'Bugün · 11:40', artist:'Deniz',
+   m:'Die Tätowierung ist schön, aber nach 5 Tagen ist die Stelle stark gerötet und juckt. Ich habe im Studio angerufen, aber niemand hat sich zurückgemeldet.',
+   c:'Dövme güzel ama 5 gün sonra bölge çok kızardı ve kaşınıyor. Stüdyoyu aradım ama kimse geri dönmedi.',
+   yanit:null},
+  {ad:'Marco Bianchi', p:3, plt:'trip', dil:'EN', z:'2 gün önce', artist:'—',
+   m:'Good work overall but I waited 40 minutes past my appointment time. The studio was busy and nobody explained the delay.',
+   c:'Genel olarak iş güzel ama randevu saatimden 40 dakika sonra alındım. Stüdyo yoğundu, gecikmeyi kimse açıklamadı.',
+   yanit:null},
+  {ad:'Anna Lindqvist', p:5, plt:'google', dil:'SV', z:'Dün · 18:22', artist:'Mert',
+   m:'Fantastiskt resultat! Mert tog sig verkligen tid att förstå vad jag ville. Studion var ren och alla var vänliga. Rekommenderas varmt!',
+   c:'Harika bir sonuç! Mert ne istediğimi anlamak için gerçekten vakit ayırdı. Stüdyo temizdi ve herkes çok nazikti. Gönül rahatlığıyla tavsiye ederim!',
+   yanit:'Tack så mycket Anna! Det var ett nöje att jobba med din idé. Hör av dig om du behöver något under läkningen. — Medussa Tattoo'},
+  {ad:'Olga Petrova', p:5, plt:'insta', dil:'RU', z:'3 gün önce', artist:'Deniz',
+   m:'Очень аккуратная работа, тонкие линии получились идеально. Отдельное спасибо за то, что говорят по-русски.',
+   c:'Çok titiz bir çalışma, ince çizgiler kusursuz çıktı. Rusça konuşmaları için ayrıca teşekkürler.',
+   yanit:'Спасибо, Ольга! Будем рады видеть вас снова. — Medussa Tattoo'},
+  {ad:'James Whitfield', p:5, plt:'trip', dil:'EN', z:'5 gün önce', artist:'Mert',
+   m:'Been to studios in three countries and this was the cleanest setup I have seen. New needles opened in front of me, everything sealed. The portrait work is outstanding.',
+   c:'Üç ülkede stüdyo gezdim, gördüğüm en temiz düzen buydu. İğneler önümde açıldı, her şey ambalajlıydı. Portre işi olağanüstü.',
+   yanit:'Thank you James! Hygiene is where we never compromise. Hope to see you again in Alanya. — Medussa Tattoo'},
+  {ad:'Mehmet Yıldız', p:5, plt:'google', dil:'TR', z:'1 hafta önce', artist:'Mert',
+   m:'Bilek yazısı yaptırdım, tam istediğim gibi oldu. İyileşme sürecinde her gün mesaj atıp durumu sordular, bu ilgiyi hiçbir yerde görmedim.',
+   yanit:'Teşekkür ederiz Mehmet Bey! Bakım takibi bizim için işin bir parçası. Sağlıkla kullanın. — Medussa Tattoo'},
+  {ad:'Sanna Mäkelä', p:4, plt:'insta', dil:'FI', z:'1 hafta önce', artist:'Ayça',
+   m:'Lävistys onnistui hyvin ja hoito-ohjeet olivat selkeät. Odotustila voisi olla hieman isompi.',
+   c:'Piercing iyi oldu, bakım talimatları açıktı. Bekleme alanı biraz daha büyük olabilirdi.',
+   yanit:'Kiitos palautteesta Sanna! Odotustilan laajennus on suunnitteilla ensi kaudelle. — Medussa Tattoo'}
+];
+
+function akisYaz(){
+  document.getElementById('akis').innerHTML = YORUM.map(function(y, i){
+    var dusuk = y.p <= 3;
+    var h = '<li class="yo' + (dusuk?' dusuk':'') + '"' +
+      ' data-yanit="' + (y.yanit?1:0) + '" data-dusuk="' + (dusuk?1:0) + '">' +
+      '<div class="yo-ust">' +
+        '<span class="bas">' + y.ad.split(' ').map(function(x){return x[0];}).join('').slice(0,2) + '</span>' +
+        '<span class="yo-kim">' +
+          '<span class="ad"><b>' + y.ad + '</b><span class="dil">' + y.dil + '</span>' + yildiz(y.p) + '</span>' +
+          '<span class="alt">' +
+            '<span class="plt ' + y.plt + '"><span class="ic">' + PLT_IC[y.plt] + '</span>' + PLT_AD[y.plt] + '</span>' +
+            '<span>' + y.z + '</span>' +
+            (y.artist !== '—' ? '<span>Artist: ' + y.artist + '</span>' : '') +
+          '</span>' +
+        '</span>' +
+        (y.yanit ? '' : '<span class="rz bekliyor">YANIT YOK</span>') +
+      '</div>' +
+      '<p class="yo-mt">' + y.m + (y.c ? '<span class="yo-cev">' + y.c + '</span>' : '') + '</p>';
+
+    if(y.yanit){
+      h += '<div class="yo-yanit">' +
+        '<div class="kim"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 14l-5-4 5-4"/><path d="M4 10h9a7 7 0 0 1 7 7v2"/></svg></span>Stüdyo yanıtı</div>' +
+        '<p>' + y.yanit + '</p></div>';
+    } else {
+      h += '<div class="yo-yaz">' +
+        '<label class="gizle" for="yz' + i + '">' + y.ad + ' yorumuna yanıt</label>' +
+        '<textarea id="yz' + i + '" placeholder="' + y.dil + ' dilinde yanıt yazın…"></textarea>' +
+        '<button class="mini birincil">Yanıtla</button></div>';
+    }
+    return h + '</li>';
+  }).join('');
+}
+
+document.getElementById('buyukYildiz').innerHTML =
+  '<span>' + YIL + '</span><span>' + YIL + '</span><span>' + YIL + '</span><span>' + YIL + '</span><span>' + YIL + '</span>';
+
+document.querySelectorAll('.sz').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.sz').forEach(function(x){ x.classList.remove('on'); });
+    this.classList.add('on');
+    var f = this.dataset.f;
+    document.querySelectorAll('.yo').forEach(function(y){
+      y.hidden = !(f === 'hepsi'
+        || (f === 'yanitsiz' && y.dataset.yanit === '0')
+        || (f === 'dusuk'    && y.dataset.dusuk === '1'));
+    });
+  });
+});
+
+akisYaz();
+</script>
 </body>
 </html>

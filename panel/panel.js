@@ -115,10 +115,13 @@ function menuKur(){
   yan.insertAdjacentHTML('beforeend', h);
 }
 
-/* --- canlı tarih --- */
-var GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
-var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+/* --- canlı tarih ---
+   Gün ve ay adları fonksiyonun İÇİNDE durur. Dışarıda dururken sayfanın
+   kendi betiği aynı adı kullanınca tarih bozuluyordu
+   (23.12 — raporlar ekranı "23 Ara,486 Çarşamba" yazdı). */
 function tarihYaz(){
+  var GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   var d=new Date(), e=document.getElementById('bugun');
   if(e) e.textContent=d.getDate()+' '+AYLAR[d.getMonth()]+' '+GUNLER[d.getDay()];
   var l=document.getElementById('lastLogin');

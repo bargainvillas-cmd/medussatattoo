@@ -361,6 +361,14 @@ body.min .out .ic{margin-right:0;}
 .tablo .tt.eksik{color:#A8431F;}
 .tablo .sar{text-align:right;}
 
+/* --- dil kodu rozeti (SV, NO, DA…) --- */
+.dil{flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:4px;
+  padding:1px 4px;color:#5E5B71;}
+
+/* --- kart başlığındaki eylem düğmeleri --- */
+.bl-eylem{display:flex;gap:var(--s2);flex-wrap:wrap;flex:0 0 auto;}
+
 /* --- yardımcılar --- */
 .gizle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
   white-space:nowrap;}
@@ -404,6 +412,13 @@ body.min .out .ic{margin-right:0;}
   .topbar .mark{display:none;}
   .topbar{min-width:0;}
   .topbar h1{min-width:0;}
+  .topbar > div{min-width:0;}
+  /* başlık altı bilgi satırı dar ekranda sarsın; ayraçlar satır başına
+     düşmesin diye gizlenir (23.12 — yorumlar ekranında 19px kayma yapıyordu) */
+  .meta{flex-wrap:wrap;row-gap:1px;}
+  .meta .sep{display:none;}
+  .meta .grp{margin-right:13px;}
+  .meta > span:not(.grp):not(.sep){margin-right:13px;}
   .perde-menu{display:block;}
   body.menu-acik .perde-menu{opacity:1;pointer-events:auto;}
 }

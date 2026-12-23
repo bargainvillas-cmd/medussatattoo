@@ -10,25 +10,107 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="panel.css">
 <style>
-.yapim{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
-  box-shadow:var(--shadow);padding:var(--s7,48px) var(--s5);text-align:center;}
-.yapim .sim{width:62px;height:62px;margin:0 auto var(--s4);border-radius:999px;
-  background:var(--violet-wash);display:grid;place-items:center;}
-.yapim .sim svg{width:28px;height:28px;stroke:var(--violet);stroke-width:1.5;fill:none;
-  stroke-linecap:round;stroke-linejoin:round;}
-.yapim h2{margin:0 0 var(--s2);font-size:var(--f-xl);font-weight:700;letter-spacing:-.015em;}
-.yapim p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);max-width:46ch;line-height:1.6;}
-.yapim .sira{display:inline-flex;align-items:center;gap:var(--s2);
-  font-size:12.5px;font-weight:600;color:var(--violet-deep);
-  background:var(--violet-wash);border-radius:999px;padding:7px 14px;}
-.yapim .geri{display:inline-block;margin-top:var(--s5);}
-</style><style>
-.mini{height:34px;padding:0 var(--s4);border:1px solid var(--line-strong);border-radius:9px;
-  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
-  font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s ease,transform .15s ease;}
-.mini.birincil{background:var(--violet);border-color:var(--violet);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
-.mini.birincil:hover{background:var(--violet-deep);transform:translateY(-1px);}
+/* ===== RAPORLAR ekranı ===== */
+.rp-arac{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;
+  margin-bottom:var(--s4);}
+.rp-arac .suzgec{flex:1;min-width:0;}
+.rp-arac .mini{flex:0 0 auto;}
+
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:start;
+  margin-bottom:var(--s4);}
+.rp.tek{grid-template-columns:1fr;}
+
+.pnl{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;min-width:0;}
+.pnl-bas{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;
+  padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
+.pnl-bas h2{margin:0;font-size:var(--f-md);font-weight:700;letter-spacing:-.01em;
+  flex:1;min-width:0;}
+.pnl-bas .not{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;}
+.pnl-ic{padding:var(--s5);}
+
+/* --- ciro grafiği --- */
+.grafik{width:100%;height:230px;display:block;}
+.grafik .cub{fill:var(--violet);}
+.grafik .cub.suan{fill:var(--violet-deep);}
+.grafik .cub.sezon{fill:#7B47C9;}
+.grafik .ay{font-size:10px;font-weight:600;fill:#5E5B71;text-anchor:middle;}
+.grafik .dg{font-size:9.5px;font-weight:700;fill:#5E5B71;text-anchor:middle;}
+.grafik .cizgi{stroke:var(--line);stroke-width:1;}
+.grafik .eksen{font-size:9.5px;fill:#5E5B71;text-anchor:end;}
+
+.gr-not{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s3);
+  padding-top:var(--s3);border-top:1px solid var(--line);flex-wrap:wrap;}
+.gr-not span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;
+  color:var(--muted);font-weight:600;}
+.gr-not i{width:11px;height:11px;border-radius:3px;display:block;}
+.gr-not i.a{background:var(--violet);}
+.gr-not i.b{background:#7B47C9;}
+.gr-not i.c{background:var(--violet-deep);}
+
+/* --- ülke dağılımı --- */
+.ulkeler{list-style:none;margin:0;padding:0;}
+.ulkeler li{display:flex;align-items:center;gap:var(--s3);padding:7px 0;}
+.ulkeler .ad{flex:0 0 108px;font-size:13px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ulkeler .bar{flex:1;min-width:0;height:20px;background:var(--violet-wash);
+  border-radius:6px;overflow:hidden;}
+.ulkeler .bar i{display:block;height:100%;border-radius:6px;background:var(--violet);}
+.ulkeler .bar i.iskandinav{background:#5313AE;}
+.ulkeler .bar i.diger{background:#A98BD8;}
+.ulkeler .yz{flex:0 0 44px;text-align:right;font-size:12.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;}
+
+.vurgu-kutu{display:flex;align-items:flex-start;gap:var(--s3);margin-top:var(--s4);
+  padding:var(--s3) var(--s4);border-radius:10px;
+  background:var(--violet-wash);border:1px solid #DCD2EF;}
+.vurgu-kutu .ic{width:18px;height:18px;flex:0 0 auto;display:block;margin-top:1px;}
+.vurgu-kutu .ic svg{width:18px;height:18px;display:block;stroke:var(--violet-deep);
+  stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.vurgu-kutu p{margin:0;font-size:12.5px;color:var(--violet-deep);line-height:1.55;}
+.vurgu-kutu b{font-weight:700;}
+
+/* --- tema talebi --- */
+.temalar{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);}
+.tema-k{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);
+  border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);}
+.tema-k .ic{width:32px;height:32px;flex:0 0 auto;border-radius:9px;
+  background:var(--surface);border:1px solid var(--line-strong);
+  display:grid;place-items:center;}
+.tema-k .ic svg{width:17px;height:17px;display:block;stroke:var(--violet);
+  stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.tema-k .mt{flex:1;min-width:0;}
+.tema-k b{display:block;font-size:13px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tema-k small{display:block;font-size:11px;color:var(--muted);margin-top:1px;}
+.tema-k .yz{flex:0 0 auto;font-size:var(--f-md);font-weight:700;
+  font-variant-numeric:tabular-nums;color:var(--violet-deep);}
+
+/* --- artist tablosu --- */
+.sar-tablo{overflow-x:auto;}
+.sar-tablo .tablo{min-width:620px;}
+.pnl .tablo th:first-child,.pnl .tablo td:first-child{padding-left:var(--s5);}
+.pnl .tablo th:last-child,.pnl .tablo td:last-child{padding-right:var(--s5);}
+
+.mini-bar{display:flex;align-items:center;gap:8px;}
+.mini-bar .b{flex:1;min-width:52px;height:6px;background:var(--violet-wash);
+  border-radius:999px;overflow:hidden;}
+.mini-bar .b i{display:block;height:100%;background:var(--violet);border-radius:999px;}
+.mini-bar .v{flex:0 0 auto;font-size:12px;font-weight:700;
+  font-variant-numeric:tabular-nums;}
+
+/* kırılım */
+@media (max-width:1180px){
+  .rp{grid-template-columns:1fr;}
+}
+@media (max-width:620px){
+  .temalar{grid-template-columns:1fr;}
+  .pnl-ic{padding:var(--s4);}
+  .pnl-bas{padding:var(--s4);}
+  .pnl .tablo th:first-child,.pnl .tablo td:first-child{padding-left:var(--s4);}
+  .pnl .tablo th:last-child,.pnl .tablo td:last-child{padding-right:var(--s4);}
+  .ulkeler .ad{flex:0 0 86px;font-size:12px;}
+}
 </style>
 </head>
 <body>
@@ -43,17 +125,21 @@
       <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
     </div>
   </aside>
+  <button class="perde-menu" id="perde" aria-label="Menüyü kapat"></button>
 
   <main class="main">
     <header class="topbar">
+      <button class="menu-dugme" id="menuAc" aria-label="Menüyü aç">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div>
         <h1>Raporlar</h1>
         <div class="meta">
           <span id="bugun">—</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>Aralık ayı</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4.6 19.4V10M9.9 19.4V5.6M15.2 19.4v-6M20.5 19.4V8"/></svg></span>2026 verileri</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>16 metrik</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6a13 13 0 0 1 0 16.8 13 13 0 0 1 0-16.8z"/></svg></span>9 ülkeden müşteri</span>
         </div>
       </div>
       <div class="mark">
@@ -62,17 +148,222 @@
       </div>
     </header>
 
-    <div class="yapim">
-      <span class="sim"><svg viewBox="0 0 24 24"><path d="M12 7.5v5l3 2"/><circle cx="12" cy="12" r="8.4"/></svg></span>
-      <h2>Raporlar</h2>
-      <p>Ciro, doluluk, artist başarımı, pazar dağılımı</p>
-      <span class="sira">Tasarım sırada · veritabanı tabloları hazır</span>
-      <div class="geri"><a class="mini birincil" href="bolumler.html" style="text-decoration:none;display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:9px;">Bölümlere Dön</a></div>
+    <div class="rp-arac">
+      <div class="suzgec" role="group" aria-label="Dönem seç">
+        <button class="sz on">Bu Yıl</button>
+        <button class="sz">Bu Ay</button>
+        <button class="sz">Geçen Ay</button>
+        <button class="sz">Yaz Sezonu</button>
+      </div>
+      <button class="mini">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.6v10M8.4 10l3.6 3.6 3.6-3.6"/><path d="M4.6 16.4v2.2a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-2.2"/></svg></span>
+        PDF Al
+      </button>
     </div>
 
+    <section class="stats">
+      <div class="stat"><p class="l">Yıllık Ciro</p><p class="v hl">5,82 M ₺</p></div>
+      <div class="stat"><p class="l">Toplam İş</p><p class="v">4.918</p></div>
+      <div class="stat"><p class="l">Yeni Müşteri</p><p class="v">3.642</p></div>
+      <div class="stat"><p class="l">Ortalama Fiş</p><p class="v">1.183 ₺</p></div>
+      <div class="stat"><p class="l">Tekrar Gelen</p><p class="v">%26</p></div>
+    </section>
+
+    <!-- ===== CİRO GRAFİĞİ ===== -->
+    <div class="rp tek">
+      <section class="pnl">
+        <div class="pnl-bas">
+          <h2>Aylık Ciro · 2026</h2>
+          <span class="not">Değerler bin ₺</span>
+        </div>
+        <div class="pnl-ic">
+          <svg class="grafik" viewBox="0 0 760 230" role="img"
+               aria-label="2026 aylık ciro grafiği. En yüksek ay Ağustos 847 bin lira, en düşük Şubat 176 bin lira.">
+            <g id="izgara"></g>
+            <g id="cubuklar"></g>
+          </svg>
+          <div class="gr-not">
+            <span><i class="a"></i>Düşük sezon</span>
+            <span><i class="b"></i>Yaz sezonu (Haz–Eyl)</span>
+            <span><i class="c"></i>İçinde bulunulan ay</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== ÜLKE + TEMA ===== -->
+    <div class="rp">
+
+      <section class="pnl">
+        <div class="pnl-bas">
+          <h2>Müşteri Pazarı</h2>
+          <span class="not">4.918 iş üzerinden</span>
+        </div>
+        <div class="pnl-ic">
+          <ul class="ulkeler" id="ulkeler"></ul>
+          <div class="vurgu-kutu">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 11v5.4M12 7.8v.1"/><circle cx="12" cy="12" r="8.4"/></svg></span>
+            <p><b>İskandinav pazarı toplam %48.</b> İsveç, Norveç, Danimarka ve Finlandiya birlikte en büyük grup. Almanya'dan gelenlerin önemli bir bölümü de İskandinav kökenli. Site dil sırası bu dağılıma göre kuruldu.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pnl">
+        <div class="pnl-bas">
+          <h2>En Çok İstenen Temalar</h2>
+          <span class="not">Bu yıl</span>
+        </div>
+        <div class="pnl-ic">
+          <div class="temalar" id="temalar"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===== ARTİST KARŞILAŞTIRMA ===== -->
+    <div class="rp tek">
+      <section class="pnl">
+        <div class="pnl-bas">
+          <h2>Artist Karşılaştırma · 2026</h2>
+          <span class="not">Hakediş sonrası net stüdyo payı</span>
+        </div>
+        <div class="sar-tablo">
+          <table class="tablo">
+            <thead><tr>
+              <th>Artist</th><th>İş</th><th>Ciro</th><th>Ort. Fiş</th>
+              <th>Puan</th><th>İptal</th><th class="sar">Doluluk</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td><b>Mert</b><small>Realistik · Portre · Kapatma</small></td>
+                <td class="sa">1.482</td>
+                <td class="tt">2.284.000 ₺</td>
+                <td class="tt">1.541 ₺</td>
+                <td class="sa">4,9</td>
+                <td class="sa">%3</td>
+                <td><span class="mini-bar"><span class="b"><i style="width:84%"></i></span><span class="v">%84</span></span></td>
+              </tr>
+              <tr>
+                <td><b>Deniz</b><small>Minimal · Fine line · Yazı</small></td>
+                <td class="sa">1.694</td>
+                <td class="tt">1.958.000 ₺</td>
+                <td class="tt">1.156 ₺</td>
+                <td class="sa">4,8</td>
+                <td class="sa">%5</td>
+                <td><span class="mini-bar"><span class="b"><i style="width:79%"></i></span><span class="v">%79</span></span></td>
+              </tr>
+              <tr>
+                <td><b>Ayça</b><small>Piercing · Küçük dövme</small></td>
+                <td class="sa">1.742</td>
+                <td class="tt">1.578.000 ₺</td>
+                <td class="tt">906 ₺</td>
+                <td class="sa">4,9</td>
+                <td class="sa">%2</td>
+                <td><span class="mini-bar"><span class="b"><i style="width:71%"></i></span><span class="v">%71</span></span></td>
+              </tr>
+              <tr class="toplam-satir vurgu">
+                <td><b>Toplam</b></td>
+                <td class="sa">4.918</td>
+                <td class="tt">5.820.000 ₺</td>
+                <td class="tt">1.183 ₺</td>
+                <td class="sa">4,8</td>
+                <td class="sa">%3</td>
+                <td><span class="mini-bar"><span class="b"><i style="width:78%"></i></span><span class="v">%78</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <p class="dipnot">Raporlar her gece 03:00'te yeniden hesaplanır · Örnek veriler</p>
   </main>
 </div>
 <script src="panel.js"></script>
+<script>
+/* ======================================================================
+   RAPORLAR — örnek veri
+   ====================================================================== */
 
+/* --- aylık ciro grafiği --- */
+var CIRO_AY = [
+  ['Oca',198],['Şub',176],['Mar',241],['Nis',352],['May',478],['Haz',684],
+  ['Tem',812],['Ağu',847],['Eyl',695],['Eki',489],['Kas',362],['Ara',486]
+];
+(function cizGrafik(){
+  var G = 760, Y = 230, ustBosluk = 22, altBosluk = 30, solBosluk = 42;
+  var azami = 900;
+  var alan = Y - ustBosluk - altBosluk;
+  var genis = (G - solBosluk - 10) / CIRO_AY.length;
+  var cubukG = genis * 0.56;
+
+  /* ızgara çizgileri + eksen */
+  var iz = '';
+  [0, 300, 600, 900].forEach(function(v){
+    var y = ustBosluk + alan - (v / azami * alan);
+    iz += '<line class="cizgi" x1="' + solBosluk + '" y1="' + y.toFixed(1) + '" x2="' + (G-10) + '" y2="' + y.toFixed(1) + '"/>';
+    iz += '<text class="eksen" x="' + (solBosluk-8) + '" y="' + (y+3.4).toFixed(1) + '">' + v + '</text>';
+  });
+  document.getElementById('izgara').innerHTML = iz;
+
+  /* çubuklar */
+  var c = '';
+  CIRO_AY.forEach(function(a, i){
+    var yuk = a[1] / azami * alan;
+    var x = solBosluk + i * genis + (genis - cubukG) / 2;
+    var y = ustBosluk + alan - yuk;
+    var sinif = (i >= 5 && i <= 8) ? ' sezon' : '';
+    if(i === 11) sinif = ' suan';
+    c += '<rect class="cub' + sinif + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
+         '" width="' + cubukG.toFixed(1) + '" height="' + yuk.toFixed(1) + '" rx="3"/>';
+    c += '<text class="dg" x="' + (x + cubukG/2).toFixed(1) + '" y="' + (y-5).toFixed(1) + '">' + a[1] + '</text>';
+    c += '<text class="ay" x="' + (x + cubukG/2).toFixed(1) + '" y="' + (ustBosluk + alan + 16) + '">' + a[0] + '</text>';
+  });
+  document.getElementById('cubuklar').innerHTML = c;
+})();
+
+/* --- ülke dağılımı --- */
+var ULKE = [
+  ['İsveç', 18, 'iskandinav'],
+  ['Almanya', 16, ''],
+  ['Norveç', 13, 'iskandinav'],
+  ['Rusya', 12, ''],
+  ['Türkiye', 11, ''],
+  ['Danimarka', 9, 'iskandinav'],
+  ['Finlandiya', 8, 'iskandinav'],
+  ['İngiltere', 7, ''],
+  ['Diğer', 6, 'diger']
+];
+document.getElementById('ulkeler').innerHTML = ULKE.map(function(u){
+  return '<li><span class="ad">' + u[0] + '</span>' +
+    '<span class="bar"><i class="' + u[2] + '" style="width:' + Math.round(u[1]/18*100) + '%"></i></span>' +
+    '<span class="yz">%' + u[1] + '</span></li>';
+}).join('');
+
+/* --- tema talebi --- */
+var TEMA = [
+  ['Minimal · Fine line', 22, '1.082 iş',
+   '<svg viewBox="0 0 24 24"><path d="M4 16.5c3.5 0 4.5-9 8-9s4.5 9 8 9"/></svg>'],
+  ['Yazı · Kaligrafi', 18, '885 iş',
+   '<svg viewBox="0 0 24 24"><path d="M3.6 19.4c2.6 0 2.6-2.8 4.4-8.6 1.2-3.9 2.6-5.6 3.9-5.2 1.3.4 1.1 2.6-.4 6.4-1.3 3.3-2.3 5.4-1.2 6 1.3.7 3-2 4.6-2 1.4 0 1.2 1.8 2.6 1.8 1 0 1.9-.6 2.9-1.6"/></svg>'],
+  ['Mitoloji', 14, '688 iş',
+   '<svg viewBox="0 0 24 24"><path d="M12 3.2c3.4 0 5.6 2.6 5.6 6 0 4.4-2.4 6.2-2.4 8.4v1.2H8.8v-1.2c0-2.2-2.4-4-2.4-8.4 0-3.4 2.2-6 5.6-6z"/><path d="M9.6 20.8h4.8"/></svg>'],
+  ['Hayvanlar', 12, '590 iş',
+   '<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="1.9"/><circle cx="16" cy="9" r="1.9"/><circle cx="5.4" cy="14" r="1.7"/><circle cx="18.6" cy="14" r="1.7"/><path d="M12 13.4c2.6 0 4.6 2.2 4.6 4.3 0 1.4-1.1 2.3-2.4 2.3-1 0-1.5-.5-2.2-.5s-1.2.5-2.2.5c-1.3 0-2.4-.9-2.4-2.3 0-2.1 2-4.3 4.6-4.3z"/></svg>'],
+  ['Çiçek · Bitki', 11, '541 iş',
+   '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="2.6"/><path d="M12 6.4c0-2 1.4-3.2 2.8-2.6 1.4.6 1.2 2.6-.6 3.6M12 6.4c0-2-1.4-3.2-2.8-2.6-1.4.6-1.2 2.6.6 3.6"/><path d="M14.6 9c2 0 3.2 1.4 2.6 2.8-.6 1.4-2.6 1.2-3.6-.6M9.4 9c-2 0-3.2 1.4-2.6 2.8.6 1.4 2.6 1.2 3.6-.6"/><path d="M12 11.6V20"/></svg>'],
+  ['Realistik · Portre', 9, '443 iş',
+   '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4"/><path d="M4.6 20c0-4 3.3-6.5 7.4-6.5s7.4 2.5 7.4 6.5"/></svg>'],
+  ['Geometrik', 7, '344 iş',
+   '<svg viewBox="0 0 24 24"><path d="M12 3.4l7.4 4.3v8.6L12 20.6l-7.4-4.3V7.7z"/><path d="M12 8.2l3.6 2.1v4.2L12 16.6l-3.6-2.1v-4.2z"/></svg>'],
+  ['Deniz · Doğa', 7, '345 iş',
+   '<svg viewBox="0 0 24 24"><path d="M3.4 16.4c1.7-1.6 3.4-1.6 5.1 0s3.4 1.6 5.1 0 3.4-1.6 5.1 0"/><path d="M3.4 20c1.7-1.6 3.4-1.6 5.1 0s3.4 1.6 5.1 0 3.4-1.6 5.1 0"/><path d="M12 12.4V4.2M12 4.2l3 2.4M12 4.2l-3 2.4"/></svg>']
+];
+document.getElementById('temalar').innerHTML = TEMA.map(function(t){
+  return '<div class="tema-k"><span class="ic">' + t[3] + '</span>' +
+    '<span class="mt"><b>' + t[0] + '</b><small>' + t[2] + '</small></span>' +
+    '<span class="yz">%' + t[1] + '</span></div>';
+}).join('');
+</script>
 </body>
 </html>

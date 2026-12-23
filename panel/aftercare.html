@@ -10,25 +10,138 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="panel.css">
 <style>
-.yapim{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
-  box-shadow:var(--shadow);padding:var(--s7,48px) var(--s5);text-align:center;}
-.yapim .sim{width:62px;height:62px;margin:0 auto var(--s4);border-radius:999px;
-  background:var(--violet-wash);display:grid;place-items:center;}
-.yapim .sim svg{width:28px;height:28px;stroke:var(--violet);stroke-width:1.5;fill:none;
+/* ===== AFTERCARE ekranı ===== */
+.af{display:grid;grid-template-columns:352px 1fr;gap:var(--s4);align-items:start;}
+
+/* --- sol: takip listesi --- */
+.af-liste{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;}
+.af-liste .suzgec{padding:var(--s3);border-bottom:1px solid var(--line);}
+
+.takipler{list-style:none;margin:0;padding:0;max-height:636px;overflow-y:auto;}
+.tk{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;
+  padding:var(--s3) var(--s4);border:0;border-bottom:1px solid var(--line);
+  border-left:3px solid transparent;background:transparent;cursor:pointer;
+  font-family:inherit;transition:background .15s ease,border-left-color .15s ease;}
+.tk:last-child{border-bottom:0;}
+.tk:hover{background:var(--bg-soft);}
+.tk:focus-visible{outline:2px solid var(--violet);outline-offset:-2px;}
+.tk.on{background:var(--violet-wash);border-left-color:var(--violet);}
+.tk[hidden]{display:none;}
+
+/* gün sayacı */
+.gun-say{width:42px;height:42px;flex:0 0 auto;border-radius:11px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--violet-wash);line-height:1;}
+.gun-say b{font-size:var(--f-md);font-weight:700;color:var(--violet-deep);
+  font-variant-numeric:tabular-nums;}
+.gun-say small{font-size:9px;font-weight:600;color:var(--violet);margin-top:2px;
+  letter-spacing:.04em;}
+.gun-say.sorun{background:#F7E4DC;}
+.gun-say.sorun b{color:#A8431F;} .gun-say.sorun small{color:#A8431F;}
+.gun-say.hazir{background:#E8F3EB;}
+.gun-say.hazir b{color:#1F7A3A;} .gun-say.hazir small{color:#1F7A3A;}
+
+.tkg{flex:1;min-width:0;}
+.tkg .ust{display:flex;align-items:center;gap:6px;}
+.tkg b{font-size:var(--f-sm);font-weight:600;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;}
+.tkg small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tkg .alt{display:block;margin-top:5px;}
+
+/* --- sağ: zaman çizelgesi --- */
+.af-detay{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;min-width:0;}
+.ad-ust{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;
+  padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
+.ad-kim{flex:1;min-width:0;}
+.ad-kim h2{margin:0;font-size:var(--f-xl);font-weight:700;letter-spacing:-.015em;}
+.ad-kim p{margin:2px 0 0;font-size:13.5px;color:var(--muted);}
+
+/* ilerleme şeridi */
+.iyilesme{padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
+.iy-ust{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px;}
+.iy-ust b{font-size:13.5px;font-weight:600;}
+.iy-ust em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--violet);
+  font-variant-numeric:tabular-nums;}
+.iy-bar{height:7px;background:var(--violet-wash);border-radius:999px;overflow:hidden;}
+.iy-bar i{display:block;height:100%;background:var(--violet);border-radius:999px;}
+.iy-bar i.sorun{background:#C0552B;}
+.iy-alt{display:flex;justify-content:space-between;margin-top:7px;font-size:11px;
+  color:var(--muted);font-variant-numeric:tabular-nums;}
+
+/* uyarı şeridi */
+.af-uyari{display:flex;align-items:flex-start;gap:var(--s3);
+  padding:var(--s3) var(--s5);background:#F7E4DC;border-bottom:1px solid #E8C4B2;}
+.af-uyari .ic{width:19px;height:19px;flex:0 0 auto;display:block;margin-top:1px;}
+.af-uyari .ic svg{width:19px;height:19px;display:block;stroke:#A8431F;stroke-width:1.7;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.af-uyari .mt{flex:1;min-width:0;}
+.af-uyari b{display:block;font-size:13.5px;font-weight:700;color:#8E3A1A;}
+.af-uyari p{margin:3px 0 0;font-size:13px;color:#8E3A1A;line-height:1.5;}
+.af-uyari .mini{flex:0 0 auto;align-self:center;}
+
+/* yorum sırası şeridi */
+.af-yorum{display:flex;align-items:center;gap:var(--s3);
+  padding:var(--s3) var(--s5);background:#F1F8F3;border-bottom:1px solid #CFE6D7;}
+.af-yorum .ic{width:19px;height:19px;flex:0 0 auto;display:block;}
+.af-yorum .ic svg{width:19px;height:19px;display:block;stroke:#1F7A3A;stroke-width:1.7;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.af-yorum b{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:#1A6632;}
+
+/* zaman çizelgesi */
+.zaman{list-style:none;margin:0;padding:var(--s5);}
+.zm{display:flex;gap:var(--s4);position:relative;padding-bottom:var(--s5);}
+.zm:last-child{padding-bottom:0;}
+.zm::before{content:"";position:absolute;left:19px;top:34px;bottom:0;width:2px;
+  background:var(--line);}
+.zm:last-child::before{display:none;}
+.zm-ic{width:40px;height:40px;flex:0 0 auto;border-radius:999px;display:grid;
+  place-items:center;background:var(--bg-soft);border:1px solid var(--line-strong);
+  position:relative;z-index:1;}
+.zm-ic svg{width:18px;height:18px;display:block;stroke-width:1.6;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;stroke:var(--muted);}
+.zm.oldu .zm-ic{background:#E8F3EB;border-color:#CFE6D7;}
+.zm.oldu .zm-ic svg{stroke:#1F7A3A;}
+.zm.simdi .zm-ic{background:var(--violet);border-color:var(--violet);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 2px 7px rgba(83,19,174,.3);}
+.zm.simdi .zm-ic svg{stroke:#fff;}
+.zm.sorun .zm-ic{background:#F7E4DC;border-color:#E8C4B2;}
+.zm.sorun .zm-ic svg{stroke:#A8431F;}
+.zm.bekliyor{opacity:.56;}
+
+.zm-mt{flex:1;min-width:0;padding-top:3px;}
+.zm-bas{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap;}
+.zm-bas b{font-size:var(--f-sm);font-weight:600;}
+.zm-bas .ne-zaman{font-size:11.5px;color:var(--muted);margin-left:auto;
+  font-variant-numeric:tabular-nums;white-space:nowrap;}
+.zm-mt p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.55;}
+/* span kapsayıcı — display verilmezse kutu satırlara bölünüyor (23.12) */
+.zm-kutu{display:block;margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:10px;
+  background:var(--bg-soft);border:1px solid var(--line);font-size:13px;line-height:1.55;}
+.zm-kutu.musteri{background:var(--violet-wash);border-color:#DCD2EF;}
+.zm-kutu .kim{display:block;font-size:11px;font-weight:700;color:var(--muted);
+  letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px;}
+.zm-kutu .ceviri{display:block;margin-top:6px;padding-top:6px;
+  border-top:1px dashed var(--line-strong);font-size:12px;color:var(--muted);
+  font-style:italic;}
+.zm-foto{display:flex;gap:var(--s2);margin-top:var(--s3);}
+.zm-foto span{width:62px;height:62px;border-radius:9px;background:var(--violet-wash);
+  border:1px solid var(--line-strong);display:grid;place-items:center;}
+.zm-foto svg{width:20px;height:20px;stroke:var(--violet);stroke-width:1.5;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
-.yapim h2{margin:0 0 var(--s2);font-size:var(--f-xl);font-weight:700;letter-spacing:-.015em;}
-.yapim p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);max-width:46ch;line-height:1.6;}
-.yapim .sira{display:inline-flex;align-items:center;gap:var(--s2);
-  font-size:12.5px;font-weight:600;color:var(--violet-deep);
-  background:var(--violet-wash);border-radius:999px;padding:7px 14px;}
-.yapim .geri{display:inline-block;margin-top:var(--s5);}
-</style><style>
-.mini{height:34px;padding:0 var(--s4);border:1px solid var(--line-strong);border-radius:9px;
-  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
-  font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s ease,transform .15s ease;}
-.mini.birincil{background:var(--violet);border-color:var(--violet);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
-.mini.birincil:hover{background:var(--violet-deep);transform:translateY(-1px);}
+
+/* kırılım */
+@media (max-width:1180px){
+  .af{grid-template-columns:1fr;}
+  .takipler{max-height:300px;}
+}
+@media (max-width:620px){
+  .zaman{padding:var(--s4);}
+  .ad-ust,.iyilesme,.af-uyari,.af-yorum{padding-left:var(--s4);padding-right:var(--s4);}
+  .zm{gap:var(--s3);}
+}
 </style>
 </head>
 <body>
@@ -43,17 +156,21 @@
       <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
     </div>
   </aside>
+  <button class="perde-menu" id="perde" aria-label="Menüyü kapat"></button>
 
   <main class="main">
     <header class="topbar">
+      <button class="menu-dugme" id="menuAc" aria-label="Menüyü aç">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div>
         <h1>Aftercare</h1>
         <div class="meta">
           <span id="bugun">—</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>3 bugün gidecek</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 20.2S4.2 15.6 4.2 10.2A4 4 0 0 1 12 8.1a4 4 0 0 1 7.8 2.1c0 5.4-7.8 10-7.8 10z"/></svg></span>18 takipte</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>Bu ay 19 takip</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 9v4.4M12 16.6v.1"/><path d="M10.3 4.4L3 17.2a2 2 0 0 0 1.7 3h14.6a2 2 0 0 0 1.7-3L13.7 4.4a2 2 0 0 0-3.4 0z"/></svg></span>1 sorun bildirimi</span>
         </div>
       </div>
       <div class="mark">
@@ -62,17 +179,263 @@
       </div>
     </header>
 
-    <div class="yapim">
-      <span class="sim"><svg viewBox="0 0 24 24"><path d="M12 7.5v5l3 2"/><circle cx="12" cy="12" r="8.4"/></svg></span>
-      <h2>Aftercare</h2>
-      <p>Gönderim kuyruğu, 0/3/7/14. gün takibi</p>
-      <span class="sira">Tasarım sırada · veritabanı tabloları hazır</span>
-      <div class="geri"><a class="mini birincil" href="bolumler.html" style="text-decoration:none;display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:9px;">Bölümlere Dön</a></div>
+    <section class="stats">
+      <div class="stat"><p class="l">Takipte</p><p class="v">18</p></div>
+      <div class="stat"><p class="l">Bugün Mesaj</p><p class="v hl">6</p></div>
+      <div class="stat"><p class="l">Yanıt Bekleyen</p><p class="v">3</p></div>
+      <div class="stat"><p class="l">Sorun Bildirimi</p><p class="v">1</p></div>
+      <div class="stat"><p class="l">Yorum Sırası</p><p class="v">2</p></div>
+    </section>
+
+    <div class="af">
+
+      <!-- ===== SOL: takip listesi ===== -->
+      <section class="af-liste" aria-label="Takipteki müşteriler">
+        <div class="suzgec" role="group" aria-label="Duruma göre süz">
+          <button class="sz on" data-f="hepsi">Hepsi <span class="adet">6</span></button>
+          <button class="sz" data-f="sorun">Sorunlu <span class="adet">1</span></button>
+          <button class="sz" data-f="yorum">Yorum sırası <span class="adet">2</span></button>
+        </div>
+        <ul class="takipler" id="liste"></ul>
+      </section>
+
+      <!-- ===== SAĞ: zaman çizelgesi ===== -->
+      <section class="af-detay" aria-label="Bakım takibi">
+        <div class="ad-ust">
+          <span class="bas buyuk" id="aAvatar">AL</span>
+          <div class="ad-kim"><h2 id="aAd">—</h2><p id="aAlt">—</p></div>
+          <div class="bl-eylem" id="aEylem"></div>
+        </div>
+        <div id="aGovde"></div>
+      </section>
+
     </div>
 
+    <p class="dipnot">Yorum isteği yalnız bakım tamamlandıktan sonra gönderilir · Örnek veriler</p>
   </main>
 </div>
 <script src="panel.js"></script>
+<script>
+/* ======================================================================
+   AFTERCARE — örnek veri
+   Gerçek sistemde aftercare_takip + aftercare_mesaj tablolarından gelir.
+   ====================================================================== */
+var IC = {
+  islem:'<svg viewBox="0 0 24 24"><path d="M3.6 19.4c2.6 0 2.6-2.8 4.4-8.6 1.2-3.9 2.6-5.6 3.9-5.2 1.3.4 1.1 2.6-.4 6.4-1.3 3.3-2.3 5.4-1.2 6 1.3.7 3-2 4.6-2 1.4 0 1.2 1.8 2.6 1.8 1 0 1.9-.6 2.9-1.6"/></svg>',
+  mesaj:'<svg viewBox="0 0 24 24"><path d="M20 15.2a1.8 1.8 0 0 1-1.8 1.8H8L4 20.5V5.8A1.8 1.8 0 0 1 5.8 4h12.4A1.8 1.8 0 0 1 20 5.8z"/></svg>',
+  foto:'<svg viewBox="0 0 24 24"><rect x="3.2" y="6.4" width="17.6" height="13.2" rx="2.6"/><circle cx="12" cy="13" r="3.4"/><path d="M8.6 6.4l1.2-2.2h4.4l1.2 2.2"/></svg>',
+  ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  uyari:'<svg viewBox="0 0 24 24"><path d="M12 9v4.4M12 16.6v.1"/><path d="M10.3 4.4L3 17.2a2 2 0 0 0 1.7 3h14.6a2 2 0 0 0 1.7-3L13.7 4.4a2 2 0 0 0-3.4 0z"/></svg>',
+  yildiz:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>',
+  saat:'<svg viewBox="0 0 24 24"><path d="M12 7.5v5l3 2"/><circle cx="12" cy="12" r="8.4"/></svg>'
+};
 
+var TAKIP = {
+  anna: {
+    ad:'Anna Lindqvist', bas:'AL', dil:'SV', gun:1, sure:30,
+    is:'Kol dövmesi · Deniz teması', artist:'Mert', tarih:'23 Aralık',
+    durum:'<span class="rz simdi">1. GÜN</span>', tip:'normal',
+    adimlar:[
+      {d:'oldu', ic:'islem', b:'İşlem tamamlandı', z:'23.12 · 12:30',
+       p:'Bakım talimatı tablette gösterildi, İsveççe PDF e-postaya gönderildi.'},
+      {d:'simdi', ic:'mesaj', b:'1. gün kontrol mesajı', z:'Bugün · 19:00',
+       p:'Otomatik gönderilecek.',
+       kutu:{kim:'Gidecek mesaj · İsveççe', m:'Hej Anna! Hur mår din nya tatuering? Kom ihåg att tvätta den försiktigt två gånger om dagen och använda tunt lager salva.',
+             c:'Merhaba Anna! Yeni dövmen nasıl? Günde iki kez nazikçe yıkamayı ve ince bir tabaka merhem sürmeyi unutma.'}},
+      {d:'bekliyor', ic:'mesaj', b:'3. gün bakım hatırlatması', z:'26 Aralık'},
+      {d:'bekliyor', ic:'foto', b:'7. gün iyileşme fotoğrafı', z:'30 Aralık'},
+      {d:'bekliyor', ic:'ok', b:'14. gün iyileşme kontrolü', z:'6 Ocak'},
+      {d:'bekliyor', ic:'yildiz', b:'Yorum isteği', z:'6 Ocak sonrası'}
+    ]
+  },
+  katja: {
+    ad:'Katja Horn', bas:'KH', dil:'DE', gun:5, sure:30,
+    is:'Omuz · Fantastik', artist:'Deniz', tarih:'19 Aralık',
+    durum:'<span class="rz uyari">SORUN</span>', tip:'sorun',
+    uyari:{b:'Müşteri kızarıklık ve kaşıntı bildirdi',
+           p:'5. gün mesajına yanıt verdi. Fotoğraf gönderdi, artist değerlendirmesi gerekiyor.'},
+    adimlar:[
+      {d:'oldu', ic:'islem', b:'İşlem tamamlandı', z:'19.12 · 15:00',
+       p:'Bakım talimatı Almanca verildi.'},
+      {d:'oldu', ic:'mesaj', b:'1. gün kontrol mesajı', z:'20.12 · 19:00'},
+      {d:'oldu', ic:'mesaj', b:'3. gün bakım hatırlatması', z:'22.12 · 19:00'},
+      {d:'sorun', ic:'uyari', b:'Müşteri yanıtı — sorun bildirimi', z:'Bugün · 11:24',
+       kutu:{tip:'musteri', kim:'Katja Horn · Almanca',
+             m:'Hallo, die Stelle ist seit gestern stark gerötet und juckt sehr. Ist das normal? Ich schicke ein Foto.',
+             c:'Merhaba, bölge dünden beri çok kızarık ve kaşınıyor. Normal mi? Fotoğraf gönderiyorum.'},
+       foto:2},
+      {d:'simdi', ic:'saat', b:'Artist değerlendirmesi bekleniyor', z:'Şimdi',
+       p:'Deniz\'e bildirildi. Yanıt verilmezse 2 saat sonra tekrar hatırlatılacak.'},
+      {d:'bekliyor', ic:'foto', b:'7. gün iyileşme fotoğrafı', z:'26 Aralık'}
+    ]
+  },
+  lars: {
+    ad:'Lars Andersson', bas:'LA', dil:'SV', gun:7, sure:30,
+    is:'Kaburga · Yazı', artist:'Deniz', tarih:'17 Aralık',
+    durum:'<span class="rz onayli">7. GÜN</span>', tip:'normal',
+    adimlar:[
+      {d:'oldu', ic:'islem', b:'İşlem tamamlandı', z:'17.12 · 16:00'},
+      {d:'oldu', ic:'mesaj', b:'1. gün kontrol mesajı', z:'18.12 · 19:00'},
+      {d:'oldu', ic:'mesaj', b:'3. gün bakım hatırlatması', z:'20.12 · 19:00'},
+      {d:'oldu', ic:'foto', b:'7. gün iyileşme fotoğrafı geldi', z:'Bugün · 09:15',
+       kutu:{tip:'musteri', kim:'Lars Andersson · İsveççe',
+             m:'Allt ser bra ut! Lite fjällning men ingen rodnad. Tack för hjälpen.',
+             c:'Her şey iyi görünüyor! Biraz kabuklanma var ama kızarıklık yok. Yardımınız için teşekkürler.'},
+       foto:1},
+      {d:'simdi', ic:'ok', b:'Artist onayı verildi', z:'Bugün · 10:02',
+       p:'Deniz: "Normal seyrediyor, kabuklanmayı kaşımaması söylendi."'},
+      {d:'bekliyor', ic:'ok', b:'14. gün iyileşme kontrolü', z:'31 Aralık'},
+      {d:'bekliyor', ic:'yildiz', b:'Yorum isteği', z:'31 Aralık sonrası'}
+    ]
+  },
+  mehmet: {
+    ad:'Mehmet Yıldız', bas:'MY', dil:'TR', gun:14, sure:30,
+    is:'Bilek yazı', artist:'Mert', tarih:'10 Aralık',
+    durum:'<span class="rz bitti">İYİLEŞTİ</span>', tip:'yorum',
+    yorum:'Bakım tamamlandı — yorum isteği gönderilebilir',
+    adimlar:[
+      {d:'oldu', ic:'islem', b:'İşlem tamamlandı', z:'10.12 · 13:00'},
+      {d:'oldu', ic:'mesaj', b:'1. gün kontrol mesajı', z:'11.12 · 19:00'},
+      {d:'oldu', ic:'mesaj', b:'3. gün bakım hatırlatması', z:'13.12 · 19:00'},
+      {d:'oldu', ic:'foto', b:'7. gün iyileşme fotoğrafı geldi', z:'17.12 · 14:20', foto:1},
+      {d:'oldu', ic:'ok', b:'14. gün iyileşme kontrolü', z:'Bugün · 10:00',
+       kutu:{tip:'musteri', kim:'Mehmet Yıldız',
+             m:'Tamamen iyileşti, çok memnunum. Teşekkürler.'}},
+      {d:'simdi', ic:'yildiz', b:'Yorum isteği sırada', z:'Şimdi',
+       p:'Bakım tamamlandı. Google yorumu isteği gönderilmeye hazır.'},
+      {d:'bekliyor', ic:'foto', b:'30. gün son fotoğraf', z:'9 Ocak'}
+    ]
+  },
+  sofia: {
+    ad:'Sofia Nielsen', bas:'SN', dil:'DA', gun:3, sure:30,
+    is:'Omuz · Çiçek', artist:'Ayça', tarih:'21 Aralık',
+    durum:'<span class="rz onayli">3. GÜN</span>', tip:'normal',
+    adimlar:[
+      {d:'oldu', ic:'islem', b:'İşlem tamamlandı', z:'21.12 · 14:30'},
+      {d:'oldu', ic:'mesaj', b:'1. gün kontrol mesajı', z:'22.12 · 19:00',
+       kutu:{tip:'musteri', kim:'Sofia Nielsen · Danca',
+             m:'Alt er fint, tak!', c:'Her şey iyi, teşekkürler!'}},
+      {d:'simdi', ic:'mesaj', b:'3. gün bakım hatırlatması', z:'Bugün · 19:00',
+       p:'Otomatik gönderilecek.'},
+      {d:'bekliyor', ic:'foto', b:'7. gün iyileşme fotoğrafı', z:'28 Aralık'},
+      {d:'bekliyor', ic:'ok', b:'14. gün iyileşme kontrolü', z:'4 Ocak'},
+      {d:'bekliyor', ic:'yildiz', b:'Yorum isteği', z:'4 Ocak sonrası'}
+    ]
+  },
+  jonas: {
+    ad:'Jonas Virtanen', bas:'JV', dil:'FI', gun:21, sure:60,
+    is:'Piercing · Kulak (helix)', artist:'Ayça', tarih:'2 Aralık',
+    durum:'<span class="rz bitti">İYİLEŞTİ</span>', tip:'yorum',
+    yorum:'Bakım tamamlandı — yorum isteği gönderilebilir',
+    adimlar:[
+      {d:'oldu', ic:'islem', b:'Piercing takıldı', z:'02.12 · 16:00',
+       p:'Piercing takibi 60 gün sürer, dövmeden farklı.'},
+      {d:'oldu', ic:'mesaj', b:'3. gün temizlik hatırlatması', z:'05.12 · 19:00'},
+      {d:'oldu', ic:'mesaj', b:'14. gün kontrol', z:'16.12 · 19:00'},
+      {d:'oldu', ic:'ok', b:'21. gün iyileşme kontrolü', z:'Bugün · 09:40',
+       kutu:{tip:'musteri', kim:'Jonas Virtanen · Fince',
+             m:'Kaikki hyvin, ei kipua enää.', c:'Her şey yolunda, artık ağrı yok.'}},
+      {d:'simdi', ic:'yildiz', b:'Yorum isteği sırada', z:'Şimdi'},
+      {d:'bekliyor', ic:'ok', b:'60. gün küpe değişimi hatırlatması', z:'31 Ocak'}
+    ]
+  }
+};
+
+var SIRA = ['katja','anna','sofia','lars','mehmet','jonas'];
+var secili = 'katja';
+
+/* --- sol liste --- */
+function listeYaz(){
+  var h = '';
+  SIRA.forEach(function(id){
+    var t = TAKIP[id];
+    var sinif = t.tip === 'sorun' ? ' sorun' : (t.tip === 'yorum' ? ' hazir' : '');
+    h += '<li><button class="tk' + (id===secili?' on':'') + '" data-id="' + id + '"' +
+      ' data-tip="' + t.tip + '">' +
+      '<span class="gun-say' + sinif + '"><b>' + t.gun + '</b><small>GÜN</small></span>' +
+      '<span class="tkg">' +
+        '<span class="ust"><b>' + t.ad + '</b><span class="dil">' + t.dil + '</span></span>' +
+        '<small>' + t.is + ' · ' + t.artist + '</small>' +
+        '<span class="alt">' + t.durum + '</span>' +
+      '</span></button></li>';
+  });
+  document.getElementById('liste').innerHTML = h;
+  document.querySelectorAll('.tk').forEach(function(b){
+    b.addEventListener('click', function(){ secili = this.dataset.id; listeYaz(); detayYaz(); });
+  });
+}
+
+/* --- sağ detay --- */
+function detayYaz(){
+  var t = TAKIP[secili];
+  document.getElementById('aAvatar').textContent = t.bas;
+  document.getElementById('aAd').textContent = t.ad;
+  document.getElementById('aAlt').textContent = t.is + ' · ' + t.artist + ' · ' + t.tarih;
+
+  document.getElementById('aEylem').innerHTML = t.tip === 'yorum'
+    ? '<button class="mini birincil"><span class="ic">' + IC.yildiz + '</span>Yorum İste</button>'
+    : '<button class="mini"><span class="ic">' + IC.mesaj + '</span>Mesaj Yaz</button>';
+
+  var h = '';
+
+  /* iyileşme çubuğu */
+  var oran = Math.round(t.gun / t.sure * 100);
+  h += '<div class="iyilesme">' +
+    '<div class="iy-ust"><b>İyileşme süreci</b><em>' + t.gun + ' / ' + t.sure + ' gün</em></div>' +
+    '<div class="iy-bar"><i class="' + (t.tip==='sorun'?'sorun':'') + '" style="width:' + oran + '%"></i></div>' +
+    '<div class="iy-alt"><span>İşlem günü</span><span>%' + oran + '</span><span>Takip sonu</span></div>' +
+    '</div>';
+
+  /* uyarı */
+  if(t.uyari){
+    h += '<div class="af-uyari"><span class="ic">' + IC.uyari + '</span>' +
+      '<span class="mt"><b>' + t.uyari.b + '</b><p>' + t.uyari.p + '</p></span>' +
+      '<button class="mini">Artiste Bildir</button></div>';
+  }
+  /* yorum sırası */
+  if(t.yorum){
+    h += '<div class="af-yorum"><span class="ic">' + IC.ok + '</span><b>' + t.yorum + '</b></div>';
+  }
+
+  /* zaman çizelgesi */
+  h += '<ul class="zaman">';
+  t.adimlar.forEach(function(a){
+    h += '<li class="zm ' + a.d + '">' +
+      '<span class="zm-ic">' + IC[a.ic] + '</span>' +
+      '<span class="zm-mt">' +
+        '<span class="zm-bas"><b>' + a.b + '</b><span class="ne-zaman">' + a.z + '</span></span>' +
+        (a.p ? '<p>' + a.p + '</p>' : '');
+    if(a.kutu){
+      h += '<span class="zm-kutu ' + (a.kutu.tip||'') + '">' +
+           '<span class="kim">' + a.kutu.kim + '</span>' + a.kutu.m +
+           (a.kutu.c ? '<span class="ceviri">' + a.kutu.c + '</span>' : '') + '</span>';
+    }
+    if(a.foto){
+      h += '<span class="zm-foto">';
+      for(var i = 0; i < a.foto; i++) h += '<span>' + IC.foto + '</span>';
+      h += '</span>';
+    }
+    h += '</span></li>';
+  });
+  h += '</ul>';
+
+  document.getElementById('aGovde').innerHTML = h;
+}
+
+/* --- süzgeç --- */
+document.querySelectorAll('.sz').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.sz').forEach(function(x){ x.classList.remove('on'); });
+    this.classList.add('on');
+    var f = this.dataset.f;
+    document.querySelectorAll('.tk').forEach(function(t){
+      t.parentNode.hidden = !(f === 'hepsi' || t.dataset.tip === f);
+    });
+  });
+});
+
+listeYaz();
+detayYaz();
+</script>
 </body>
 </html>
