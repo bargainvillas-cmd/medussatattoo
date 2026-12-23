@@ -311,10 +311,6 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
   fill:none;stroke-linecap:round;stroke-linejoin:round;}
 
 /* --- WhatsApp düğmesi: markanın kendi yeşili --- */
-.btn.wa{background:#1DA851;border-color:#1DA851;color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
-.btn.wa:hover{background:#17874180;background:#178741;border-color:#178741;}
-.btn.wa .ic svg{fill:#fff;stroke:none;}
 
 /* =============== FOOTER =============== */
 .foot{background:var(--violet-deep);color:#fff;padding:var(--s7) 0 0;
@@ -362,39 +358,10 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
 /* =============== UYGULAMA BANNER =============== */
 .uyg-banner{background:#1A0B4E;border-top:1px solid rgba(255,255,255,.14);
   padding:var(--s6) 0;}
-.uyg-in{display:flex;align-items:center;gap:var(--s6);flex-wrap:wrap;}
-.uyg-qr{flex:0 0 auto;}
-.qr-kutu{position:relative;width:118px;height:118px;display:grid;place-items:center;
-  background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.34);
-  /* QR deseni: uygulama çıkınca gerçek kodla değişir */
-  background-image:
-    linear-gradient(90deg,#1A0B4E 25%,transparent 25%,transparent 50%,#1A0B4E 50%,#1A0B4E 75%,transparent 75%),
-    linear-gradient(0deg,#1A0B4E 25%,transparent 25%,transparent 50%,#1A0B4E 50%,#1A0B4E 75%,transparent 75%);
-  background-size:13px 13px;background-color:#fff;
-}
-.qr-logo{width:44px;height:44px;border-radius:999px;position:relative;z-index:1;
-  box-shadow:0 0 0 5px #fff;}
-.qr-kilit{position:absolute;right:-7px;bottom:-7px;width:32px;height:32px;
-  border-radius:999px;background:var(--gold);display:grid;place-items:center;
-  box-shadow:0 2px 8px rgba(0,0,0,.36);z-index:2;}
-.qr-kilit svg{width:16px;height:16px;stroke:#1A0B4E;stroke-width:1.9;fill:none;
-  stroke-linecap:round;stroke-linejoin:round;}
 
-.uyg-mt{flex:1;min-width:0;}
 .uyg-et{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;
   text-transform:uppercase;background:var(--gold);color:#1A0B4E;
   border-radius:999px;padding:4px 13px;margin-bottom:var(--s3);}
-.uyg-mt b{display:block;font-size:var(--f-lg);font-weight:700;color:#fff;
-  letter-spacing:-.015em;margin-bottom:6px;}
-.uyg-mt p{margin:0 0 var(--s4);font-size:13.5px;color:#C8BCF0;line-height:1.65;
-  max-width:56ch;}
-.uyg-magaza{display:flex;gap:var(--s3);flex-wrap:wrap;}
-.mg{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 var(--s5);
-  border-radius:10px;background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
-  font-size:13px;font-weight:600;color:#fff;opacity:.72;cursor:default;}
-.mg svg{width:18px;height:18px;fill:#fff;stroke:none;flex:0 0 auto;}
 
 /* alt şerit */
 .ft-alt{background:#140840;padding:var(--s4) 0;}
@@ -517,6 +484,92 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
   .yrm-ozet{flex-direction:column;text-align:center;gap:var(--s2);padding:var(--s5);}
   .yo-btn{width:100%;margin-top:var(--s3);}
 }
+
+
+/* =====================================================================
+   .cip — SİTE GENELİ DÜĞME STANDARDI (23.12)
+   Tek kural: aynı ızgarada her düğme aynı yükseklikte, aynı genişlikte,
+   aralıklar eşit. auto-FILL kullanılır (auto-fit değil): son satırda
+   eksik varsa kalanlar esnemez, hepsi aynı boyda kalır.
+   ===================================================================== */
+.cip-gr{display:grid;gap:var(--s2);
+  grid-template-columns:repeat(auto-fill,minmax(var(--cip-en,152px),1fr));}
+.cip-gr.dar{--cip-en:122px;}
+.cip-gr.genis{--cip-en:176px;}
+
+.cip{display:flex;align-items:center;justify-content:center;gap:7px;
+  height:var(--cip-y,44px);min-width:0;padding:0 var(--s3);
+  border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);
+  font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);
+  cursor:pointer;text-align:center;line-height:1;
+  transition:background .15s ease,border-color .15s ease,
+             transform .15s ease,box-shadow .15s ease,color .15s ease;}
+.cip > .ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cip > .ic{width:17px;height:17px;flex:0 0 auto;display:block;}
+.cip > .ic svg{width:17px;height:17px;display:block;stroke:currentColor;
+  stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.cip > .sy{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--muted);
+  font-variant-numeric:tabular-nums;}
+
+.cip:hover{background:var(--violet-wash);border-color:#C6B9E2;
+  transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow-hover);}
+.cip:active{transform:none;box-shadow:var(--shadow-press);}
+.cip:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+
+.cip.on,.cip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);
+  color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.cip.on .sy,.cip[aria-pressed="true"] .sy{color:rgba(255,255,255,.82);}
+.cip.on:hover,.cip[aria-pressed="true"]:hover{background:var(--violet-deep);
+  border-color:var(--violet-deep);}
+
+@media (max-width:520px){
+  .cip-gr{--cip-en:132px;gap:var(--s1) var(--s2);}
+  .cip-gr.dar{--cip-en:108px;}
+  .cip{font-size:12.5px;--cip-y:42px;padding:0 var(--s2);gap:5px;}
+}
+
+
+/* --- uygulama banner: büyük kare QR + mağaza rozetleri (23.12) --- */
+.uyg-in{display:grid;grid-template-columns:auto 1fr;gap:var(--s6);align-items:center;}
+.uyg-qr{display:flex;flex-direction:column;align-items:center;gap:var(--s3);}
+.qr-kare{position:relative;width:176px;height:176px;padding:12px;border-radius:14px;
+  background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.34);}
+.qr-svg{width:100%;height:100%;display:block;shape-rendering:crispEdges;}
+.qr-logo{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;}
+.qr-logo img{border-radius:999px;box-shadow:0 0 0 4px #fff;display:block;}
+.qr-alt{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A99BD8;}
+.uyg-mt{min-width:0;}
+.uyg-magaza{display:flex;gap:var(--s3);flex-wrap:wrap;}
+.mg{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 var(--s4);
+  border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);cursor:default;}
+.mg-ic{width:24px;height:24px;flex:0 0 auto;}
+.mg-ic svg{width:24px;height:24px;display:block;stroke:#fff;stroke-width:1.5;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.78;}
+.mg-yz{display:flex;flex-direction:column;line-height:1.15;}
+.mg-yz small{font-size:10.5px;color:#A99BD8;letter-spacing:.06em;text-transform:uppercase;}
+.mg-yz b{font-size:14px;font-weight:600;color:#fff;}
+@media (max-width:760px){
+  .uyg-in{grid-template-columns:1fr;justify-items:center;text-align:center;}
+  .uyg-mt p{margin-left:auto;margin-right:auto;}
+  .uyg-magaza{justify-content:center;}
+  .qr-kare{width:156px;height:156px;}
+}
+
+
+/* --- WhatsApp: markanın kendi yeşili, beyaz yazı, hafif gölge --- */
+.btn.wa{background:#1DA851;border-color:#1DA851;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),
+             0 1px 2px rgba(10,70,36,.22), 0 4px 12px rgba(10,70,36,.20);}
+.btn.wa:hover{background:#178741;border-color:#178741;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),
+             0 2px 4px rgba(10,70,36,.22), 0 8px 20px rgba(10,70,36,.26);}
+.btn.wa:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 1px 1px rgba(10,70,36,.26);}
+.btn.wa .ic svg{fill:#fff;stroke:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));}
+.btn.wa:focus-visible{outline:2px solid #0E6B33;outline-offset:2px;}
 
 /* ================= KIRILIM ================= */
 @media (max-width:1100px){ .temalar{grid-template-columns:repeat(3,1fr);} .isler{grid-template-columns:repeat(2,1fr);} .guven{grid-template-columns:repeat(2,1fr);} }

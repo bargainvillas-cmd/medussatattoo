@@ -105,6 +105,17 @@
     if(bay) btn.querySelector('.bayrak').innerHTML=bay.innerHTML;
     kod.textContent=b.querySelector('.kod').textContent;
     kapat();
+    /* o dilin sürümüne git. Türkçe kökte, diğerleri /<kod>/ altında.
+       Hazır olmayan dil için sayfa değişmez; seçim görsel kalır. */
+    var HAZIR = ['tr','en'];
+    var yeni = b.dataset.kod;
+    if(HAZIR.indexOf(yeni) === -1) return;
+    var yol = location.pathname.split('/'),
+        dosya = yol.pop() || 'anasayfa.html',
+        mevcut = yol[yol.length-1];
+    if(['tr','en','sv','no','da','fi','ru','de'].indexOf(mevcut) > -1) yol.pop();
+    if(yeni !== 'tr') yol.push(yeni);
+    location.href = yol.join('/') + '/' + dosya;
   });
   document.addEventListener('click',kapat);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') kapat(); });
