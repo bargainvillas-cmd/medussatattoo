@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolyo · Medussa Tattoo Alanya</title>
+<meta name="description" content="Medussa Tattoo Alanya'nın işleri: mitoloji, hayvan, çiçek, portre, japon ve kapatma çalışmaları. Temaya göre süzün.">
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ===== PORTFOLYO ===== */
+.pf-ust{padding:var(--s7) 0 var(--s5);text-align:center;}
+.pf-ust h1{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;}
+.pf-ust > .wrap > p{margin:0 auto;font-size:var(--f-md);color:var(--muted);
+  max-width:56ch;line-height:1.65;}
+
+/* süzgeç çubuğu */
+.suz-bar{position:sticky;top:57px;z-index:20;background:rgba(255,255,255,.96);
+  backdrop-filter:saturate(1.6) blur(8px);
+  border-bottom:1px solid var(--line);padding:var(--s4) 0;margin-bottom:var(--s5);}
+.suzgecler{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.sz{height:36px;padding:0 15px;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
+  font-weight:600;color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.sz:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.sz:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.sz.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.sz .sy{font-size:11px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums;}
+
+/* ızgara */
+.pf-alan{padding-bottom:var(--s7);}
+.izgara{column-count:3;column-gap:var(--s4);}
+@media (max-width:1100px){ .izgara{column-count:2;} }
+@media (max-width:720px){ .izgara{column-count:1;} }
+
+.is{break-inside:avoid;margin-bottom:var(--s4);border-radius:var(--r);
+  overflow:hidden;background:var(--surface);
+  border:1px solid var(--line-strong);box-shadow:var(--shadow);
+  transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease;}
+.is:hover{box-shadow:var(--shadow-up);transform:translateY(-2px);border-color:#C6B9E2;}
+.is[hidden]{display:none;}
+@media (prefers-reduced-motion:reduce){ .is{transition:none;} .is:hover{transform:none;} }
+
+/* iskelet — embed yüklenene kadar */
+.iskelet{height:430px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:var(--s3);background:var(--bg-soft);}
+.iskelet .ic{width:46px;height:46px;border-radius:13px;background:var(--violet-wash);
+  display:grid;place-items:center;}
+.iskelet .ic svg{width:23px;height:23px;stroke:var(--violet);stroke-width:1.5;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.iskelet span{font-size:12px;color:var(--muted);font-weight:600;}
+.iskelet .cz{width:52%;height:6px;border-radius:999px;background:var(--violet-wash);
+  overflow:hidden;position:relative;}
+.iskelet .cz::after{content:"";position:absolute;inset:0;width:40%;border-radius:999px;
+  background:var(--violet);animation:kay 1.3s ease-in-out infinite;}
+@keyframes kay{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){ .iskelet .cz::after{animation:none;width:100%;} }
+
+/* embed kabı */
+.is .instagram-media{margin:0!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;min-width:0!important;width:100%!important;
+  max-width:100%!important;}
+
+/* etiketler */
+.is-et{display:flex;gap:5px;flex-wrap:wrap;padding:var(--s3) var(--s4);
+  border-top:1px solid var(--line);background:var(--surface);}
+.is-et i{font-style:normal;font-size:10.5px;font-weight:600;border-radius:5px;
+  padding:3px 9px;background:var(--violet-wash);color:var(--violet-deep);}
+.is-et i.video{background:#FBF0DC;color:#7E5F39;}
+
+/* daha fazla */
+.daha{display:block;margin:var(--s6) auto 0;height:48px;padding:0 var(--s7);
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);
+  box-shadow:var(--shadow);font-family:inherit;font-size:var(--f-sm);font-weight:600;
+  color:var(--ink);cursor:pointer;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;}
+.daha:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);
+  box-shadow:var(--shadow-hover);}
+.daha:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.daha[hidden]{display:none;}
+
+.bos{text-align:center;padding:var(--s7) var(--s5);color:var(--muted);font-size:var(--f-sm);}
+.bos[hidden]{display:none;}
+
+/* instagram kapanış */
+.ig-kapanis{background:var(--bg-soft);padding:var(--s7) 0;text-align:center;}
+.ig-kapanis h2{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;}
+.ig-kapanis p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);
+  max-width:50ch;line-height:1.7;}
+.ig-dg{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 var(--s6);
+  border:1px solid var(--violet);border-radius:10px;background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);
+  font-size:var(--f-sm);font-weight:600;text-decoration:none;
+  transition:background .15s ease,transform .15s ease;}
+.ig-dg:hover{background:var(--violet-deep);border-color:var(--violet-deep);
+  transform:translateY(-1px);}
+.ig-dg svg{width:19px;height:19px;stroke:#fff;stroke-width:1.6;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+
+@media (max-width:720px){
+  .suz-bar{top:53px;padding:var(--s3) 0;}
+  .suzgecler{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;
+    padding-bottom:4px;-webkit-overflow-scrolling:touch;}
+  .sz{flex:0 0 auto;}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="anasayfa.html">
+      <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+      <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+    </a>
+    <nav class="links">
+      <a href="anasayfa.html">Ana Sayfa</a>
+      <a href="fiyat.html">Fiyat</a>
+      <a href="hijyen.html">Hijyen</a>
+      <a href="randevu.html">Randevu</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="pf-ust">
+    <div class="wrap">
+      <h1>Portfolyo</h1>
+      <p>Stüdyomuzda yapılan işler. Temaya göre süzün, beğendiğinizi randevu alırken artistinize gösterin.</p>
+    </div>
+  </section>
+
+  <div class="suz-bar">
+    <div class="wrap">
+      <div class="suzgecler" id="suzgecler" role="group" aria-label="Temaya göre süz"></div>
+    </div>
+  </div>
+
+  <section class="pf-alan">
+    <div class="wrap">
+      <div class="izgara" id="izgara"></div>
+      <p class="bos" id="bos" hidden>Bu temada henüz iş eklenmedi. Diğer temalara bakabilirsiniz.</p>
+      <button class="daha" id="daha">Daha Fazla Göster</button>
+    </div>
+  </section>
+
+  <section class="ig-kapanis">
+    <div class="wrap">
+      <h2>Hepsi Instagram'da</h2>
+      <p>281 iş, güncel çalışmalar ve süreç videoları stüdyomuzun Instagram hesabında.
+         Beğendiğiniz işi mesajla gönderin, artistiniz benzerini çizsin.</p>
+      <a class="ig-dg" href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="#fff" stroke="none"/></svg>
+        @medussatattooalanya
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="son">
+  <div class="wrap">
+    <p>Medussa Tattoo · Alanya · Since 2002 — işler Instagram hesabından gösterilir.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+/* ======================================================================
+   PORTFOLYO
+   İşler Instagram'dan gömülerek gösterilir — fotoğraf kopyalanmaz.
+   Instagram'da silinen gönderi buradan da düşer.
+   Tema etiketleri elle verilir; etiketsiz işler yalnız "Tümü"nde çıkar.
+   ====================================================================== */
+
+var TEMA = [
+  {k:'hepsi',    ad:'Tümü'},
+  {k:'mitoloji', ad:'Mitoloji'},
+  {k:'hayvan',   ad:'Hayvanlar'},
+  {k:'cicek',    ad:'Çiçek & Doğa'},
+  {k:'portre',   ad:'Portre'},
+  {k:'japon',    ad:'Japon'},
+  {k:'renkli',   ad:'Renkli'},
+  {k:'kapatma',  ad:'Kapatma'},
+  {k:'yazi',     ad:'Yazı'},
+  {k:'video',    ad:'Video'}
+];
+
+/* kod: ilk harf p=gönderi r=reel, kalanı Instagram kısa kodu */
+var ISLER = [
+  {k:'pCjGpH2er1c6', t:['cicek','yazi']},
+  {k:'pCfwj7fEDYpM', t:['mitoloji','portre']},
+  {k:'pDebThN-CCCZ', t:['japon','kapatma']},
+  {k:'pDeThahxCOSI', t:['mitoloji','portre']},
+  {k:'rDd5zNOloyda', t:['hayvan','renkli']},
+  {k:'rDd1xDCkof54', t:['cicek']},
+  {k:'rDdUPUPrIW7y', t:['renkli','kapatma']},
+  {k:'pDdtWVU_iP4r', t:['japon','portre']},
+  {k:'rDdwJUR2o7ER', t:['cicek','yazi']},
+  {k:'pDdlUf7hiPFP', t:['hayvan','renkli']},
+  {k:'rDdLo1t9oP8K', t:[]},
+  {k:'pDclHMOzCFnV', t:['kapatma']},
+  {k:'rDb0hiZ6oYuZ', t:['cicek','renkli']},
+  {k:'pDbjB921iLTA', t:['renkli']},
+  {k:'pDbTaKR9CKjc', t:[]},
+  {k:'rDaaCM_NIENX', t:[]},
+  {k:'pDapbWdMoSQS', t:[]},
+  {k:'pDZ8Of-DCHp9', t:[]},
+  {k:'pDZ29nJ8CKe_', t:['cicek']},
+  {k:'rDZo6H3DIGs-', t:['cicek']},
+  {k:'rDPkFrdyiIHO', t:['japon','mitoloji']},
+  {k:'pDOjjO0fCB5M', t:[]},
+  {k:'pDX_LKf6iLY4', t:['hayvan','portre']},
+  {k:'rDW1u9tci-cN', t:[]},
+  {k:'rDO5HmTgCBAr', t:['mitoloji']},
+  {k:'pDWbfvGsCCf3', t:['hayvan','portre']},
+  {k:'rDS9q7yxiGdy', t:[]},
+  {k:'pDPHQVnaCPLU', t:[]},
+  {k:'pDORLk2kiBKY', t:[]},
+  {k:'rDMcmTeTMZG7', t:[]},
+  {k:'pDMBO0xMsKbM', t:[]},
+  {k:'pDLsKFSRIxm0', t:[]},
+  {k:'pDBwTuY0sNLB', t:[]},
+  {k:'rDBRYY0ZMdEY', t:[]},
+  {k:'pDAOojDJMLqD', t:[]},
+  {k:'pC_sx-XiMdVZ', t:[]},
+  {k:'pC_ltY4SM6m9', t:[]},
+  {k:'rC-kudTRMiyU', t:[]}
+];
+
+var TEMA_AD = {};
+TEMA.forEach(function(t){ TEMA_AD[t.k] = t.ad; });
+
+var ADIM = 9;          /* her seferde kaç iş */
+var secili = 'hepsi';
+var gosterilen = 0;
+
+function uygunlar(){
+  return ISLER.filter(function(i){
+    if(secili === 'hepsi') return true;
+    if(secili === 'video') return i.k.charAt(0) === 'r';
+    return i.t.indexOf(secili) > -1;
+  });
+}
+
+/* --- süzgeçler --- */
+function suzgecYaz(){
+  document.getElementById('suzgecler').innerHTML = TEMA.map(function(t){
+    var n = t.k === 'hepsi' ? ISLER.length
+          : t.k === 'video' ? ISLER.filter(function(i){ return i.k.charAt(0)==='r'; }).length
+          : ISLER.filter(function(i){ return i.t.indexOf(t.k) > -1; }).length;
+    return '<button class="sz' + (secili === t.k ? ' on' : '') + '" data-t="' + t.k + '">' +
+           t.ad + '<span class="sy">' + n + '</span></button>';
+  }).join('');
+  document.querySelectorAll('.sz').forEach(function(b){
+    b.addEventListener('click', function(){
+      secili = this.dataset.t;
+      gosterilen = 0;
+      document.getElementById('izgara').innerHTML = '';
+      suzgecYaz(); ekle();
+    });
+  });
+}
+
+/* --- ızgaraya iş ekle --- */
+function kutu(i){
+  var tip = i.k.charAt(0) === 'r' ? 'reel' : 'p';
+  var kod = i.k.slice(1);
+  var el = document.createElement('div');
+  el.className = 'is';
+  el.dataset.kod = kod;
+  el.dataset.tip = tip;
+
+  var etiketler = i.t.map(function(x){ return '<i>' + (TEMA_AD[x] || x) + '</i>'; }).join('');
+  if(tip === 'reel') etiketler = '<i class="video">Video</i>' + etiketler;
+
+  el.innerHTML =
+    '<div class="iskelet">' +
+      '<span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/>' +
+      '<circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1"/></svg></span>' +
+      '<span>Instagram\'dan yükleniyor</span>' +
+      '<span class="cz"></span>' +
+    '</div>' +
+    (etiketler ? '<div class="is-et">' + etiketler + '</div>' : '');
+  return el;
+}
+
+var gozlemci = new IntersectionObserver(function(girisler){
+  girisler.forEach(function(g){
+    if(!g.isIntersecting) return;
+    var el = g.target;
+    gozlemci.unobserve(el);
+    var isk = el.querySelector('.iskelet');
+    var bq = document.createElement('blockquote');
+    bq.className = 'instagram-media';
+    bq.setAttribute('data-instgrm-permalink',
+      'https://www.instagram.com/' + el.dataset.tip + '/' + el.dataset.kod + '/');
+    bq.setAttribute('data-instgrm-version', '14');
+    bq.setAttribute('data-instgrm-captioned', '');
+    el.insertBefore(bq, el.firstChild);
+    if(isk) isk.remove();
+    if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+  });
+}, {rootMargin: '600px 0px'});
+
+function ekle(){
+  var liste = uygunlar();
+  var izg = document.getElementById('izgara');
+  var son = Math.min(gosterilen + ADIM, liste.length);
+  for(var n = gosterilen; n < son; n++){
+    var el = kutu(liste[n]);
+    izg.appendChild(el);
+    gozlemci.observe(el);
+  }
+  gosterilen = son;
+  document.getElementById('daha').hidden = (gosterilen >= liste.length);
+  document.getElementById('bos').hidden = (liste.length > 0);
+}
+
+document.getElementById('daha').addEventListener('click', ekle);
+
+suzgecYaz();
+ekle();
+</script>
+<script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
