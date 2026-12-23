@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiyatlar · Medussa Tattoo Alanya</title>
+<meta name="description" content="Medussa Tattoo Alanya fiyat listesi: dövme, piercing, geçici dövme ve kapatma. Boyuta ve bölgeye göre hesaplayın, sürpriz yok.">
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ===== FİYAT sayfası ===== */
+.fy-ust{padding:var(--s7) 0 var(--s6);text-align:center;}
+.fy-ust h1{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;}
+.fy-ust > p{margin:0 auto;font-size:var(--f-md);color:var(--muted);max-width:56ch;
+  line-height:1.65;}
+
+.soz{display:flex;justify-content:center;gap:var(--s5);flex-wrap:wrap;
+  margin-top:var(--s5);}
+.soz div{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;}
+.soz .ic{width:19px;height:19px;flex:0 0 auto;display:block;}
+.soz .ic svg{width:19px;height:19px;display:block;stroke:#1F7A3A;stroke-width:1.8;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* hesaplayıcı */
+.hesap{background:var(--bg-soft);padding:var(--s6) 0;}
+.hs-kart{max-width:920px;margin:0 auto;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:var(--shadow-up);
+  overflow:hidden;}
+.hs-bas{padding:var(--s5) var(--s6);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;}
+.hs-bas h2{margin:0;font-size:var(--f-lg);font-weight:700;letter-spacing:-.015em;
+  flex:1;min-width:0;}
+.hs-bas .et{font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:999px;
+  padding:4px 11px;background:var(--violet-wash);color:var(--violet-deep);}
+.hs-ic{display:grid;grid-template-columns:1fr 282px;gap:0;}
+.hs-sol{padding:var(--s6);min-width:0;border-right:1px solid var(--line);}
+.hs-sag{padding:var(--s6);background:var(--bg-soft);}
+
+.grup{margin-bottom:var(--s5);}
+.grup:last-child{margin-bottom:0;}
+.grup > label{display:block;font-size:12.5px;font-weight:700;margin-bottom:var(--s3);}
+.sec{display:flex;gap:6px;flex-wrap:wrap;}
+.sc{height:38px;padding:0 15px;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
+  font-weight:600;color:var(--ink);cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.sc:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.sc:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.sc.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.sc .zm{font-size:10.5px;opacity:.72;margin-left:4px;}
+
+.sonuc .l{font-size:12px;color:var(--muted);font-weight:600;}
+.sonuc .buyuk{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1;
+  margin:5px 0 var(--s4);font-variant-numeric:tabular-nums;color:var(--violet-deep);}
+.kirilim{list-style:none;margin:0 0 var(--s4);padding:0;}
+.kirilim li{display:flex;align-items:baseline;justify-content:space-between;
+  padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px;}
+.kirilim li:last-child{border-bottom:0;}
+.kirilim .l{color:var(--muted);font-weight:600;}
+.kirilim .v{font-weight:700;font-variant-numeric:tabular-nums;}
+.kap-kutu{padding:var(--s3) var(--s4);border-radius:10px;background:var(--violet-wash);
+  border:1px solid #DCD2EF;margin-bottom:var(--s4);}
+.kap-kutu .sat{display:flex;align-items:baseline;justify-content:space-between;
+  font-size:13px;padding:2px 0;}
+.kap-kutu .sat b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--violet-deep);}
+.kap-kutu .sat .l{color:var(--violet-deep);font-weight:600;}
+.hs-dg{display:block;width:100%;height:46px;border:1px solid var(--violet);
+  border-radius:10px;background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);
+  font-family:inherit;font-size:var(--f-sm);font-weight:600;cursor:pointer;
+  text-align:center;line-height:44px;text-decoration:none;
+  transition:background .15s ease,transform .15s ease;}
+.hs-dg:hover{background:var(--violet-deep);border-color:var(--violet-deep);
+  transform:translateY(-1px);}
+.hs-sag p.kucuk{margin:var(--s3) 0 0;font-size:11.5px;color:var(--muted);
+  line-height:1.55;text-align:center;}
+
+/* fiyat tablosu */
+.tablo-bol{padding:var(--s7) 0;}
+.tablo-bol h2{margin:0 0 var(--s2);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;text-align:center;}
+.tablo-bol > .wrap > p{margin:0 auto var(--s6);font-size:var(--f-sm);color:var(--muted);
+  max-width:52ch;text-align:center;line-height:1.6;}
+
+.sar{overflow-x:auto;border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);background:var(--surface);}
+.fiyat-t{width:100%;border-collapse:collapse;min-width:680px;}
+.fiyat-t th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted);padding:var(--s4) var(--s5);
+  border-bottom:1px solid var(--line);background:var(--bg-soft);white-space:nowrap;}
+.fiyat-t th:not(:first-child){text-align:right;}
+.fiyat-t td{padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);
+  font-size:var(--f-sm);}
+.fiyat-t td:not(:first-child){text-align:right;font-weight:700;
+  font-variant-numeric:tabular-nums;}
+.fiyat-t tr:last-child td{border-bottom:0;}
+.fiyat-t tbody tr:hover{background:var(--bg-soft);}
+.fiyat-t .is b{display:block;font-weight:600;}
+.fiyat-t .is small{display:block;font-size:11.5px;color:var(--muted);
+  font-weight:500;margin-top:2px;}
+
+.bolge-not{display:flex;align-items:flex-start;gap:var(--s3);margin-top:var(--s4);
+  padding:var(--s4) var(--s5);border-radius:var(--r);background:var(--bg-soft);
+  border:1px solid var(--line);}
+.bolge-not .ic{width:19px;height:19px;flex:0 0 auto;display:block;margin-top:1px;}
+.bolge-not .ic svg{width:19px;height:19px;display:block;stroke:var(--violet);
+  stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.bolge-not p{margin:0;font-size:13px;color:var(--muted);line-height:1.6;}
+.bolge-not b{color:var(--ink);font-weight:700;}
+
+/* neler dahil */
+.dahil-bol{background:var(--bg-soft);padding:var(--s7) 0;}
+.dahil{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));
+  gap:var(--s4);margin-top:var(--s5);}
+.dh{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:var(--s5);
+  transition:box-shadow .15s ease,transform .15s ease;}
+.dh:hover{box-shadow:var(--shadow-up);transform:translateY(-2px);}
+.dh .ic{width:38px;height:38px;border-radius:11px;background:var(--violet-wash);
+  display:grid;place-items:center;margin-bottom:var(--s3);}
+.dh .ic svg{width:19px;height:19px;display:block;stroke:var(--violet);stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.dh b{display:block;font-size:var(--f-sm);font-weight:600;margin-bottom:5px;}
+.dh p{margin:0;font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* SSS */
+.sss-bol{padding:var(--s7) 0;}
+.sss{max-width:780px;margin:var(--s5) auto 0;}
+.sr{border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);
+  box-shadow:var(--shadow);margin-bottom:var(--s3);overflow:hidden;}
+.sr:last-child{margin-bottom:0;}
+.sr-bas{display:flex;align-items:center;gap:var(--s4);width:100%;text-align:left;
+  padding:var(--s4) var(--s5);border:0;background:transparent;cursor:pointer;
+  font-family:inherit;font-size:var(--f-sm);font-weight:600;color:var(--ink);
+  transition:background .15s ease;}
+.sr-bas:hover{background:var(--bg-soft);}
+.sr-bas:focus-visible{outline:2px solid var(--violet);outline-offset:-2px;}
+.sr-bas span{flex:1;min-width:0;}
+.sr-bas .ok{width:17px;height:17px;flex:0 0 auto;display:block;
+  transition:transform .18s ease;}
+.sr-bas .ok svg{width:17px;height:17px;display:block;stroke:var(--violet);
+  stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.sr.acik .sr-bas .ok{transform:rotate(90deg);}
+.sr-ic{padding:0 var(--s5) var(--s5);font-size:13.5px;color:var(--muted);
+  line-height:1.7;}
+.sr-ic[hidden]{display:none;}
+.sr-ic b{color:var(--ink);font-weight:700;}
+
+/* kırılım */
+@media (max-width:860px){
+  .hs-ic{grid-template-columns:1fr;}
+  .hs-sol{border-right:0;border-bottom:1px solid var(--line);}
+}
+@media (max-width:560px){
+  .hs-sol,.hs-sag,.hs-bas{padding:var(--s4);}
+  .soz{gap:var(--s3);flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="anasayfa.html">
+      <span class="sig"><img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34"></span>
+      <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+    </a>
+    <nav class="links">
+      <a href="anasayfa.html">Ana Sayfa</a>
+      <a href="hijyen.html">Hijyen</a>
+      <a href="randevu.html">Randevu</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== BAŞLIK ===== -->
+  <section class="fy-ust">
+    <div class="wrap">
+      <h1>Fiyatlar</h1>
+      <p>Fiyatı randevudan önce bilirsiniz. Boyut ve bölgeyi seçin, tahmini tutarı görün. Stüdyoda sürpriz çıkmaz.</p>
+      <div class="soz">
+        <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="8.4"/></svg></span>Gizli ücret yok</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="8.4"/></svg></span>İlk rötuş ücretsiz</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="8.4"/></svg></span>48 saat öncesine kadar iptal</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HESAPLAYICI ===== -->
+  <section class="hesap">
+    <div class="wrap">
+      <div class="hs-kart">
+        <div class="hs-bas">
+          <h2>Fiyat hesaplayıcı</h2>
+          <span class="et">TAHMİNİ</span>
+        </div>
+        <div class="hs-ic">
+
+          <div class="hs-sol">
+            <div class="grup">
+              <label>İşlem</label>
+              <div class="sec" id="hizmetler"></div>
+            </div>
+            <div class="grup">
+              <label>Boyut</label>
+              <div class="sec" id="boyutlar"></div>
+            </div>
+            <div class="grup">
+              <label>Bölge</label>
+              <div class="sec" id="bolgeler"></div>
+            </div>
+            <div class="grup" id="renkGrup">
+              <label>Renk</label>
+              <div class="sec" id="renkler"></div>
+            </div>
+          </div>
+
+          <div class="hs-sag">
+            <div class="sonuc">
+              <span class="l">Tahmini tutar</span>
+              <div class="buyuk" id="buyuk">5.000 ₺</div>
+              <ul class="kirilim">
+                <li><span class="l">Taban</span><span class="v" id="kTaban">5.000 ₺</span></li>
+                <li><span class="l">Bölge farkı</span><span class="v" id="kBolge">—</span></li>
+                <li><span class="l">Renk farkı</span><span class="v" id="kRenk">—</span></li>
+                <li><span class="l">Süre</span><span class="v" id="kSure">2,5 saat</span></li>
+              </ul>
+              <div class="kap-kutu">
+                <div class="sat"><span class="l">Kapora (%30)</span><b id="kKapora">1.500 ₺</b></div>
+                <div class="sat"><span class="l">Stüdyoda</span><b id="kKalan">3.500 ₺</b></div>
+              </div>
+              <a class="hs-dg" href="randevu.html">Bu Fiyatla Randevu Al</a>
+              <p class="kucuk">Kesin fiyat, artist tasarımı gördükten sonra netleşir. Fark çıkarsa önceden yazılır.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FİYAT TABLOSU ===== -->
+  <section class="tablo-bol">
+    <div class="wrap">
+      <h2>Başlangıç fiyatları</h2>
+      <p>Aşağıdaki tutarlar siyah-gri çalışma ve standart bölge içindir. Bölge farkı tablonun altında.</p>
+
+      <div class="sar">
+        <table class="fiyat-t">
+          <thead>
+            <tr>
+              <th>İşlem</th>
+              <th>Çok Küçük<br><small style="font-weight:500;text-transform:none;letter-spacing:0">3 cm'e kadar</small></th>
+              <th>Küçük<br><small style="font-weight:500;text-transform:none;letter-spacing:0">3–8 cm</small></th>
+              <th>Orta<br><small style="font-weight:500;text-transform:none;letter-spacing:0">8–15 cm</small></th>
+              <th>Büyük<br><small style="font-weight:500;text-transform:none;letter-spacing:0">15–25 cm</small></th>
+              <th>Çok Büyük<br><small style="font-weight:500;text-transform:none;letter-spacing:0">25 cm+</small></th>
+            </tr>
+          </thead>
+          <tbody id="tabloGovde"></tbody>
+        </table>
+      </div>
+
+      <div class="bolge-not">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 11v5.4M12 7.8v.1"/><circle cx="12" cy="12" r="8.4"/></svg></span>
+        <p><b>Bölge farkı:</b> Kaburga ve boyun +%30 · El +%25 · Göğüs, ense, ayak bileği +%15 · Bilek, alt sırt, baldır +%5.
+        Hassas ve teknik olarak zor bölgeler daha uzun sürdüğü için fark uygulanır. Diğer bölgelerde ek ücret yoktur.
+        <b>Renkli çalışma</b> siyah-griye göre +%15'tir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NELER DAHİL ===== -->
+  <section class="dahil-bol">
+    <div class="wrap">
+      <h2 style="margin:0 0 var(--s2);font-size:var(--f-sec);font-weight:700;letter-spacing:-.02em;text-align:center;">Fiyata dahil olanlar</h2>
+      <p style="margin:0 auto;font-size:var(--f-sm);color:var(--muted);max-width:52ch;text-align:center;line-height:1.6;">
+        Ayrı ücretlendirmediğimiz şeyler. Bunlar için sonradan para istenmez.</p>
+
+      <div class="dahil">
+        <div class="dh">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.4l6.8 2.6v5.2c0 4.2-2.8 7.6-6.8 9-4-1.4-6.8-4.8-6.8-9V6z"/><path d="M9.4 12l1.9 1.9 3.5-3.6"/></svg></span>
+          <b>Tek kullanımlık malzeme</b>
+          <p>İğne, kartuş, eldiven, barınak örtüsü ve mürekkep kabı her müşteri için yeni açılır.</p>
+        </div>
+        <div class="dh">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3.6 19.4c2.6 0 2.6-2.8 4.4-8.6 1.2-3.9 2.6-5.6 3.9-5.2 1.3.4 1.1 2.6-.4 6.4-1.3 3.3-2.3 5.4-1.2 6 1.3.7 3-2 4.6-2 1.4 0 1.2 1.8 2.6 1.8 1 0 1.9-.6 2.9-1.6"/></svg></span>
+          <b>Tasarım çizimi</b>
+          <p>Artistiniz fikrinizi çizer, randevu öncesi onayınıza sunar. Beğenmezseniz yeniden çizilir.</p>
+        </div>
+        <div class="dh">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20.2S4.2 15.6 4.2 10.2A4 4 0 0 1 12 8.1a4 4 0 0 1 7.8 2.1c0 5.4-7.8 10-7.8 10z"/></svg></span>
+          <b>İlk rötuş</b>
+          <p>İyileşme sonrası gereken ilk rötuş ücretsizdir. 3 ay içinde randevu alınması yeterli.</p>
+        </div>
+        <div class="dh">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="4.4" y="3.4" width="15.2" height="17.2" rx="2.6"/><path d="M8.2 8.4h7.6M8.2 12h7.6M8.2 15.6h4.4"/></svg></span>
+          <b>Bakım seti ve takip</b>
+          <p>Bakım merhemi, örtü ve kendi dilinizde talimat. 30 gün boyunca mesajla takip ederiz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SSS ===== -->
+  <section class="sss-bol">
+    <div class="wrap">
+      <h2 style="margin:0;font-size:var(--f-sec);font-weight:700;letter-spacing:-.02em;text-align:center;">Fiyat hakkında sorulanlar</h2>
+      <div class="sss" id="sss"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="son">
+  <div class="wrap">
+    <p>Medussa Tattoo · Alanya · Since 2002 — örnek tasarım, gerçek veriler henüz bağlı değil.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+/* ======================================================================
+   FİYAT — hesap motoru randevu sayfasıyla birebir aynı
+   ====================================================================== */
+var FIYAT = {
+  dovme:   {xs:1200, s:2500, m:5000, l:9000,  xl:16000},
+  piercing:{xs:800,  s:1200, m:1600, l:2200,  xl:2800},
+  gecici:  {xs:400,  s:700,  m:1100, l:1800,  xl:2600},
+  kapatma: {xs:2500, s:4500, m:8000, l:14000, xl:22000}
+};
+var SURE = {
+  dovme:   {xs:45, s:90,  m:150, l:240, xl:360},
+  piercing:{xs:20, s:30,  m:40,  l:50,  xl:60},
+  gecici:  {xs:30, s:45,  m:60,  l:90,  xl:120},
+  kapatma: {xs:90, s:150, m:240, l:360, xl:480}
+};
+var BOLGE_CARPAN = {'Kaburga':1.30,'Boyun':1.30,'El':1.25,'Ayak Bileği':1.15,
+  'Göğüs':1.15,'Ense':1.15,'Bilek':1.10,'Sırt (Alt)':1.05,'Baldır':1.05};
+
+var HIZMET = [
+  {k:'dovme',    ad:'Dövme',        alt:'Kalıcı'},
+  {k:'piercing', ad:'Piercing',     alt:'Kulak, yüz, vücut'},
+  {k:'gecici',   ad:'Geçici Dövme', alt:'1–2 hafta'},
+  {k:'kapatma',  ad:'Kapatma',      alt:'Eski dövme üzerine'}
+];
+var BOYUT = [
+  {k:'xs', ad:'Çok Küçük'}, {k:'s', ad:'Küçük'}, {k:'m', ad:'Orta'},
+  {k:'l', ad:'Büyük'}, {k:'xl', ad:'Çok Büyük'}
+];
+var BOLGE = ['Standart','Kol','Bilek','Baldır','Göğüs','Ense','Ayak Bileği','El','Boyun','Kaburga'];
+var RENK = [{k:'siyah', ad:'Siyah-Gri'}, {k:'renkli', ad:'Renkli'}];
+
+var S = {hizmet:'dovme', boyut:'m', bolge:'Standart', renk:'siyah'};
+
+function tl(n){ return n.toLocaleString('tr-TR') + ' ₺'; }
+
+function hesap(){
+  var taban = FIYAT[S.hizmet][S.boyut];
+  var bc = BOLGE_CARPAN[S.bolge] || 1;
+  var renkVar = (S.hizmet === 'dovme' || S.hizmet === 'kapatma');
+  var rc = (renkVar && S.renk === 'renkli') ? 1.15 : 1;
+  var ara = Math.round(taban * bc);
+  var toplam = Math.round(ara * rc);
+  var kapora = Math.round(toplam * 0.30 / 50) * 50;
+  return {taban:taban, bolgeFark:ara - taban, renkFark:toplam - ara,
+          toplam:toplam, kapora:kapora, kalan:toplam - kapora,
+          dk:SURE[S.hizmet][S.boyut]};
+}
+
+function sc(ad, zam, secili){
+  return '<button class="sc' + (secili ? ' on' : '') + '">' + ad +
+         (zam ? '<span class="zm">' + zam + '</span>' : '') + '</button>';
+}
+
+function ciz(){
+  document.getElementById('hizmetler').innerHTML =
+    HIZMET.map(function(h){ return sc(h.ad, '', S.hizmet === h.k); }).join('');
+  document.querySelectorAll('#hizmetler .sc').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.hizmet = HIZMET[i].k; ciz(); yaz(); });
+  });
+
+  document.getElementById('boyutlar').innerHTML =
+    BOYUT.map(function(x){ return sc(x.ad, '', S.boyut === x.k); }).join('');
+  document.querySelectorAll('#boyutlar .sc').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.boyut = BOYUT[i].k; ciz(); yaz(); });
+  });
+
+  document.getElementById('bolgeler').innerHTML = BOLGE.map(function(x){
+    var z = BOLGE_CARPAN[x];
+    return sc(x, z ? '+%' + Math.round((z - 1) * 100) : '', S.bolge === x);
+  }).join('');
+  document.querySelectorAll('#bolgeler .sc').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.bolge = BOLGE[i]; ciz(); yaz(); });
+  });
+
+  var renkVar = (S.hizmet === 'dovme' || S.hizmet === 'kapatma');
+  document.getElementById('renkGrup').hidden = !renkVar;
+  if(renkVar){
+    document.getElementById('renkler').innerHTML = RENK.map(function(r){
+      return sc(r.ad, r.k === 'renkli' ? '+%15' : '', S.renk === r.k);
+    }).join('');
+    document.querySelectorAll('#renkler .sc').forEach(function(b, i){
+      b.addEventListener('click', function(){ S.renk = RENK[i].k; ciz(); yaz(); });
+    });
+  }
+}
+
+function yaz(){
+  var p = hesap();
+  document.getElementById('buyuk').textContent = tl(p.toplam);
+  document.getElementById('kTaban').textContent = tl(p.taban);
+  document.getElementById('kBolge').textContent = p.bolgeFark ? '+ ' + tl(p.bolgeFark) : '—';
+  document.getElementById('kRenk').textContent  = p.renkFark  ? '+ ' + tl(p.renkFark)  : '—';
+  document.getElementById('kSure').textContent  =
+    p.dk >= 60 ? (p.dk / 60).toFixed(1).replace('.0','').replace('.',',') + ' saat' : p.dk + ' dakika';
+  document.getElementById('kKapora').textContent = tl(p.kapora);
+  document.getElementById('kKalan').textContent  = tl(p.kalan);
+}
+
+/* --- fiyat tablosu --- */
+document.getElementById('tabloGovde').innerHTML = HIZMET.map(function(h){
+  var f = FIYAT[h.k];
+  return '<tr><td class="is"><b>' + h.ad + '</b><small>' + h.alt + '</small></td>' +
+    ['xs','s','m','l','xl'].map(function(b){ return '<td>' + tl(f[b]) + '</td>'; }).join('') +
+    '</tr>';
+}).join('');
+
+/* --- SSS --- */
+var SORULAR = [
+  ['Fiyat neye göre değişiyor?',
+   'Üç şeye: <b>boyut</b>, <b>bölge</b> ve <b>renk</b>. Boyut süreyi belirler, bölge zorluğu artırır, renkli çalışma daha uzun sürer. Tasarımın karmaşıklığı da etkiler — çok ince detaylı bir çalışma aynı boyuttaki sade bir çalışmadan uzun sürer. Artistiniz tasarımı gördükten sonra kesin tutarı söyler.'],
+  ['Kapora ne kadar, geri alabilir miyim?',
+   'Kapora toplam tutarın <b>%30\'u</b>. Randevudan <b>48 saat öncesine</b> kadar iptal ederseniz tamamı iade edilir. Daha geç iptallerde iade edilmez, çünkü o saat başka müşteriye verilemez. Bir kez ücretsiz erteleme hakkınız var.'],
+  ['İndirim kapora üzerinden mi düşülüyor?',
+   'Hayır. <b>Kapora her zaman tam alınır</b>, indirim kalan bakiyeden düşülür. Böylece randevunun bağlayıcılığı korunur ve indirimi de tam olarak kullanmış olursunuz.'],
+  ['Birkaç seans sürerse her seansa ayrı mı ödüyorum?',
+   'Toplam tutar baştan bellidir, seanslara bölünür. Her seansın başında o seansın payını ödersiniz. Ara seanslar için ayrıca kapora istenmez.'],
+  ['Euro ile ödeyebilir miyim?',
+   'Evet. Nakit euro, kredi kartı ve havale kabul ediyoruz. Euro ödemelerinde o günün kuru uygulanır, kur stüdyoda yazılıdır. Kartla ödemede kendi bankanızın kuru geçerli olur.'],
+  ['Rötuş ücretli mi?',
+   '<b>İlk rötuş ücretsiz.</b> İyileşme sonrası gereken düzeltme için 3 ay içinde randevu almanız yeterli. Sonraki rötuşlar ve başka artistin işine yapılan rötuşlar ücretlidir.']
+];
+document.getElementById('sss').innerHTML = SORULAR.map(function(s, i){
+  return '<div class="sr">' +
+    '<button class="sr-bas" aria-expanded="false" aria-controls="sc' + i + '">' +
+      '<span>' + s[0] + '</span>' +
+      '<span class="ok"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>' +
+    '</button>' +
+    '<div class="sr-ic" id="sc' + i + '" hidden>' + s[1] + '</div></div>';
+}).join('');
+
+document.querySelectorAll('.sr-bas').forEach(function(b){
+  b.addEventListener('click', function(){
+    var sr = this.closest('.sr');
+    var ic = sr.querySelector('.sr-ic');
+    var acik = !ic.hidden;
+    ic.hidden = acik;
+    sr.classList.toggle('acik', !acik);
+    this.setAttribute('aria-expanded', acik ? 'false' : 'true');
+  });
+});
+
+ciz();
+yaz();
+</script>
+</body>
+</html>

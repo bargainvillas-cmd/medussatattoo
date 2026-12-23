@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Randevu Al · Medussa Tattoo Alanya</title>
+<meta name="description" content="Medussa Tattoo Alanya'dan online randevu alın. Fiyatı önce görün, artistinizi seçin, kaporayı ödeyin.">
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ===== RANDEVU AKIŞI ===== */
+.rv-sayfa{padding:var(--s6) 0 var(--s7);background:var(--bg-soft);min-height:70vh;}
+.rv-bas{text-align:center;margin-bottom:var(--s6);}
+.rv-bas h1{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;}
+.rv-bas p{margin:0 auto;font-size:var(--f-md);color:var(--muted);max-width:52ch;
+  line-height:1.6;}
+
+/* adım göstergesi */
+.adimlar{display:flex;align-items:center;justify-content:center;gap:0;
+  margin-bottom:var(--s6);flex-wrap:wrap;}
+.ad-i{display:flex;align-items:center;}
+.ad-i .n{width:32px;height:32px;flex:0 0 auto;border-radius:999px;display:grid;
+  place-items:center;font-size:13px;font-weight:700;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--muted);
+  box-shadow:var(--shadow);transition:background .18s ease,color .18s ease,border-color .18s ease;}
+.ad-i .t{margin-left:9px;font-size:13px;font-weight:600;color:var(--muted);
+  white-space:nowrap;transition:color .18s ease;}
+.ad-i .cz{width:36px;height:2px;background:var(--line-strong);margin:0 var(--s3);
+  border-radius:999px;transition:background .18s ease;}
+.ad-i.on .n{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.ad-i.on .t{color:var(--violet-deep);font-weight:700;}
+.ad-i.ok .n{background:#1F7A3A;border-color:#1F7A3A;color:#fff;}
+.ad-i.ok .cz{background:#1F7A3A;}
+.ad-i.ok .t{color:var(--ink);}
+
+/* ana düzen */
+.rv-duzen{display:grid;grid-template-columns:1fr 330px;gap:var(--s5);
+  align-items:start;max-width:1040px;margin:0 auto;}
+.rv-kart{background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:var(--s6);min-width:0;}
+.sayfa[hidden]{display:none;}
+.sayfa h2{margin:0 0 var(--s2);font-size:var(--f-lg);font-weight:700;
+  letter-spacing:-.015em;}
+.sayfa > p.alt{margin:0 0 var(--s5);font-size:13.5px;color:var(--muted);line-height:1.55;}
+
+/* seçenek kutuları */
+.sec-grup{margin-bottom:var(--s5);}
+.sec-grup > label{display:block;font-size:12.5px;font-weight:700;margin-bottom:var(--s3);
+  letter-spacing:.02em;}
+.secenekler{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));
+  gap:var(--s2);}
+.sc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  padding:var(--s3) var(--s4);border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--surface);box-shadow:var(--shadow);cursor:pointer;
+  font-family:inherit;text-align:left;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.sc:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.sc:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.sc.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.sc b{font-size:13.5px;font-weight:600;}
+.sc small{font-size:11.5px;color:var(--muted);}
+.sc.on small{color:#E4DAFB;}
+
+/* bölge listesi */
+.bolgeler{display:flex;gap:5px;flex-wrap:wrap;}
+.bg{height:34px;padding:0 13px;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:12.5px;
+  font-weight:600;color:var(--ink);cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.bg:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.bg:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.bg.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.bg .zam{font-size:10.5px;opacity:.72;margin-left:4px;}
+
+/* artist kartları */
+.artistler-sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));
+  gap:var(--s3);}
+.ar{display:flex;flex-direction:column;align-items:center;gap:var(--s2);
+  padding:var(--s4) var(--s3);border:1px solid var(--line-strong);border-radius:var(--r);
+  background:var(--surface);box-shadow:var(--shadow);cursor:pointer;font-family:inherit;
+  transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;}
+.ar:hover{box-shadow:var(--shadow-up);transform:translateY(-2px);border-color:#C6B9E2;}
+.ar:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.ar.on{border-color:var(--violet);box-shadow:inset 0 0 0 1px var(--violet), var(--shadow-hover);}
+.ar .yuz{width:52px;height:52px;border-radius:999px;background:var(--violet-wash);
+  color:var(--violet-deep);display:grid;place-items:center;font-size:17px;font-weight:700;}
+.ar.on .yuz{background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26);}
+.ar b{font-size:13.5px;font-weight:600;}
+.ar small{font-size:11px;color:var(--muted);text-align:center;line-height:1.4;}
+.ar .puan{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;
+  font-weight:700;color:var(--violet-deep);}
+.ar .puan svg{width:11px;height:11px;fill:var(--gold);stroke:none;}
+
+/* takvim */
+.takvim{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:var(--s4);}
+.tk-bas{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;
+  letter-spacing:.04em;padding-bottom:4px;}
+.tg{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:var(--surface);
+  font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-variant-numeric:tabular-nums;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.tg:hover:not(:disabled){background:var(--violet-wash);border-color:#C6B9E2;
+  transform:translateY(-1px);}
+.tg:focus-visible{outline:2px solid var(--violet);outline-offset:1px;}
+.tg.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);}
+.tg:disabled{opacity:.34;cursor:not-allowed;}
+.tg i{width:4px;height:4px;border-radius:999px;background:var(--violet);display:block;}
+.tg.on i{background:#fff;}
+.tg:disabled i{display:none;}
+
+.saatler{display:flex;gap:6px;flex-wrap:wrap;}
+.st{height:38px;padding:0 15px;border:1px solid var(--line-strong);border-radius:9px;
+  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
+  font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.st:hover:not(:disabled){background:var(--violet-wash);border-color:#C6B9E2;
+  transform:translateY(-1px);}
+.st:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.st.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.st:disabled{opacity:.34;cursor:not-allowed;text-decoration:line-through;}
+
+/* form alanları */
+.alanlar{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);}
+.al{min-width:0;}
+.al.genis{grid-column:1 / -1;}
+.al label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+.al input,.al textarea,.al select{width:100%;height:44px;padding:0 var(--s4);
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);
+  box-shadow:inset 0 1px 0 #fff, var(--shadow);
+  font-family:inherit;font-size:var(--f-sm);color:var(--ink);outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;}
+.al textarea{height:auto;min-height:84px;padding:var(--s3) var(--s4);resize:vertical;
+  line-height:1.55;}
+.al input:focus,.al textarea:focus,.al select:focus{border-color:var(--violet);
+  box-shadow:inset 0 1px 0 #fff, 0 0 0 3px rgba(83,19,174,.12);}
+.al .ipuc{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;}
+
+.onay-kutu{display:flex;align-items:flex-start;gap:10px;margin-top:var(--s4);
+  font-size:13px;line-height:1.55;cursor:pointer;}
+.onay-kutu input{width:18px;height:18px;flex:0 0 auto;margin:1px 0 0;
+  accent-color:var(--violet);cursor:pointer;}
+.onay-kutu a{color:var(--violet-deep);font-weight:600;}
+
+/* adım düğmeleri */
+.adim-dg{display:flex;gap:var(--s3);margin-top:var(--s6);
+  padding-top:var(--s5);border-top:1px solid var(--line);}
+.dg{height:46px;padding:0 var(--s5);border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:var(--f-sm);
+  font-weight:600;color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;}
+.dg:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.dg:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.dg.birincil{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);margin-left:auto;}
+.dg.birincil:hover{background:var(--violet-deep);border-color:var(--violet-deep);}
+.dg .ic{width:16px;height:16px;flex:0 0 auto;display:block;}
+.dg .ic svg{width:16px;height:16px;display:block;stroke:currentColor;stroke-width:1.8;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* --- sağ: özet --- */
+.ozet{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;position:sticky;top:84px;}
+.oz-bas{padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
+.oz-bas h3{margin:0;font-size:var(--f-md);font-weight:700;letter-spacing:-.01em;}
+.oz-ic{padding:var(--s4) var(--s5);}
+.oz-sat{display:flex;align-items:baseline;gap:var(--s3);padding:7px 0;
+  border-bottom:1px solid var(--line);}
+.oz-sat:last-of-type{border-bottom:0;}
+.oz-sat .l{flex:0 0 92px;font-size:12px;color:var(--muted);font-weight:600;}
+.oz-sat .v{flex:1;min-width:0;font-size:13px;font-weight:600;text-align:right;}
+.oz-sat .v.bos{color:var(--muted);font-weight:500;}
+
+.oz-para{margin-top:var(--s4);padding-top:var(--s4);border-top:2px solid var(--line-strong);}
+.pr-sat{display:flex;align-items:baseline;justify-content:space-between;padding:5px 0;
+  font-size:13px;}
+.pr-sat .l{color:var(--muted);font-weight:600;}
+.pr-sat .v{font-weight:700;font-variant-numeric:tabular-nums;}
+.pr-sat.toplam{margin-top:var(--s2);padding-top:var(--s3);
+  border-top:1px solid var(--line);font-size:var(--f-md);}
+.pr-sat.toplam .v{font-size:var(--f-lg);color:var(--violet-deep);}
+.pr-sat.kapora .v{color:var(--violet);}
+
+.oz-not{margin:var(--s4) var(--s5) var(--s5);padding:var(--s3) var(--s4);
+  border-radius:10px;background:var(--violet-wash);border:1px solid #DCD2EF;
+  font-size:12px;color:var(--violet-deep);line-height:1.55;}
+.oz-not b{font-weight:700;}
+
+/* onay ekranı */
+.bitti-kutu{text-align:center;padding:var(--s6) var(--s5);}
+.bitti-kutu .sim{width:72px;height:72px;margin:0 auto var(--s4);border-radius:999px;
+  background:#E8F3EB;display:grid;place-items:center;}
+.bitti-kutu .sim svg{width:34px;height:34px;stroke:#1F7A3A;stroke-width:2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.bitti-kutu h2{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;}
+.bitti-kutu > p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);
+  max-width:46ch;line-height:1.6;}
+.ref-no{display:inline-block;padding:10px var(--s5);border-radius:10px;
+  background:var(--bg-soft);border:1px solid var(--line-strong);
+  font-size:var(--f-lg);font-weight:700;letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;margin-bottom:var(--s5);}
+.bitti-dg{display:flex;gap:var(--s3);justify-content:center;flex-wrap:wrap;}
+
+/* kırılım */
+@media (max-width:900px){
+  .rv-duzen{grid-template-columns:1fr;}
+  .ozet{position:static;}
+  .ad-i .t{display:none;}
+  .ad-i .cz{width:22px;margin:0 7px;}
+}
+@media (max-width:560px){
+  .rv-kart{padding:var(--s4);}
+  .alanlar{grid-template-columns:1fr;}
+  .adim-dg{flex-direction:column-reverse;}
+  .dg.birincil{margin-left:0;}
+  .dg{width:100%;}
+  .takvim{gap:3px;}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="anasayfa.html">
+      <span class="sig">
+        <img src="foto/logo.png" alt="Medussa Tattoo" width="34" height="34">
+      </span>
+      <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+    </a>
+    <nav class="links">
+      <a href="anasayfa.html">Ana Sayfa</a>
+      <a href="fiyat.html">Fiyat</a>
+      <a href="hijyen.html">Hijyen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="rv-sayfa">
+  <div class="wrap">
+
+    <div class="rv-bas">
+      <h1>Randevu Al</h1>
+      <p>Fiyatı adım adım görürsünüz. Kapora ödenmeden randevu kesinleşmez, sürpriz tutar çıkmaz.</p>
+    </div>
+
+    <!-- adım göstergesi -->
+    <div class="adimlar" id="adimlar" role="list"></div>
+
+    <div class="rv-duzen">
+
+      <!-- ===== SOL: adımlar ===== -->
+      <div class="rv-kart">
+
+        <!-- 1 · İşlem -->
+        <section class="sayfa" id="s1">
+          <h2>Ne yaptırmak istiyorsunuz?</h2>
+          <p class="alt">Seçtiğiniz boyuta ve bölgeye göre fiyat sağ tarafta anında güncellenir.</p>
+
+          <div class="sec-grup">
+            <label>İşlem türü</label>
+            <div class="secenekler" id="hizmetler"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Boyut</label>
+            <div class="secenekler" id="boyutlar"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Vücut bölgesi <span style="font-weight:500;color:var(--muted)">— hassas bölgeler biraz daha yüksek</span></label>
+            <div class="bolgeler" id="bolgeler"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Renk</label>
+            <div class="secenekler" id="renkler"></div>
+          </div>
+
+          <div class="adim-dg">
+            <button class="dg birincil" data-git="2">
+              Devam
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2 · Artist ve zaman -->
+        <section class="sayfa" id="s2" hidden>
+          <h2>Artist ve zaman</h2>
+          <p class="alt">Artist seçmezseniz o gün müsait olanı atarız. Yoğun günlerde yeşil nokta boş saati gösterir.</p>
+
+          <div class="sec-grup">
+            <label>Artist</label>
+            <div class="artistler-sec" id="artistler"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Tarih · Aralık 2026</label>
+            <div class="takvim" id="takvim"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Saat</label>
+            <div class="saatler" id="saatler"></div>
+          </div>
+
+          <div class="adim-dg">
+            <button class="dg" data-git="1">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+              Geri
+            </button>
+            <button class="dg birincil" data-git="3">
+              Devam
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3 · Bilgiler -->
+        <section class="sayfa" id="s3" hidden>
+          <h2>Bilgileriniz</h2>
+          <p class="alt">18 yaşından küçüklere işlem yapılmaz. Stüdyoda kimlik belgesi istenir.</p>
+
+          <div class="alanlar">
+            <div class="al">
+              <label for="ad">Ad Soyad</label>
+              <input type="text" id="ad" autocomplete="name" placeholder="Adınız ve soyadınız">
+            </div>
+            <div class="al">
+              <label for="dogum">Doğum tarihi</label>
+              <input type="text" id="dogum" placeholder="gg.aa.yyyy" inputmode="numeric">
+            </div>
+            <div class="al">
+              <label for="tel">Telefon</label>
+              <input type="tel" id="tel" autocomplete="tel" placeholder="+46 70 123 45 67">
+            </div>
+            <div class="al">
+              <label for="eposta">E-posta</label>
+              <input type="email" id="eposta" autocomplete="email" placeholder="ad@ornek.com">
+            </div>
+            <div class="al genis">
+              <label for="fikir">Aklınızdaki tasarım</label>
+              <textarea id="fikir" placeholder="Ne düşündüğünüzü yazın. Referans görseliniz varsa randevu onayından sonra WhatsApp'tan gönderebilirsiniz."></textarea>
+              <span class="ipuc">Artistiniz randevudan önce okur, gerekirse sizi arar.</span>
+            </div>
+          </div>
+
+          <label class="onay-kutu">
+            <input type="checkbox" id="ok18">
+            <span>18 yaşından büyük olduğumu ve stüdyoda kimlik göstereceğimi kabul ediyorum.</span>
+          </label>
+          <label class="onay-kutu">
+            <input type="checkbox" id="okKvkk">
+            <span>Bilgilerimin randevu amacıyla işlenmesine onay veriyorum. <a href="#">Aydınlatma metni</a></span>
+          </label>
+
+          <div class="adim-dg">
+            <button class="dg" data-git="2">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+              Geri
+            </button>
+            <button class="dg birincil" data-git="4">
+              Kaporaya Geç
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 · Kapora -->
+        <section class="sayfa" id="s4" hidden>
+          <h2>Kapora</h2>
+          <p class="alt">Randevu kaporayla kesinleşir. Kalan tutarı stüdyoda ödersiniz.</p>
+
+          <div class="sec-grup">
+            <label>Ödeme yöntemi</label>
+            <div class="secenekler" id="odemeler"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>İptal koşulu</label>
+            <div class="oz-not" style="margin:0;">
+              Randevudan <b>48 saat öncesine kadar</b> ücretsiz değiştirebilir veya iptal edebilirsiniz; kapora iade edilir.
+              Daha geç iptallerde kapora iade edilmez. Bir kez ücretsiz erteleme hakkınız vardır.
+            </div>
+          </div>
+
+          <div class="adim-dg">
+            <button class="dg" data-git="3">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+              Geri
+            </button>
+            <button class="dg birincil" id="bitir">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="8.4"/></svg></span>
+              Randevuyu Kesinleştir
+            </button>
+          </div>
+        </section>
+
+        <!-- 5 · Onay -->
+        <section class="sayfa" id="s5" hidden>
+          <div class="bitti-kutu">
+            <span class="sim"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+            <h2>Randevunuz alındı</h2>
+            <p>Onay mesajı e-posta ve WhatsApp ile gönderildi. Randevudan bir gün önce hatırlatma alacaksınız.</p>
+            <div class="ref-no" id="refNo">MD-0000</div>
+            <div class="bitti-dg">
+              <button class="dg">Takvime Ekle</button>
+              <button class="dg">Yol Tarifi</button>
+              <button class="dg birincil" onclick="location.href='anasayfa.html'">Ana Sayfa</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ===== SAĞ: özet ===== -->
+      <aside class="ozet">
+        <div class="oz-bas"><h3>Randevu Özeti</h3></div>
+        <div class="oz-ic">
+          <div class="oz-sat"><span class="l">İşlem</span><span class="v" id="ozIslem">—</span></div>
+          <div class="oz-sat"><span class="l">Boyut</span><span class="v" id="ozBoyut">—</span></div>
+          <div class="oz-sat"><span class="l">Bölge</span><span class="v bos" id="ozBolge">Seçilmedi</span></div>
+          <div class="oz-sat"><span class="l">Renk</span><span class="v" id="ozRenk">—</span></div>
+          <div class="oz-sat"><span class="l">Artist</span><span class="v bos" id="ozArtist">Farketmez</span></div>
+          <div class="oz-sat"><span class="l">Tarih</span><span class="v bos" id="ozTarih">Seçilmedi</span></div>
+          <div class="oz-sat"><span class="l">Süre</span><span class="v" id="ozSure">—</span></div>
+
+          <div class="oz-para">
+            <div class="pr-sat"><span class="l">Taban fiyat</span><span class="v" id="prTaban">—</span></div>
+            <div class="pr-sat"><span class="l">Bölge farkı</span><span class="v" id="prBolge">—</span></div>
+            <div class="pr-sat"><span class="l">Renk farkı</span><span class="v" id="prRenk">—</span></div>
+            <div class="pr-sat toplam"><span class="l">Tahmini toplam</span><span class="v" id="prToplam">—</span></div>
+            <div class="pr-sat kapora"><span class="l">Şimdi ödenecek kapora</span><span class="v" id="prKapora">—</span></div>
+            <div class="pr-sat"><span class="l">Stüdyoda ödenecek</span><span class="v" id="prKalan">—</span></div>
+          </div>
+        </div>
+        <p class="oz-not">
+          <b>Bu bir tahmindir.</b> Kesin fiyat, artist tasarımı gördükten sonra netleşir.
+          Fark çıkarsa randevudan önce size yazılır — onayınız olmadan işlem başlamaz.
+        </p>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer class="son">
+  <div class="wrap">
+    <p>Medussa Tattoo · Alanya · Since 2002 — örnek tasarım, gerçek veriler henüz bağlı değil.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+/* ======================================================================
+   RANDEVU AKIŞI
+   Fiyat motoru panelin Hızlı Kayıt ekranıyla birebir aynı —
+   müşteriye gösterilen tahmin ile içeride hesaplanan tutar ayrışmasın.
+   ====================================================================== */
+var FIYAT = {
+  dovme:   {xs:1200, s:2500, m:5000, l:9000,  xl:16000},
+  piercing:{xs:800,  s:1200, m:1600, l:2200,  xl:2800},
+  gecici:  {xs:400,  s:700,  m:1100, l:1800,  xl:2600},
+  kapatma: {xs:2500, s:4500, m:8000, l:14000, xl:22000}
+};
+var SURE = {
+  dovme:   {xs:45, s:90,  m:150, l:240, xl:360},
+  piercing:{xs:20, s:30,  m:40,  l:50,  xl:60},
+  gecici:  {xs:30, s:45,  m:60,  l:90,  xl:120},
+  kapatma: {xs:90, s:150, m:240, l:360, xl:480}
+};
+var BOLGE_CARPAN = {'Kaburga':1.30,'Boyun':1.30,'El':1.25,'Ayak Bileği':1.15,
+  'Göğüs':1.15,'Ense':1.15,'Bilek':1.10,'Sırt (Alt)':1.05,'Baldır':1.05};
+
+var HIZMET = [
+  {k:'dovme',    ad:'Dövme',        alt:'Kalıcı dövme'},
+  {k:'piercing', ad:'Piercing',     alt:'Kulak, yüz, vücut'},
+  {k:'gecici',   ad:'Geçici Dövme', alt:'1–2 hafta kalır'},
+  {k:'kapatma',  ad:'Kapatma',      alt:'Eski dövme üzerine'}
+];
+var BOYUT = [
+  {k:'xs', ad:'Çok Küçük', alt:'3 cm\'e kadar'},
+  {k:'s',  ad:'Küçük',     alt:'3–8 cm'},
+  {k:'m',  ad:'Orta',      alt:'8–15 cm'},
+  {k:'l',  ad:'Büyük',     alt:'15–25 cm'},
+  {k:'xl', ad:'Çok Büyük', alt:'25 cm üzeri'}
+];
+var BOLGE = ['Kol','Ön Kol','Omuz','Sırt (Üst)','Sırt (Alt)','Göğüs','Kaburga',
+  'Bacak','Baldır','Ayak Bileği','Bilek','El','Boyun','Ense'];
+var RENK = [
+  {k:'siyah', ad:'Siyah-Gri', alt:'Standart', carpan:1},
+  {k:'renkli', ad:'Renkli',   alt:'+%15',     carpan:1.15}
+];
+var ARTIST = [
+  {k:'', ad:'Farketmez', bas:'?', uz:'O gün müsait olan', puan:null},
+  {k:'Mert',  ad:'Mert',  bas:'M', uz:'Realistik · Portre · Kapatma', puan:'4.9'},
+  {k:'Deniz', ad:'Deniz', bas:'D', uz:'Minimal · Fine line · Yazı',   puan:'4.8'},
+  {k:'Ayça',  ad:'Ayça',  bas:'A', uz:'Piercing · Küçük dövme',       puan:'4.9'}
+];
+var ODEME = [
+  {k:'kart',  ad:'Kredi Kartı', alt:'3D Secure'},
+  {k:'havale', ad:'Havale / EFT', alt:'IBAN gönderilir'}
+];
+var SAAT = ['11:00','12:30','14:00','15:30','17:00','18:30','20:00'];
+
+var S = {hizmet:'dovme', boyut:'m', bolge:'', renk:'siyah',
+         artist:'', gun:null, saat:'', odeme:'kart'};
+var adim = 1;
+
+/* ---------- yardımcılar ---------- */
+function tl(n){ return n.toLocaleString('tr-TR') + ' ₺'; }
+function ik(n){ return (n < 10 ? '0' : '') + n; }
+
+function hesap(){
+  var taban = FIYAT[S.hizmet][S.boyut];
+  var bc = S.bolge ? (BOLGE_CARPAN[S.bolge] || 1) : 1;
+  var rc = (S.hizmet === 'dovme' || S.hizmet === 'kapatma')
+           ? (RENK.filter(function(r){return r.k===S.renk;})[0].carpan) : 1;
+  var bolgeFark = Math.round(taban * bc) - taban;
+  var renkFark  = Math.round(taban * bc * rc) - Math.round(taban * bc);
+  var toplam = Math.round(taban * bc * rc);
+  var kapora = Math.round(toplam * 0.30 / 50) * 50;   /* %30, 50 ₺'ye yuvarlı */
+  return {taban:taban, bolgeFark:bolgeFark, renkFark:renkFark,
+          toplam:toplam, kapora:kapora, kalan:toplam - kapora};
+}
+
+/* ---------- adım göstergesi ---------- */
+var ADIM_AD = ['İşlem','Zaman','Bilgiler','Kapora'];
+function adimlarYaz(){
+  document.getElementById('adimlar').innerHTML = ADIM_AD.map(function(a, n){
+    var no = n + 1;
+    var sinif = adim > no ? 'ok' : (adim === no ? 'on' : '');
+    return '<div class="ad-i ' + sinif + '" role="listitem">' +
+      '<span class="n">' + (adim > no ? '✓' : no) + '</span>' +
+      '<span class="t">' + a + '</span>' +
+      (no < 4 ? '<span class="cz"></span>' : '') + '</div>';
+  }).join('');
+}
+
+function git(n){
+  adim = n;
+  for(var i = 1; i <= 5; i++){
+    document.getElementById('s' + i).hidden = (i !== n);
+  }
+  adimlarYaz();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- seçenekleri çiz ---------- */
+function sc(ad, alt, secili){
+  return '<button class="sc' + (secili ? ' on' : '') + '">' +
+         '<b>' + ad + '</b><small>' + alt + '</small></button>';
+}
+
+function cizSecimler(){
+  /* hizmet */
+  document.getElementById('hizmetler').innerHTML =
+    HIZMET.map(function(h){ return sc(h.ad, h.alt, S.hizmet === h.k); }).join('');
+  document.querySelectorAll('#hizmetler .sc').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.hizmet = HIZMET[i].k; cizSecimler(); ozetYaz(); });
+  });
+
+  /* boyut */
+  document.getElementById('boyutlar').innerHTML =
+    BOYUT.map(function(b){ return sc(b.ad, b.alt, S.boyut === b.k); }).join('');
+  document.querySelectorAll('#boyutlar .sc').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.boyut = BOYUT[i].k; cizSecimler(); ozetYaz(); });
+  });
+
+  /* bölge */
+  document.getElementById('bolgeler').innerHTML = BOLGE.map(function(b){
+    var z = BOLGE_CARPAN[b];
+    return '<button class="bg' + (S.bolge === b ? ' on' : '') + '">' + b +
+           (z ? '<span class="zam">+%' + Math.round((z - 1) * 100) + '</span>' : '') +
+           '</button>';
+  }).join('');
+  document.querySelectorAll('#bolgeler .bg').forEach(function(b, i){
+    b.addEventListener('click', function(){
+      S.bolge = (S.bolge === BOLGE[i]) ? '' : BOLGE[i];
+      cizSecimler(); ozetYaz();
+    });
+  });
+
+  /* renk — piercing ve geçicide gösterilmez */
+  var rg = document.getElementById('renkler').closest('.sec-grup');
+  var renkVar = (S.hizmet === 'dovme' || S.hizmet === 'kapatma');
+  rg.hidden = !renkVar;
+  if(renkVar){
+    document.getElementById('renkler').innerHTML =
+      RENK.map(function(r){ return sc(r.ad, r.alt, S.renk === r.k); }).join('');
+    document.querySelectorAll('#renkler .sc').forEach(function(b, i){
+      b.addEventListener('click', function(){ S.renk = RENK[i].k; cizSecimler(); ozetYaz(); });
+    });
+  }
+
+  /* artist */
+  document.getElementById('artistler').innerHTML = ARTIST.map(function(a){
+    return '<button class="ar' + (S.artist === a.k ? ' on' : '') + '">' +
+      '<span class="yuz">' + a.bas + '</span>' +
+      '<b>' + a.ad + '</b>' +
+      (a.puan ? '<span class="puan"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>' + a.puan + '</span>' : '') +
+      '<small>' + a.uz + '</small></button>';
+  }).join('');
+  document.querySelectorAll('#artistler .ar').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.artist = ARTIST[i].k; cizSecimler(); ozetYaz(); });
+  });
+
+  /* ödeme */
+  document.getElementById('odemeler').innerHTML =
+    ODEME.map(function(o){ return sc(o.ad, o.alt, S.odeme === o.k); }).join('');
+  document.querySelectorAll('#odemeler .sc').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.odeme = ODEME[i].k; cizSecimler(); });
+  });
+}
+
+/* ---------- takvim ---------- */
+function cizTakvim(){
+  var h = ['PZT','SAL','ÇAR','PER','CUM','CMT','PAZ']
+          .map(function(g){ return '<div class="tk-bas">' + g + '</div>'; }).join('');
+  /* Aralık 2026: 1 Aralık Salı -> ilk sutunda 1 bosluk */
+  h += '<div></div>';
+  var bugun = 23;
+  for(var g = 1; g <= 31; g++){
+    var gecmis = g < bugun;
+    var dolu = [25,26,27].indexOf(g) > -1;     /* örnek: tamamen dolu günler */
+    var kapali = gecmis || dolu;
+    h += '<button class="tg' + (S.gun === g ? ' on' : '') + '"' +
+         (kapali ? ' disabled' : '') + ' data-g="' + g + '">' + g +
+         (kapali ? '' : '<i></i>') + '</button>';
+  }
+  document.getElementById('takvim').innerHTML = h;
+  document.querySelectorAll('.tg:not(:disabled)').forEach(function(b){
+    b.addEventListener('click', function(){
+      S.gun = parseInt(this.dataset.g, 10); cizTakvim(); cizSaatler(); ozetYaz();
+    });
+  });
+}
+
+function cizSaatler(){
+  var dk = SURE[S.hizmet][S.boyut];
+  document.getElementById('saatler').innerHTML = SAAT.map(function(s, i){
+    /* örnek: seçilen günde bazı saatler dolu */
+    var dolu = S.gun && ((S.gun + i) % 4 === 0);
+    var uzun = (dk > 240 && i >= 4);   /* uzun işe akşam saatleri yetmez */
+    var kapali = !S.gun || dolu || uzun;
+    return '<button class="st' + (S.saat === s ? ' on' : '') + '"' +
+           (kapali ? ' disabled' : '') + '>' + s + '</button>';
+  }).join('');
+  document.querySelectorAll('.st:not(:disabled)').forEach(function(b){
+    b.addEventListener('click', function(){ S.saat = this.textContent; cizSaatler(); ozetYaz(); });
+  });
+}
+
+/* ---------- özet ---------- */
+function ozetYaz(){
+  var hz = HIZMET.filter(function(h){ return h.k === S.hizmet; })[0];
+  var bo = BOYUT.filter(function(b){ return b.k === S.boyut; })[0];
+  var dk = SURE[S.hizmet][S.boyut];
+  var p = hesap();
+
+  document.getElementById('ozIslem').textContent = hz.ad;
+  document.getElementById('ozBoyut').textContent = bo.ad + ' · ' + bo.alt;
+
+  var ob = document.getElementById('ozBolge');
+  ob.textContent = S.bolge || 'Seçilmedi';
+  ob.classList.toggle('bos', !S.bolge);
+
+  var orr = document.getElementById('ozRenk');
+  var renkVar = (S.hizmet === 'dovme' || S.hizmet === 'kapatma');
+  orr.textContent = renkVar ? RENK.filter(function(r){return r.k===S.renk;})[0].ad : '—';
+
+  var oa = document.getElementById('ozArtist');
+  oa.textContent = S.artist || 'Farketmez';
+  oa.classList.toggle('bos', !S.artist);
+
+  var ot = document.getElementById('ozTarih');
+  ot.textContent = S.gun ? (ik(S.gun) + '.12.2026' + (S.saat ? ' · ' + S.saat : '')) : 'Seçilmedi';
+  ot.classList.toggle('bos', !S.gun);
+
+  document.getElementById('ozSure').textContent =
+    dk >= 60 ? (dk / 60).toFixed(1).replace('.0','').replace('.',',') + ' saat' : dk + ' dakika';
+
+  document.getElementById('prTaban').textContent = tl(p.taban);
+  document.getElementById('prBolge').textContent = p.bolgeFark ? '+ ' + tl(p.bolgeFark) : '—';
+  document.getElementById('prRenk').textContent  = p.renkFark  ? '+ ' + tl(p.renkFark)  : '—';
+  document.getElementById('prToplam').textContent = tl(p.toplam);
+  document.getElementById('prKapora').textContent = tl(p.kapora);
+  document.getElementById('prKalan').textContent  = tl(p.kalan);
+}
+
+/* ---------- gezinme ---------- */
+document.querySelectorAll('[data-git]').forEach(function(b){
+  b.addEventListener('click', function(){ git(parseInt(this.dataset.git, 10)); });
+});
+
+document.getElementById('bitir').addEventListener('click', function(){
+  var d = new Date();
+  document.getElementById('refNo').textContent =
+    'MD-' + ik(d.getDate()) + ik(d.getMonth() + 1) + '-' + Math.floor(100 + Math.random() * 900);
+  git(5);
+});
+
+cizSecimler();
+cizTakvim();
+cizSaatler();
+ozetYaz();
+adimlarYaz();
+</script>
+</body>
+</html>
