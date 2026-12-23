@@ -349,8 +349,13 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
   transition:background .15s ease,transform .15s ease;}
 .ft-sosyal a:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
 .ft-sosyal a:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+/* 23.12: Instagram ve WhatsApp kendi gerçek işaretleriyle; kalan ikonlar
+   (harita) çizgi stilinde kalır. Üçü de 20 px, aynı kutuda ortalı. */
 .ft-sosyal svg{width:19px;height:19px;stroke:#fff;stroke-width:1.5;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
+.ft-sosyal img{width:20px;height:20px;display:block;border-radius:5px;}
+.ft-sosyal svg.wa-mk{width:21px;height:21px;stroke:none;}
+.ft-sosyal a:has(img),.ft-sosyal a:has(.wa-mk){background:rgba(255,255,255,.14);}
 
 /* arama kelimeleri */
 .ft-ara{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);
@@ -670,6 +675,7 @@ a.trust .dis svg{stroke-width:2;}
   .cta-top .ic svg{width:19px;height:19px;}
 }
 
+
 /* ================= KIRILIM ================= */
 @media (max-width:1100px){ .temalar{grid-template-columns:repeat(3,1fr);} .isler{grid-template-columns:repeat(2,1fr);} .guven{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:767px){
@@ -683,3 +689,12 @@ a.trust .dis svg{stroke-width:2;}
   .trust{display:none;}
   .son .acts{margin-left:0;width:100%;}
 }
+
+/* ================================================================
+   23.12 — "8 Dilde Hizmet" kartının altında sekiz bayrak.
+   Kural önce bir @media bloğunun içine düşmüştü, uygulanmıyordu.
+   ================================================================ */
+.gv .bayrak-serit{display:flex;justify-content:center;flex-wrap:wrap;
+  gap:5px;margin-top:var(--s3);}
+.gv .bayrak-serit svg{width:19px;height:13px;display:block;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(31,27,46,.14);}

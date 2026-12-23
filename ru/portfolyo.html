@@ -85,15 +85,19 @@
   letter-spacing:-.02em;}
 .ig-kapanis p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);
   max-width:50ch;line-height:1.7;}
-.ig-dg{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 var(--s6);
-  border:1px solid var(--violet);border-radius:10px;background:var(--violet);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);
+/* 23.12: çizilmiş SVG yerine Instagram'ın gerçek logosu.
+   Renkli logo mor zeminde boğuluyordu — düğme beyaz kart diline geçti. */
+.ig-dg{display:inline-flex;align-items:center;gap:11px;height:52px;padding:0 var(--s5);
+  border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);
+  color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);
   font-size:var(--f-sm);font-weight:600;text-decoration:none;
-  transition:background .15s ease,transform .15s ease;}
-.ig-dg:hover{background:var(--violet-deep);border-color:var(--violet-deep);
-  transform:translateY(-1px);}
-.ig-dg svg{width:19px;height:19px;stroke:#fff;stroke-width:1.6;fill:none;
-  stroke-linecap:round;stroke-linejoin:round;}
+  transition:box-shadow .15s ease,transform .15s ease;}
+.ig-dg img{width:24px;height:24px;display:block;flex:0 0 auto;border-radius:6px;}
+.ig-dg span{line-height:1;}
+.ig-dg:hover{transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow-hover);}
+
 
 @media (max-width:720px){
   .suz-bar{top:53px;padding:var(--s3) 0;}
@@ -104,7 +108,10 @@
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(324px,1fr));
   gap:var(--s4);align-items:start;}
 /* her Instagram kutusu aynı yükseklikte — altları tek çizgide biter */
-.is{height:560px;overflow:hidden;position:relative;border-radius:var(--r);
+/* 23.12: sabit yükseklik Instagram gömmesini kesiyordu — video gönderileri
+   dikey olduğu için "Profili gör" başlığı ve videonun altı görünmüyordu.
+   Yükseklik artık içeriğe göre; hiçbir şey kırpılmıyor. */
+.is{height:auto;min-height:420px;overflow:visible;position:relative;border-radius:var(--r);
   border:1px solid var(--line);background:var(--surface);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);}
 .is .instagram-media{margin:0 !important;min-width:0 !important;width:100% !important;
@@ -121,13 +128,27 @@
 .yukle-bitti a{color:var(--violet);font-weight:600;}
 @media (max-width:767px){
   .izgara{grid-template-columns:1fr;}
-  .is{height:600px;}
+
   .suzgecler{--cip-en:132px;}
 }
 
 /* 23.12 — iş etiketleri: menü düğmeleriyle aynı dil.
    Renkli rozet yerine beyaz kart, koyu yazı, hafif gölge. */
 .is-et{pointer-events:auto;}
+
+/* 23.12 — "Takip Et": Instagram'ın kendi "Profili gör" düğmesi gömmenin
+   içinde ve başka alan adında, dokunamıyoruz. Bu bizim kartımızda,
+   onun hizasında duruyor ve doğrudan profili açıyor. */
+.is-takip{position:absolute;top:10px;right:10px;z-index:3;
+  display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 9px;
+  border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 2px 6px rgba(31,27,46,.16);
+  font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;
+  transition:transform .15s ease, box-shadow .15s ease;}
+.is-takip img{width:17px;height:17px;display:block;border-radius:4px;}
+.is-takip:hover{transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 10px rgba(31,27,46,.2);}
+.is-takip:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
 .is-et i{font-style:normal;font-size:11px;font-weight:600;line-height:1;
   display:inline-flex;align-items:center;height:26px;padding:0 11px;
   border-radius:999px;background:var(--surface);color:var(--ink);
@@ -196,7 +217,7 @@
 
   <section class="pf-alan">
     <div class="wrap">
-      <div class="izgara" id="izgara"></div>
+      <div class="izgara" id="izgara" data-takip="Takip Et"></div>
       <p class="bos" id="bos" hidden>В этой теме пока нет работ. Посмотрите другие.</p>
       <div class="yukle-ucu" id="yukleUcu" aria-hidden="true"></div>
       <p class="yukle-bitti" id="yukleBitti" hidden>Это все работы — <a href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener">свежие работы — в Instagram</a>.</p>
@@ -208,8 +229,8 @@
       <h2>Всё это есть в Instagram</h2>
       <p>Свежие работы, видео процесса и кадры из студии — в нашем Instagram. Пришлите понравившуюся работу, и мастер нарисует что-то в том же духе.</p>
       <a class="ig-dg" href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="#fff" stroke="none"/></svg>
-        @medussatattooalanya
+        <img src="../foto/ig-96.png" alt="" width="24" height="24" loading="lazy">
+        <span>@medussatattooalanya</span>
       </a>
     </div>
   </section>
@@ -230,10 +251,10 @@
       <p class="ft-ozet">В центре Аланьи, по одному и тому же адресу уже 24 года. Три мастера, восемь языков, одноразовые материалы. Татуировки, пирсинг и перекрытие старых работ.</p>
       <div class="ft-sosyal">
         <a href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <img src="../foto/ig-48.png" alt="" width="20" height="20" loading="lazy">
         </a>
         <a href="https://wa.me/905333608956" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-11.9 7.6L4 20.5l1.4-4.4A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 9.4c0 3.2 2.4 5.6 5.6 5.6"/></svg>
+          <svg viewBox="0 0 24 24" class="wa-mk" aria-hidden="true"><path fill="#25D366" stroke="none" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.7L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2z"/><path fill="#fff" stroke="none" d="M9.3 7.1c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.2 2.4.9 2.9.7 3.4.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3l-1.9-.9c-.3-.1-.5-.2-.7.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2z"/></svg>
         </a>
         <a href="https://maps.google.com/?q=Medussa+Tattoo+Alanya" target="_blank" rel="noopener" aria-label="Показать на карте">
           <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -627,6 +648,10 @@ function suzgecYaz(){
 }
 
 /* --- ızgaraya iş ekle --- */
+/* düğme yazısı sayfadan okunur ki çeviri tutsun */
+var TAKIP_AD = (document.getElementById('izgara') || {}).dataset
+  ? (document.getElementById('izgara').dataset.takip || 'Takip Et') : 'Takip Et';
+
 function kutu(i){
   var tip = i.k.charAt(0) === 'r' ? 'reel' : 'p';
   var kod = i.k.slice(1);
@@ -642,9 +667,13 @@ function kutu(i){
     '<div class="iskelet">' +
       '<span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/>' +
       '<circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1"/></svg></span>' +
-      '<span>Загрузка из Instagram</span>' +
+      '<span>Instagram\'dan yükleniyor</span>' +
       '<span class="cz"></span>' +
     '</div>' +
+    '<a class="is-takip" href="https://www.instagram.com/medussatattooalanya/"' +
+      ' target="_blank" rel="noopener">' +
+      '<img src="../foto/ig-48.png" alt="" width="17" height="17" loading="lazy">' +
+      TAKIP_AD + '</a>' +
     (etiketler ? '<div class="is-et">' + etiketler + '</div>' : '');
   return el;
 }
