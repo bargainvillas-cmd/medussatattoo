@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolyo · Medussa Tattoo Alanya</title>
+<meta name="description" content="Medussa Tattoo Alanya'nın işleri: mitoloji, hayvan, çiçek, portre, japon ve kapatma çalışmaları. Temaya göre süzün.">
+<link rel="icon" href="../foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* ===== PORTFOLYO ===== */
+.pf-ust{padding:var(--s7) 0 var(--s5);text-align:center;}
+.pf-ust h1{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;}
+.pf-ust > .wrap > p{margin:0 auto;font-size:var(--f-md);color:var(--muted);
+  max-width:56ch;line-height:1.65;}
+
+/* süzgeç çubuğu */
+.suz-bar{position:sticky;top:57px;z-index:20;background:rgba(255,255,255,.96);
+  backdrop-filter:saturate(1.6) blur(8px);
+  border-bottom:1px solid var(--line);padding:var(--s4) 0;margin-bottom:var(--s5);}
+  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
+  font-weight:600;color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+
+/* ızgara */
+.pf-alan{padding-bottom:var(--s7);}
+.izgara{column-count:3;column-gap:var(--s4);}
+@media (max-width:1100px){ .izgara{column-count:2;} }
+@media (max-width:720px){ .izgara{column-count:1;} }
+
+.is{break-inside:avoid;margin-bottom:var(--s4);border-radius:var(--r);
+  overflow:hidden;background:var(--surface);
+  border:1px solid var(--line-strong);box-shadow:var(--shadow);
+  transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease;}
+.is:hover{box-shadow:var(--shadow-up);transform:translateY(-2px);border-color:#C6B9E2;}
+.is[hidden]{display:none;}
+@media (prefers-reduced-motion:reduce){ .is{transition:none;} .is:hover{transform:none;} }
+
+/* iskelet — embed yüklenene kadar */
+.iskelet{height:430px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:var(--s3);background:var(--bg-soft);}
+.iskelet .ic{width:46px;height:46px;border-radius:13px;background:var(--violet-wash);
+  display:grid;place-items:center;}
+.iskelet .ic svg{width:23px;height:23px;stroke:var(--violet);stroke-width:1.5;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.iskelet span{font-size:12px;color:var(--muted);font-weight:600;}
+.iskelet .cz{width:52%;height:6px;border-radius:999px;background:var(--violet-wash);
+  overflow:hidden;position:relative;}
+.iskelet .cz::after{content:"";position:absolute;inset:0;width:40%;border-radius:999px;
+  background:var(--violet);animation:kay 1.3s ease-in-out infinite;}
+@keyframes kay{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){ .iskelet .cz::after{animation:none;width:100%;} }
+
+/* embed kabı */
+.is .instagram-media{margin:0!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;min-width:0!important;width:100%!important;
+  max-width:100%!important;}
+
+/* etiketler */
+.is-et{display:flex;gap:5px;flex-wrap:wrap;padding:var(--s3) var(--s4);
+  border-top:1px solid var(--line);background:var(--surface);}
+.is-et i{font-style:normal;font-size:10.5px;font-weight:600;border-radius:5px;
+  padding:3px 9px;background:var(--violet-wash);color:var(--violet-deep);}
+.is-et i.video{background:#FBF0DC;color:#7E5F39;}
+
+/* daha fazla */
+.daha{display:block;margin:var(--s6) auto 0;height:48px;padding:0 var(--s7);
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);
+  box-shadow:var(--shadow);font-family:inherit;font-size:var(--f-sm);font-weight:600;
+  color:var(--ink);cursor:pointer;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;}
+.daha:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);
+  box-shadow:var(--shadow-hover);}
+.daha:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.daha[hidden]{display:none;}
+
+.bos{text-align:center;padding:var(--s7) var(--s5);color:var(--muted);font-size:var(--f-sm);}
+.bos[hidden]{display:none;}
+
+/* instagram kapanış */
+.ig-kapanis{background:var(--bg-soft);padding:var(--s7) 0;text-align:center;}
+.ig-kapanis h2{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;}
+.ig-kapanis p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);
+  max-width:50ch;line-height:1.7;}
+.ig-dg{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 var(--s6);
+  border:1px solid var(--violet);border-radius:10px;background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);
+  font-size:var(--f-sm);font-weight:600;text-decoration:none;
+  transition:background .15s ease,transform .15s ease;}
+.ig-dg:hover{background:var(--violet-deep);border-color:var(--violet-deep);
+  transform:translateY(-1px);}
+.ig-dg svg{width:19px;height:19px;stroke:#fff;stroke-width:1.6;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+
+@media (max-width:720px){
+  .suz-bar{top:53px;padding:var(--s3) 0;}
+  }
+
+/* 23.12 — süzgeçler .cip standardına geçti, kutular eşit yükseklikte hizalı */
+.suzgecler{--cip-en:148px;max-width:1120px;margin:0 auto;}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(324px,1fr));
+  gap:var(--s4);align-items:start;}
+/* her Instagram kutusu aynı yükseklikte — altları tek çizgide biter */
+.is{height:560px;overflow:hidden;position:relative;border-radius:var(--r);
+  border:1px solid var(--line);background:var(--surface);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);}
+.is .instagram-media{margin:0 !important;min-width:0 !important;width:100% !important;
+  border:0 !important;box-shadow:none !important;border-radius:0 !important;}
+.is-et{position:absolute;left:0;right:0;bottom:0;display:flex;gap:5px;flex-wrap:wrap;
+  padding:var(--s3);background:linear-gradient(to top,rgba(255,255,255,.97) 62%,rgba(255,255,255,0));
+  pointer-events:none;}
+.yukle-ucu{height:1px;}
+.yukle-bitti{text-align:center;color:var(--muted);font-size:13.5px;
+  padding:var(--s6) 0 var(--s2);margin:0;}
+.yukle-bitti a{color:var(--violet);font-weight:600;}
+@media (max-width:767px){
+  .izgara{grid-template-columns:1fr;}
+  .is{height:600px;}
+  .suzgecler{--cip-en:132px;}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="anasayfa.html">
+      <span class="sig">
+        <img src="../foto/logo.png" alt="Medussa Tattoo" width="34" height="34">
+      </span>
+      <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+    </a>
+    <nav class="links">
+      <a href="portfolyo.html" aria-current="page">Portfolio</a>
+            <a href="hijyen.html">Hygienia</a>
+      <a href="randevu.html">Varaus</a>
+    </nav>
+    <div class="lang-sar">
+      <button class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Kieli">
+        <span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect x="6.1" width="3" height="14" fill="#003580"/><rect y="5.5" width="21" height="3" fill="#003580"/></svg></span><span id="langKod">FI</span>
+        <span class="ok"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></span>
+      </button>
+      <div class="lang-list" id="langList" role="listbox" aria-label="Kielet">
+        <button type="button" data-kod="tr"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#E30A17"/><circle cx="8.1" cy="7" r="3.2" fill="#fff"/><circle cx="9.1" cy="7" r="2.55" fill="#E30A17"/><path d="M12.25 7l2.5-.82-1.55 2.12V5.7l1.55 2.12z" fill="#fff"/></svg></span>Türkçe<span class="kod">TR</span></button>
+        <button type="button" data-kod="sv"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#006AA7"/><rect x="6.3" width="2.6" height="14" fill="#FECC00"/><rect y="5.7" width="21" height="2.6" fill="#FECC00"/></svg></span>Svenska<span class="kod">SV</span></button>
+        <button type="button" data-kod="no"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#BA0C2F"/><rect x="5.3" width="4.6" height="14" fill="#fff"/><rect y="4.7" width="21" height="4.6" fill="#fff"/><rect x="6.5" width="2.2" height="14" fill="#00205B"/><rect y="5.9" width="21" height="2.2" fill="#00205B"/></svg></span>Norsk<span class="kod">NO</span></button>
+        <button type="button" data-kod="da"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#C8102E"/><rect x="6.3" width="2.6" height="14" fill="#fff"/><rect y="5.7" width="21" height="2.6" fill="#fff"/></svg></span>Dansk<span class="kod">DA</span></button>
+        <button type="button" data-kod="fi" aria-current="true"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect x="6.1" width="3" height="14" fill="#003580"/><rect y="5.5" width="21" height="3" fill="#003580"/></svg></span>Suomi<span class="kod">FI</span></button>
+        <button type="button" data-kod="ru"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect y="4.667" width="21" height="4.666" fill="#0039A6"/><rect y="9.333" width="21" height="4.667" fill="#D52B1E"/></svg></span>Русский<span class="kod">RU</span></button>
+        <button type="button" data-kod="en"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#012169"/><path d="M0 0l21 14M21 0L0 14" stroke="#fff" stroke-width="2.6"/><path d="M0 0l21 14M21 0L0 14" stroke="#C8102E" stroke-width="1.5"/><path d="M10.5 0v14M0 7h21" stroke="#fff" stroke-width="4.2"/><path d="M10.5 0v14M0 7h21" stroke="#C8102E" stroke-width="2.4"/></svg></span>English<span class="kod">EN</span></button>
+        <button type="button" data-kod="de"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg></span>Deutsch<span class="kod">DE</span></button>
+      </div>
+    </div>
+    <a class="cta-top" href="randevu.html">Varaa Aika</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="pf-ust">
+    <div class="wrap">
+      <h1>Portfolio</h1>
+      <p>Studiollamme tehtyjä töitä. Suodata aiheen mukaan ja näytä taiteilijallesi se, josta pidät, kun varaat ajan.</p>
+    </div>
+  </section>
+
+  <div class="suz-bar">
+    <div class="wrap">
+      <div class="cip-gr suzgecler" id="suzgecler" role="group" aria-label="Suodata aiheen mukaan"></div>
+    </div>
+  </div>
+
+  <section class="pf-alan">
+    <div class="wrap">
+      <div class="izgara" id="izgara"></div>
+      <p class="bos" id="bos" hidden>Tähän aiheeseen ei ole vielä lisätty töitä. Katso muita.</p>
+      <div class="yukle-ucu" id="yukleUcu" aria-hidden="true"></div>
+      <p class="yukle-bitti" id="yukleBitti" hidden>Siinä kaikki — <a href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener">uusimmat työt löytyvät Instagramista</a>.</p>
+    </div>
+  </section>
+
+  <section class="ig-kapanis">
+    <div class="wrap">
+      <h2>Kaikki Löytyy Instagramista</h2>
+      <p>Uudet työt, videot työn etenemisestä ja kuvat studiolta löytyvät Instagramistamme. Lähetä se, josta pidät, niin taiteilijasi piirtää jotain samassa hengessä.</p>
+      <a class="ig-dg" href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="#fff" stroke="none"/></svg>
+        @medussatattooalanya
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+
+    <div class="ft-ust">
+      <div class="ft-marka">
+        <img src="../foto/logo.png" alt="Medussa Tattoo" width="44" height="44">
+        <div>
+          <b>MEDUSSA TATTOO</b>
+          <span>Alanya · vuodesta 2002</span>
+        </div>
+      </div>
+      <p class="ft-ozet">Alanyan keskustassa, samassa osoitteessa 24 vuotta. Kolme taiteilijaa, kahdeksan kieltä, kertakäyttövälineet. Tatuoinnit, lävistykset ja peittotyöt.</p>
+      <div class="ft-sosyal">
+        <a href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://wa.me/905333608956" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-11.9 7.6L4 20.5l1.4-4.4A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 9.4c0 3.2 2.4 5.6 5.6 5.6"/></svg>
+        </a>
+        <a href="https://maps.google.com/?q=Medussa+Tattoo+Alanya" target="_blank" rel="noopener" aria-label="Näytä kartalla">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="ft-ara" aria-label="Sivuston sivut">
+      <div class="ft-sut">
+        <b>Tatuointi</b>
+        <a href="portfolyo.html#hayvan">Tatuointistudio Alanyassa</a>
+        <a href="portfolyo.html#portre">Realistinen tatuointi Alanya</a>
+        <a href="portfolyo.html#minimal">Fine line -tatuointi</a>
+        <a href="portfolyo.html#cicek">Kukkatatuoinnin mallit</a>
+        <a href="portfolyo.html#hayvan">Leijonatatuointi</a>
+        <a href="portfolyo.html#japon">Japanilaistyylinen tatuointi</a>
+      </div>
+      <div class="ft-sut">
+        <b>Peitto ja korjaus</b>
+        <a href="portfolyo.html#kapatma">Peittotatuointi Alanya</a>
+        <a href="portfolyo.html#kapatma">Tatuointi vanhan päälle</a>
+        <a href="portfolyo.html#kapatma">Cover Up Tattoo Alanya</a>
+        <a href="hijyen.html">Näin korjaus tehdään</a>
+        <a href="portfolyo.html#kafatasi">Pääkallotatuointi</a>
+        <a href="portfolyo.html#semboller">Mandalatatuointi</a>
+      </div>
+      <div class="ft-sut">
+        <b>Lävistys</b>
+        <a href="randevu.html">Lävistykset Alanyassa</a>
+        <a href="randevu.html">Helix-lävistyksen hinta</a>
+        <a href="randevu.html">Korvalävistysten tyypit</a>
+        <a href="hijyen.html">Steriili lävistys Alanya</a>
+        <a href="randevu.html">Nenälävistys</a>
+        <a href="hijyen.html">Lävistyksen hoito</a>
+      </div>
+      <div class="ft-sut">
+        <b>Tietoa</b>
+        <a href="randevu.html">Näin varaat ajan</a>
+        <a href="hijyen.html">Tatuoinnin hygienia</a>
+        <a href="hijyen.html">Tatuoinnin jälkihoito</a>
+        <a href="randevu.html">Varaa tatuointiaika</a>
+        <a href="hijyen.html">Kauanko tatuointi kestää</a>
+        <a href="hijyen.html">Sattuuko tatuointi</a>
+        <a href="https://www.google.com/search?q=medussa+tattoo+alanya&amp;uds=AE2AFgZ2jEs7pfCtrwfpxOWhzAe2PX1j6m5AEJvj8EDYIo32elT_xksmYHzI8-2Oo7MGuRILHG1hyCD5Z9VMcpn-wD3HBgRsFQUM80Ev27SC8IqdNS5UON166JDb7MoGsy_-8NVQTuJv" target="_blank" rel="noopener">Google-arvostelut</a>
+      </div>
+    </nav>
+
+
+  </div>
+
+  <!-- UYGULAMA BANNER -->
+  <div class="uyg-banner">
+    <div class="wrap uyg-in">
+
+      <div class="uyg-qr">
+        <div class="qr-kare">
+          <svg class="qr-svg" viewBox="0 0 45 45" role="img" aria-label="QR-koodi Medussa Tattoon sivustolle"><rect width="45" height="45" fill="#fff"/><path d="M2 2h7v1h-7zM10 2h1v1h-1zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h1v1h-1zM20 2h1v1h-1zM23 2h1v1h-1zM27 2h1v1h-1zM32 2h1v1h-1zM36 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h4v1h-4zM22 3h2v1h-2zM25 3h2v1h-2zM30 3h2v1h-2zM34 3h1v1h-1zM36 3h1v1h-1zM42 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h3v1h-3zM16 4h2v1h-2zM23 4h2v1h-2zM28 4h2v1h-2zM31 4h2v1h-2zM34 4h1v1h-1zM36 4h1v1h-1zM38 4h3v1h-3zM42 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h2v1h-2zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM28 5h1v1h-1zM34 5h1v1h-1zM36 5h1v1h-1zM38 5h3v1h-3zM42 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h5v1h-5zM17 6h3v1h-3zM21 6h3v1h-3zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM38 6h3v1h-3zM42 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h2v1h-2zM15 7h2v1h-2zM18 7h1v1h-1zM21 7h2v1h-2zM27 7h2v1h-2zM30 7h3v1h-3zM34 7h1v1h-1zM36 7h1v1h-1zM42 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h7v1h-7zM10 9h2v1h-2zM13 9h3v1h-3zM17 9h1v1h-1zM20 9h3v1h-3zM26 9h1v1h-1zM32 9h2v1h-2zM7 10h2v1h-2zM11 10h1v1h-1zM13 10h3v1h-3zM17 10h3v1h-3zM22 10h4v1h-4zM28 10h1v1h-1zM31 10h1v1h-1zM36 10h1v1h-1zM38 10h1v1h-1zM40 10h1v1h-1zM42 10h1v1h-1zM5 11h3v1h-3zM9 11h1v1h-1zM11 11h5v1h-5zM17 11h1v1h-1zM19 11h4v1h-4zM28 11h2v1h-2zM31 11h3v1h-3zM37 11h2v1h-2zM41 11h1v1h-1zM4 12h1v1h-1zM8 12h3v1h-3zM12 12h1v1h-1zM14 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM29 12h2v1h-2zM34 12h1v1h-1zM36 12h3v1h-3zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h3v1h-3zM21 13h1v1h-1zM23 13h3v1h-3zM28 13h1v1h-1zM33 13h4v1h-4zM39 13h1v1h-1zM41 13h1v1h-1zM2 14h1v1h-1zM4 14h2v1h-2zM7 14h2v1h-2zM10 14h2v1h-2zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h5v1h-5zM27 14h4v1h-4zM35 14h3v1h-3zM41 14h2v1h-2zM2 15h3v1h-3zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h4v1h-4zM16 15h1v1h-1zM22 15h3v1h-3zM30 15h1v1h-1zM32 15h1v1h-1zM36 15h4v1h-4zM41 15h2v1h-2zM2 16h2v1h-2zM6 16h3v1h-3zM10 16h2v1h-2zM13 16h1v1h-1zM16 16h3v1h-3zM21 16h4v1h-4zM26 16h2v1h-2zM34 16h2v1h-2zM38 16h1v1h-1zM40 16h1v1h-1zM2 17h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h2v1h-2zM17 17h1v1h-1zM20 17h2v1h-2zM25 17h1v1h-1zM27 17h3v1h-3zM32 17h1v1h-1zM34 17h2v1h-2zM37 17h1v1h-1zM39 17h2v1h-2zM42 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM8 18h3v1h-3zM15 18h3v1h-3zM27 18h2v1h-2zM31 18h1v1h-1zM35 18h1v1h-1zM37 18h1v1h-1zM40 18h3v1h-3zM3 19h1v1h-1zM6 19h1v1h-1zM9 19h3v1h-3zM13 19h1v1h-1zM15 19h1v1h-1zM28 19h3v1h-3zM33 19h7v1h-7zM41 19h2v1h-2zM2 20h2v1h-2zM5 20h1v1h-1zM8 20h3v1h-3zM14 20h1v1h-1zM28 20h2v1h-2zM31 20h3v1h-3zM35 20h4v1h-4zM40 20h1v1h-1zM42 20h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM27 21h1v1h-1zM29 21h1v1h-1zM34 21h2v1h-2zM38 21h2v1h-2zM42 21h1v1h-1zM5 22h2v1h-2zM8 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM27 22h3v1h-3zM32 22h2v1h-2zM40 22h1v1h-1zM42 22h1v1h-1zM2 23h3v1h-3zM6 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM33 23h1v1h-1zM35 23h1v1h-1zM37 23h4v1h-4zM3 24h2v1h-2zM7 24h2v1h-2zM10 24h1v1h-1zM13 24h1v1h-1zM16 24h2v1h-2zM27 24h1v1h-1zM29 24h2v1h-2zM32 24h1v1h-1zM34 24h1v1h-1zM36 24h2v1h-2zM2 25h1v1h-1zM5 25h3v1h-3zM12 25h1v1h-1zM14 25h1v1h-1zM27 25h1v1h-1zM29 25h2v1h-2zM34 25h4v1h-4zM39 25h1v1h-1zM42 25h1v1h-1zM2 26h1v1h-1zM5 26h2v1h-2zM8 26h2v1h-2zM11 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM28 26h3v1h-3zM34 26h4v1h-4zM41 26h2v1h-2zM2 27h1v1h-1zM4 27h1v1h-1zM6 27h1v1h-1zM10 27h3v1h-3zM14 27h1v1h-1zM16 27h3v1h-3zM20 27h4v1h-4zM26 27h2v1h-2zM29 27h2v1h-2zM33 27h1v1h-1zM36 27h4v1h-4zM42 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM16 28h1v1h-1zM18 28h4v1h-4zM23 28h1v1h-1zM25 28h1v1h-1zM27 28h4v1h-4zM34 28h1v1h-1zM36 28h1v1h-1zM2 29h1v1h-1zM7 29h1v1h-1zM9 29h6v1h-6zM18 29h1v1h-1zM21 29h2v1h-2zM27 29h3v1h-3zM32 29h2v1h-2zM35 29h1v1h-1zM37 29h1v1h-1zM39 29h2v1h-2zM42 29h1v1h-1zM7 30h3v1h-3zM11 30h3v1h-3zM15 30h1v1h-1zM17 30h3v1h-3zM23 30h2v1h-2zM29 30h5v1h-5zM35 30h1v1h-1zM39 30h2v1h-2zM2 31h4v1h-4zM9 31h1v1h-1zM15 31h1v1h-1zM17 31h2v1h-2zM20 31h1v1h-1zM22 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM37 31h2v1h-2zM40 31h1v1h-1zM42 31h1v1h-1zM2 32h4v1h-4zM8 32h1v1h-1zM13 32h3v1h-3zM17 32h1v1h-1zM19 32h5v1h-5zM26 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM34 32h2v1h-2zM37 32h2v1h-2zM40 32h1v1h-1zM42 32h1v1h-1zM2 33h1v1h-1zM7 33h1v1h-1zM10 33h1v1h-1zM13 33h3v1h-3zM17 33h2v1h-2zM20 33h1v1h-1zM24 33h2v1h-2zM33 33h2v1h-2zM36 33h2v1h-2zM39 33h1v1h-1zM2 34h1v1h-1zM6 34h3v1h-3zM13 34h3v1h-3zM18 34h1v1h-1zM21 34h2v1h-2zM25 34h7v1h-7zM33 34h6v1h-6zM40 34h1v1h-1zM10 35h1v1h-1zM16 35h2v1h-2zM22 35h1v1h-1zM26 35h2v1h-2zM29 35h1v1h-1zM31 35h1v1h-1zM34 35h1v1h-1zM38 35h1v1h-1zM40 35h1v1h-1zM2 36h7v1h-7zM11 36h1v1h-1zM17 36h1v1h-1zM21 36h1v1h-1zM24 36h1v1h-1zM26 36h2v1h-2zM29 36h3v1h-3zM33 36h2v1h-2zM36 36h1v1h-1zM38 36h1v1h-1zM40 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h2v1h-2zM15 37h3v1h-3zM20 37h2v1h-2zM25 37h2v1h-2zM29 37h1v1h-1zM31 37h4v1h-4zM38 37h1v1h-1zM41 37h1v1h-1zM2 38h1v1h-1zM4 38h3v1h-3zM8 38h1v1h-1zM11 38h2v1h-2zM15 38h2v1h-2zM18 38h3v1h-3zM23 38h3v1h-3zM29 38h3v1h-3zM33 38h7v1h-7zM41 38h1v1h-1zM2 39h1v1h-1zM4 39h3v1h-3zM8 39h1v1h-1zM11 39h1v1h-1zM15 39h1v1h-1zM19 39h2v1h-2zM23 39h2v1h-2zM26 39h1v1h-1zM29 39h2v1h-2zM32 39h3v1h-3zM37 39h1v1h-1zM39 39h1v1h-1zM41 39h2v1h-2zM2 40h1v1h-1zM4 40h3v1h-3zM8 40h1v1h-1zM12 40h1v1h-1zM14 40h1v1h-1zM17 40h1v1h-1zM20 40h1v1h-1zM24 40h1v1h-1zM28 40h2v1h-2zM31 40h8v1h-8zM41 40h1v1h-1zM2 41h1v1h-1zM8 41h1v1h-1zM12 41h2v1h-2zM15 41h2v1h-2zM19 41h2v1h-2zM22 41h1v1h-1zM24 41h1v1h-1zM26 41h2v1h-2zM29 41h1v1h-1zM32 41h1v1h-1zM36 41h1v1h-1zM38 41h3v1h-3zM42 41h1v1h-1zM2 42h7v1h-7zM11 42h2v1h-2zM15 42h3v1h-3zM19 42h5v1h-5zM27 42h1v1h-1zM31 42h1v1h-1zM36 42h3v1h-3zM40 42h1v1h-1z" fill="#1A0B4E"/></svg>
+          <span class="qr-logo"><img src="../foto/logo.png" alt="" width="52" height="52"></span>
+        </div>
+        <span class="qr-alt">Lue Puhelimella</span>
+      </div>
+
+      <div class="uyg-mt">
+        <span class="uyg-et">Pian</span>
+        <b>Medussa Tattoo -sovellus</b>
+        <p>Seuraa varaustasi, saa hoitomuistutukset ja viestittele taiteilijasi kanssa. Nyt koodi avaa tämän sivuston; kun sovellus julkaistaan, se vie kauppaan.</p>
+        <div class="uyg-magaza">
+          <span class="mg" aria-disabled="true">
+            <span class="mg-ic"><svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.4"/><path d="M8.2 15.6l5.2-8M10.6 7.6l5.2 8M7 13.2h10"/></svg></span>
+            <span class="mg-yz"><small>Pian</small><b>App Store</b></span>
+          </span>
+          <span class="mg" aria-disabled="true">
+            <span class="mg-ic"><svg viewBox="0 0 24 24"><path d="M4.6 3.4v17.2c0 .5.5.8.9.5l12-8.6c.4-.3.4-.8 0-1.1l-12-8.5c-.4-.3-.9 0-.9.5z"/><path d="M5 3.6l9.6 9.6M5 20.4l9.6-9.6"/></svg></span>
+            <span class="mg-yz"><small>Pian</small><b>Google Play</b></span>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ft-alt">
+    <div class="wrap ft-alt-in">
+      <span>© 2026 Medussa Tattoo Alanya · Kaikki oikeudet pidätetään.</span>
+      <span class="ft-not">Esimerkkisuunnitelma · kuvat ovat väliaikaisia</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+<script>
+/* ======================================================================
+   PORTFOLYO
+   İşler Instagram'dan gömülerek gösterilir — fotoğraf kopyalanmaz.
+   Instagram'da silinen gönderi buradan da düşer.
+   Tema etiketleri elle verilir; etiketsiz işler yalnız "Kaikki"nde çıkar.
+   ====================================================================== */
+
+var IKON = {
+  hepsi: '<rect x="3.6" y="3.6" width="7.2" height="7.2" rx="2"/><rect x="13.2" y="3.6" width="7.2" height="7.2" rx="2"/><rect x="3.6" y="13.2" width="7.2" height="7.2" rx="2"/><rect x="13.2" y="13.2" width="7.2" height="7.2" rx="2"/>',
+  hayvan: '<path d="M5.5 11.5c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6c0 2.4-1.4 4-3 5.2-1 .8-1.4 1.6-1.5 2.8h-4c-.1-1.2-.5-2-1.5-2.8-1.6-1.2-3-2.8-3-5.2z"/><path d="M8 5.2L6.4 3M16 5.2L17.6 3"/>',
+  cicek: '<circle cx="12" cy="10.5" r="2.4"/><path d="M12 8.1c0-2.4 1.2-4.1 2.8-4.1 1.3 0 2 1.1 2 2.4 0 2-1.9 3.3-4.8 4.1"/><path d="M12 8.1c0-2.4-1.2-4.1-2.8-4.1-1.3 0-2 1.1-2 2.4 0 2 1.9 3.3 4.8 4.1"/><path d="M12 12.9v7.5"/>',
+  renkli: '<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4"/><circle cx="9.4" cy="9.6" r="1.1"/><circle cx="9.4" cy="14.4" r="1.1"/><circle cx="13.6" cy="12" r="1.1"/>',
+  portre: '<circle cx="12" cy="8.8" r="3.9"/><path d="M4.6 20c0-4 3.3-6.5 7.4-6.5s7.4 2.5 7.4 6.5"/>',
+  semboller: '<path d="M12 3.8l7 4v5.2c0 3.6-2.9 6.2-7 7.2-4.1-1-7-3.6-7-7.2V7.8z"/><path d="M9.4 12.2l1.9 1.9 3.4-3.6"/>',
+  kapatma: '<path d="M4.6 15.4l6-6a3.4 3.4 0 0 1 4.8 0l4 4"/><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.8"/><circle cx="9" cy="9" r="1.4"/>',
+  kafatasi: '<path d="M12 3.4c4 0 7 3 7 6.8 0 2.4-1 3.8-1 5.2v1.4H6v-1.4c0-1.4-1-2.8-1-5.2 0-3.8 3-6.8 7-6.8z"/><circle cx="9.4" cy="10.6" r="1.5"/><circle cx="14.6" cy="10.6" r="1.5"/><path d="M9.4 20.6v-3.8M12 20.6v-3.8M14.6 20.6v-3.8"/>',
+  yazi: '<path d="M5 18.5c2.4-1.6 4.1-4 5-7.1.9 3.1 2.6 5.5 5 7.1"/><path d="M4.5 12.5h15"/><path d="M8 6.5h8"/>',
+  minimal: '<circle cx="12" cy="12" r="7.6"/><path d="M12 8.6v6.8"/>',
+  mitoloji: '<path d="M7.5 9.8a4.5 4.5 0 0 1 9 0c0 2-1 3-1 4.4v1.3h-7v-1.3c0-1.4-1-2.4-1-4.4z"/><path d="M9.5 18.5h5M10 20.8h4"/><circle cx="10" cy="10" r=".9"/><circle cx="14" cy="10" r=".9"/>',
+  japon: '<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8c-2.6 2.4-2.6 13.4 0 16.4"/><path d="M4.4 9.4h15.2M4.4 14.6h15.2"/>',
+  manzara: '<path d="M3.4 17.8l5-6.4 3.4 4.2 2.6-3.2 6.2 5.4z"/><circle cx="7.6" cy="7.2" r="2"/><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.6"/>',
+  video: '<rect x="3.4" y="5.4" width="17.2" height="13.2" rx="3"/><path d="M10.4 9.6l4.6 2.4-4.6 2.4z"/>'
+};
+
+var TEMA = [
+  {k:'hepsi',     ad:'Kaikki'},
+  {k:'hayvan',    ad:'Eläimet'},
+  {k:'cicek',     ad:'Kukat & luonto'},
+  {k:'renkli',    ad:'Väri'},
+  {k:'portre',    ad:'Muotokuva'},
+  {k:'semboller', ad:'Symbolit'},
+  {k:'kapatma',   ad:'Peittotatuointi'},
+  {k:'kafatasi',  ad:'Pääkallo'},
+  {k:'yazi',      ad:'Teksti'},
+  {k:'minimal',   ad:'Pelkistetty'},
+  {k:'mitoloji',  ad:'Mytologia'},
+  {k:'japon',     ad:'Japanilainen'},
+  {k:'manzara',   ad:'Maisema'},
+  {k:'video',     ad:'Video'}
+];
+
+/* kod: ilk harf p=gönderi r=reel, kalanı Instagram kısa kodu
+   281 gönderiden 70'i süreç/duyuru olduğu için portfolyoya alınmadı */
+var ISLER = [
+  {k:'pCjGpH2er1c6', t:['cicek','yazi']},
+  {k:'pCfwj7fEDYpM', t:['mitoloji','portre']},
+  {k:'pDebThN-CCCZ', t:['japon','kapatma']},
+  {k:'pDeThahxCOSI', t:['mitoloji','portre']},
+  {k:'rDd5zNOloyda', t:['hayvan','renkli']},
+  {k:'rDd1xDCkof54', t:['cicek']},
+  {k:'rDdUPUPrIW7y', t:['semboller','kapatma']},
+  {k:'pDdtWVU_iP4r', t:['japon','portre']},
+  {k:'rDdwJUR2o7ER', t:['cicek','renkli']},
+  {k:'pDdlUf7hiPFP', t:['hayvan','renkli']},
+  {k:'rDdLo1t9oP8K', t:['mitoloji']},
+  {k:'pDclHMOzCFnV', t:['hayvan']},
+  {k:'rDb0hiZ6oYuZ', t:['cicek','renkli']},
+  {k:'pDbjB921iLTA', t:['mitoloji','renkli']},
+  {k:'pDbTaKR9CKjc', t:['portre']},
+  {k:'rDaaCM_NIENX', t:['mitoloji','hayvan']},
+  {k:'pDapbWdMoSQS', t:['hayvan','cicek']},
+  {k:'pDZ29nJ8CKe_', t:['manzara']},
+  {k:'rDZo6H3DIGs-', t:['manzara']},
+  {k:'rDPkFrdyiIHO', t:['japon','mitoloji']},
+  {k:'pDOjjO0fCB5M', t:['mitoloji']},
+  {k:'pDX_LKf6iLY4', t:['hayvan']},
+  {k:'rDO5HmTgCBAr', t:['mitoloji']},
+  {k:'pDWbfvGsCCf3', t:['hayvan','portre']},
+  {k:'pDPHQVnaCPLU', t:['japon']},
+  {k:'pDORLk2kiBKY', t:[]},
+  {k:'pDMBO0xMsKbM', t:['japon','hayvan']},
+  {k:'pDLsKFSRIxm0', t:['portre']},
+  {k:'pDBwTuY0sNLB', t:['kafatasi','cicek','renkli']},
+  {k:'rDBRYY0ZMdEY', t:['kapatma']},
+  {k:'pDAOojDJMLqD', t:['cicek']},
+  {k:'pC_sx-XiMdVZ', t:['semboller']},
+  {k:'pC-iomN-MUIq', t:[]},
+  {k:'rC8wpcSzMmNp', t:['japon']},
+  {k:'rC8mvirJMaZa', t:['portre']},
+  {k:'rC7OzFseIIwP', t:['cicek','minimal']},
+  {k:'rC7MsQ_QrG9S', t:['portre']},
+  {k:'rCzjQ_VLsrTz', t:[]},
+  {k:'rCy0odn5MzYu', t:[]},
+  {k:'pCyJDGDFsfxr', t:['cicek','minimal']},
+  {k:'pCyEEZ0bsL5O', t:['manzara']},
+  {k:'rCyBXIhvs42J', t:['hayvan','renkli']},
+  {k:'pCx6JUADLxw9', t:['mitoloji','portre']},
+  {k:'rCxno6RTsfag', t:['hayvan','portre']},
+  {k:'rCxiSRgDsgyT', t:['portre']},
+  {k:'rCxZ2X3Is3Cf', t:['minimal','cicek']},
+  {k:'pCxTdBWuLuaC', t:['cicek','minimal']},
+  {k:'rCxLWFkJswT9', t:['cicek','minimal']},
+  {k:'pCxJGRNaLbSo', t:[]},
+  {k:'rCvi5W1YIRUo', t:['portre','renkli']},
+  {k:'pCvViknlLmOf', t:['portre','hayvan']},
+  {k:'rCuo29rWvWhM', t:['hayvan','cicek']},
+  {k:'pCunB5MrLZ-L', t:['hayvan','cicek']},
+  {k:'rCueush0sQ6a', t:['kafatasi']},
+  {k:'rCuPvVZiLrH9', t:['cicek']},
+  {k:'rCsvnwO8MqkA', t:['cicek','minimal']},
+  {k:'rCj-vnEVjMTG', t:['semboller']},
+  {k:'rCjDp_Tsj2Dq', t:['kafatasi','yazi']},
+  {k:'rCjAr67ODewi', t:['japon','renkli']},
+  {k:'rCi-cBqkD25_', t:['semboller']},
+  {k:'rCissO-9N4aX', t:['kapatma']},
+  {k:'rCiihqmIOjZE', t:['cicek']},
+  {k:'rCicbttWPKxC', t:['hayvan','cicek']},
+  {k:'rCiahpTRrw-F', t:['kapatma']},
+  {k:'rCiPdAH-MVAp', t:['minimal']},
+  {k:'rCiAXL_PjOQa', t:['renkli']},
+  {k:'rChoLxt_jvqF', t:['cicek','renkli']},
+  {k:'pChXvp4Qr1nd', t:['portre']},
+  {k:'pCghc95_j3r7', t:['portre']},
+  {k:'pCgFXQRhrndG', t:['hayvan']},
+  {k:'pCezCI1bLART', t:[]},
+  {k:'pCeqohwjLNNd', t:['renkli']},
+  {k:'pCeOlru9D6Hn', t:['semboller']},
+  {k:'rCd01gz_DET9', t:['portre']},
+  {k:'pCdyQMAOrmjJ', t:['portre']},
+  {k:'pCdti6YSLZub', t:['kafatasi','portre']},
+  {k:'pCdYYMYiMWsb', t:['hayvan']},
+  {k:'pCdDjXbwMg8C', t:['hayvan']},
+  {k:'pCX6xKvVL1jw', t:['hayvan','renkli']},
+  {k:'pCVdsUr8LZl5', t:['kapatma']},
+  {k:'pCFDXNKzjMVm', t:['semboller','minimal']},
+  {k:'pB9tzPUQjr5V', t:['hayvan']},
+  {k:'pB4AVJqdDd5B', t:['cicek']},
+  {k:'pB34_KoZDfAd', t:['hayvan']},
+  {k:'pB2wuSRQDYn6', t:['portre']},
+  {k:'pB2uDtMWDTtP', t:['cicek','yazi']},
+  {k:'pB2R7zEIjbsO', t:['manzara']},
+  {k:'pB2HqBlADmWM', t:['hayvan']},
+  {k:'pB19XHrbjr7E', t:['hayvan']},
+  {k:'pB0mDbhTDyDh', t:['semboller']},
+  {k:'pB0f_B_bDATH', t:['cicek','semboller']},
+  {k:'pB0eVLD6DjQ_', t:['portre']},
+  {k:'pBzA2UBnF0L6', t:['kafatasi']},
+  {k:'pByvcC-xl-nU', t:['kafatasi','renkli']},
+  {k:'pByqGEJrleZE', t:['hayvan','renkli']},
+  {k:'pByoBhdDFW6n', t:['hayvan','semboller']},
+  {k:'pByAbE-FFpq4', t:['kafatasi']},
+  {k:'pBx-MhEqlPOV', t:['yazi']},
+  {k:'pBx0Iusol-vW', t:['kapatma']},
+  {k:'pBxnOKONlPTO', t:['hayvan','renkli']},
+  {k:'pBxm_96Slv6A', t:['yazi']},
+  {k:'pBxkDgyzlzob', t:['hayvan','yazi']},
+  {k:'pBxTJ142F24Z', t:['cicek','renkli']},
+  {k:'pBxPdz-KlXqM', t:[]},
+  {k:'pBwUoWAYFZ8k', t:['renkli']},
+  {k:'pBraC3Kklok8', t:['semboller']},
+  {k:'pBqAR2YXFQaq', t:['renkli','kapatma']},
+  {k:'pBpSIP_jnAny', t:['kafatasi','renkli']},
+  {k:'pBozLK0DnD-T', t:['semboller']},
+  {k:'pBn4TJW0HvB5', t:['minimal']},
+  {k:'pBnsalP0nbgl', t:['portre','renkli','kafatasi']},
+  {k:'rBnjHVILHzpb', t:['hayvan']},
+  {k:'pBnLqWQCH967', t:['kafatasi','renkli']},
+  {k:'pBm8-IK-HU9B', t:[]},
+  {k:'pBmqnewmnmyK', t:['kapatma']},
+  {k:'pBmeAV2BH_qW', t:['semboller']},
+  {k:'pBmdj4cBHdPK', t:['portre']},
+  {k:'pBmYeOPxHIUC', t:['portre','kafatasi','renkli']},
+  {k:'pBmQXQCKHSMN', t:['semboller']},
+  {k:'pBmJKK7NHm5k', t:['minimal','cicek']},
+  {k:'pBmGj6ULnR9M', t:['portre']},
+  {k:'pBmBAaPkHmh_', t:['minimal','cicek']},
+  {k:'pBl8goySnrZA', t:['cicek']},
+  {k:'pBl6doHGn5Pl', t:['hayvan','portre']},
+  {k:'pBl0P4ROHwtv', t:['renkli','kapatma']},
+  {k:'pBlxrhdKHoEp', t:['yazi']},
+  {k:'pBln_quFnPe3', t:['hayvan','portre']},
+  {k:'pBliCDuyH3bS', t:['kafatasi','cicek']},
+  {k:'pBlfeQ4EHaIK', t:['kafatasi']},
+  {k:'pBla7uAznsmG', t:[]},
+  {k:'pBlSzx4Inw4p', t:['cicek','renkli']},
+  {k:'pBlRL7A-nb4N', t:['renkli','kapatma']},
+  {k:'pBlN6GHSHE6W', t:[]},
+  {k:'pBlLi9xsHruc', t:['portre']},
+  {k:'pBlGaqornnQP', t:[]},
+  {k:'pBk4xO2rHQts', t:['semboller']},
+  {k:'pBk2PrMPHIrd', t:['yazi']},
+  {k:'pBk07pSZHz9C', t:['minimal']},
+  {k:'pBkzw7_4nZVz', t:['kafatasi']},
+  {k:'pBknyM5mHXX9', t:['semboller']},
+  {k:'pBkhEMtSH0qv', t:['semboller']},
+  {k:'pBkdrUmKHpfq', t:[]},
+  {k:'rBkNk2yrHXIx', t:['yazi','manzara']},
+  {k:'pBkF66lFHmbb', t:['kapatma','yazi']},
+  {k:'pBj7M0ZLn8a2', t:['portre']},
+  {k:'rBj5f9BanoIo', t:['kafatasi','kapatma']},
+  {k:'pBjucKLcnClW', t:['renkli']},
+  {k:'pBjqBsLvHkMS', t:['kafatasi']},
+  {k:'pBjm5F0JnSO-', t:['yazi']},
+  {k:'pBjlJ1EvH55F', t:['hayvan','minimal']},
+  {k:'pBjhxOmiHX3M', t:['semboller']},
+  {k:'pBjf2ZKPnMVI', t:['hayvan','renkli']},
+  {k:'pBje2md-Hset', t:['kafatasi','cicek']},
+  {k:'pBjdVixlHCO2', t:['cicek','renkli']},
+  {k:'pBjXD9PhnDGy', t:['kapatma']},
+  {k:'pBjK1MkNHEUb', t:['kapatma']},
+  {k:'pBjGLR1LnBOV', t:['yazi']},
+  {k:'pBi_2fiEHo7l', t:['semboller']},
+  {k:'pBi-NI1UHkGc', t:['semboller']},
+  {k:'pBikSHfXHenG', t:['hayvan','cicek']},
+  {k:'pBeqHT1hA00N', t:['cicek']},
+  {k:'pBYWEBX7g-oS', t:['cicek']},
+  {k:'rBX29vf9g2ul', t:['kapatma']},
+  {k:'rBW_M4lcAl0V', t:['portre']},
+  {k:'pBW53Cu_grL6', t:['manzara']},
+  {k:'rBW47c02AE09', t:['semboller']},
+  {k:'rBWyVe4AAXY4', t:['portre']},
+  {k:'pBWsZLnUAUPs', t:['kapatma']},
+  {k:'pBWoBD5-gDJD', t:['minimal']},
+  {k:'pBWk3VZ2ACzx', t:['kafatasi','portre']},
+  {k:'rBWcxSl8gq5Z', t:['cicek']},
+  {k:'pBWbjiQMgrXF', t:['portre','cicek']},
+  {k:'pBWGZB7ZgB3A', t:['hayvan','renkli']},
+  {k:'pBV97-mog6U4', t:['kapatma']},
+  {k:'rBV0K5Kwg6su', t:['hayvan','portre']},
+  {k:'pBVt5wXHADY7', t:['yazi']},
+  {k:'pBVmzJuDgTjR', t:['kafatasi','kapatma']},
+  {k:'pBVhlTcwgy83', t:['semboller','renkli']},
+  {k:'pBVU11EEAFIC', t:['hayvan']},
+  {k:'rBVSjz5oA-Kn', t:['cicek']},
+  {k:'pBU2FEu1gph7', t:['renkli','semboller']},
+  {k:'pBUKfimbAvfN', t:['semboller']},
+  {k:'pBTjzuNfgX-e', t:['minimal']},
+  {k:'pBTMdmJugvyL', t:['mitoloji','renkli']},
+  {k:'pBTCOwWCA7BX', t:['renkli']},
+  {k:'rBSoYeuSgC9D', t:['hayvan','renkli']},
+  {k:'pBMgZrutj4T6', t:['semboller']},
+  {k:'pBLeO1D_DYfU', t:['hayvan','renkli']},
+  {k:'pBI5qYVNDAPq', t:['cicek']},
+  {k:'pBIVLymwjCJb', t:['cicek']},
+  {k:'pBILDa5MDB7S', t:['cicek']},
+  {k:'pBHUs09Rj4sA', t:['semboller']},
+  {k:'pBHIRsJ0jSxT', t:['portre']},
+  {k:'pBHF9KcTD2UG', t:['portre']},
+  {k:'rBHAqFc9ssld', t:['cicek']},
+  {k:'rBGzRFGbssrx', t:['hayvan','renkli']},
+  {k:'pBGm_bFAMsml', t:['yazi']},
+  {k:'pBGO6qv5Msi0', t:['semboller']},
+  {k:'pBF6490Lssi1', t:['portre']},
+  {k:'pBF1qrQzMsqT', t:['hayvan','semboller']},
+  {k:'pBFtUE-YssmO', t:['semboller']},
+  {k:'pBFo6h5EMspa', t:['hayvan']},
+  {k:'pBFgL13LsskM', t:['kapatma']},
+  {k:'pBFbboX0Msp0', t:['yazi']},
+  {k:'pBFONoM1Msv4', t:['yazi']},
+  {k:'pBFMwSBOsssx', t:['cicek']},
+  {k:'pBErNbnZMsi_', t:['kapatma']},
+  {k:'pBCn6ngaMsub', t:['hayvan','renkli']},
+  {k:'pBCdD4HTssvf', t:['hayvan']},
+  {k:'pBBntiDZMsmS', t:['kapatma']},
+  {k:'pBBmn6R0Msn8', t:[]}
+];
+
+var TEMA_AD = {};
+TEMA.forEach(function(t){ TEMA_AD[t.k] = t.ad; });
+
+var ADIM = 12;          /* her seferde kaç iş */
+var secili = 'hepsi';
+var gosterilen = 0;
+
+function uygunlar(){
+  return ISLER.filter(function(i){
+    if(secili === 'hepsi') return true;
+    if(secili === 'video') return i.k.charAt(0) === 'r';
+    return i.t.indexOf(secili) > -1;
+  });
+}
+
+/* --- süzgeçler --- */
+function suzgecYaz(){
+  document.getElementById('suzgecler').innerHTML = TEMA.map(function(t){
+    var n = t.k === 'hepsi' ? ISLER.length
+          : t.k === 'video' ? ISLER.filter(function(i){ return i.k.charAt(0)==='r'; }).length
+          : ISLER.filter(function(i){ return i.t.indexOf(t.k) > -1; }).length;
+    return '<button class="cip' + (secili === t.k ? ' on' : '') + '" data-t="' + t.k +
+           '" aria-pressed="' + (secili === t.k) + '">' +
+           '<span class="ic"><svg viewBox="0 0 24 24">' + (IKON[t.k]||'') + '</svg></span>' +
+           '<span class="ad">' + t.ad + '</span>' +
+           '<span class="sy">' + n + '</span></button>';
+  }).join('');
+  document.querySelectorAll('#suzgecler .cip').forEach(function(b){
+    b.addEventListener('click', function(){
+      secili = this.dataset.t;
+      gosterilen = 0;
+      document.getElementById('izgara').innerHTML = '';
+      suzgecYaz(); ekle();
+      document.querySelector('.pf-alan').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+}
+
+/* --- ızgaraya iş ekle --- */
+function kutu(i){
+  var tip = i.k.charAt(0) === 'r' ? 'reel' : 'p';
+  var kod = i.k.slice(1);
+  var el = document.createElement('div');
+  el.className = 'is';
+  el.dataset.kod = kod;
+  el.dataset.tip = tip;
+
+  var etiketler = i.t.map(function(x){ return '<i>' + (TEMA_AD[x] || x) + '</i>'; }).join('');
+  if(tip === 'reel') etiketler = '<i class="video">Video</i>' + etiketler;
+
+  el.innerHTML =
+    '<div class="iskelet">' +
+      '<span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/>' +
+      '<circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1"/></svg></span>' +
+      '<span>Ladataan Instagramista</span>' +
+      '<span class="cz"></span>' +
+    '</div>' +
+    (etiketler ? '<div class="is-et">' + etiketler + '</div>' : '');
+  return el;
+}
+
+var gozlemci = new IntersectionObserver(function(girisler){
+  girisler.forEach(function(g){
+    if(!g.isIntersecting) return;
+    var el = g.target;
+    gozlemci.unobserve(el);
+    var isk = el.querySelector('.iskelet');
+    var bq = document.createElement('blockquote');
+    bq.className = 'instagram-media';
+    bq.setAttribute('data-instgrm-permalink',
+      'https://www.instagram.com/' + el.dataset.tip + '/' + el.dataset.kod + '/');
+    bq.setAttribute('data-instgrm-version', '14');
+        el.insertBefore(bq, el.firstChild);
+    if(isk) isk.remove();
+    if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+  });
+}, {rootMargin: '600px 0px'});
+
+function ekle(){
+  var liste = uygunlar();
+  var izg = document.getElementById('izgara');
+  var son = Math.min(gosterilen + ADIM, liste.length);
+  for(var n = gosterilen; n < son; n++){
+    var el = kutu(liste[n]);
+    izg.appendChild(el);
+    gozlemci.observe(el);
+  }
+  gosterilen = son;
+  var bitti = gosterilen >= liste.length;
+  document.getElementById('yukleUcu').hidden = bitti;
+  document.getElementById('yukleBitti').hidden = !bitti || liste.length === 0;
+  document.getElementById('bos').hidden = (liste.length > 0);
+}
+
+/* Sayfa aşağı indikçe kendi kendine yükler — düğmeye basmak yok.
+   Uç 900px uzaktayken tetiklenir, müşteri boşluk görmez. */
+var ucGozlemci = new IntersectionObserver(function(g){
+  if(g[0].isIntersecting) ekle();
+}, {rootMargin: '900px 0px'});
+ucGozlemci.observe(document.getElementById('yukleUcu'));
+
+suzgecYaz();
+ekle();
+</script>
+<script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>

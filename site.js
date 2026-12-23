@@ -107,7 +107,7 @@
     kapat();
     /* o dilin sürümüne git. Türkçe kökte, diğerleri /<kod>/ altında.
        Hazır olmayan dil için sayfa değişmez; seçim görsel kalır. */
-    var HAZIR = ['tr','en','da','ru','de'];
+    var HAZIR = ['tr','en','sv','no','da','fi','ru','de'];
     var yeni = b.dataset.kod;
     if(HAZIR.indexOf(yeni) === -1) return;
     var yol = location.pathname.split('/'),
