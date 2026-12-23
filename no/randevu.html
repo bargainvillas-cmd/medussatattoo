@@ -87,7 +87,11 @@
 .ar .puan svg{width:11px;height:11px;fill:var(--gold);stroke:none;}
 
 /* takvim */
-.takvim{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:var(--s4);}
+/* 23.12: sınıf adı ana sayfadaki slider takvimiyle çakışıyordu.
+   site.css'teki .takvim position:absolute veriyor, bu ızgara sayfanın
+   sağ üstüne fırlayıp kırpılıyordu. Ad ayrıldı. */
+.rv-takvim{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:var(--s4);
+  position:static;}
 .tk-bas{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;
   letter-spacing:.04em;padding-bottom:4px;}
 .tg{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:var(--surface);
@@ -121,7 +125,13 @@
 .alanlar{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);}
 .al{min-width:0;}
 .al.genis{grid-column:1 / -1;}
-.al label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+/* 23.12: etiketler kutunun sol kenarına yapışıktı. Kutunun iç
+   dolgusu kadar içeri alındı — etiket, kutudaki yazıyla aynı hizada. */
+.al label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;
+  padding-left:var(--s4);}
+.al .ipuc{display:block;padding-left:var(--s4);}
+.al .hata-not{padding-left:var(--s4);}
+.onay-kutu{padding-left:var(--s1);}
 .al input,.al textarea,.al select{width:100%;height:44px;padding:0 var(--s4);
   border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);
   box-shadow:inset 0 1px 0 #fff, var(--shadow);
@@ -203,7 +213,88 @@
   .adim-dg{flex-direction:column-reverse;}
   .dg.birincil{margin-left:0;}
   .dg{width:100%;}
-  .takvim{gap:3px;}
+  .rv-takvim{gap:3px;}
+}
+
+/* ---------- 23.12: ÜLKE SEÇİCİLİ TELEFON ----------------------------
+   Kod solda sabit, bayrakla; numara sağda. Ülke listesi aranabilir
+   (iki harf yeter). Numara eksikse form gönderilmez. */
+.tel-sar{position:relative;display:flex;align-items:stretch;gap:0;min-width:0;}
+.tel-sar input#tel{flex:1 1 auto;min-width:0;border-top-left-radius:0;
+  border-bottom-left-radius:0;border-left:0;}
+.ulke-ac{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+  height:46px;padding:0 10px 0 var(--s4);cursor:pointer;font-family:inherit;
+  background:var(--bg-soft);color:var(--ink);
+  border:1px solid var(--line-strong);border-radius:10px 0 0 10px;
+  font-size:var(--f-sm);font-weight:600;}
+.ulke-ac:hover{background:var(--violet-wash);}
+.ulke-ac:focus-visible{outline:2px solid var(--violet);outline-offset:-2px;z-index:2;}
+.ulke-ac .ub{width:21px;height:14px;flex:0 0 auto;display:block;border-radius:2px;
+  overflow:hidden;box-shadow:0 0 0 1px rgba(31,27,46,.13);}
+.ulke-ac .ub svg{width:21px;height:14px;display:block;}
+.ulke-ac .uk{font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+.ulke-ac .uo{width:13px;height:13px;display:block;opacity:.6;}
+.ulke-ac .uo svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;display:block;}
+
+.ulke-kutu{position:absolute;top:calc(100% + 6px);left:0;z-index:40;
+  width:min(320px,100%);background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:12px;
+  box-shadow:var(--shadow-up);padding:var(--s2);}
+.ulke-ara{width:100%;height:38px;margin-bottom:var(--s2);font-size:var(--f-sm);}
+.ulke-liste{max-height:242px;overflow-y:auto;}
+.ulke-liste button{display:flex;align-items:center;gap:10px;width:100%;
+  height:40px;padding:0 10px;border:0;background:none;cursor:pointer;
+  font-family:inherit;font-size:var(--f-sm);color:var(--ink);text-align:left;
+  border-radius:8px;}
+.ulke-liste button:hover,.ulke-liste button.ok{background:var(--violet-wash);}
+.ulke-liste button .b{width:21px;height:14px;flex:0 0 auto;border-radius:2px;
+  overflow:hidden;box-shadow:0 0 0 1px rgba(31,27,46,.13);}
+.ulke-liste button .b svg{width:21px;height:14px;display:block;}
+.ulke-liste button .ad{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;}
+.ulke-liste button .kd{color:var(--muted);font-variant-numeric:tabular-nums;}
+.ulke-bos{padding:14px 10px;color:var(--muted);font-size:var(--f-sm);}
+
+/* hatalı alan */
+.al.hata input,.al.hata textarea,.al.hata .ulke-ac{border-color:#C8102E;}
+.al .hata-not{display:none;margin-top:5px;font-size:12px;font-weight:600;color:#C8102E;}
+.al.hata .hata-not{display:block;}
+
+/* zorunlu onay uyarısı */
+.onay-uyari{margin:var(--s2) 0 0;font-size:12px;font-weight:600;color:#C8102E;}
+
+/* 23.12 — adımları tek ekrana sığdırma */
+.zaman-iki{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:var(--s5);align-items:start;}
+.zaman-iki .sec-grup{margin-bottom:var(--s4);}
+@media (max-width:860px){ .zaman-iki{grid-template-columns:1fr;gap:0;} }
+
+/* sayfa başlığı inceltildi */
+.rv-bas h1{font-size:var(--f-xl);margin-bottom:var(--s2);}
+.rv-bas p{font-size:var(--f-sm);line-height:1.6;max-width:72ch;}
+.rv-bas{margin-bottom:var(--s4);}
+
+/* artist kartları daha derli toplu */
+.artistler-sec{gap:var(--s3);}
+
+/* ---------- 23.12: ADIM DÜĞMELERİ HER ZAMAN EKRANDA ----------------
+   Takvimli bir randevu akışını 800 px'e sıkıştırmak dokunma hedeflerini
+   küçültürdü. Bunun yerine "Geri / Devam" kartın altına yapıştırıldı:
+   adım ne kadar uzun olursa olsun düğmeler görünür kalıyor. */
+.adim-dg{position:sticky;bottom:0;z-index:5;
+  margin:var(--s5) calc(-1 * var(--s6)) calc(-1 * var(--s6));
+  padding:var(--s4) var(--s6);
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  border-radius:0 0 var(--r) var(--r);
+  box-shadow:0 -6px 16px rgba(31,27,46,.06);}
+.adim-dg::after{content:"";position:absolute;left:0;right:0;top:-18px;height:18px;
+  pointer-events:none;
+  background:linear-gradient(to top, rgba(255,255,255,.92), rgba(255,255,255,0));}
+@media (max-width:620px){
+  .adim-dg{margin-left:calc(-1 * var(--s5));margin-right:calc(-1 * var(--s5));
+    margin-bottom:calc(-1 * var(--s5));padding:var(--s3) var(--s5);}
 }
 </style>
 </head>
@@ -221,6 +312,7 @@
           <a href="anasayfa.html">Forsiden</a>
       <a href="portfolyo.html">Våre Arbeider</a>
             <a href="hijyen.html">Hygiene</a>
+      <a href="hakkimizda.html">Om Oss</a>
     </nav>
     <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
             aria-controls="anaMenu" aria-label="Åpne Meny"
@@ -306,14 +398,16 @@
             <div class="artistler-sec" id="artistler"></div>
           </div>
 
-          <div class="sec-grup">
-            <label>Dato · Desember 2026</label>
-            <div class="takvim" id="takvim"></div>
-          </div>
-
-          <div class="sec-grup">
-            <label>Tidspunkt</label>
-            <div class="saatler" id="saatler"></div>
+          <!-- 23.12: takvim ve saatler yan yana — adım tek ekrana sığsın -->
+          <div class="zaman-iki">
+            <div class="sec-grup">
+              <label>Dato · Desember 2026</label>
+              <div class="rv-takvim" id="takvim"></div>
+            </div>
+            <div class="sec-grup">
+              <label>Tidspunkt</label>
+              <div class="saatler" id="saatler"></div>
+            </div>
           </div>
 
           <div class="adim-dg">
@@ -338,13 +432,29 @@
               <label for="ad">Fornavn og Etternavn</label>
               <input type="text" id="ad" autocomplete="name" placeholder="Fornavn og Etternavn">
             </div>
-            <div class="al">
-              <label for="dogum">Fødselsdato</label>
-              <input type="text" id="dogum" placeholder="Dd.mm.åååå" inputmode="numeric">
-            </div>
-            <div class="al">
+            <!-- 23.12: Doğum tarihi kaldırıldı. Yaş onayı zaten kutucukta,
+                 kimlik stüdyoda görülüyor; müşteriden fazla bilgi istemiyoruz. -->
+            <div class="al genis">
               <label for="tel">Telefon</label>
-              <input type="tel" id="tel" autocomplete="tel" placeholder="+46 70 123 45 67">
+              <div class="tel-sar" id="telSar">
+                <button type="button" class="ulke-ac" id="ulkeAc"
+                        aria-haspopup="listbox" aria-expanded="false">
+                  <span class="ub" id="ulkeBayrak"></span>
+                  <span class="uk" id="ulkeKod">+90</span>
+                  <span class="uo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg>
+                  </span>
+                </button>
+                <input type="tel" id="tel" autocomplete="tel" inputmode="tel"
+                       placeholder="532 123 45 67" aria-describedby="telNot">
+                <div class="ulke-kutu" id="ulkeKutu" role="listbox" hidden>
+                  <input type="text" id="ulkeAra" class="ulke-ara"
+                         placeholder="Søk Land" autocomplete="off"
+                         aria-label="Søk Land">
+                  <div class="ulke-liste" id="ulkeListe"></div>
+                </div>
+              </div>
+              <span class="ipuc" id="telNot">Velg Land og Skriv Nummeret Uten Innledende Null.</span>
             </div>
             <div class="al">
               <label for="eposta">E-post</label>
@@ -793,8 +903,70 @@ function ozetYaz(){
 
 /* ---------- gezinme ---------- */
 document.querySelectorAll('[data-git]').forEach(function(b){
-  b.addEventListener('click', function(){ git(parseInt(this.dataset.git, 10)); });
+  b.addEventListener('click', function(){
+    var hedef = parseInt(this.dataset.git, 10);
+    /* 23.12: Bilgiler adımından çıkarken zorunlu alanlar kontrol edilir.
+       Eksik telefon, eksik ad veya işaretsiz onay varsa geçilmez. */
+    if(hedef === 4 && !bilgileriDogrula()) return;
+    git(hedef);
+  });
 });
+
+function bilgileriDogrula(){
+  var sorun = null;
+
+  var ad = document.getElementById('ad');
+  var alAd = ad.closest('.al');
+  if(ad.value.trim().split(/\s+/).filter(Boolean).length < 2){
+    alAd.classList.add('hata');
+    not(alAd, 'Lütfen Adınızı ve Soyadınızı Yazın.');
+    sorun = sorun || alAd;
+  } else { alAd.classList.remove('hata'); }
+
+  if(typeof window.telGecerli === 'function' && !window.telGecerli()){
+    var alTel = document.getElementById('tel').closest('.al');
+    if(!document.getElementById('tel').value.trim()){
+      alTel.classList.add('hata');
+      not(alTel, 'Lütfen Telefon Numaranızı Yazın.');
+    }
+    sorun = sorun || alTel;
+  }
+
+  var ep = document.getElementById('eposta');
+  var alEp = ep.closest('.al');
+  if(ep.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ep.value.trim())){
+    alEp.classList.add('hata');
+    not(alEp, 'E-posta Adresi Geçerli Görünmüyor.');
+    sorun = sorun || alEp;
+  } else { alEp.classList.remove('hata'); }
+
+  var k18 = document.getElementById('ok18'), kkv = document.getElementById('okKvkk');
+  var kutular = document.querySelector('.onay-uyari');
+  if(!k18.checked || !kkv.checked){
+    if(!kutular){
+      kutular = document.createElement('p');
+      kutular.className = 'onay-uyari';
+      kkv.closest('.onay-kutu').insertAdjacentElement('afterend', kutular);
+    }
+    kutular.textContent = 'Devam Etmek İçin İki Kutuyu da İşaretlemeniz Gerekiyor.';
+    kutular.hidden = false;
+    sorun = sorun || kkv.closest('.onay-kutu');
+  } else if(kutular){ kutular.hidden = true; }
+
+  if(sorun){
+    sorun.scrollIntoView({behavior:'smooth', block:'center'});
+    var odak = sorun.querySelector('input,textarea,button');
+    if(odak) setTimeout(function(){ odak.focus({preventScroll:true}); }, 320);
+    return false;
+  }
+  return true;
+}
+
+function not(al, metin){
+  var n = al.querySelector('.hata-not');
+  if(!n){ n = document.createElement('span'); n.className = 'hata-not'; al.appendChild(n); }
+  n.textContent = metin;
+}
 
 document.getElementById('bitir').addEventListener('click', function(){
   var d = new Date();
@@ -808,6 +980,173 @@ cizTakvim();
 cizSaatler();
 ozetYaz();
 adimlarYaz();
+
+/* ---------- 23.12: ÜLKE SEÇİCİLİ TELEFON ----------------------------
+   Sıralama Google yorumlarındaki gerçek müşteri dağılımına göre:
+   Türkiye, sonra İskandinavya, Rusya, Almanya, Hollanda...
+   uzunluk alanları ITU E.164'e göre, abone numarası (kod hariç).
+-------------------------------------------------------------------- */
+var ULKELER = [
+  {k:'TR', ad:'Tyrkia',      kod:'90',  en:10, boy:10},
+  {k:'SE', ad:'Sverige',        kod:'46',  en:7,  boy:9},
+  {k:'NO', ad:'Norge',       kod:'47',  en:8,  boy:8},
+  {k:'DK', ad:'Danmark',    kod:'45',  en:8,  boy:8},
+  {k:'FI', ad:'Finland',   kod:'358', en:6,  boy:10},
+  {k:'RU', ad:'Russland',        kod:'7',   en:10, boy:10},
+  {k:'DE', ad:'Tyskland',      kod:'49',  en:10, boy:11},
+  {k:'NL', ad:'Nederland',     kod:'31',  en:9,  boy:9},
+  {k:'GB', ad:'Storbritannia', kod:'44', en:10, boy:10},
+  {k:'PL', ad:'Polen',      kod:'48',  en:9,  boy:9},
+  {k:'CZ', ad:'Tsjekkia',        kod:'420', en:9,  boy:9},
+  {k:'UA', ad:'Ukraina',      kod:'380', en:9,  boy:9},
+  {k:'AT', ad:'Østerrike',    kod:'43',  en:10, boy:13},
+  {k:'BE', ad:'Belgia',      kod:'32',  en:8,  boy:9},
+  {k:'CH', ad:'Sveits',      kod:'41',  en:9,  boy:9},
+  {k:'FR', ad:'Frankrike',       kod:'33',  en:9,  boy:9},
+  {k:'IT', ad:'Italia',       kod:'39',  en:9,  boy:11},
+  {k:'ES', ad:'Spania',      kod:'34',  en:9,  boy:9},
+  {k:'IE', ad:'Irland',      kod:'353', en:9,  boy:9},
+  {k:'EE', ad:'Estland',      kod:'372', en:7,  boy:8},
+  {k:'LV', ad:'Latvia',      kod:'371', en:8,  boy:8},
+  {k:'LT', ad:'Litauen',     kod:'370', en:8,  boy:8},
+  {k:'IS', ad:'Island',      kod:'354', en:7,  boy:7},
+  {k:'US', ad:'USA',          kod:'1',   en:10, boy:10},
+  {k:'CA', ad:'Canada',       kod:'1',   en:10, boy:10},
+  {k:'AU', ad:'Australia',   kod:'61',  en:9,  boy:9}
+];
+
+/* Bayraklar: iki renkli basit dikdörtgenler yerine gerçek oranlı SVG'ler */
+var BAYRAK = {
+  TR:'<rect width="21" height="14" fill="#E30A17"/><circle cx="8.1" cy="7" r="3.2" fill="#fff"/><circle cx="9.1" cy="7" r="2.55" fill="#E30A17"/><path d="M12.25 7l2.5-.82-1.55 2.12V5.7z" fill="#fff"/>',
+  SE:'<rect width="21" height="14" fill="#006AA7"/><rect x="6" width="2.6" height="14" fill="#FECC00"/><rect y="5.7" width="21" height="2.6" fill="#FECC00"/>',
+  NO:'<rect width="21" height="14" fill="#BA0C2F"/><rect x="5.2" width="3.6" height="14" fill="#fff"/><rect y="5.2" width="21" height="3.6" fill="#fff"/><rect x="6.1" width="1.8" height="14" fill="#00205B"/><rect y="6.1" width="21" height="1.8" fill="#00205B"/>',
+  DK:'<rect width="21" height="14" fill="#C8102E"/><rect x="5.6" width="2.4" height="14" fill="#fff"/><rect y="5.8" width="21" height="2.4" fill="#fff"/>',
+  FI:'<rect width="21" height="14" fill="#fff"/><rect x="5.6" width="2.8" height="14" fill="#003580"/><rect y="5.6" width="21" height="2.8" fill="#003580"/>',
+  RU:'<rect width="21" height="4.67" fill="#fff"/><rect y="4.67" width="21" height="4.66" fill="#0039A6"/><rect y="9.33" width="21" height="4.67" fill="#D52B1E"/>',
+  DE:'<rect width="21" height="4.67" fill="#000"/><rect y="4.67" width="21" height="4.66" fill="#DD0000"/><rect y="9.33" width="21" height="4.67" fill="#FFCE00"/>',
+  NL:'<rect width="21" height="4.67" fill="#AE1C28"/><rect y="4.67" width="21" height="4.66" fill="#fff"/><rect y="9.33" width="21" height="4.67" fill="#21468B"/>',
+  GB:'<rect width="21" height="14" fill="#012169"/><path d="M0 0l21 14M21 0L0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0l21 14M21 0L0 14" stroke="#C8102E" stroke-width="1.6"/><path d="M10.5 0v14M0 7h21" stroke="#fff" stroke-width="4.6"/><path d="M10.5 0v14M0 7h21" stroke="#C8102E" stroke-width="2.6"/>',
+  PL:'<rect width="21" height="7" fill="#fff"/><rect y="7" width="21" height="7" fill="#DC143C"/>',
+  CZ:'<rect width="21" height="7" fill="#fff"/><rect y="7" width="21" height="7" fill="#D7141A"/><path d="M0 0l10 7-10 7z" fill="#11457E"/>',
+  UA:'<rect width="21" height="7" fill="#005BBB"/><rect y="7" width="21" height="7" fill="#FFD500"/>',
+  AT:'<rect width="21" height="14" fill="#fff"/><rect width="21" height="4.67" fill="#ED2939"/><rect y="9.33" width="21" height="4.67" fill="#ED2939"/>',
+  BE:'<rect width="7" height="14" fill="#000"/><rect x="7" width="7" height="14" fill="#FAE042"/><rect x="14" width="7" height="14" fill="#ED2939"/>',
+  CH:'<rect width="21" height="14" fill="#D52B1E"/><rect x="8.9" y="3.4" width="3.2" height="7.2" fill="#fff"/><rect x="6.5" y="5.8" width="8" height="2.4" fill="#fff"/>',
+  FR:'<rect width="7" height="14" fill="#002395"/><rect x="7" width="7" height="14" fill="#fff"/><rect x="14" width="7" height="14" fill="#ED2939"/>',
+  IT:'<rect width="7" height="14" fill="#009246"/><rect x="7" width="7" height="14" fill="#fff"/><rect x="14" width="7" height="14" fill="#CE2B37"/>',
+  ES:'<rect width="21" height="14" fill="#AA151B"/><rect y="3.5" width="21" height="7" fill="#F1BF00"/>',
+  IE:'<rect width="7" height="14" fill="#169B62"/><rect x="7" width="7" height="14" fill="#fff"/><rect x="14" width="7" height="14" fill="#FF883E"/>',
+  EE:'<rect width="21" height="4.67" fill="#0072CE"/><rect y="4.67" width="21" height="4.66" fill="#000"/><rect y="9.33" width="21" height="4.67" fill="#fff"/>',
+  LV:'<rect width="21" height="14" fill="#9E3039"/><rect y="5.6" width="21" height="2.8" fill="#fff"/>',
+  LT:'<rect width="21" height="4.67" fill="#FDB913"/><rect y="4.67" width="21" height="4.66" fill="#006A44"/><rect y="9.33" width="21" height="4.67" fill="#C1272D"/>',
+  IS:'<rect width="21" height="14" fill="#02529C"/><rect x="5.2" width="3.6" height="14" fill="#fff"/><rect y="5.2" width="21" height="3.6" fill="#fff"/><rect x="6.1" width="1.8" height="14" fill="#DC1E35"/><rect y="6.1" width="21" height="1.8" fill="#DC1E35"/>',
+  US:'<rect width="21" height="14" fill="#fff"/><g fill="#B22234"><rect width="21" height="1.08"/><rect y="2.15" width="21" height="1.08"/><rect y="4.3" width="21" height="1.08"/><rect y="6.46" width="21" height="1.08"/><rect y="8.6" width="21" height="1.08"/><rect y="10.77" width="21" height="1.08"/><rect y="12.9" width="21" height="1.08"/></g><rect width="9" height="7.54" fill="#3C3B6E"/>',
+  CA:'<rect width="21" height="14" fill="#fff"/><rect width="5.6" height="14" fill="#D80621"/><rect x="15.4" width="5.6" height="14" fill="#D80621"/><path d="M10.5 3.6l1 2.2 2.1-.9-1 2.2 1.4 1.2-2 .5.2 1.6-1.7-1.1-1.7 1.1.2-1.6-2-.5 1.4-1.2-1-2.2 2.1.9z" fill="#D80621"/>',
+  AU:'<rect width="21" height="14" fill="#012169"/><rect width="10.5" height="7" fill="#012169"/><path d="M0 0l10.5 7M10.5 0L0 7" stroke="#fff" stroke-width="1.4"/><path d="M5.25 0v7M0 3.5h10.5" stroke="#fff" stroke-width="2.3"/><path d="M5.25 0v7M0 3.5h10.5" stroke="#C8102E" stroke-width="1.3"/>'
+};
+
+(function(){
+  var ac = document.getElementById('ulkeAc');
+  var kutu = document.getElementById('ulkeKutu');
+  var liste = document.getElementById('ulkeListe');
+  var ara = document.getElementById('ulkeAra');
+  var bay = document.getElementById('ulkeBayrak');
+  var kodEl = document.getElementById('ulkeKod');
+  var tel = document.getElementById('tel');
+  if(!ac || !tel) return;
+
+  var secili = ULKELER[0];
+
+  function svg(k){
+    return '<svg viewBox="0 0 21 14" aria-hidden="true">' + (BAYRAK[k] || '') + '</svg>';
+  }
+  function uygula(u){
+    secili = u;
+    bay.innerHTML = svg(u.k);
+    kodEl.textContent = '+' + u.kod;
+    ac.setAttribute('aria-label', u.ad + ' +' + u.kod);
+    tel.placeholder = u.k === 'TR' ? '532 123 45 67' : new Array(u.en + 1).join('0');
+    dogrula(false);
+  }
+  function ciz(filtre){
+    var f = (filtre || '').toLocaleLowerCase('tr');
+    var bulunan = ULKELER.filter(function(u){
+      return !f || u.ad.toLocaleLowerCase('tr').indexOf(f) === 0
+             || u.ad.toLocaleLowerCase('tr').indexOf(f) > -1
+             || u.k.toLowerCase().indexOf(f) === 0
+             || ('+' + u.kod).indexOf(f) === 0 || u.kod.indexOf(f) === 0;
+    });
+    if(!bulunan.length){ liste.innerHTML = '<p class="ulke-bos">Ülke Bulunamadı</p>'; return; }
+    liste.innerHTML = bulunan.map(function(u){
+      return '<button type="button" role="option" data-k="' + u.k + '"' +
+             (u.k === secili.k ? ' class="ok" aria-selected="true"' : ' aria-selected="false"') + '>' +
+             '<span class="b">' + svg(u.k) + '</span>' +
+             '<span class="ad">' + u.ad + '</span>' +
+             '<span class="kd">+' + u.kod + '</span></button>';
+    }).join('');
+  }
+  function kutuAc(){
+    ciz(''); ara.value = '';
+    kutu.hidden = false; ac.setAttribute('aria-expanded','true');
+    setTimeout(function(){ ara.focus(); }, 10);
+  }
+  function kutuKapat(){
+    kutu.hidden = true; ac.setAttribute('aria-expanded','false');
+  }
+
+  ac.addEventListener('click', function(e){
+    e.stopPropagation();
+    kutu.hidden ? kutuAc() : kutuKapat();
+  });
+  ara.addEventListener('input', function(){ ciz(this.value); });
+  ara.addEventListener('click', function(e){ e.stopPropagation(); });
+  liste.addEventListener('click', function(e){
+    var d = e.target.closest('button[data-k]');
+    if(!d) return;
+    var u = ULKELER.filter(function(x){ return x.k === d.dataset.k; })[0];
+    if(u) uygula(u);
+    kutuKapat(); tel.focus();
+  });
+  document.addEventListener('click', function(e){
+    if(!kutu.hidden && !kutu.contains(e.target) && e.target !== ac) kutuKapat();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') kutuKapat(); });
+
+  /* yalnız rakam */
+  tel.addEventListener('input', function(){
+    var t = this.value.replace(/[^\d ]/g, '');
+    if(t !== this.value) this.value = t;
+    dogrula(false);
+  });
+  tel.addEventListener('blur', function(){ dogrula(true); });
+
+  function rakam(){ return tel.value.replace(/\D/g, '').replace(/^0+/, ''); }
+
+  function dogrula(goster){
+    var al = tel.closest('.al');
+    var n = rakam();
+    var tamam = n.length >= secili.en && n.length <= secili.boy;
+    if(goster && n.length && !tamam){
+      al.classList.add('hata');
+      var not = al.querySelector('.hata-not');
+      if(!not){ not = document.createElement('span'); not.className = 'hata-not'; al.appendChild(not); }
+      not.textContent = secili.ad + ' İçin Numara ' +
+        (secili.en === secili.boy ? secili.en + ' Haneli Olmalı.'
+                                  : secili.en + '–' + secili.boy + ' Haneli Olmalı.') +
+        ' Şu An ' + n.length + ' Hane Yazdınız.';
+    } else if(tamam || !n.length){
+      al.classList.remove('hata');
+    }
+    return tamam;
+  }
+
+  /* dışarıdan kullanım: form göndermeden önce */
+  window.telGecerli = function(){ return dogrula(true); };
+  window.telTam = function(){ return '+' + secili.kod + rakam(); };
+
+  uygula(ULKELER[0]);
+})();
+
 </script>
 </body>
 </html>

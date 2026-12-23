@@ -226,7 +226,7 @@ var BOLUMLER = [
   {id:'artistler', s:'Üç artistin adı, kaç yıldır bu işte ve hangi stilde iyi?',
    i:'Sitede kendi sayfaları olacak. Instagram hesapları varsa onları da yaz.'},
   {id:'artist_dil', s:'Stüdyoda hangi dilleri konuşabiliyorsunuz?',
-   i:'Turist müşteri için önemli. Site 8 dilde olacak ama yüz yüze hangi dilde konuşabiliyorsunuz?'},
+   i:'Turist müşteri için önemli. Site 9 dilde olacak ama yüz yüze hangi dilde konuşabiliyorsunuz?'},
   {id:'personel', s:'Ön büroda çalışan var mı, randevuları kim alıyor?', i:''}
 ]},
 { ad:'İş Akışı', tip:'sart', sorular:[
@@ -369,9 +369,7 @@ document.getElementById('indir').onclick=function(){
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
 };
 /* ---------- WhatsApp ile gönder ---------- */
-/* Numara bilerek boş: bu dosya herkese açık depoda duruyor.
-   Numaralı sürüm Drive klasöründe (enis-gorusme-formu.html). */
-var WA_NUMARA='';
+var WA_NUMARA='905374767272';      /* cevaplar Gökhan'a gider */
 document.getElementById('wa').onclick=function(){
   var m=metinUret(true), not=document.getElementById('waNot');
   var cevap=Object.keys(veri()).length;
@@ -388,7 +386,6 @@ document.getElementById('wa').onclick=function(){
   var kodlu=encodeURIComponent(m);
   var sigar=kodlu.length<=1800;
   var baglanti='https://wa.me/'+WA_NUMARA+(sigar?('?text='+kodlu):'');
-  if(!WA_NUMARA) baglanti='https://wa.me/'+(sigar?('?text='+kodlu):'');
   not.className='wa-not gor';
   not.textContent = sigar
     ? 'WhatsApp açılıyor, cevaplar mesaj kutusunda hazır.'
