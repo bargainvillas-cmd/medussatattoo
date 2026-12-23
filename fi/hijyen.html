@@ -13,9 +13,12 @@
 <style>
 /* ===== HİJYEN sayfası ===== */
 .hj-ust{padding:var(--s7) 0 var(--s6);text-align:center;}
-.hj-ust .rozet{display:inline-flex;align-items:center;gap:8px;
-  padding:7px 15px;border-radius:999px;background:#E8F3EB;border:1px solid #CFE6D7;
-  font-size:12.5px;font-weight:700;color:#1A6632;margin-bottom:var(--s4);}
+/* 23.12: dolgu yeşil rozet yerine beyaz düğme, yazı yeşil kalır */
+.hj-ust .rozet{display:inline-flex;align-items:center;gap:9px;
+  height:38px;padding:0 17px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);
+  font-size:12.5px;font-weight:700;color:#146B30;margin-bottom:var(--s4);}
 .hj-ust .rozet svg{width:15px;height:15px;stroke:#1F7A3A;stroke-width:2;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
 .hj-ust h1{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
@@ -44,23 +47,27 @@
   line-height:1.65;}
 
 .surec{max-width:800px;margin:0 auto;}
-.ad{display:flex;gap:var(--s5);position:relative;padding-bottom:var(--s6);}
+/* 23.12: ikon+numara bloğun ortasında yüzüyordu; başlık satırına hizalandı */
+.ad{display:flex;gap:var(--s5);position:relative;padding-bottom:var(--s6);
+  align-items:flex-start;}
 .ad:last-child{padding-bottom:0;}
-.ad::before{content:"";position:absolute;left:23px;top:52px;bottom:0;width:2px;
+.ad::before{content:"";position:absolute;left:19px;top:50px;bottom:0;width:2px;
   background:var(--line-strong);}
 .ad:last-child::before{display:none;}
-.ad-n{width:48px;height:48px;flex:0 0 auto;border-radius:999px;
-  background:var(--violet);color:#fff;display:grid;place-items:center;
-  font-size:var(--f-lg);font-weight:700;position:relative;z-index:1;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 2px 8px rgba(83,19,174,.26);}
-.ad-mt{flex:1;min-width:0;padding-top:var(--s2);}
+/* 23.12: eski tek mor daire kalktı. Taşıyıcı: ikon solda, numara sağında. */
+.ad-n{flex:0 0 auto;position:relative;z-index:1;margin-top:-8.4px;}
+.ad-mt{flex:1 1 0;min-width:0;}
 .ad-mt h3{margin:0 0 var(--s2);font-size:var(--f-md);font-weight:700;
   letter-spacing:-.01em;}
 .ad-mt p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7;}
 .ad-mt b{color:var(--ink);font-weight:700;}
 .ad-et{display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--s3);}
-.ad-et i{font-style:normal;font-size:11px;font-weight:600;border-radius:5px;
-  padding:3px 9px;background:var(--violet-wash);color:var(--violet-deep);}
+/* 23.12: mor dolgu yerine beyaz kart etiketi — site geneliyle aynı */
+.ad-et i{font-style:normal;font-size:11px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;height:26px;padding:0 11px;
+  border-radius:999px;background:var(--surface);color:var(--ink);
+  border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,27,46,.08);}
 
 /* malzemeler */
 .mlz-bol{padding:var(--s7) 0;}
@@ -71,16 +78,18 @@
   box-shadow:var(--shadow);padding:var(--s5);
   transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;}
 .ml:hover{box-shadow:var(--shadow-up);transform:translateY(-2px);border-color:#C6B9E2;}
-.ml .ic{width:40px;height:40px;flex:0 0 auto;border-radius:11px;
-  background:var(--violet-wash);display:grid;place-items:center;}
+/* 23.12: mor dolgu yerine beyaz kutu */
+.ml .ic{width:42px;height:42px;flex:0 0 auto;border-radius:11px;
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,27,46,.07);
+  display:grid;place-items:center;}
 .ml .ic svg{width:20px;height:20px;display:block;stroke:var(--violet);stroke-width:1.6;
   fill:none;stroke-linecap:round;stroke-linejoin:round;}
 .ml .mt{flex:1;min-width:0;}
 .ml b{display:block;font-size:var(--f-sm);font-weight:600;margin-bottom:4px;}
 .ml p{margin:0;font-size:13px;color:var(--muted);line-height:1.6;}
-.ml .tek{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;
-  letter-spacing:.04em;border-radius:5px;padding:3px 8px;
-  background:#E8F3EB;color:#1A6632;}
+/* 23.12: yeşil dolgu kalktı, beyaz düğme dili */
+.ml .tek{background:var(--surface);color:#146B30;border-color:var(--line-strong);}
 
 /* sizin hakkınız */
 /* --side panel.css'in jetonu; web tarafında tanımlı değil (23.12 düzeltmesi) */
@@ -136,8 +145,9 @@
 /* kırılım */
 @media (max-width:560px){
   .ad{gap:var(--s4);}
-  .ad::before{left:19px;}
-  .ad-n{width:40px;height:40px;font-size:var(--f-md);}
+  .ad::before{left:17px;}
+  .ad-n .ad-ic{width:36px;height:36px;}
+  .ad-n .ad-ic svg{width:20px;height:20px;}
   .ml{flex-direction:column;gap:var(--s3);}
 }
 
@@ -145,29 +155,42 @@
 .ml{display:flex;gap:var(--s3);align-items:flex-start;}
 .ml .mt{display:flex;flex-direction:column;flex:1;min-width:0;height:100%;}
 .ml .mt p{flex:1;}
-.tek{display:inline-block;align-self:flex-start;margin-top:var(--s3);
+/* 23.12: aynı beyaz düğme dili */
+.tek{display:inline-flex;align-items:center;align-self:flex-start;
+  height:26px;margin-top:var(--s3);padding:0 11px;
   font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-  background:var(--violet-wash);color:var(--violet-deep);
-  border:1px solid #DCD4F0;border-radius:999px;padding:4px 10px;}
+  background:var(--surface);color:var(--violet-deep);
+  border:1px solid var(--line-strong);border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,27,46,.08);}
 .tek.yok{visibility:hidden;}
 .bl{display:flex;flex-direction:column;}
 .bl p{flex:1;}
 .bl-rz{display:inline-block;align-self:flex-start;margin-top:var(--s3);
   font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-  background:#F4F2F8;color:#5E5B71;border:1px solid var(--line);
+  background:var(--surface);border:1px solid var(--line-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,27,46,.08);color:#5E5B71;border:1px solid var(--line);
   border-radius:999px;padding:4px 10px;}
 .bl-not{max-width:72ch;margin:0 0 var(--s5);font-size:13.5px;line-height:1.65;
   color:var(--muted);}
 
 /* süreç adımı: numara + ilgili ikon (23.12) */
-.ad-n{display:flex;flex-direction:column;align-items:center;gap:6px;
-  width:52px;flex:0 0 auto;}
-.ad-n .ad-ic{width:30px;height:30px;display:grid;place-items:center;}
-.ad-n .ad-ic svg{width:24px;height:24px;display:block;stroke:var(--violet-deep);
+/* 23.12: ikon solda, numara sağında, ikisi de satırla dikey ortalı */
+.ad-n{display:flex;flex-direction:row;align-items:center;gap:10px;
+  flex:0 0 auto;}
+/* ikon kutusu: beyaz, ortalı */
+.ad-n .ad-ic{width:40px;height:40px;flex:0 0 auto;border-radius:11px;
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,27,46,.07);
+  display:flex;align-items:center;justify-content:center;}
+.ad-n .ad-ic svg{width:22px;height:22px;display:block;stroke:var(--violet-deep);
   stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
-.ad-n b{width:26px;height:26px;border-radius:999px;background:var(--violet);color:#fff;
-  display:grid;place-items:center;font-size:12.5px;font-weight:700;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);}
+/* rakam dairenin tam ortasında: place-items yazı taban çizgisine göre
+   kayıyordu, line-height:1 ile boyalı gövde merkeze oturuyor */
+.ad-n b{width:28px;height:28px;flex:0 0 auto;border-radius:999px;
+  background:var(--violet);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;line-height:1;
+  font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 1px 3px rgba(83,19,174,.24);}
 </style>
 </head>
 <body>
@@ -180,11 +203,16 @@
       </span>
       <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
     </a>
-    <nav class="links">
-      <a href="portfolyo.html">Portfolio</a>
+    <nav class="links" id="anaMenu">
+          <a href="anasayfa.html">Etusivu</a>
+      <a href="portfolyo.html">Työmme</a>
             <a href="hijyen.html" aria-current="page">Hygienia</a>
-      <a href="randevu.html">Varaus</a>
     </nav>
+    <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
+            aria-controls="anaMenu" aria-label="Avaa valikko"
+            data-ac="Avaa valikko" data-kapat="Sulje valikko">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <div class="lang-sar">
       <button class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Kieli">
         <span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect x="6.1" width="3" height="14" fill="#003580"/><rect y="5.5" width="21" height="3" fill="#003580"/></svg></span><span id="langKod">FI</span>
@@ -201,7 +229,7 @@
         <button type="button" data-kod="de"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg></span>Deutsch<span class="kod">DE</span></button>
       </div>
     </div>
-    <a class="cta-top" href="randevu.html">Varaa Aika</a>
+    <a class="cta-top" href="randevu.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.4v3.5M15.7 3.4v3.5"/><path d="M8.6 14.2l2 2 4.4-4.4"/></svg></span>Varaa Aika</a>
   </div>
 </header>
 
@@ -212,7 +240,7 @@
     <div class="wrap">
       <span class="rozet">
         <svg viewBox="0 0 24 24"><path d="M12 3.4l6.8 2.6v5.2c0 4.2-2.8 7.6-6.8 9-4-1.4-6.8-4.8-6.8-9V6z"/><path d="M9.4 12l1.9 1.9 3.5-3.6"/></svg>
-        Nolla tulehdustapausta 24 vuodessa
+        24 Vuotta, Nolla Infektiota
       </span>
       <h1>Hygienia ja Turvallisuus</h1>
       <p>Tatuointi on ihoon tehtävä toimenpide. Meillä voit seurata jokaista vaihetta ja pyytää, että jokainen pakkaus avataan edessäsi. Alla on vaihe vaiheelta, mitä teemme ja miten.</p>
@@ -220,7 +248,7 @@
       <div class="sayilar">
         <div class="sy"><b>100%</b><span>Kertakäyttöiset neulat ja patruunat</span></div>
         <div class="sy"><b>134°C</b><span>Autoklaavin sterilointilämpötila</span></div>
-        <div class="sy"><b>3</b><span>Belgeli artist</span></div>
+        <div class="sy"><b>3</b><span>Sertifioidut artistit</span></div>
         <div class="sy"><b>24</b><span>Vuotta studion historiaa</span></div>
       </div>
     </div>
@@ -413,19 +441,19 @@ var SUREC = [
    et:['Jokaisen asiakkaan jälkeen','Tehdään edessäsi']},
   {b:'Taiteilijan valmistautuminen', ic:'<svg viewBox="0 0 24 24"><path d="M8 11.4V5.8a1.5 1.5 0 0 1 3 0v5M11 10.4V4.6a1.5 1.5 0 0 1 3 0v5.8M14 10.8V6.4a1.5 1.5 0 0 1 3 0v7.4c0 3.6-2.2 6.4-5.4 6.4-3 0-4.6-1.8-5.6-4.2L5 12.6a1.5 1.5 0 0 1 2.6-1.4z"/></svg>',
    m:'Taiteilija pesee kädet <b>kirurgisella saippualla</b>, desinfioi ne ja pukee <b>nitriilikäsineet</b>. Jos kerrot lateksiallergiasta, lateksia ei käytetä missään vaiheessa. Käsineet vaihdetaan, jos ne likaantuvat työn aikana.',
-   et:['Nitril eldiven','Lateks alternatifi var']},
+   et:['Nitriilikäsineet','Lateksiton vaihtoehto']},
   {b:'Tarvikkeiden avaaminen', ic:'<svg viewBox="0 0 24 24"><path d="M4.4 8.6l7.6-4 7.6 4-7.6 4z"/><path d="M4.4 8.6v7l7.6 4 7.6-4v-7"/><path d="M12 12.6v7"/></svg>',
    m:'Neulat, patruunat, värikupit ja applikaattorit <b>avataan suljetusta steriilistä pakkauksesta edessäsi</b>. Jokaisessa pakkauksessa on viimeinen käyttöpäivä ja sterilointi-indikaattori. Sinun ei tarvitse koskaan hyväksyä jo avattua pakkausta.',
-   et:['Avataan edessäsi','Son kullanma tarihli']},
+   et:['Avataan edessäsi','Viimeinen käyttöpäivä merkitty']},
   {b:'Ihon valmistelu', ic:'<svg viewBox="0 0 24 24"><path d="M12 3.4c3.4 4 5.4 6.6 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-2.8 2-5.4 5.4-9.4z"/><path d="M9.6 13.4a2.4 2.4 0 0 0 2.4 2.4"/></svg>',
    m:'Alue ajellaan <b>kertakäyttöterällä</b> ja puhdistetaan antiseptisellä liuoksella. Kaavio siirretään kertakäyttöisellä siirtopaperilla.',
-   et:['Kertakäyttöterä','Antiseptik']},
+   et:['Kertakäyttöterä','Antiseptinen']},
   {b:'Palvelu', ic:'<svg viewBox="0 0 24 24"><path d="M4 20l5-5M9.5 14.5l-1.4-1.4M19.6 4.4l-6.4 6.4 1.4 1.4 6.4-6.4z"/><path d="M12.8 7.2l4 4"/></svg>',
    m:'Kone peitetään <b>suojakalvolla</b>, samoin johto ja poljin. Väri kaadetaan jokaiselle asiakkaalle omaan kuppiin, ja ylijäänyt <b>ei koskaan palaa pulloon</b> — se heitetään pois.',
-   et:['Bariyer film','Väriä ei käytetä uudelleen']},
+   et:['Suojakalvo','Väriä ei käytetä uudelleen']},
   {b:'Jätteet ja sterilointi', ic:'<svg viewBox="0 0 24 24"><path d="M5.4 7.4h13.2l-1 12.2a1.6 1.6 0 0 1-1.6 1.4H8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M3.6 7.4h16.8M9.4 7.4V4.6h5.2v2.8"/><path d="M10 11.4v5.4M14 11.4v5.4"/></svg>',
    m:'Neulat menevät viiltojäteastiaan, jonka hävittää luvanvarainen yritys. Uudelleen käytettävät metalliosat steriloidaan <b>autoklaavissa 134 °C:ssa</b> ultraäänipesun jälkeen; jokaisen jakson indikaattoriliuska säilytetään.',
-   et:['Riskijäte','134°C otoklav','Kirjataan ylös']},
+   et:['Riskijäte','134 °C autoklaavi','Kirjataan ylös']},
   {b:'Suojaus ja jälkihoito', ic:'<svg viewBox="0 0 24 24"><path d="M12 3.6l7.2 3.2v5.4c0 3.8-3 6.6-7.2 7.8-4.2-1.2-7.2-4-7.2-7.8V6.8z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>',
    m:'Alue peitetään steriilillä siteellä. Saat kirjalliset hoito-ohjeet omalla kielelläsi ja hoitopakkauksen. <b>30 päivän ajan</b> pidämme yhteyttä viestitse; jos ilmenee punoitusta, eritettä tai mitä tahansa huolestuttavaa, vastaamme heti.',
    et:['Ohjeet 8 kielellä','30 päivän seuranta']}

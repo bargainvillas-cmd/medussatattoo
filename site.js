@@ -18,7 +18,11 @@
   slides.forEach(function(_,n){
     var b=document.createElement('button');
     b.className='dot'+(n===0?' on':'');
-    b.setAttribute('aria-label',(n+1)+'. görsele git');
+    /* 23.12: etiket JS'te sabit Türkçeydi, hiçbir dile çevrilemiyordu.
+       Şablon artık raydan okunuyor: data-gorsel="%s. görsele git" */
+    var sbl = (b.closest('[data-gorsel]') || document.querySelector('[data-gorsel]'));
+    sbl = sbl ? sbl.getAttribute('data-gorsel') : '%s';
+    b.setAttribute('aria-label', sbl.replace('%s', (n + 1)));
     b.innerHTML='<i></i>';
     b.addEventListener('click',function(){ git(n); });
     dotsBox.appendChild(b);
@@ -215,4 +219,29 @@
       g.forEach(function(x){ if(x.isIntersecting){ if(!zaman) kur(); } else dur(); });
     }, {threshold:.25}).observe(ray);
   } else kur();
+})();
+
+/* ------------------------------------------------------------------
+   TELEFON MENÜSÜ (23.12) — 767 px altında linkleri açar/kapatır
+------------------------------------------------------------------ */
+(function(){
+  var ac = document.getElementById('navAc');
+  var seri = document.querySelector('.nav');
+  if(!ac || !seri) return;
+  var AD_AC = ac.getAttribute('data-ac') || 'Menu';
+  var AD_KAPAT = ac.getAttribute('data-kapat') || 'Close';
+  function kapat(){ seri.classList.remove('acik'); ac.setAttribute('aria-expanded','false');
+                    ac.setAttribute('aria-label', AD_AC); }
+  ac.addEventListener('click', function(e){
+    e.stopPropagation();
+    var acik = seri.classList.toggle('acik');
+    ac.setAttribute('aria-expanded', acik ? 'true' : 'false');
+    ac.setAttribute('aria-label', acik ? AD_KAPAT : AD_AC);
+  });
+  document.addEventListener('click', function(e){
+    if(seri.classList.contains('acik') && !seri.contains(e.target)) kapat();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') kapat(); });
+  var m = document.getElementById('anaMenu');
+  if(m) m.addEventListener('click', function(e){ if(e.target.tagName === 'A') kapat(); });
 })();

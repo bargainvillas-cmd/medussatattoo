@@ -217,10 +217,16 @@
       </span>
       <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
     </a>
-    <nav class="links">
-      <a href="portfolyo.html">Portfolyo</a>
+    <nav class="links" id="anaMenu">
+          <a href="anasayfa.html">Ana Sayfa</a>
+      <a href="portfolyo.html">İşlerimiz</a>
             <a href="hijyen.html">Hijyen</a>
     </nav>
+    <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
+            aria-controls="anaMenu" aria-label="Menüyü aç"
+            data-ac="Menüyü aç" data-kapat="Menüyü kapat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <div class="lang-sar">
       <button class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil seçimi">
         <span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#E30A17"/><circle cx="8.1" cy="7" r="3.2" fill="#fff"/><circle cx="9.1" cy="7" r="2.55" fill="#E30A17"/><path d="M12.25 7l2.5-.82-1.55 2.12V5.7l1.55 2.12z" fill="#fff"/></svg></span><span id="langKod">TR</span>
@@ -436,13 +442,12 @@
           <div class="oz-sat"><span class="l">Renk</span><span class="v" id="ozRenk">—</span></div>
           <div class="oz-sat"><span class="l">Artist</span><span class="v bos" id="ozArtist">Farketmez</span></div>
           <div class="oz-sat"><span class="l">Tarih</span><span class="v bos" id="ozTarih">Seçilmedi</span></div>
-          <div class="oz-sat"><span class="l">Süre</span><span class="v" id="ozSure">—</span></div>
+          <div class="oz-sat"><span class="l">Süre</span><span class="v" id="ozSure" data-bir="saat|dakika|,">—</span></div>
 
           <div class="oz-not">
             <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2"/><path d="M12 7.9h.01"/></svg></span>
             <p>Fiyat burada verilmez. Modeli ve ölçüyü stüdyoda netleştirdikten sonra
                artistiniz size kesin fiyatı kendisi söyler. Randevu ücretsizdir.</p>
-          </div>
           </div>
         </div>
         <p class="oz-not">
@@ -781,8 +786,13 @@ function ozetYaz(){
   ot.textContent = S.gun ? (ik(S.gun) + '.12.2026' + (S.saat ? ' · ' + S.saat : '')) : 'Seçilmedi';
   ot.classList.toggle('bos', !S.gun);
 
-  document.getElementById('ozSure').textContent =
-    dk >= 60 ? (dk / 60).toFixed(1).replace('.0','').replace('.',',') + ' saat' : dk + ' dakika';
+  /* 23.12: "saat/dakika" ve ondalık ayracı JS'te sabitti, hiçbir dile
+     çevrilemiyordu. Üçü birden data-bir özniteliğinden okunur. */
+  var _os = document.getElementById('ozSure');
+  var _b  = (_os.getAttribute('data-bir') || 'saat|dakika|,').split('|');
+  _os.textContent = dk >= 60
+    ? (dk / 60).toFixed(1).replace('.0', '').replace('.', _b[2]) + ' ' + _b[0]
+    : dk + ' ' + _b[1];
 }
 
 /* ---------- gezinme ---------- */

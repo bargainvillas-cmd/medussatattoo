@@ -65,10 +65,6 @@
 /* etiketler */
 .is-et{display:flex;gap:5px;flex-wrap:wrap;padding:var(--s3) var(--s4);
   border-top:1px solid var(--line);background:var(--surface);}
-.is-et i{font-style:normal;font-size:10.5px;font-weight:600;border-radius:5px;
-  padding:3px 9px;background:var(--violet-wash);color:var(--violet-deep);}
-.is-et i.video{background:#FBF0DC;color:#7E5F39;}
-
 /* daha fazla */
 .daha{display:block;margin:var(--s6) auto 0;height:48px;padding:0 var(--s7);
   border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);
@@ -113,8 +109,11 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);}
 .is .instagram-media{margin:0 !important;min-width:0 !important;width:100% !important;
   border:0 !important;box-shadow:none !important;border-radius:0 !important;}
-.is-et{position:absolute;left:0;right:0;bottom:0;display:flex;gap:5px;flex-wrap:wrap;
-  padding:var(--s3);background:linear-gradient(to top,rgba(255,255,255,.97) 62%,rgba(255,255,255,0));
+/* 23.12: etiketler karta ortalı, iki yanda eşit boşluk */
+.is-et{position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;
+  padding:var(--s5) var(--s4) var(--s4);
+  background:linear-gradient(to top,rgba(255,255,255,.98) 58%,rgba(255,255,255,0));
   pointer-events:none;}
 .yukle-ucu{height:1px;}
 .yukle-bitti{text-align:center;color:var(--muted);font-size:13.5px;
@@ -125,6 +124,19 @@
   .is{height:600px;}
   .suzgecler{--cip-en:132px;}
 }
+
+/* 23.12 — iş etiketleri: menü düğmeleriyle aynı dil.
+   Renkli rozet yerine beyaz kart, koyu yazı, hafif gölge. */
+.is-et{pointer-events:auto;}
+.is-et i{font-style:normal;font-size:11px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;height:26px;padding:0 11px;
+  border-radius:999px;background:var(--surface);color:var(--ink);
+  border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(31,27,46,.10);
+  transition:transform .15s ease, box-shadow .15s ease;}
+.is:hover .is-et i{transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 3px 8px rgba(31,27,46,.16);}
+.is-et i.video{color:var(--violet-deep);border-color:#C6B9E2;}
 </style>
 </head>
 <body>
@@ -137,11 +149,16 @@
       </span>
       <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
     </a>
-    <nav class="links">
-      <a href="portfolyo.html" aria-current="page">Portfolio</a>
+    <nav class="links" id="anaMenu">
+          <a href="anasayfa.html">Startsida</a>
+      <a href="portfolyo.html" aria-current="page">Våra Arbeten</a>
             <a href="hijyen.html">Hygien</a>
-      <a href="randevu.html">Boka</a>
     </nav>
+    <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
+            aria-controls="anaMenu" aria-label="Öppna meny"
+            data-ac="Öppna meny" data-kapat="Stäng meny">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <div class="lang-sar">
       <button class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Språk">
         <span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#006AA7"/><rect x="6.3" width="2.6" height="14" fill="#FECC00"/><rect y="5.7" width="21" height="2.6" fill="#FECC00"/></svg></span><span id="langKod">SV</span>
@@ -158,7 +175,7 @@
         <button type="button" data-kod="de"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg></span>Deutsch<span class="kod">DE</span></button>
       </div>
     </div>
-    <a class="cta-top" href="randevu.html">Boka Tid</a>
+    <a class="cta-top" href="randevu.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.4v3.5M15.7 3.4v3.5"/><path d="M8.6 14.2l2 2 4.4-4.4"/></svg></span>Boka Tid</a>
   </div>
 </header>
 
@@ -598,7 +615,13 @@ function suzgecYaz(){
       gosterilen = 0;
       document.getElementById('izgara').innerHTML = '';
       suzgecYaz(); ekle();
-      document.querySelector('.pf-alan').scrollIntoView({behavior:'smooth', block:'start'});
+      /* 23.12: scrollIntoView ızgaranın ortasına atıyor, ilk satır
+         sticky çubuğun altında kalıyordu. Çubuğun hemen altına indir. */
+      var cubuk = document.querySelector('.suz-bar');
+      var alan  = document.querySelector('.pf-alan');
+      var altSinir = cubuk ? cubuk.getBoundingClientRect().bottom : 0;
+      var fark = alan.getBoundingClientRect().top - altSinir - 14;
+      window.scrollTo({top: window.pageYOffset + fark, behavior: 'smooth'});
     });
   });
 }

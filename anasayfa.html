@@ -20,10 +20,16 @@
       </span>
       <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
     </a>
-    <nav class="links">
-      <a href="portfolyo.html">Portfolyo</a>
+    <nav class="links" id="anaMenu">
+          <a href="anasayfa.html" aria-current="page">Ana Sayfa</a>
+      <a href="portfolyo.html">İşlerimiz</a>
             <a href="hijyen.html">Hijyen</a>
     </nav>
+    <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
+            aria-controls="anaMenu" aria-label="Menüyü aç"
+            data-ac="Menüyü aç" data-kapat="Menüyü kapat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <div class="lang-sar">
       <button class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil seçimi">
         <span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#E30A17"/><circle cx="8.1" cy="7" r="3.2" fill="#fff"/><circle cx="9.1" cy="7" r="2.55" fill="#E30A17"/><path d="M12.25 7l2.5-.82-1.55 2.12V5.7l1.55 2.12z" fill="#fff"/></svg></span><span id="langKod">TR</span>
@@ -126,11 +132,11 @@
   </div>
 
   <div class="ctrl">
-    <div class="dots" id="dots"></div>
+    <div class="dots" data-gorsel="%s. görsele git" id="dots"></div>
     <button class="pause" id="pause" aria-label="Geçişi durdur">
       <svg viewBox="0 0 24 24" id="picon"><path d="M9.5 5.5v13M14.5 5.5v13"/></svg>
     </button>
-    <a class="trust" href="#yorumlar" aria-label="119 müşteri yorumunu oku"><span class="yildiz"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg></span><b>4,7</b><span class="nk">·</span><span class="ad">119 Yorum</span><span class="ayr"></span><span class="ad">Since 2002</span><span class="dis"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></span></a>
+    <a class="trust" href="#yorumlar" aria-label="Müşteri Yorumlarını Oku"><span class="yildiz"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg></span><b>4,7</b><span class="nk">·</span><span class="ad">119 Yorum</span><span class="ayr"></span><span class="ad">Since 2002</span><span class="dis"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></span></a>
   </div>
 </section>
 
@@ -139,7 +145,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Ne Yaptırmak İstiyorsun?</h2>
-      <p>Konuya göre başla, sonra stili daralt. Stil adı bilmene gerek yok — sayılar stüdyonun gerçek iş sayısı.</p>
+      <p>Konuya Göre Başla, Sonra Stili Daralt. Stil Adı Bilmene Gerek Yok — Sayılar Stüdyonun Gerçek İş Sayısı.</p>
     </div>
     <div class="temalar">
       <a class="tema" href="portfolyo.html#hayvan">
@@ -211,7 +217,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Medussa'da Yapılmış İşler</h2>
-      <p>Hepsi bizim stüdyoda, bizim artistlerimiz tarafından. Hazır çizim değil.</p>
+      <p>Hepsi Bizim Stüdyoda, Bizim Artistlerimiz Tarafından. Hazır Çizim Değil.</p>
     </div>
     <div class="isler">
       <a class="is" href="portfolyo.html"><div class="pic"><img src="foto/08-portfolyo.jpg" alt="Blackwork kol" loading="lazy"></div><div class="in"><b>Blackwork · Kol</b><span>Mert · 2 Seans</span></div></a>
@@ -227,7 +233,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Müşterilerimiz Ne Diyor?</h2>
-      <p>Google'daki 119 yorumun tamamı burada — düzenlenmeden, filtrelenmeden.</p>
+      <p>Google'daki 119 Yorumun Tamamı Burada — Düzenlenmeden, Filtrelenmeden.</p>
     </div>
 
     <div class="yrm">
@@ -355,7 +361,7 @@
   <div class="wrap in">
     <div>
       <h2>Aklında Bir Şey mi Var?</h2>
-      <p>Fotoğrafını gönder, aynı gün çizim taslağını ve uygun saatleri konuşalım.</p>
+      <p>Fotoğrafını Gönder, Aynı Gün Çizim Taslağını ve Uygun Saatleri Konuşalım.</p>
     </div>
     <div class="acts">
       <a class="btn wa" href="https://wa.me/905333608956" target="_blank" rel="noopener">
@@ -458,15 +464,13 @@
            Kod şimdilik siteyi açar; uygulama çıktığında mağazaya götürecek.</p>
         <div class="uyg-magaza">
           <span class="mg" aria-disabled="true">
-            <span class="mg-ic"><svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.4"/><path d="M8.2 15.6l5.2-8M10.6 7.6l5.2 8M7 13.2h10"/></svg></span>
-            <span class="mg-yz"><small>Yakında</small><b>App Store</b></span>
+            <img src="foto/magaza-apple.png" alt="Download on the App Store" width="202" height="60" loading="lazy">
           </span>
           <span class="mg" aria-disabled="true">
-            <span class="mg-ic"><svg viewBox="0 0 24 24"><path d="M4.6 3.4v17.2c0 .5.5.8.9.5l12-8.6c.4-.3.4-.8 0-1.1l-12-8.5c-.4-.3-.9 0-.9.5z"/><path d="M5 3.6l9.6 9.6M5 20.4l9.6-9.6"/></svg></span>
-            <span class="mg-yz"><small>Yakında</small><b>Google Play</b></span>
+            <img src="foto/magaza-google.png" alt="Get it on Google Play" width="200" height="60" loading="lazy">
           </span>
         </div>
-      </div>
+        </div>
 
     </div>
   </div>

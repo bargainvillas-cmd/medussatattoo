@@ -177,7 +177,7 @@
 /* onay ekranı */
 .bitti-kutu{text-align:center;padding:var(--s6) var(--s5);}
 .bitti-kutu .sim{width:72px;height:72px;margin:0 auto var(--s4);border-radius:999px;
-  background:#E8F3EB;display:grid;place-items:center;}
+  background:var(--surface);border:1px solid var(--line-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 3px rgba(31,27,46,.09);display:grid;place-items:center;}
 .bitti-kutu .sim svg{width:34px;height:34px;stroke:#1F7A3A;stroke-width:2;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
 .bitti-kutu h2{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
@@ -217,11 +217,16 @@
       </span>
       <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
     </a>
-    <nav class="links">
-      <a href="portfolyo.html">Portfolio</a>
+    <nav class="links" id="anaMenu">
+          <a href="anasayfa.html">Startseite</a>
+      <a href="portfolyo.html">Unsere Arbeiten</a>
             <a href="hijyen.html">Hygiene</a>
-      <a href="randevu.html" aria-current="page">Termin</a>
     </nav>
+    <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
+            aria-controls="anaMenu" aria-label="Menü öffnen"
+            data-ac="Menü öffnen" data-kapat="Menü schließen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <div class="lang-sar">
       <button class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprache">
         <span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg></span><span id="langKod">DE</span>
@@ -238,7 +243,7 @@
         <button type="button" data-kod="de" aria-current="true"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg></span>Deutsch<span class="kod">DE</span></button>
       </div>
     </div>
-    <a class="cta-top" href="randevu.html">Termin Buchen</a>
+    <a class="cta-top" href="randevu.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.4v3.5M15.7 3.4v3.5"/><path d="M8.6 14.2l2 2 4.4-4.4"/></svg></span>Termin Buchen</a>
   </div>
 </header>
 
@@ -330,12 +335,12 @@
 
           <div class="alanlar">
             <div class="al">
-              <label for="ad">Ad Soyad</label>
+              <label for="ad">Vor- und Nachname</label>
               <input type="text" id="ad" autocomplete="name" placeholder="Vor- und Nachname">
             </div>
             <div class="al">
               <label for="dogum">Geburtsdatum</label>
-              <input type="text" id="dogum" placeholder="gg.aa.yyyy" inputmode="numeric">
+              <input type="text" id="dogum" placeholder="TT.MM.JJJJ" inputmode="numeric">
             </div>
             <div class="al">
               <label for="tel">Telefon</label>
@@ -343,7 +348,7 @@
             </div>
             <div class="al">
               <label for="eposta">E-Mail</label>
-              <input type="email" id="eposta" autocomplete="email" placeholder="ad@ornek.com">
+              <input type="email" id="eposta" autocomplete="email" placeholder="name@beispiel.de">
             </div>
             <div class="al genis">
               <label for="fikir">Das Motiv, das Sie im Kopf haben</label>
@@ -393,7 +398,7 @@
           <div class="sec-grup">
             <label>Termin Ändern</label>
             <div class="oz-not" style="margin:0;">
-              <p>Randevunuzu <b>Bis 48 Stunden vorher</b> können Sie kostenlos umbuchen oder absagen. Sagen Sie uns einfach per WhatsApp Bescheid.</p>
+              <p>Deinen Termin <b>Bis 48 Stunden vorher</b> können Sie kostenlos umbuchen oder absagen. Sagen Sie uns einfach per WhatsApp Bescheid.</p>
             </div>
           </div>
 
@@ -417,7 +422,7 @@
             <p>Eine Bestätigung wurde per E-Mail und WhatsApp geschickt. Am Tag davor erhalten Sie eine Erinnerung.</p>
             <div class="ref-no" id="refNo">MD-0000</div>
             <div class="bitti-dg">
-              <button class="dg">Takvime Ekle</button>
+              <button class="dg">Zum Kalender hinzufügen</button>
               <button class="dg">Anfahrt</button>
               <button class="dg birincil" onclick="location.href='anasayfa.html'">Startseite</button>
             </div>
@@ -435,13 +440,12 @@
           <div class="oz-sat"><span class="l">Körperstelle</span><span class="v bos" id="ozBolge">Nicht gewählt</span></div>
           <div class="oz-sat"><span class="l">Farbe</span><span class="v" id="ozRenk">—</span></div>
           <div class="oz-sat"><span class="l">Artist</span><span class="v bos" id="ozArtist">Egal</span></div>
-          <div class="oz-sat"><span class="l">Tarih</span><span class="v bos" id="ozTarih">Nicht gewählt</span></div>
-          <div class="oz-sat"><span class="l">Dauer</span><span class="v" id="ozSure">—</span></div>
+          <div class="oz-sat"><span class="l">Datum</span><span class="v bos" id="ozTarih">Nicht gewählt</span></div>
+          <div class="oz-sat"><span class="l">Dauer</span><span class="v" id="ozSure" data-bir="Stunden|Minuten|,">—</span></div>
 
           <div class="oz-not">
             <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2"/><path d="M12 7.9h.01"/></svg></span>
             <p>Hier wird kein Preis genannt. Sobald Motiv und Größe im Studio feststehen, nennt Ihnen Ihr Tätowierer den genauen Preis. Die Buchung selbst ist kostenlos.</p>
-          </div>
           </div>
         </div>
         <p class="oz-not">
@@ -575,7 +579,7 @@ var HIZMET = [
 ];
 
 var BOYUT = [
-  {k:'xs', ad:'Sehr Klein', alt:'3 cm\'e kadar'},
+  {k:'xs', ad:'Sehr Klein', alt:'Bis 3 cm'},
   {k:'s',  ad:'Klein',     alt:'3–8 cm'},
   {k:'m',  ad:'Mittel',      alt:'8–15 cm'},
   {k:'l',  ad:'Groß',     alt:'15–25 cm'},
@@ -614,7 +618,7 @@ var RENK = [
 ];
 var ARTIST = [
   {k:'', ad:'Egal', bas:'?', uz:'Wer an dem Tag frei ist', puan:null},
-  {k:'Mert',  ad:'Mert',  bas:'M', uz:'Realistik · Portre · Kapatma', puan:'4.9'},
+  {k:'Mert',  ad:'Mert',  bas:'M', uz:'Realistisch · Porträt · Cover-Up', puan:'4.9'},
   {k:'Deniz', ad:'Deniz', bas:'D', uz:'Minimal · Fine Line · Schrift',   puan:'4.8'},
   {k:'Ayça',  ad:'Ayça',  bas:'A', uz:'Piercing · kleine Tattoos',       puan:'4.9'}
 ];
@@ -778,8 +782,13 @@ function ozetYaz(){
   ot.textContent = S.gun ? (ik(S.gun) + '.12.2026' + (S.saat ? ' · ' + S.saat : '')) : 'Nicht gewählt';
   ot.classList.toggle('bos', !S.gun);
 
-  document.getElementById('ozSure').textContent =
-    dk >= 60 ? (dk / 60).toFixed(1).replace('.0','').replace('.',',') + ' saat' : dk + ' dakika';
+  /* 23.12: "saat/dakika" ve ondalık ayracı JS'te sabitti, hiçbir dile
+     çevrilemiyordu. Üçü birden data-bir özniteliğinden okunur. */
+  var _os = document.getElementById('ozSure');
+  var _b  = (_os.getAttribute('data-bir') || 'Stunden|Minuten|,').split('|');
+  _os.textContent = dk >= 60
+    ? (dk / 60).toFixed(1).replace('.0', '').replace('.', _b[2]) + ' ' + _b[0]
+    : dk + ' ' + _b[1];
 }
 
 /* ---------- gezinme ---------- */

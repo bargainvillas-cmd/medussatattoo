@@ -204,9 +204,8 @@ body{
 .pause svg{width:13px;height:13px;display:block;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
 .pause:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 .trust{margin-left:auto;display:flex;align-items:center;color:#E6DEFF;font-size:var(--f-xs);font-weight:600;}
-.trust .st{width:14px;height:14px;display:block;margin-right:6px;transform:translateY(-.5px);}
-.trust .st svg{width:14px;height:14px;display:block;fill:var(--gold);stroke:none;}
-.trust .sep{width:1px;height:12px;background:rgba(255,255,255,.30);margin:0 var(--s3);}
+/* 23.12: HTML'deki sınıflar yildiz/ad/ayr; eski st/sep kuralları ayracı
+   hiç çizmiyordu, yazılar birbirine giriyordu. */
 
 /* ================= BÖLÜMLER ================= */
 .sec{padding:var(--s7) 0;}
@@ -245,12 +244,25 @@ body{
   color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;
   margin:0 0 3px 1px;text-shadow:0 1px 3px rgba(0,0,0,.5);
 }
-.tema .sira{display:flex;align-items:center;}
-.tema .ic{width:19px;height:19px;flex:0 0 auto;display:block;margin-right:7px;transform:translateY(1.3px);}
+/* 23.12: ikon kutusu tanımsızdı, başlıkla hizası rastgeleydi.
+   Sabit kutu + ölçülmüş optik düzeltme. */
+.tema .sira{display:flex;align-items:center;gap:7px;min-width:0;}
+.tema .sira .ic{width:18px;height:18px;flex:0 0 auto;display:block;}
+.tema .sira .ic svg{width:18px;height:18px;display:block;stroke:#fff;stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));}
+/* eski .tema .ic kuralı kalktı: margin-right boşluğu ikiye katlıyor,
+   translateY(1.3px) ikonu aşağı itiyordu. Kural artık .tema .sira .ic. */
 .tema .ic svg{width:19px;height:19px;display:block;stroke:#fff;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;
   filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));}
+/* 23.12: nowrap yüzünden uzun başlık ("Цветы и природа") kartın dışına
+   taşıyordu. Dar ekranda sarsın; kart zaten overflow:hidden. */
 .tema b{font-size:var(--f-md);font-weight:700;color:#fff;letter-spacing:-.005em;
-  text-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap;}
+  text-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:600px){
+  .tema b{white-space:normal;overflow-wrap:anywhere;line-height:1.25;}
+}
 
 .isler{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);}
 .is{
@@ -266,7 +278,11 @@ body{
 .is b{display:block;font-size:var(--f-md);font-weight:600;letter-spacing:-.01em;}
 .is span{display:block;font-size:var(--f-xs);color:var(--muted);margin-top:2px;}
 
+/* 23.12: ızgara hücrelerinde min-width:0 yoktu; uzun Rusça/Almanca
+   kelimeler ("Сертифицированная") hücreyi genişletip sayfayı kaydırıyordu. */
 .guven{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);}
+.guven > *{min-width:0;}
+.gv b,.gv span{overflow-wrap:anywhere;}
 .gv{
   background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
   box-shadow:var(--shadow);padding:var(--s5) var(--s4);text-align:center;
@@ -384,7 +400,10 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
   .uyg-mt{flex:none;width:100%;}
   .uyg-mt p{max-width:none;}
   .uyg-magaza{justify-content:center;}
-  .mg{height:42px;padding:0 var(--s4);font-size:12.5px;}
+/* 23.12 — Apple ve Google'ın kendi resmî rozetleri (Gökhan'ın arşivinden).
+   Uygulama henüz yok: rozetler tıklanmaz, üstteki "Yakında" etiketi bunu söyler. */
+.mg{display:inline-flex;align-items:center;justify-content:center;
+  height:60px;padding:0;border:0;background:none;box-shadow:none;}
   .ft-alt-in{flex-direction:column;align-items:flex-start;gap:6px;}
 }
 
@@ -429,11 +448,13 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
   background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
   padding:var(--s5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);}
 .yk .yz{margin-bottom:var(--s3);}
-.yk-m{margin:0;flex:1;}
+/* 23.12: flex:1 boş alanı yiyordu, alt satır dibe inemiyordu.
+   Metin kendi boyunda kalsın, boşluk alta gitsin. */
+.yk-m{margin:0;flex:0 1 auto;min-height:0;}
 .yk-m p{margin:0;font-size:14px;line-height:1.62;color:var(--ink);}
 /* 23.12: en uzun yorum butun kartlari 386px'e cikariyordu; ortalama yorum
    108 karakter. Uzun olanlar 7 satirda kesilir, isteyen acar. */
-.yk.uzun .yk-m p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;
+.yk.uzun .yk-m p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;
   overflow:hidden;}
 .yk.uzun.acik .yk-m p{-webkit-line-clamp:unset;overflow:visible;}
 .yk-dev{align-self:flex-start;margin-top:var(--s2);font-size:12px;font-weight:600;
@@ -441,14 +462,23 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
   font-family:inherit;text-decoration:underline;text-underline-offset:2px;}
 .yk-dev:hover{color:var(--violet-deep);}
 .yk-dev:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:3px;}
-.yk-kim{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line);
+/* 23.12: "Felemenkçeden çevrildi" iki satıra sarınca o kartın adı aşağı
+   kayıyordu. Alt satır artık kartın dibine sabit — bütün kartlarda aynı hizada. */
+.yk-kim{margin-top:auto;padding-top:var(--s3);border-top:1px solid var(--line);
   display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);}
-.yk-kim b{font-size:13.5px;font-weight:600;color:var(--ink);}
+/* 23.12: uzun bir isim iki satıra sarınca o kartın alt bloğu büyüyor,
+   isim diğerlerinden yukarıda kalıyordu. Tek satır, taşarsa üç nokta. */
+.yk-kim b{font-size:13.5px;font-weight:600;color:var(--ink);
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .yk-kim span{font-size:12px;color:var(--muted);flex:0 0 auto;
   font-variant-numeric:tabular-nums;}
 
 /* çeviri satırı — müşterinin kendi sözü bir tık uzakta */
-.yk-cev{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:var(--s3);}
+/* dil notu + "Orijinali göster": tek satırda kalsın, taşarsa kısalsın */
+.yk-cev{display:flex;align-items:baseline;gap:7px;margin-top:var(--s3);
+  min-height:17px;}
+.yk-et{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.yk-ac{flex:0 0 auto;}
 .yk-et{font-size:11.5px;color:var(--muted);}
 .yk-ac{font-size:11.5px;font-weight:600;color:var(--violet);background:none;
   border:0;padding:2px 0;cursor:pointer;text-decoration:underline;
@@ -550,16 +580,9 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
 .qr-logo img{border-radius:999px;box-shadow:0 0 0 4px #fff;display:block;}
 .qr-alt{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A99BD8;}
 .uyg-mt{min-width:0;}
-.uyg-magaza{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);}
-.mg{display:inline-flex;align-items:center;gap:11px;height:54px;padding:0 var(--s5) 0 var(--s4);min-width:168px;
-  border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);cursor:default;}
-.mg-ic{width:24px;height:24px;flex:0 0 auto;}
-.mg-ic svg{width:24px;height:24px;display:block;stroke:#fff;stroke-width:1.5;fill:none;
-  stroke-linecap:round;stroke-linejoin:round;opacity:.78;}
-.mg-yz{display:flex;flex-direction:column;line-height:1.15;}
-.mg-yz small{font-size:10px;color:#A99BD8;letter-spacing:.06em;text-transform:uppercase;}
-.mg-yz b{font-size:14px;font-weight:600;color:#fff;}
+.uyg-magaza{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);}
+.mg img{height:60px;width:auto;display:block;}
+
 @media (max-width:760px){
   .uyg-in{grid-template-columns:1fr;justify-items:center;text-align:center;}
   .uyg-mt p{margin-left:auto;margin-right:auto;}
@@ -587,11 +610,65 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
   fill:none;stroke-linecap:round;stroke-linejoin:round;}
 
 /* yorum rozeti: beş yıldız, sayfadaki yorumlara iner */
-.trust .yildiz{display:inline-flex;gap:2px;align-items:center;}
-.trust .nk{color:var(--muted);opacity:.7;font-weight:600;}
-.trust .yildiz svg{width:14px;height:14px;display:block;fill:var(--gold);stroke:none;}
+/* yorum rozeti — yıldız · puan · yorum sayısı │ kuruluş yılı */
+.trust{gap:0;margin-right:var(--s2);}
+.trust .yildiz{display:inline-flex;gap:2.5px;align-items:center;margin-right:9px;}
+.trust .yildiz svg{width:14px;height:14px;display:block;fill:var(--gold);stroke:none;
+  transform:translateY(-.4px);}
+.trust b{font-size:14px;font-weight:700;line-height:1;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;color:#fff;}
+.trust .nk{color:rgba(255,255,255,.55);font-weight:600;margin:0 7px;line-height:1;}
+.trust .ad{line-height:1;white-space:nowrap;}
+.trust .ayr{width:1px;height:13px;flex:0 0 auto;
+  background:rgba(255,255,255,.34);margin:0 14px;}
 a.trust .dis{width:15px;height:15px;opacity:.85;}
 a.trust .dis svg{stroke-width:2;}
+
+
+/* ---- 23.12: TELEFON MENÜSÜ ----------------------------------------
+   767 px altında .links a gizleniyordu ve yerine hiçbir şey yoktu:
+   telefonda gezinme kalmıyordu. Açılır menü eklendi. */
+.nav-ac{display:none;width:42px;height:42px;margin-left:var(--s2);
+  align-items:center;justify-content:center;flex:0 0 auto;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);
+  cursor:pointer;padding:0;}
+.nav-ac svg{width:21px;height:21px;display:block;stroke:var(--ink);stroke-width:1.8;
+  fill:none;stroke-linecap:round;}
+.nav-ac:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+
+@media (max-width:767px){
+  .nav .in{position:relative;}
+  .nav-ac{display:inline-flex;}
+  .links{position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:40;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--surface);border-top:1px solid var(--line);
+    box-shadow:var(--shadow-up);
+    padding:var(--s2) var(--s4) var(--s3);
+    display:none;}
+  .nav.acik .links{display:flex;}
+  .nav.acik .links a{display:flex;align-items:center;height:48px;
+    font-size:var(--f-md);font-weight:600;color:var(--ink);
+    border-bottom:1px solid var(--line);text-decoration:none;}
+  .nav.acik .links a:last-child{border-bottom:0;}
+  .nav.acik .links a[aria-current="page"]{color:var(--violet-deep);}
+}
+
+
+/* 23.12: menü düğmesi eklenince şerit 480 px altında taşıyordu.
+   Yazı logosu gizlenir, yuvarlak işaret ve "Randevu Al" okunur kalır. */
+@media (max-width:480px){
+  .nav .in{gap:var(--s2);}
+  .logo .nm{display:none;}
+  .nav-ac{margin-left:auto;}
+  .cta-top{padding:0 var(--s3);margin-left:var(--s1);}
+}
+@media (max-width:360px){
+  .cta-top .ic{margin-right:0;}
+  .cta-top{font-size:0;width:42px;padding:0;justify-content:center;}
+  .cta-top .ic{width:19px;height:19px;}
+  .cta-top .ic svg{width:19px;height:19px;}
+}
 
 /* ================= KIRILIM ================= */
 @media (max-width:1100px){ .temalar{grid-template-columns:repeat(3,1fr);} .isler{grid-template-columns:repeat(2,1fr);} .guven{grid-template-columns:repeat(2,1fr);} }

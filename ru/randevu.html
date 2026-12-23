@@ -177,7 +177,7 @@
 /* onay ekranı */
 .bitti-kutu{text-align:center;padding:var(--s6) var(--s5);}
 .bitti-kutu .sim{width:72px;height:72px;margin:0 auto var(--s4);border-radius:999px;
-  background:#E8F3EB;display:grid;place-items:center;}
+  background:var(--surface);border:1px solid var(--line-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 3px rgba(31,27,46,.09);display:grid;place-items:center;}
 .bitti-kutu .sim svg{width:34px;height:34px;stroke:#1F7A3A;stroke-width:2;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
 .bitti-kutu h2{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
@@ -217,11 +217,16 @@
       </span>
       <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
     </a>
-    <nav class="links">
-      <a href="portfolyo.html">Портфолио</a>
+    <nav class="links" id="anaMenu">
+          <a href="anasayfa.html">Главная</a>
+      <a href="portfolyo.html">Наши работы</a>
             <a href="hijyen.html">Гигиена</a>
-      <a href="randevu.html" aria-current="page">Запись</a>
     </nav>
+    <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
+            aria-controls="anaMenu" aria-label="Открыть меню"
+            data-ac="Открыть меню" data-kapat="Закрыть меню">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <div class="lang-sar">
       <button class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Язык">
         <span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect y="4.667" width="21" height="4.666" fill="#0039A6"/><rect y="9.333" width="21" height="4.667" fill="#D52B1E"/></svg></span><span id="langKod">RU</span>
@@ -238,7 +243,7 @@
         <button type="button" data-kod="de"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg></span>Deutsch<span class="kod">DE</span></button>
       </div>
     </div>
-    <a class="cta-top" href="randevu.html">Записаться</a>
+    <a class="cta-top" href="randevu.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.4v3.5M15.7 3.4v3.5"/><path d="M8.6 14.2l2 2 4.4-4.4"/></svg></span>Записаться</a>
   </div>
 </header>
 
@@ -297,7 +302,7 @@
           <p class="alt">Если вы не выберете мастера, мы назначим того, кто свободен в этот день. В загруженные дни зелёная точка показывает свободное время.</p>
 
           <div class="sec-grup">
-            <label>Artist</label>
+            <label>Мастер</label>
             <div class="artistler-sec" id="artistler"></div>
           </div>
 
@@ -330,12 +335,12 @@
 
           <div class="alanlar">
             <div class="al">
-              <label for="ad">Ad Soyad</label>
+              <label for="ad">Имя и фамилия</label>
               <input type="text" id="ad" autocomplete="name" placeholder="Имя и фамилия">
             </div>
             <div class="al">
               <label for="dogum">Дата рождения</label>
-              <input type="text" id="dogum" placeholder="gg.aa.yyyy" inputmode="numeric">
+              <input type="text" id="dogum" placeholder="дд.мм.гггг" inputmode="numeric">
             </div>
             <div class="al">
               <label for="tel">Телефон</label>
@@ -343,7 +348,7 @@
             </div>
             <div class="al">
               <label for="eposta">Эл. почта</label>
-              <input type="email" id="eposta" autocomplete="email" placeholder="ad@ornek.com">
+              <input type="email" id="eposta" autocomplete="email" placeholder="имя@пример.ру">
             </div>
             <div class="al genis">
               <label for="fikir">Эскиз, который вы задумали</label>
@@ -393,7 +398,7 @@
           <div class="sec-grup">
             <label>Изменение записи</label>
             <div class="oz-not" style="margin:0;">
-              <p>Randevunuzu <b>Не позднее чем за 48 часов</b> вы можете бесплатно перенести или отменить запись. Достаточно написать в WhatsApp.</p>
+              <p>Вашу запись <b>Не позднее чем за 48 часов</b> вы можете бесплатно перенести или отменить запись. Достаточно написать в WhatsApp.</p>
             </div>
           </div>
 
@@ -417,7 +422,7 @@
             <p>Подтверждение отправлено на почту и в WhatsApp. За день до визита придёт напоминание.</p>
             <div class="ref-no" id="refNo">MD-0000</div>
             <div class="bitti-dg">
-              <button class="dg">Takvime Ekle</button>
+              <button class="dg">Добавить в календарь</button>
               <button class="dg">Как добраться</button>
               <button class="dg birincil" onclick="location.href='anasayfa.html'">Главная</button>
             </div>
@@ -434,14 +439,13 @@
           <div class="oz-sat"><span class="l">Размер</span><span class="v" id="ozBoyut">—</span></div>
           <div class="oz-sat"><span class="l">Зона</span><span class="v bos" id="ozBolge">Не выбрано</span></div>
           <div class="oz-sat"><span class="l">Цвет</span><span class="v" id="ozRenk">—</span></div>
-          <div class="oz-sat"><span class="l">Artist</span><span class="v bos" id="ozArtist">Не важно</span></div>
-          <div class="oz-sat"><span class="l">Tarih</span><span class="v bos" id="ozTarih">Не выбрано</span></div>
-          <div class="oz-sat"><span class="l">Длительность</span><span class="v" id="ozSure">—</span></div>
+          <div class="oz-sat"><span class="l">Мастер</span><span class="v bos" id="ozArtist">Не важно</span></div>
+          <div class="oz-sat"><span class="l">Дата</span><span class="v bos" id="ozTarih">Не выбрано</span></div>
+          <div class="oz-sat"><span class="l">Длительность</span><span class="v" id="ozSure" data-bir="ч|мин|,">—</span></div>
 
           <div class="oz-not">
             <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2"/><path d="M12 7.9h.01"/></svg></span>
             <p>Цена здесь не указывается. Когда эскиз и размер определены в студии, мастер сам называет вам точную цену. Сама запись бесплатна.</p>
-          </div>
           </div>
         </div>
         <p class="oz-not">
@@ -575,10 +579,10 @@ var HIZMET = [
 ];
 
 var BOYUT = [
-  {k:'xs', ad:'Очень маленький', alt:'3 cm\'e kadar'},
-  {k:'s',  ad:'Маленький',     alt:'3–8 cm'},
-  {k:'m',  ad:'Средний',      alt:'8–15 cm'},
-  {k:'l',  ad:'Большой',     alt:'15–25 cm'},
+  {k:'xs', ad:'Очень маленький', alt:'До 3 см'},
+  {k:'s',  ad:'Маленький',     alt:'3–8 см'},
+  {k:'m',  ad:'Средний',      alt:'8–15 см'},
+  {k:'l',  ad:'Большой',     alt:'15–25 см'},
   {k:'xl', ad:'Очень большой', alt:'более 25 см'}
 ];
 
@@ -614,7 +618,7 @@ var RENK = [
 ];
 var ARTIST = [
   {k:'', ad:'Не важно', bas:'?', uz:'Кто свободен в этот день', puan:null},
-  {k:'Mert',  ad:'Mert',  bas:'M', uz:'Realistik · Portre · Kapatma', puan:'4.9'},
+  {k:'Mert',  ad:'Mert',  bas:'M', uz:'Реализм · Портрет · Перекрытие', puan:'4.9'},
   {k:'Deniz', ad:'Deniz', bas:'D', uz:'Минимализм · Fine line · Надписи',   puan:'4.8'},
   {k:'Ayça',  ad:'Ayça',  bas:'A', uz:'Пирсинг · Небольшие тату',       puan:'4.9'}
 ];
@@ -778,8 +782,13 @@ function ozetYaz(){
   ot.textContent = S.gun ? (ik(S.gun) + '.12.2026' + (S.saat ? ' · ' + S.saat : '')) : 'Не выбрано';
   ot.classList.toggle('bos', !S.gun);
 
-  document.getElementById('ozSure').textContent =
-    dk >= 60 ? (dk / 60).toFixed(1).replace('.0','').replace('.',',') + ' saat' : dk + ' dakika';
+  /* 23.12: "saat/dakika" ve ondalık ayracı JS'te sabitti, hiçbir dile
+     çevrilemiyordu. Üçü birden data-bir özniteliğinden okunur. */
+  var _os = document.getElementById('ozSure');
+  var _b  = (_os.getAttribute('data-bir') || 'ч|мин|,').split('|');
+  _os.textContent = dk >= 60
+    ? (dk / 60).toFixed(1).replace('.0', '').replace('.', _b[2]) + ' ' + _b[0]
+    : dk + ' ' + _b[1];
 }
 
 /* ---------- gezinme ---------- */
