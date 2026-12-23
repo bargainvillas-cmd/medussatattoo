@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Randevu Al · Medussa Tattoo Alanya</title>
+<meta name="description" content="Medussa Tattoo Alanya'dan online randevu alın. Artistinizi ve saatinizi seçin, talebinizi gönderin. Fiyat stüdyoda netleşir.">
+<link rel="icon" href="../foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* ===== RANDEVU AKIŞI ===== */
+.rv-sayfa{padding:var(--s6) 0 var(--s7);background:var(--bg-soft);min-height:70vh;}
+.rv-bas{text-align:center;margin-bottom:var(--s6);}
+.rv-bas h1{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;}
+.rv-bas p{margin:0 auto;font-size:var(--f-md);color:var(--muted);max-width:52ch;
+  line-height:1.6;}
+
+/* adım göstergesi */
+.adimlar{display:flex;align-items:center;justify-content:center;gap:0;
+  margin-bottom:var(--s6);flex-wrap:wrap;}
+.ad-i{display:flex;align-items:center;}
+.ad-i .n{width:32px;height:32px;flex:0 0 auto;border-radius:999px;display:grid;
+  place-items:center;font-size:13px;font-weight:700;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--muted);
+  box-shadow:var(--shadow);transition:background .18s ease,color .18s ease,border-color .18s ease;}
+.ad-i .t{margin-left:9px;font-size:13px;font-weight:600;color:var(--muted);
+  white-space:nowrap;transition:color .18s ease;}
+.ad-i .cz{width:36px;height:2px;background:var(--line-strong);margin:0 var(--s3);
+  border-radius:999px;transition:background .18s ease;}
+.ad-i.on .n{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.ad-i.on .t{color:var(--violet-deep);font-weight:700;}
+.ad-i.ok .n{background:#1F7A3A;border-color:#1F7A3A;color:#fff;}
+.ad-i.ok .cz{background:#1F7A3A;}
+.ad-i.ok .t{color:var(--ink);}
+
+/* ana düzen */
+.rv-duzen{display:grid;grid-template-columns:1fr 330px;gap:var(--s5);
+  align-items:start;max-width:1040px;margin:0 auto;}
+.rv-kart{background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:var(--s6);min-width:0;}
+.sayfa[hidden]{display:none;}
+.sayfa h2{margin:0 0 var(--s2);font-size:var(--f-lg);font-weight:700;
+  letter-spacing:-.015em;}
+.sayfa > p.alt{margin:0 0 var(--s5);font-size:13.5px;color:var(--muted);line-height:1.55;}
+
+/* seçenek kutuları */
+.sec-grup{margin-bottom:var(--s5);}
+.sec-grup > label{display:block;font-size:12.5px;font-weight:700;margin-bottom:var(--s3);
+  letter-spacing:.02em;}
+.sc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  padding:var(--s3) var(--s4);border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--surface);box-shadow:var(--shadow);cursor:pointer;
+  font-family:inherit;text-align:left;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.sc:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.sc:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.sc.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.sc b{font-size:13.5px;font-weight:600;}
+.sc small{font-size:11.5px;color:var(--muted);}
+.sc.on small{color:#E4DAFB;}
+
+/* bölge listesi */
+/* artist kartları */
+.artistler-sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));
+  gap:var(--s3);}
+.ar{display:flex;flex-direction:column;align-items:center;gap:var(--s2);
+  padding:var(--s4) var(--s3);border:1px solid var(--line-strong);border-radius:var(--r);
+  background:var(--surface);box-shadow:var(--shadow);cursor:pointer;font-family:inherit;
+  transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;}
+.ar:hover{box-shadow:var(--shadow-up);transform:translateY(-2px);border-color:#C6B9E2;}
+.ar:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.ar.on{border-color:var(--violet);box-shadow:inset 0 0 0 1px var(--violet), var(--shadow-hover);}
+.ar .yuz{width:52px;height:52px;border-radius:999px;background:var(--violet-wash);
+  color:var(--violet-deep);display:grid;place-items:center;font-size:17px;font-weight:700;}
+.ar.on .yuz{background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26);}
+.ar b{font-size:13.5px;font-weight:600;}
+.ar small{font-size:11px;color:var(--muted);text-align:center;line-height:1.4;}
+.ar .puan{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;
+  font-weight:700;color:var(--violet-deep);}
+.ar .puan svg{width:11px;height:11px;fill:var(--gold);stroke:none;}
+
+/* takvim */
+.takvim{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:var(--s4);}
+.tk-bas{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;
+  letter-spacing:.04em;padding-bottom:4px;}
+.tg{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:var(--surface);
+  font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-variant-numeric:tabular-nums;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.tg:hover:not(:disabled){background:var(--violet-wash);border-color:#C6B9E2;
+  transform:translateY(-1px);}
+.tg:focus-visible{outline:2px solid var(--violet);outline-offset:1px;}
+.tg.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);}
+.tg:disabled{opacity:.34;cursor:not-allowed;}
+.tg i{width:4px;height:4px;border-radius:999px;background:var(--violet);display:block;}
+.tg.on i{background:#fff;}
+.tg:disabled i{display:none;}
+
+.saatler{display:flex;gap:6px;flex-wrap:wrap;}
+.st{height:38px;padding:0 15px;border:1px solid var(--line-strong);border-radius:9px;
+  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
+  font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.st:hover:not(:disabled){background:var(--violet-wash);border-color:#C6B9E2;
+  transform:translateY(-1px);}
+.st:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.st.on{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.st:disabled{opacity:.34;cursor:not-allowed;text-decoration:line-through;}
+
+/* form alanları */
+.alanlar{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);}
+.al{min-width:0;}
+.al.genis{grid-column:1 / -1;}
+.al label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+.al input,.al textarea,.al select{width:100%;height:44px;padding:0 var(--s4);
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);
+  box-shadow:inset 0 1px 0 #fff, var(--shadow);
+  font-family:inherit;font-size:var(--f-sm);color:var(--ink);outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;}
+.al textarea{height:auto;min-height:84px;padding:var(--s3) var(--s4);resize:vertical;
+  line-height:1.55;}
+.al input:focus,.al textarea:focus,.al select:focus{border-color:var(--violet);
+  box-shadow:inset 0 1px 0 #fff, 0 0 0 3px rgba(83,19,174,.12);}
+.al .ipuc{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;}
+
+.onay-kutu{display:flex;align-items:flex-start;gap:10px;margin-top:var(--s4);
+  font-size:13px;line-height:1.55;cursor:pointer;}
+.onay-kutu input{width:18px;height:18px;flex:0 0 auto;margin:1px 0 0;
+  accent-color:var(--violet);cursor:pointer;}
+.onay-kutu a{color:var(--violet-deep);font-weight:600;}
+
+/* adım düğmeleri */
+.adim-dg{display:flex;gap:var(--s3);margin-top:var(--s6);
+  padding-top:var(--s5);border-top:1px solid var(--line);}
+.dg{height:46px;padding:0 var(--s5);border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:var(--f-sm);
+  font-weight:600;color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;}
+.dg:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.dg:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.dg.birincil{background:var(--violet);border-color:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);margin-left:auto;}
+.dg.birincil:hover{background:var(--violet-deep);border-color:var(--violet-deep);}
+.dg .ic{width:16px;height:16px;flex:0 0 auto;display:block;}
+.dg .ic svg{width:16px;height:16px;display:block;stroke:currentColor;stroke-width:1.8;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* --- sağ: özet --- */
+.ozet{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;position:sticky;top:84px;}
+.oz-bas{padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
+.oz-bas h3{margin:0;font-size:var(--f-md);font-weight:700;letter-spacing:-.01em;}
+.oz-ic{padding:var(--s4) var(--s5);}
+.oz-sat{display:flex;align-items:baseline;gap:var(--s3);padding:7px 0;
+  border-bottom:1px solid var(--line);}
+.oz-sat:last-of-type{border-bottom:0;}
+.oz-sat .l{flex:0 0 92px;font-size:12px;color:var(--muted);font-weight:600;}
+.oz-sat .v{flex:1;min-width:0;font-size:13px;font-weight:600;text-align:right;}
+.oz-sat .v.bos{color:var(--muted);font-weight:500;}
+
+.oz-not{margin:var(--s4) var(--s5) var(--s5);padding:var(--s3) var(--s4);
+  border-radius:10px;background:var(--violet-wash);border:1px solid #DCD2EF;
+  font-size:12px;color:var(--violet-deep);line-height:1.55;}
+.oz-not b{font-weight:700;}
+
+/* onay ekranı */
+.bitti-kutu{text-align:center;padding:var(--s6) var(--s5);}
+.bitti-kutu .sim{width:72px;height:72px;margin:0 auto var(--s4);border-radius:999px;
+  background:#E8F3EB;display:grid;place-items:center;}
+.bitti-kutu .sim svg{width:34px;height:34px;stroke:#1F7A3A;stroke-width:2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.bitti-kutu h2{margin:0 0 var(--s3);font-size:var(--f-sec);font-weight:700;
+  letter-spacing:-.02em;}
+.bitti-kutu > p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);
+  max-width:46ch;line-height:1.6;}
+.ref-no{display:inline-block;padding:10px var(--s5);border-radius:10px;
+  background:var(--bg-soft);border:1px solid var(--line-strong);
+  font-size:var(--f-lg);font-weight:700;letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;margin-bottom:var(--s5);}
+.bitti-dg{display:flex;gap:var(--s3);justify-content:center;flex-wrap:wrap;}
+
+/* kırılım */
+@media (max-width:900px){
+  .rv-duzen{grid-template-columns:1fr;}
+  .ozet{position:static;}
+  .ad-i .t{display:none;}
+  .ad-i .cz{width:22px;margin:0 7px;}
+}
+@media (max-width:560px){
+  .rv-kart{padding:var(--s4);}
+  .alanlar{grid-template-columns:1fr;}
+  .adim-dg{flex-direction:column-reverse;}
+  .dg.birincil{margin-left:0;}
+  .dg{width:100%;}
+  .takvim{gap:3px;}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="anasayfa.html">
+      <span class="sig">
+        <img src="../foto/logo.png" alt="Medussa Tattoo" width="34" height="34">
+      </span>
+      <span class="nm">MEDUSSA<small>TATTOO ALANYA</small></span>
+    </a>
+    <nav class="links">
+      <a href="portfolyo.html">Портфолио</a>
+            <a href="hijyen.html">Гигиена</a>
+      <a href="randevu.html" aria-current="page">Запись</a>
+    </nav>
+    <div class="lang-sar">
+      <button class="lang" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Язык">
+        <span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect y="4.667" width="21" height="4.666" fill="#0039A6"/><rect y="9.333" width="21" height="4.667" fill="#D52B1E"/></svg></span><span id="langKod">RU</span>
+        <span class="ok"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></span>
+      </button>
+      <div class="lang-list" id="langList" role="listbox" aria-label="Языки">
+        <button type="button" data-kod="tr"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#E30A17"/><circle cx="8.1" cy="7" r="3.2" fill="#fff"/><circle cx="9.1" cy="7" r="2.55" fill="#E30A17"/><path d="M12.25 7l2.5-.82-1.55 2.12V5.7l1.55 2.12z" fill="#fff"/></svg></span>Türkçe<span class="kod">TR</span></button>
+        <button type="button" data-kod="sv"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#006AA7"/><rect x="6.3" width="2.6" height="14" fill="#FECC00"/><rect y="5.7" width="21" height="2.6" fill="#FECC00"/></svg></span>Svenska<span class="kod">SV</span></button>
+        <button type="button" data-kod="no"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#BA0C2F"/><rect x="5.3" width="4.6" height="14" fill="#fff"/><rect y="4.7" width="21" height="4.6" fill="#fff"/><rect x="6.5" width="2.2" height="14" fill="#00205B"/><rect y="5.9" width="21" height="2.2" fill="#00205B"/></svg></span>Norsk<span class="kod">NO</span></button>
+        <button type="button" data-kod="da"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#C8102E"/><rect x="6.3" width="2.6" height="14" fill="#fff"/><rect y="5.7" width="21" height="2.6" fill="#fff"/></svg></span>Dansk<span class="kod">DA</span></button>
+        <button type="button" data-kod="fi"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect x="6.1" width="3" height="14" fill="#003580"/><rect y="5.5" width="21" height="3" fill="#003580"/></svg></span>Suomi<span class="kod">FI</span></button>
+        <button type="button" data-kod="ru" aria-current="true"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#fff"/><rect y="4.667" width="21" height="4.666" fill="#0039A6"/><rect y="9.333" width="21" height="4.667" fill="#D52B1E"/></svg></span>Русский<span class="kod">RU</span></button>
+        <button type="button" data-kod="en"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#012169"/><path d="M0 0l21 14M21 0L0 14" stroke="#fff" stroke-width="2.6"/><path d="M0 0l21 14M21 0L0 14" stroke="#C8102E" stroke-width="1.5"/><path d="M10.5 0v14M0 7h21" stroke="#fff" stroke-width="4.2"/><path d="M10.5 0v14M0 7h21" stroke="#C8102E" stroke-width="2.4"/></svg></span>English<span class="kod">EN</span></button>
+        <button type="button" data-kod="de"><span class="bayrak"><svg viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg></span>Deutsch<span class="kod">DE</span></button>
+      </div>
+    </div>
+    <a class="cta-top" href="randevu.html">Записаться</a>
+  </div>
+</header>
+
+<main class="rv-sayfa">
+  <div class="wrap">
+
+    <div class="rv-bas">
+      <h1>Записаться</h1>
+      <p>Четыре шага, около двух минут. Запись бесплатна; цену вам назовёт мастер в студии, когда эскиз и размер будут определены.</p>
+    </div>
+
+    <!-- adım göstergesi -->
+    <div class="adimlar" id="adimlar" role="list"></div>
+
+    <div class="rv-duzen">
+
+      <!-- ===== SOL: adımlar ===== -->
+      <div class="rv-kart">
+
+        <!-- 1 · İşlem -->
+        <section class="sayfa" id="s1">
+          <h2>Что вы хотите сделать?</h2>
+          <p class="alt">Ваш выбор отображается в сводке справа. Цены здесь не указываются — их обсуждаем в студии.</p>
+
+          <div class="sec-grup">
+            <label>Вид работы</label>
+            <div class="cip-gr genis secenekler" id="hizmetler"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Размер</label>
+            <div class="cip-gr genis secenekler" id="boyutlar"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Зона на теле <span style="font-weight:500;color:var(--muted)">— чувствительные зоны требуют больше времени</span></label>
+            <div class="cip-gr dar bolgeler" id="bolgeler"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Цвет</label>
+            <div class="cip-gr genis secenekler" id="renkler"></div>
+          </div>
+
+          <div class="adim-dg">
+            <button class="dg birincil" data-git="2">
+              Далее
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2 · Artist ve zaman -->
+        <section class="sayfa" id="s2" hidden>
+          <h2>Мастер и время</h2>
+          <p class="alt">Если вы не выберете мастера, мы назначим того, кто свободен в этот день. В загруженные дни зелёная точка показывает свободное время.</p>
+
+          <div class="sec-grup">
+            <label>Artist</label>
+            <div class="artistler-sec" id="artistler"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Дата · декабрь 2026</label>
+            <div class="takvim" id="takvim"></div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Время</label>
+            <div class="saatler" id="saatler"></div>
+          </div>
+
+          <div class="adim-dg">
+            <button class="dg" data-git="1">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+              Назад
+            </button>
+            <button class="dg birincil" data-git="3">
+              Далее
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3 · Bilgiler -->
+        <section class="sayfa" id="s3" hidden>
+          <h2>Ваши данные</h2>
+          <p class="alt">Мы не работаем с лицами младше 18 лет. В студии потребуется документ с фотографией.</p>
+
+          <div class="alanlar">
+            <div class="al">
+              <label for="ad">Ad Soyad</label>
+              <input type="text" id="ad" autocomplete="name" placeholder="Имя и фамилия">
+            </div>
+            <div class="al">
+              <label for="dogum">Дата рождения</label>
+              <input type="text" id="dogum" placeholder="gg.aa.yyyy" inputmode="numeric">
+            </div>
+            <div class="al">
+              <label for="tel">Телефон</label>
+              <input type="tel" id="tel" autocomplete="tel" placeholder="+46 70 123 45 67">
+            </div>
+            <div class="al">
+              <label for="eposta">Эл. почта</label>
+              <input type="email" id="eposta" autocomplete="email" placeholder="ad@ornek.com">
+            </div>
+            <div class="al genis">
+              <label for="fikir">Эскиз, который вы задумали</label>
+              <textarea id="fikir" placeholder="Напишите, что вы задумали. Если есть референс, пришлите его в WhatsApp после подтверждения записи."></textarea>
+              <span class="ipuc">Мастер прочитает это до визита и позвонит, если что-то нужно уточнить.</span>
+            </div>
+          </div>
+
+          <label class="onay-kutu">
+            <input type="checkbox" id="ok18">
+            <span>Подтверждаю, что мне больше 18 лет и я предъявлю документ в студии.</span>
+          </label>
+          <label class="onay-kutu">
+            <input type="checkbox" id="okKvkk">
+            <span>Даю согласие на обработку моих данных для этой записи. <a href="anasayfa.html">Политика конфиденциальности</a></span>
+          </label>
+
+          <div class="adim-dg">
+            <button class="dg" data-git="2">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+              Назад
+            </button>
+            <button class="dg birincil" data-git="4">
+              Перейти к проверке
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 · Onay -->
+        <section class="sayfa" id="s4" hidden>
+          <h2>Последняя проверка</h2>
+          <p class="alt">Отправьте заявку — ответим в WhatsApp в тот же день.</p>
+
+          <div class="sec-grup">
+            <label>Как это работает</label>
+            <div class="akis">
+              <div class="ak"><span class="n">1</span><div><b>Вы отправляете заявку</b>
+                <span>Бесплатно и ни к чему не обязывает.</span></div></div>
+              <div class="ak"><span class="n">2</span><div><b>Отвечаем в тот же день</b>
+                <span>Мастер и время подтверждаются в WhatsApp.</span></div></div>
+              <div class="ak"><span class="n">3</span><div><b>Цену обсуждаем в студии</b>
+                <span>Когда эскиз и размер определены, мастер называет точную цену.</span></div></div>
+            </div>
+          </div>
+
+          <div class="sec-grup">
+            <label>Изменение записи</label>
+            <div class="oz-not" style="margin:0;">
+              <p>Randevunuzu <b>Не позднее чем за 48 часов</b> вы можете бесплатно перенести или отменить запись. Достаточно написать в WhatsApp.</p>
+            </div>
+          </div>
+
+          <div class="adim-dg">
+            <button class="dg" data-git="3">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+              Назад
+            </button>
+            <button class="dg birincil" id="bitir">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="8.4"/></svg></span>
+              Отправить заявку
+            </button>
+          </div>
+        </section>
+
+        <!-- 5 · Onay -->
+        <section class="sayfa" id="s5" hidden>
+          <div class="bitti-kutu">
+            <span class="sim"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+            <h2>Заявка принята</h2>
+            <p>Подтверждение отправлено на почту и в WhatsApp. За день до визита придёт напоминание.</p>
+            <div class="ref-no" id="refNo">MD-0000</div>
+            <div class="bitti-dg">
+              <button class="dg">Takvime Ekle</button>
+              <button class="dg">Как добраться</button>
+              <button class="dg birincil" onclick="location.href='anasayfa.html'">Главная</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ===== SAĞ: özet ===== -->
+      <aside class="ozet">
+        <div class="oz-bas"><h3>Сводка записи</h3></div>
+        <div class="oz-ic">
+          <div class="oz-sat"><span class="l">Услуга</span><span class="v" id="ozIslem">—</span></div>
+          <div class="oz-sat"><span class="l">Размер</span><span class="v" id="ozBoyut">—</span></div>
+          <div class="oz-sat"><span class="l">Зона</span><span class="v bos" id="ozBolge">Не выбрано</span></div>
+          <div class="oz-sat"><span class="l">Цвет</span><span class="v" id="ozRenk">—</span></div>
+          <div class="oz-sat"><span class="l">Artist</span><span class="v bos" id="ozArtist">Не важно</span></div>
+          <div class="oz-sat"><span class="l">Tarih</span><span class="v bos" id="ozTarih">Не выбрано</span></div>
+          <div class="oz-sat"><span class="l">Длительность</span><span class="v" id="ozSure">—</span></div>
+
+          <div class="oz-not">
+            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2"/><path d="M12 7.9h.01"/></svg></span>
+            <p>Цена здесь не указывается. Когда эскиз и размер определены в студии, мастер сам называет вам точную цену. Сама запись бесплатна.</p>
+          </div>
+          </div>
+        </div>
+        <p class="oz-not">
+          <b>Запись бесплатна.</b> Без вашего согласия ничего не начинается.
+        </p>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+
+    <div class="ft-ust">
+      <div class="ft-marka">
+        <img src="../foto/logo.png" alt="Medussa Tattoo" width="44" height="44">
+        <div>
+          <b>MEDUSSA TATTOO</b>
+          <span>Аланья · с 2002 года</span>
+        </div>
+      </div>
+      <p class="ft-ozet">В центре Аланьи, по одному и тому же адресу уже 24 года. Три мастера, восемь языков, одноразовые материалы. Татуировки, пирсинг и перекрытие старых работ.</p>
+      <div class="ft-sosyal">
+        <a href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://wa.me/905333608956" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-11.9 7.6L4 20.5l1.4-4.4A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 9.4c0 3.2 2.4 5.6 5.6 5.6"/></svg>
+        </a>
+        <a href="https://maps.google.com/?q=Medussa+Tattoo+Alanya" target="_blank" rel="noopener" aria-label="Показать на карте">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="ft-ara" aria-label="Разделы сайта">
+      <div class="ft-sut">
+        <b>Татуировка</b>
+        <a href="portfolyo.html#hayvan">Тату-студия в Аланье</a>
+        <a href="portfolyo.html#portre">Реализм тату Аланья</a>
+        <a href="portfolyo.html#minimal">Тату fine line</a>
+        <a href="portfolyo.html#cicek">Эскизы цветочных тату</a>
+        <a href="portfolyo.html#hayvan">Тату со львом</a>
+        <a href="portfolyo.html#japon">Тату в японском стиле</a>
+      </div>
+      <div class="ft-sut">
+        <b>Перекрытие и коррекция</b>
+        <a href="portfolyo.html#kapatma">Перекрытие тату в Аланье</a>
+        <a href="portfolyo.html#kapatma">Тату поверх старой</a>
+        <a href="portfolyo.html#kapatma">Cover Up Tattoo Аланья</a>
+        <a href="hijyen.html">Как делается коррекция тату</a>
+        <a href="portfolyo.html#kafatasi">Тату с черепом</a>
+        <a href="portfolyo.html#semboller">Тату мандала</a>
+      </div>
+      <div class="ft-sut">
+        <b>Пирсинг</b>
+        <a href="randevu.html">Пирсинг в Аланье</a>
+        <a href="randevu.html">Пирсинг хеликс цена</a>
+        <a href="randevu.html">Виды пирсинга уха</a>
+        <a href="hijyen.html">Стерильный пирсинг Аланья</a>
+        <a href="randevu.html">Пирсинг носа</a>
+        <a href="hijyen.html">Уход за пирсингом</a>
+      </div>
+      <div class="ft-sut">
+        <b>Информация</b>
+        <a href="randevu.html">Как записаться на тату</a>
+        <a href="hijyen.html">Гигиена при тату</a>
+        <a href="hijyen.html">Уход после тату</a>
+        <a href="randevu.html">Записаться на тату</a>
+        <a href="hijyen.html">Сколько длится сеанс тату</a>
+        <a href="hijyen.html">Больно ли делать тату</a>
+        <a href="https://www.google.com/search?q=medussa+tattoo+alanya&amp;uds=AE2AFgZ2jEs7pfCtrwfpxOWhzAe2PX1j6m5AEJvj8EDYIo32elT_xksmYHzI8-2Oo7MGuRILHG1hyCD5Z9VMcpn-wD3HBgRsFQUM80Ev27SC8IqdNS5UON166JDb7MoGsy_-8NVQTuJv" target="_blank" rel="noopener">Отзывы в Google</a>
+      </div>
+    </nav>
+
+
+  </div>
+
+  <!-- UYGULAMA BANNER -->
+  <div class="uyg-banner">
+    <div class="wrap uyg-in">
+
+      <div class="uyg-qr">
+        <div class="qr-kare">
+          <svg class="qr-svg" viewBox="0 0 45 45" role="img" aria-label="QR-код на сайт Medussa Tattoo"><rect width="45" height="45" fill="#fff"/><path d="M2 2h7v1h-7zM10 2h1v1h-1zM12 2h2v1h-2zM15 2h2v1h-2zM18 2h1v1h-1zM20 2h1v1h-1zM23 2h1v1h-1zM27 2h1v1h-1zM32 2h1v1h-1zM36 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h4v1h-4zM22 3h2v1h-2zM25 3h2v1h-2zM30 3h2v1h-2zM34 3h1v1h-1zM36 3h1v1h-1zM42 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h3v1h-3zM16 4h2v1h-2zM23 4h2v1h-2zM28 4h2v1h-2zM31 4h2v1h-2zM34 4h1v1h-1zM36 4h1v1h-1zM38 4h3v1h-3zM42 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h2v1h-2zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM28 5h1v1h-1zM34 5h1v1h-1zM36 5h1v1h-1zM38 5h3v1h-3zM42 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h5v1h-5zM17 6h3v1h-3zM21 6h3v1h-3zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM38 6h3v1h-3zM42 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h2v1h-2zM15 7h2v1h-2zM18 7h1v1h-1zM21 7h2v1h-2zM27 7h2v1h-2zM30 7h3v1h-3zM34 7h1v1h-1zM36 7h1v1h-1zM42 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h7v1h-7zM10 9h2v1h-2zM13 9h3v1h-3zM17 9h1v1h-1zM20 9h3v1h-3zM26 9h1v1h-1zM32 9h2v1h-2zM7 10h2v1h-2zM11 10h1v1h-1zM13 10h3v1h-3zM17 10h3v1h-3zM22 10h4v1h-4zM28 10h1v1h-1zM31 10h1v1h-1zM36 10h1v1h-1zM38 10h1v1h-1zM40 10h1v1h-1zM42 10h1v1h-1zM5 11h3v1h-3zM9 11h1v1h-1zM11 11h5v1h-5zM17 11h1v1h-1zM19 11h4v1h-4zM28 11h2v1h-2zM31 11h3v1h-3zM37 11h2v1h-2zM41 11h1v1h-1zM4 12h1v1h-1zM8 12h3v1h-3zM12 12h1v1h-1zM14 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM29 12h2v1h-2zM34 12h1v1h-1zM36 12h3v1h-3zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h3v1h-3zM21 13h1v1h-1zM23 13h3v1h-3zM28 13h1v1h-1zM33 13h4v1h-4zM39 13h1v1h-1zM41 13h1v1h-1zM2 14h1v1h-1zM4 14h2v1h-2zM7 14h2v1h-2zM10 14h2v1h-2zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h5v1h-5zM27 14h4v1h-4zM35 14h3v1h-3zM41 14h2v1h-2zM2 15h3v1h-3zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h4v1h-4zM16 15h1v1h-1zM22 15h3v1h-3zM30 15h1v1h-1zM32 15h1v1h-1zM36 15h4v1h-4zM41 15h2v1h-2zM2 16h2v1h-2zM6 16h3v1h-3zM10 16h2v1h-2zM13 16h1v1h-1zM16 16h3v1h-3zM21 16h4v1h-4zM26 16h2v1h-2zM34 16h2v1h-2zM38 16h1v1h-1zM40 16h1v1h-1zM2 17h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h2v1h-2zM17 17h1v1h-1zM20 17h2v1h-2zM25 17h1v1h-1zM27 17h3v1h-3zM32 17h1v1h-1zM34 17h2v1h-2zM37 17h1v1h-1zM39 17h2v1h-2zM42 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM8 18h3v1h-3zM15 18h3v1h-3zM27 18h2v1h-2zM31 18h1v1h-1zM35 18h1v1h-1zM37 18h1v1h-1zM40 18h3v1h-3zM3 19h1v1h-1zM6 19h1v1h-1zM9 19h3v1h-3zM13 19h1v1h-1zM15 19h1v1h-1zM28 19h3v1h-3zM33 19h7v1h-7zM41 19h2v1h-2zM2 20h2v1h-2zM5 20h1v1h-1zM8 20h3v1h-3zM14 20h1v1h-1zM28 20h2v1h-2zM31 20h3v1h-3zM35 20h4v1h-4zM40 20h1v1h-1zM42 20h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM27 21h1v1h-1zM29 21h1v1h-1zM34 21h2v1h-2zM38 21h2v1h-2zM42 21h1v1h-1zM5 22h2v1h-2zM8 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM27 22h3v1h-3zM32 22h2v1h-2zM40 22h1v1h-1zM42 22h1v1h-1zM2 23h3v1h-3zM6 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM33 23h1v1h-1zM35 23h1v1h-1zM37 23h4v1h-4zM3 24h2v1h-2zM7 24h2v1h-2zM10 24h1v1h-1zM13 24h1v1h-1zM16 24h2v1h-2zM27 24h1v1h-1zM29 24h2v1h-2zM32 24h1v1h-1zM34 24h1v1h-1zM36 24h2v1h-2zM2 25h1v1h-1zM5 25h3v1h-3zM12 25h1v1h-1zM14 25h1v1h-1zM27 25h1v1h-1zM29 25h2v1h-2zM34 25h4v1h-4zM39 25h1v1h-1zM42 25h1v1h-1zM2 26h1v1h-1zM5 26h2v1h-2zM8 26h2v1h-2zM11 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM28 26h3v1h-3zM34 26h4v1h-4zM41 26h2v1h-2zM2 27h1v1h-1zM4 27h1v1h-1zM6 27h1v1h-1zM10 27h3v1h-3zM14 27h1v1h-1zM16 27h3v1h-3zM20 27h4v1h-4zM26 27h2v1h-2zM29 27h2v1h-2zM33 27h1v1h-1zM36 27h4v1h-4zM42 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM16 28h1v1h-1zM18 28h4v1h-4zM23 28h1v1h-1zM25 28h1v1h-1zM27 28h4v1h-4zM34 28h1v1h-1zM36 28h1v1h-1zM2 29h1v1h-1zM7 29h1v1h-1zM9 29h6v1h-6zM18 29h1v1h-1zM21 29h2v1h-2zM27 29h3v1h-3zM32 29h2v1h-2zM35 29h1v1h-1zM37 29h1v1h-1zM39 29h2v1h-2zM42 29h1v1h-1zM7 30h3v1h-3zM11 30h3v1h-3zM15 30h1v1h-1zM17 30h3v1h-3zM23 30h2v1h-2zM29 30h5v1h-5zM35 30h1v1h-1zM39 30h2v1h-2zM2 31h4v1h-4zM9 31h1v1h-1zM15 31h1v1h-1zM17 31h2v1h-2zM20 31h1v1h-1zM22 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM37 31h2v1h-2zM40 31h1v1h-1zM42 31h1v1h-1zM2 32h4v1h-4zM8 32h1v1h-1zM13 32h3v1h-3zM17 32h1v1h-1zM19 32h5v1h-5zM26 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM34 32h2v1h-2zM37 32h2v1h-2zM40 32h1v1h-1zM42 32h1v1h-1zM2 33h1v1h-1zM7 33h1v1h-1zM10 33h1v1h-1zM13 33h3v1h-3zM17 33h2v1h-2zM20 33h1v1h-1zM24 33h2v1h-2zM33 33h2v1h-2zM36 33h2v1h-2zM39 33h1v1h-1zM2 34h1v1h-1zM6 34h3v1h-3zM13 34h3v1h-3zM18 34h1v1h-1zM21 34h2v1h-2zM25 34h7v1h-7zM33 34h6v1h-6zM40 34h1v1h-1zM10 35h1v1h-1zM16 35h2v1h-2zM22 35h1v1h-1zM26 35h2v1h-2zM29 35h1v1h-1zM31 35h1v1h-1zM34 35h1v1h-1zM38 35h1v1h-1zM40 35h1v1h-1zM2 36h7v1h-7zM11 36h1v1h-1zM17 36h1v1h-1zM21 36h1v1h-1zM24 36h1v1h-1zM26 36h2v1h-2zM29 36h3v1h-3zM33 36h2v1h-2zM36 36h1v1h-1zM38 36h1v1h-1zM40 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h2v1h-2zM15 37h3v1h-3zM20 37h2v1h-2zM25 37h2v1h-2zM29 37h1v1h-1zM31 37h4v1h-4zM38 37h1v1h-1zM41 37h1v1h-1zM2 38h1v1h-1zM4 38h3v1h-3zM8 38h1v1h-1zM11 38h2v1h-2zM15 38h2v1h-2zM18 38h3v1h-3zM23 38h3v1h-3zM29 38h3v1h-3zM33 38h7v1h-7zM41 38h1v1h-1zM2 39h1v1h-1zM4 39h3v1h-3zM8 39h1v1h-1zM11 39h1v1h-1zM15 39h1v1h-1zM19 39h2v1h-2zM23 39h2v1h-2zM26 39h1v1h-1zM29 39h2v1h-2zM32 39h3v1h-3zM37 39h1v1h-1zM39 39h1v1h-1zM41 39h2v1h-2zM2 40h1v1h-1zM4 40h3v1h-3zM8 40h1v1h-1zM12 40h1v1h-1zM14 40h1v1h-1zM17 40h1v1h-1zM20 40h1v1h-1zM24 40h1v1h-1zM28 40h2v1h-2zM31 40h8v1h-8zM41 40h1v1h-1zM2 41h1v1h-1zM8 41h1v1h-1zM12 41h2v1h-2zM15 41h2v1h-2zM19 41h2v1h-2zM22 41h1v1h-1zM24 41h1v1h-1zM26 41h2v1h-2zM29 41h1v1h-1zM32 41h1v1h-1zM36 41h1v1h-1zM38 41h3v1h-3zM42 41h1v1h-1zM2 42h7v1h-7zM11 42h2v1h-2zM15 42h3v1h-3zM19 42h5v1h-5zM27 42h1v1h-1zM31 42h1v1h-1zM36 42h3v1h-3zM40 42h1v1h-1z" fill="#1A0B4E"/></svg>
+          <span class="qr-logo"><img src="../foto/logo.png" alt="" width="52" height="52"></span>
+        </div>
+        <span class="qr-alt">Отсканируйте телефоном</span>
+      </div>
+
+      <div class="uyg-mt">
+        <span class="uyg-et">Скоро</span>
+        <b>Приложение Medussa Tattoo</b>
+        <p>Следите за записью, получайте напоминания об уходе, пишите своему мастеру. Сейчас код открывает сайт; когда приложение выйдет, он поведёт в магазин.</p>
+        <div class="uyg-magaza">
+          <span class="mg" aria-disabled="true">
+            <span class="mg-ic"><svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.4"/><path d="M8.2 15.6l5.2-8M10.6 7.6l5.2 8M7 13.2h10"/></svg></span>
+            <span class="mg-yz"><small>Скоро</small><b>App Store</b></span>
+          </span>
+          <span class="mg" aria-disabled="true">
+            <span class="mg-ic"><svg viewBox="0 0 24 24"><path d="M4.6 3.4v17.2c0 .5.5.8.9.5l12-8.6c.4-.3.4-.8 0-1.1l-12-8.5c-.4-.3-.9 0-.9.5z"/><path d="M5 3.6l9.6 9.6M5 20.4l9.6-9.6"/></svg></span>
+            <span class="mg-yz"><small>Скоро</small><b>Google Play</b></span>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ft-alt">
+    <div class="wrap ft-alt-in">
+      <span>© 2026 Medussa Tattoo Alanya · Все права защищены.</span>
+      <span class="ft-not">Демонстрационный макет · изображения временные</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+<script>
+/* ======================================================================
+   RANDEVU AKIŞI
+   Fiyat motoru panelin Hızlı Kayıt ekranıyla birebir aynı —
+   müşteriye gösterilen tahmin ile içeride hesaplanan tutar ayrışmasın.
+   ====================================================================== */
+var HIZMET = [
+  {k:'dovme',    ad:'Татуировка',         alt:'Постоянная татуировка'},
+  {k:'piercing', ad:'Пирсинг',      alt:'Уши, лицо, тело'},
+  {k:'gecici',   ad:'Временная татуировка',  alt:'держится 1–2 недели'},
+  {k:'kapatma',  ad:'Перекрытие',       alt:'Поверх старой татуировки'}
+];
+
+var BOYUT = [
+  {k:'xs', ad:'Очень маленький', alt:'3 cm\'e kadar'},
+  {k:'s',  ad:'Маленький',     alt:'3–8 cm'},
+  {k:'m',  ad:'Средний',      alt:'8–15 cm'},
+  {k:'l',  ad:'Большой',     alt:'15–25 cm'},
+  {k:'xl', ad:'Очень большой', alt:'более 25 см'}
+];
+
+var BOLGE_IKON = {
+  'Рука': '<path d="M9 3.6h3.4a2 2 0 0 1 2 2v4.2l2.2 3.4a3 3 0 0 1 .4 1.5v4.3a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V5.6a2 2 0 0 1 2-2z"/>',
+  'Предплечье': '<path d="M8.4 3.8h4.2v6.4l3.4 4.6a2.6 2.6 0 0 1 .5 1.5v3.9H8.4z"/><path d="M8.4 12.6h4.2"/>',
+  'Плечо': '<path d="M4.4 19.4c0-4.6 3.4-8 7.6-8s7.6 3.4 7.6 8"/><circle cx="12" cy="6.6" r="3"/>',
+  'Спина (верх)': '<rect x="5.4" y="4.4" width="13.2" height="15.2" rx="3"/><path d="M5.4 11h13.2"/><path d="M12 4.4v6.6"/>',
+  'Спина (низ)': '<rect x="5.4" y="4.4" width="13.2" height="15.2" rx="3"/><path d="M5.4 13h13.2"/><path d="M12 13v6.6"/>',
+  'Грудь': '<path d="M4.6 8.4c0-2 1.6-3.6 3.6-3.6 1.5 0 2.8.9 3.4 2.2.6-1.3 1.9-2.2 3.4-2.2 2 0 3.6 1.6 3.6 3.6 0 4.6-5.2 8.2-7 10.4-1.8-2.2-7-5.8-7-10.4z"/>',
+  'Рёбра': '<path d="M12 3.8v16.4"/><path d="M12 7.2c2.6 0 4.6 1 5.8 2.6M12 7.2c-2.6 0-4.6 1-5.8 2.6"/><path d="M12 12c2.6 0 4.6 1 5.8 2.6M12 12c-2.6 0-4.6 1-5.8 2.6"/>',
+  'Нога': '<path d="M9 3.8h5.4v6.4l1.6 5.2a2.4 2.4 0 0 1-.3 2l-1.5 2.2H10l-1.4-2.2a2.4 2.4 0 0 1-.3-2L9 10.2z"/>',
+  'Голень': '<path d="M9.6 3.8h4.8v4.6c0 3.2 1.8 4.6 1.8 7.4 0 2.4-1.8 4.4-4.2 4.4s-4.2-2-4.2-4.4c0-2.8 1.8-4.2 1.8-7.4z"/>',
+  'Щиколотка': '<path d="M9.4 3.8h4.4v8.6l3.4 3.6v3.6H9.4z"/><path d="M9.4 15.4h8"/>',
+  'Запястье': '<rect x="7.6" y="3.8" width="8.8" height="7" rx="2.4"/><path d="M8.4 10.8h7.2l1.4 9H7z"/>',
+  'Кисть': '<path d="M8 11.4V5.8a1.5 1.5 0 0 1 3 0v5M11 10.4V4.6a1.5 1.5 0 0 1 3 0v5.8M14 10.8V6.4a1.5 1.5 0 0 1 3 0v7.4c0 3.6-2.2 6.4-5.4 6.4-3 0-4.6-1.8-5.6-4.2L5 12.6a1.5 1.5 0 0 1 2.6-1.4z"/>',
+  'Шея': '<path d="M8.4 3.8v4.4c0 1.6-1.2 2.4-2.6 3.2v8.8h12.4v-8.8c-1.4-.8-2.6-1.6-2.6-3.2V3.8"/>',
+  'Затылок': '<path d="M6 20.2v-7.4c0-3.8 2.6-6.6 6-6.6s6 2.8 6 6.6v7.4"/><path d="M8.6 11.6h6.8"/>'
+};
+
+var SURE = {
+  dovme:   {xs:45, s:90,  m:150, l:240, xl:360},
+  piercing:{xs:20, s:30,  m:40,  l:50,  xl:60},
+  gecici:  {xs:30, s:45,  m:60,  l:90,  xl:120},
+  kapatma: {xs:90, s:150, m:240, l:360, xl:480}
+};
+
+var BOLGE = ['Рука','Предплечье','Плечо','Спина (верх)','Спина (низ)','Грудь','Рёбра',
+  'Нога','Голень','Щиколотка','Запястье','Кисть','Шея','Затылок'];
+var RENK = [
+  {k:'siyah', ad:'Чёрно-серая', alt:'Стандартная', carpan:1},
+  {k:'renkli', ad:'Цвет',   alt:'+%15',     carpan:1.15}
+];
+var ARTIST = [
+  {k:'', ad:'Не важно', bas:'?', uz:'Кто свободен в этот день', puan:null},
+  {k:'Mert',  ad:'Mert',  bas:'M', uz:'Realistik · Portre · Kapatma', puan:'4.9'},
+  {k:'Deniz', ad:'Deniz', bas:'D', uz:'Минимализм · Fine line · Надписи',   puan:'4.8'},
+  {k:'Ayça',  ad:'Ayça',  bas:'A', uz:'Пирсинг · Небольшие тату',       puan:'4.9'}
+];
+var SAAT = ['11:00','12:30','14:00','15:30','17:00','18:30','20:00'];
+
+var S = {hizmet:'dovme', boyut:'m', bolge:'', renk:'siyah',
+         artist:'', gun:null, saat:'', odeme:'kart'};
+var adim = 1;
+
+/* ---------- yardımcılar ---------- */
+function ik(n){ return (n < 10 ? '0' : '') + n; }
+
+/* Fiyat hesabı 23.12'de kaldırıldı: fiyat stüdyoda, modeli ve ölçüyü
+   gördükten sonra artist tarafından veriliyor. Süre hesabı kaldı. */
+
+
+/* ---------- adım göstergesi ---------- */
+var ADIM_AD = ['Услуга','Время','Данные','Подтверждение'];
+function adimlarYaz(){
+  document.getElementById('adimlar').innerHTML = ADIM_AD.map(function(a, n){
+    var no = n + 1;
+    var sinif = adim > no ? 'ok' : (adim === no ? 'on' : '');
+    return '<div class="ad-i ' + sinif + '" role="listitem">' +
+      '<span class="n">' + (adim > no ? '✓' : no) + '</span>' +
+      '<span class="t">' + a + '</span>' +
+      (no < 4 ? '<span class="cz"></span>' : '') + '</div>';
+  }).join('');
+}
+
+function git(n){
+  adim = n;
+  for(var i = 1; i <= 5; i++){
+    document.getElementById('s' + i).hidden = (i !== n);
+  }
+  adimlarYaz();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- seçenekleri çiz ---------- */
+function sc(ad, alt, secili){
+  return '<button class="sc' + (secili ? ' on' : '') + '">' +
+         '<b>' + ad + '</b><small>' + alt + '</small></button>';
+}
+
+function cizSecimler(){
+  /* hizmet */
+  document.getElementById('hizmetler').innerHTML =
+    HIZMET.map(function(h){ return sc(h.ad, h.alt, S.hizmet === h.k); }).join('');
+  document.querySelectorAll('#hizmetler .sc').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.hizmet = HIZMET[i].k; cizSecimler(); ozetYaz(); });
+  });
+
+  /* boyut */
+  document.getElementById('boyutlar').innerHTML =
+    BOYUT.map(function(b){ return sc(b.ad, b.alt, S.boyut === b.k); }).join('');
+  document.querySelectorAll('#boyutlar .sc').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.boyut = BOYUT[i].k; cizSecimler(); ozetYaz(); });
+  });
+
+  /* bölge */
+  document.getElementById('bolgeler').innerHTML = BOLGE.map(function(b){
+    return '<button type="button" class="cip' + (S.bolge === b ? ' on' : '') +
+           '" aria-pressed="' + (S.bolge === b) + '">' +
+           '<span class="ic"><svg viewBox="0 0 24 24">' + (BOLGE_IKON[b]||'') + '</svg></span>' +
+           '<span class="ad">' + b + '</span></button>';
+  }).join('');
+  document.querySelectorAll('#bolgeler .cip').forEach(function(b, i){
+    b.addEventListener('click', function(){
+      S.bolge = (S.bolge === BOLGE[i]) ? '' : BOLGE[i];
+      cizSecimler(); ozetYaz();
+    });
+  });
+
+  /* renk — piercing ve geçicide gösterilmez */
+  var rg = document.getElementById('renkler').closest('.sec-grup');
+  var renkVar = (S.hizmet === 'dovme' || S.hizmet === 'kapatma');
+  rg.hidden = !renkVar;
+  if(renkVar){
+    document.getElementById('renkler').innerHTML =
+      RENK.map(function(r){ return sc(r.ad, r.alt, S.renk === r.k); }).join('');
+    document.querySelectorAll('#renkler .sc').forEach(function(b, i){
+      b.addEventListener('click', function(){ S.renk = RENK[i].k; cizSecimler(); ozetYaz(); });
+    });
+  }
+
+  /* artist */
+  document.getElementById('artistler').innerHTML = ARTIST.map(function(a){
+    return '<button class="ar' + (S.artist === a.k ? ' on' : '') + '">' +
+      '<span class="yuz">' + a.bas + '</span>' +
+      '<b>' + a.ad + '</b>' +
+      (a.puan ? '<span class="puan"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>' + a.puan + '</span>' : '') +
+      '<small>' + a.uz + '</small></button>';
+  }).join('');
+  document.querySelectorAll('#artistler .ar').forEach(function(b, i){
+    b.addEventListener('click', function(){ S.artist = ARTIST[i].k; cizSecimler(); ozetYaz(); });
+  });
+
+  /* ödeme */
+}
+
+/* ---------- takvim ---------- */
+function cizTakvim(){
+  var h = ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС']
+          .map(function(g){ return '<div class="tk-bas">' + g + '</div>'; }).join('');
+  /* Aralık 2026: 1 Aralık Salı -> ilk sutunda 1 bosluk */
+  h += '<div></div>';
+  var bugun = 23;
+  for(var g = 1; g <= 31; g++){
+    var gecmis = g < bugun;
+    var dolu = [25,26,27].indexOf(g) > -1;     /* örnek: tamamen dolu günler */
+    var kapali = gecmis || dolu;
+    h += '<button class="tg' + (S.gun === g ? ' on' : '') + '"' +
+         (kapali ? ' disabled' : '') + ' data-g="' + g + '">' + g +
+         (kapali ? '' : '<i></i>') + '</button>';
+  }
+  document.getElementById('takvim').innerHTML = h;
+  document.querySelectorAll('.tg:not(:disabled)').forEach(function(b){
+    b.addEventListener('click', function(){
+      S.gun = parseInt(this.dataset.g, 10); cizTakvim(); cizSaatler(); ozetYaz();
+    });
+  });
+}
+
+function cizSaatler(){
+  var dk = SURE[S.hizmet][S.boyut];
+  document.getElementById('saatler').innerHTML = SAAT.map(function(s, i){
+    /* örnek: seçilen günde bazı saatler dolu */
+    var dolu = S.gun && ((S.gun + i) % 4 === 0);
+    var uzun = (dk > 240 && i >= 4);   /* uzun işe akşam saatleri yetmez */
+    var kapali = !S.gun || dolu || uzun;
+    return '<button class="st' + (S.saat === s ? ' on' : '') + '"' +
+           (kapali ? ' disabled' : '') + '>' + s + '</button>';
+  }).join('');
+  document.querySelectorAll('.st:not(:disabled)').forEach(function(b){
+    b.addEventListener('click', function(){ S.saat = this.textContent; cizSaatler(); ozetYaz(); });
+  });
+}
+
+/* ---------- özet ---------- */
+function ozetYaz(){
+  var hz = HIZMET.filter(function(h){ return h.k === S.hizmet; })[0];
+  var bo = BOYUT.filter(function(b){ return b.k === S.boyut; })[0];
+  var dk = SURE[S.hizmet][S.boyut];
+
+  document.getElementById('ozIslem').textContent = hz.ad;
+  document.getElementById('ozBoyut').textContent = bo.ad + ' · ' + bo.alt;
+
+  var ob = document.getElementById('ozBolge');
+  ob.textContent = S.bolge || 'Не выбрано';
+  ob.classList.toggle('bos', !S.bolge);
+
+  var orr = document.getElementById('ozRenk');
+  var renkVar = (S.hizmet === 'dovme' || S.hizmet === 'kapatma');
+  orr.textContent = renkVar ? RENK.filter(function(r){return r.k===S.renk;})[0].ad : '—';
+
+  var oa = document.getElementById('ozArtist');
+  oa.textContent = S.artist || 'Не важно';
+  oa.classList.toggle('bos', !S.artist);
+
+  var ot = document.getElementById('ozTarih');
+  ot.textContent = S.gun ? (ik(S.gun) + '.12.2026' + (S.saat ? ' · ' + S.saat : '')) : 'Не выбрано';
+  ot.classList.toggle('bos', !S.gun);
+
+  document.getElementById('ozSure').textContent =
+    dk >= 60 ? (dk / 60).toFixed(1).replace('.0','').replace('.',',') + ' saat' : dk + ' dakika';
+}
+
+/* ---------- gezinme ---------- */
+document.querySelectorAll('[data-git]').forEach(function(b){
+  b.addEventListener('click', function(){ git(parseInt(this.dataset.git, 10)); });
+});
+
+document.getElementById('bitir').addEventListener('click', function(){
+  var d = new Date();
+  document.getElementById('refNo').textContent =
+    'MD-' + ik(d.getDate()) + ik(d.getMonth() + 1) + '-' + Math.floor(100 + Math.random() * 900);
+  git(5);
+});
+
+cizSecimler();
+cizTakvim();
+cizSaatler();
+ozetYaz();
+adimlarYaz();
+</script>
+</body>
+</html>
