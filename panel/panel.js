@@ -151,7 +151,11 @@ function mobilMenuKur(){
     document.body.insertAdjacentHTML('beforeend',
       '<button class="perde-menu" id="perdeMenu" aria-label="Menüyü kapat" tabindex="-1"></button>');
   }
-  var d=document.getElementById('menuDugme'), perde=document.getElementById('perdeMenu');
+  /* Sınıfla bul, id ile değil: düğme sayfada elle yazılmış olabilir.
+     (23.12 — elle yazılan düğmenin id'si farklı olduğu için menü açılmıyordu.) */
+  var d=document.querySelector('.menu-dugme'), perde=document.querySelector('.perde-menu');
+  if(!d || !perde) return;
+  perde.tabIndex = -1;
   function ac(a){
     document.body.classList.toggle('menu-acik', a);
     d.setAttribute('aria-expanded', a?'true':'false');

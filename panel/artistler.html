@@ -10,25 +10,159 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="panel.css">
 <style>
-.yapim{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
-  box-shadow:var(--shadow);padding:var(--s7,48px) var(--s5);text-align:center;}
-.yapim .sim{width:62px;height:62px;margin:0 auto var(--s4);border-radius:999px;
-  background:var(--violet-wash);display:grid;place-items:center;}
-.yapim .sim svg{width:28px;height:28px;stroke:var(--violet);stroke-width:1.5;fill:none;
-  stroke-linecap:round;stroke-linejoin:round;}
-.yapim h2{margin:0 0 var(--s2);font-size:var(--f-xl);font-weight:700;letter-spacing:-.015em;}
-.yapim p{margin:0 auto var(--s5);font-size:var(--f-md);color:var(--muted);max-width:46ch;line-height:1.6;}
-.yapim .sira{display:inline-flex;align-items:center;gap:var(--s2);
-  font-size:12.5px;font-weight:600;color:var(--violet-deep);
-  background:var(--violet-wash);border-radius:999px;padding:7px 14px;}
-.yapim .geri{display:inline-block;margin-top:var(--s5);}
-</style><style>
-.mini{height:34px;padding:0 var(--s4);border:1px solid var(--line-strong);border-radius:9px;
-  background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
-  font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s ease,transform .15s ease;}
-.mini.birincil{background:var(--violet);border-color:var(--violet);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
-.mini.birincil:hover{background:var(--violet-deep);transform:translateY(-1px);}
+/* ===== ARTİSTLER ekranı ===== */
+
+/* --- üst: artist kartları --- */
+.ar-kartlar{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);
+  margin-bottom:var(--s4);}
+.ar-kart{display:flex;flex-direction:column;text-align:left;width:100%;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:var(--s4);cursor:pointer;font-family:inherit;
+  transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;}
+.ar-kart:hover{box-shadow:var(--shadow-up);transform:translateY(-3px);border-color:#C6B9E2;}
+.ar-kart:active{transform:translateY(-1px);box-shadow:var(--shadow-press);}
+.ar-kart:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.ar-kart.on{border-color:var(--violet);box-shadow:inset 0 0 0 1px var(--violet), var(--shadow-hover);}
+@media (prefers-reduced-motion:reduce){.ar-kart{transition:none;}.ar-kart:hover{transform:none;}}
+
+.ak-ust{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s3);width:100%;}
+.ak-kim{flex:1;min-width:0;}
+.ak-kim b{display:block;font-size:var(--f-lg);font-weight:700;letter-spacing:-.015em;}
+.ak-kim small{display:block;font-size:12px;color:var(--muted);margin-top:1px;}
+.ak-durum{flex:0 0 auto;}
+
+.ak-etiket{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:var(--s4);width:100%;}
+
+.ak-sayi{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:auto;}
+.ak-sayi > span{background:var(--surface);padding:9px 6px;text-align:center;display:block;}
+.ak-sayi .l{display:block;font-size:10.5px;color:var(--muted);font-weight:600;
+  letter-spacing:.03em;}
+.ak-sayi .v{display:block;font-size:var(--f-md);font-weight:700;margin-top:2px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.ak-sayi .v .yildiz{display:inline-block;width:12px;height:12px;vertical-align:-1px;
+  margin-right:2px;}
+.ak-sayi .v .yildiz svg{width:12px;height:12px;display:block;fill:#F2A20C;stroke:none;}
+
+/* span'ler varsayılan satır içi — display verilmezse çubuk taşar (23.12 düzeltmesi) */
+.ak-dol{display:block;margin-top:var(--s3);}
+.ak-dol .bar{display:block;height:5px;background:var(--violet-wash);border-radius:999px;overflow:hidden;}
+.ak-dol .bar i{display:block;height:100%;background:var(--violet);border-radius:999px;}
+.ak-dol .bar i.dolu{background:#C0552B;}
+.ak-dol .tx{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px;
+  font-size:11.5px;line-height:1.3;}
+.ak-dol .tx b{font-weight:700;color:var(--violet-deep);font-variant-numeric:tabular-nums;}
+.ak-dol .tx em{font-style:normal;font-weight:700;color:var(--violet);
+  font-variant-numeric:tabular-nums;}
+
+/* --- alt: detay --- */
+.ar-detay{display:grid;grid-template-columns:1fr 316px;gap:var(--s4);align-items:start;}
+.ar-sol{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;min-width:0;}
+.ar-sol > .sekmeler{padding:var(--s4) var(--s5) 0;}
+.ar-sayfa{padding:var(--s5);}
+.ar-sayfa[hidden]{display:none;}
+
+/* haftalık program */
+.hafta{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s2);}
+.gun{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-soft);}
+.gun > b{display:block;padding:7px 6px;text-align:center;font-size:11.5px;font-weight:700;
+  letter-spacing:.04em;background:var(--surface);border-bottom:1px solid var(--line);}
+.gun.bugun > b{background:var(--violet);color:#fff;}
+.gun.izin{background:#FAF8FD;}
+.gun-ic{padding:9px 7px;text-align:center;}
+.gun-ic .st{display:block;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;
+  line-height:1.4;}
+.gun-ic .ad{display:block;font-size:10.5px;color:var(--muted);margin-top:4px;}
+.gun-ic .izin-mt{display:block;font-size:11.5px;color:var(--muted);font-weight:600;
+  padding:8px 0;}
+.gun-dol{height:4px;background:var(--violet-wash);margin:7px 0 0;border-radius:999px;
+  overflow:hidden;}
+.gun-dol i{display:block;height:100%;background:var(--violet);border-radius:999px;}
+.gun-dol i.dolu{background:#C0552B;}
+
+.prg-not{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4);
+  padding:var(--s3) var(--s4);background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:10px;font-size:12.5px;color:var(--muted);}
+.prg-not .ic{width:17px;height:17px;flex:0 0 auto;display:block;}
+.prg-not .ic svg{width:17px;height:17px;display:block;stroke:var(--muted);stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.prg-not b{color:var(--ink);font-weight:700;}
+
+/* performans */
+.perf{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:var(--s4);}
+.perf > div{background:var(--surface);padding:var(--s3) var(--s4);text-align:center;}
+.perf .l{margin:0 0 3px;font-size:11px;color:var(--muted);font-weight:600;
+  letter-spacing:.03em;text-transform:uppercase;}
+.perf .v{margin:0;font-size:var(--f-lg);font-weight:700;letter-spacing:-.015em;
+  font-variant-numeric:tabular-nums;}
+.perf .v.iyi{color:#1F7A3A;}
+.perf .v.dikkat{color:#A8431F;}
+
+/* aylık çubuk */
+.aylik{list-style:none;margin:0;padding:0;}
+.aylik li{display:flex;align-items:center;gap:var(--s3);padding:7px 0;}
+.aylik .ay{width:62px;flex:0 0 auto;font-size:12px;font-weight:600;color:var(--muted);}
+.aylik .bar{flex:1;min-width:0;height:18px;background:var(--violet-wash);border-radius:6px;
+  overflow:hidden;}
+.aylik .bar i{display:block;height:100%;background:var(--violet);border-radius:6px;}
+.aylik .sy{width:46px;flex:0 0 auto;text-align:right;font-size:12.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;}
+
+/* yorumlar */
+.yorumlar{list-style:none;margin:0;padding:0;}
+.yorumlar li{padding:var(--s3) 0;border-bottom:1px solid var(--line);}
+.yorumlar li:last-child{border-bottom:0;}
+.yr-ust{display:flex;align-items:center;gap:var(--s2);margin-bottom:4px;}
+.yr-ust b{font-size:13.5px;font-weight:600;}
+.yildizlar{display:inline-flex;gap:1px;}
+.yildizlar span{width:12px;height:12px;display:block;}
+.yildizlar svg{width:12px;height:12px;display:block;fill:#F2A20C;stroke:none;}
+.yildizlar span.bos svg{fill:#DDD6EA;}
+.yr-ust small{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap;}
+.yorumlar p{margin:0;font-size:13px;color:var(--ink);line-height:1.5;}
+.yorumlar .kaynak{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:600;
+  color:var(--muted);background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:5px;padding:2px 7px;}
+
+/* --- sağ sütun --- */
+.ar-yan{display:flex;flex-direction:column;gap:var(--s4);}
+.bilgi{list-style:none;margin:0;padding:0;}
+.bilgi li{display:flex;align-items:baseline;gap:var(--s3);padding:7px 0;
+  border-bottom:1px solid var(--line);}
+.bilgi li:last-child{border-bottom:0;}
+.bilgi .l{flex:0 0 108px;font-size:12px;color:var(--muted);font-weight:600;}
+.bilgi .v{flex:1;min-width:0;font-size:13.5px;font-weight:600;}
+
+.bugun-is{list-style:none;margin:0;padding:0;}
+.bugun-is li{display:flex;align-items:center;gap:var(--s3);padding:8px 0;
+  border-bottom:1px solid var(--line);}
+.bugun-is li:last-child{border-bottom:0;}
+.bugun-is .sa{flex:0 0 auto;font-size:12.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;color:var(--violet-deep);}
+.bugun-is .ne{flex:1;min-width:0;}
+.bugun-is .ne b{display:block;font-size:13px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bugun-is .ne small{display:block;font-size:11px;color:var(--muted);margin-top:1px;}
+
+/* kırılım */
+@media (max-width:1180px){
+  .ar-detay{grid-template-columns:1fr;}
+  .ar-yan{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);}
+  .ar-kartlar{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:860px){
+  .hafta{grid-template-columns:repeat(4,1fr);}
+  .perf{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:620px){
+  .ar-kartlar{grid-template-columns:1fr;}
+  .ar-yan{grid-template-columns:1fr;}
+  .hafta{grid-template-columns:repeat(2,1fr);}
+  .ar-sayfa{padding:var(--s4);}
+  .ar-sol > .sekmeler{padding:var(--s4) var(--s4) 0;}
+}
 </style>
 </head>
 <body>
@@ -43,17 +177,21 @@
       <div class="brand-text"><b>Medussa</b><span>Alanya · Since 2002</span></div>
     </div>
   </aside>
+  <button class="perde-menu" id="perde" aria-label="Menüyü kapat"></button>
 
   <main class="main">
     <header class="topbar">
+      <button class="menu-dugme" id="menuAc" aria-label="Menüyü aç">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div>
         <h1>Artistler</h1>
         <div class="meta">
           <span id="bugun">—</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>3 Artist</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.4 20c0-3.9 3.3-6.3 7.6-6.3s7.6 2.4 7.6 6.3"/></svg></span>3 artist çalışıyor</span>
           <span class="sep"></span>
-          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>Bu hafta 18 iş</span>
+          <span class="grp"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>8 randevu</span>
         </div>
       </div>
       <div class="mark">
@@ -62,17 +200,263 @@
       </div>
     </header>
 
-    <div class="yapim">
-      <span class="sim"><svg viewBox="0 0 24 24"><path d="M12 7.5v5l3 2"/><circle cx="12" cy="12" r="8.4"/></svg></span>
-      <h2>Artistler</h2>
-      <p>Profil, uzmanlık stilleri, müsaitlik, portfolyo</p>
-      <span class="sira">Tasarım sırada · veritabanı tabloları hazır</span>
-      <div class="geri"><a class="mini birincil" href="bolumler.html" style="text-decoration:none;display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:9px;">Bölümlere Dön</a></div>
+    <!-- ===== artist kartları ===== -->
+    <section class="ar-kartlar" id="kartlar" aria-label="Artistler"></section>
+
+    <!-- ===== detay ===== -->
+    <div class="ar-detay">
+      <section class="ar-sol" aria-label="Artist detayı">
+        <div class="sekmeler" role="tablist">
+          <button class="sk on" role="tab" aria-selected="true" data-s="program">Haftalık Program</button>
+          <button class="sk" role="tab" aria-selected="false" data-s="perf">Performans</button>
+          <button class="sk" role="tab" aria-selected="false" data-s="yorum">Yorumlar</button>
+        </div>
+
+        <div class="ar-sayfa" id="s-program"></div>
+        <div class="ar-sayfa" id="s-perf" hidden></div>
+        <div class="ar-sayfa" id="s-yorum" hidden></div>
+      </section>
+
+      <aside class="ar-yan">
+        <div class="kutu">
+          <h3>Bilgiler</h3>
+          <ul class="bilgi" id="yBilgi"></ul>
+        </div>
+        <div class="kutu">
+          <h3 id="yIsBaslik">Bugünkü İşleri</h3>
+          <ul class="bugun-is" id="yIsler"></ul>
+        </div>
+      </aside>
     </div>
 
+    <p class="dipnot">Hakediş oranları ve çalışma saatleri Ayarlar ekranından değiştirilir · Örnek veriler</p>
   </main>
 </div>
 <script src="panel.js"></script>
+<script>
+/* ======================================================================
+   ARTİSTLER — örnek veri
+   Gerçek sistemde artist + artist_calisma + randevu tablolarından gelir.
+   ====================================================================== */
+var YIL = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>';
 
+function yildizlar(p){
+  var h = '<span class="yildizlar" aria-label="' + p + ' yıldız">';
+  for(var i = 1; i <= 5; i++) h += '<span' + (i > p ? ' class="bos"' : '') + '>' + YIL + '</span>';
+  return h + '</span>';
+}
+
+var ARTIST = {
+  mert: {
+    ad:'Mert', bas:'M', rol:'Kıdemli Artist · 11 yıl',
+    durum:'<span class="rz simdi">ÇALIŞIYOR</span>',
+    etiket:['Realistik','Portre','Blackwork','Kapatma'],
+    bugunIs:3, bugunSaat:'6,5 sa', puan:'4.9', doluluk:81,
+    tel:'+90 5** *** ** 21', basladi:'Mart 2016', hakedis:'%40',
+    saatler:'11:00 – 21:00', izin:'Pazartesi', dil:'TR · EN',
+    perf:{is:58, ciro:'168.400 ₺', puan:'4.9', iptal:'%3'},
+    aylik:[['Tem',71],['Ağu',78],['Eyl',64],['Eki',59],['Kas',55],['Ara',58]],
+    azami:78,
+    hafta:[
+      {g:'PZT', izin:true},
+      {g:'SAL', st:'11–21', ad:'4 randevu', d:72},
+      {g:'ÇAR', st:'11–21', ad:'3 randevu', d:65, bugun:true},
+      {g:'PER', st:'11–21', ad:'5 randevu', d:94},
+      {g:'CUM', st:'11–21', ad:'4 randevu', d:81},
+      {g:'CMT', st:'11–22', ad:'6 randevu', d:100},
+      {g:'PAZ', st:'13–21', ad:'3 randevu', d:58}
+    ],
+    isler:[
+      {sa:'11:00', ad:'Anna Lindqvist', alt:'Kol · Deniz teması · 2,5 sa'},
+      {sa:'14:30', ad:'Mehmet Yıldız', alt:'Bilek yazı · 1 sa'},
+      {sa:'17:00', ad:'Karin Dahl', alt:'Kol realistik 2. seans · 3 sa'}
+    ],
+    yorum:[
+      {ad:'Anna L.', p:5, t:'2 gün önce', m:'Mert çok titiz çalışıyor, çizimi benim istediğimden daha güzel çıkardı. Hijyen konusunda hiç tereddüt etmedim.', k:'Google'},
+      {ad:'Johan S.', p:5, t:'1 hafta önce', m:'Realistik portre yaptırdım, sonuç fotoğrafın aynısı. Alanya\'da bundan iyisi yok.', k:'Google'},
+      {ad:'Elif K.', p:4, t:'2 hafta önce', m:'İş güzel ama randevum 20 dakika gecikmeli başladı.', k:'Instagram'}
+    ]
+  },
+  deniz: {
+    ad:'Deniz', bas:'D', rol:'Artist · 7 yıl',
+    durum:'<span class="rz simdi">ÇALIŞIYOR</span>',
+    etiket:['Minimal','Fine line','Yazı','Geometrik'],
+    bugunIs:3, bugunSaat:'4 sa', puan:'4.8', doluluk:62,
+    tel:'+90 5** *** ** 48', basladi:'Haziran 2020', hakedis:'%40',
+    saatler:'12:00 – 21:00', izin:'Salı', dil:'TR · EN · RU',
+    perf:{is:64, ciro:'142.900 ₺', puan:'4.8', iptal:'%5'},
+    aylik:[['Tem',82],['Ağu',89],['Eyl',71],['Eki',66],['Kas',61],['Ara',64]],
+    azami:89,
+    hafta:[
+      {g:'PZT', st:'12–21', ad:'4 randevu', d:70},
+      {g:'SAL', izin:true},
+      {g:'ÇAR', st:'12–21', ad:'3 randevu', d:62, bugun:true},
+      {g:'PER', st:'12–21', ad:'4 randevu', d:76},
+      {g:'CUM', st:'12–21', ad:'5 randevu', d:88},
+      {g:'CMT', st:'12–22', ad:'5 randevu', d:91},
+      {g:'PAZ', st:'13–21', ad:'2 randevu', d:44}
+    ],
+    isler:[
+      {sa:'12:30', ad:'Erik Johansen', alt:'Sırt · Mitoloji 1. seans · 3 sa'},
+      {sa:'16:30', ad:'Lars Andersson', alt:'Kaburga yazı · 1,5 sa'},
+      {sa:'18:30', ad:'Olga Petrova', alt:'Ayak bileği minimal · 45 dk'}
+    ],
+    yorum:[
+      {ad:'Olga P.', p:5, t:'Bugün', m:'Çok ince bir çalışma, iğne acısını neredeyse hiç hissetmedim. Rusça konuşması da büyük rahatlık oldu.', k:'Google'},
+      {ad:'Sanna M.', p:5, t:'4 gün önce', m:'Fine line konusunda gerçekten uzman. Çizgiler kıl gibi ince ve kusursuz.', k:'Tripadvisor'},
+      {ad:'Ahmet T.', p:4, t:'10 gün önce', m:'Güzel iş çıkardı, fiyat da makuldü. Tek eksik stüdyoda bekleme alanı biraz küçük.', k:'Google'}
+    ]
+  },
+  ayca: {
+    ad:'Ayça', bas:'A', rol:'Piercing Uzmanı · 5 yıl',
+    durum:'<span class="rz onayli">MOLADA</span>',
+    etiket:['Piercing','Kulak','Yüz','Küçük dövme'],
+    bugunIs:2, bugunSaat:'1,5 sa', puan:'4.9', doluluk:34,
+    tel:'+90 5** *** ** 93', basladi:'Eylül 2022', hakedis:'%35',
+    saatler:'12:00 – 20:00', izin:'Çarşamba yarım gün',
+    dil:'TR · EN · DE',
+    perf:{is:96, ciro:'84.300 ₺', puan:'4.9', iptal:'%2'},
+    aylik:[['Tem',128],['Ağu',141],['Eyl',112],['Eki',98],['Kas',88],['Ara',96]],
+    azami:141,
+    hafta:[
+      {g:'PZT', st:'12–20', ad:'7 randevu', d:64},
+      {g:'SAL', st:'12–20', ad:'6 randevu', d:58},
+      {g:'ÇAR', st:'12–16', ad:'2 randevu', d:34, bugun:true},
+      {g:'PER', st:'12–20', ad:'8 randevu', d:72},
+      {g:'CUM', st:'12–20', ad:'9 randevu', d:84},
+      {g:'CMT', st:'12–22', ad:'12 randevu', d:100},
+      {g:'PAZ', izin:true}
+    ],
+    isler:[
+      {sa:'14:30', ad:'Sofia Nielsen', alt:'Omuz · Çiçek · 1 sa'},
+      {sa:'16:00', ad:'Jonas Virtanen', alt:'Kulak piercing · 30 dk'}
+    ],
+    yorum:[
+      {ad:'Sofia N.', p:5, t:'Bugün', m:'Çok nazik ve sakinleştirici. İlk dövmemdi, hiç korkmadım.', k:'Instagram'},
+      {ad:'Lena B.', p:5, t:'3 gün önce', m:'Helix piercing yaptırdım, steril ortam ve bakım anlatımı mükemmeldi.', k:'Google'},
+      {ad:'Katja H.', p:5, t:'1 hafta önce', m:'Almanca açıklama yapması çok iyi oldu, her adımı anladım.', k:'Google'}
+    ]
+  }
+};
+
+var SIRA = ['mert','deniz','ayca'];
+var secili = 'mert';
+
+/* --- üst kartlar --- */
+function kartlariYaz(){
+  var h = '';
+  SIRA.forEach(function(id){
+    var a = ARTIST[id];
+    h += '<button class="ar-kart' + (id===secili?' on':'') + '" data-id="' + id + '">' +
+      '<span class="ak-ust">' +
+        '<span class="bas buyuk' + (id===secili?' dolu':'') + '">' + a.bas + '</span>' +
+        '<span class="ak-kim"><b>' + a.ad + '</b><small>' + a.rol + '</small></span>' +
+        '<span class="ak-durum">' + a.durum + '</span>' +
+      '</span>' +
+      '<span class="ak-etiket">' +
+        a.etiket.map(function(e){ return '<i class="et et-mor">' + e + '</i>'; }).join('') +
+      '</span>' +
+      '<span class="ak-sayi">' +
+        '<span><span class="l">BUGÜN</span><span class="v">' + a.bugunIs + ' iş</span></span>' +
+        '<span><span class="l">SÜRE</span><span class="v">' + a.bugunSaat + '</span></span>' +
+        '<span><span class="l">PUAN</span><span class="v"><span class="yildiz">' + YIL + '</span>' + a.puan + '</span></span>' +
+      '</span>' +
+      '<span class="ak-dol">' +
+        '<span class="bar"><i class="' + (a.doluluk>=90?'dolu':'') + '" style="width:' + a.doluluk + '%"></i></span>' +
+        '<span class="tx"><b>Bugünün doluluğu</b><em>%' + a.doluluk + '</em></span>' +
+      '</span>' +
+    '</button>';
+  });
+  document.getElementById('kartlar').innerHTML = h;
+  document.querySelectorAll('.ar-kart').forEach(function(b){
+    b.addEventListener('click', function(){ secili = this.dataset.id; kartlariYaz(); detayYaz(); });
+  });
+}
+
+/* --- detay --- */
+function detayYaz(){
+  var a = ARTIST[secili];
+
+  /* haftalık program */
+  var h = '<div class="hafta">';
+  a.hafta.forEach(function(g){
+    h += '<div class="gun' + (g.bugun?' bugun':'') + (g.izin?' izin':'') + '">' +
+         '<b>' + g.g + '</b><div class="gun-ic">';
+    if(g.izin){
+      h += '<span class="izin-mt">İzin</span>';
+    } else {
+      h += '<span class="st">' + g.st + '</span><span class="ad">' + g.ad + '</span>' +
+           '<span class="gun-dol"><i class="' + (g.d>=95?'dolu':'') + '" style="width:' + g.d + '%"></i></span>';
+    }
+    h += '</div></div>';
+  });
+  h += '</div>' +
+    '<div class="prg-not"><span class="ic"><svg viewBox="0 0 24 24">' +
+    '<path d="M12 11v5.4M12 7.8v.1"/><circle cx="12" cy="12" r="8.4"/></svg></span>' +
+    '<span>Cumartesi günleri <b>22:00</b>\'ye kadar açık · Yaz döneminde kapanış <b>02:00</b></span></div>';
+  document.getElementById('s-program').innerHTML = h;
+
+  /* performans */
+  var p = a.perf;
+  var h2 = '<div class="perf">' +
+    '<div><p class="l">Aralık İşi</p><p class="v">' + p.is + '</p></div>' +
+    '<div><p class="l">Aralık Cirosu</p><p class="v">' + p.ciro + '</p></div>' +
+    '<div><p class="l">Ortalama Puan</p><p class="v iyi">' + p.puan + '</p></div>' +
+    '<div><p class="l">İptal Oranı</p><p class="v' + (parseInt(p.iptal.replace('%',''),10) >= 5 ? ' dikkat' : ' iyi') + '">' + p.iptal + '</p></div>' +
+    '</div><ul class="aylik">';
+  a.aylik.forEach(function(m){
+    h2 += '<li><span class="ay">' + m[0] + '</span>' +
+          '<span class="bar"><i style="width:' + Math.round(m[1] / a.azami * 100) + '%"></i></span>' +
+          '<span class="sy">' + m[1] + '</span></li>';
+  });
+  h2 += '</ul>';
+  document.getElementById('s-perf').innerHTML = h2;
+
+  /* yorumlar */
+  var h3 = '<ul class="yorumlar">';
+  a.yorum.forEach(function(y){
+    h3 += '<li><div class="yr-ust"><b>' + y.ad + '</b>' + yildizlar(y.p) +
+          '<small>' + y.t + '</small></div><p>' + y.m + '</p>' +
+          '<span class="kaynak">' + y.k + '</span></li>';
+  });
+  h3 += '</ul>';
+  document.getElementById('s-yorum').innerHTML = h3;
+
+  /* yan: bilgiler */
+  var B = [
+    ['Telefon', a.tel],
+    ['Başlangıç', a.basladi],
+    ['Hakediş', a.hakedis],
+    ['Çalışma', a.saatler],
+    ['İzin günü', a.izin],
+    ['Diller', a.dil]
+  ];
+  document.getElementById('yBilgi').innerHTML = B.map(function(b){
+    return '<li><span class="l">' + b[0] + '</span><span class="v">' + b[1] + '</span></li>';
+  }).join('');
+
+  /* yan: bugünkü işler */
+  document.getElementById('yIsBaslik').textContent = a.ad + ' · Bugün';
+  document.getElementById('yIsler').innerHTML = a.isler.map(function(i){
+    return '<li><span class="sa">' + i.sa + '</span>' +
+           '<span class="ne"><b>' + i.ad + '</b><small>' + i.alt + '</small></span></li>';
+  }).join('');
+}
+
+/* sekmeler */
+document.querySelectorAll('.ar-sol .sk').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.ar-sol .sk').forEach(function(x){
+      x.classList.remove('on'); x.setAttribute('aria-selected','false');
+    });
+    this.classList.add('on'); this.setAttribute('aria-selected','true');
+    document.querySelectorAll('.ar-sayfa').forEach(function(s){ s.hidden = true; });
+    document.getElementById('s-' + this.dataset.s).hidden = false;
+  });
+});
+
+kartlariYaz();
+detayYaz();
+</script>
 </body>
 </html>
