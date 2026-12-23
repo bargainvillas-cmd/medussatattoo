@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giriş · Medussa Panel</title>
+<link rel="icon" href="foto/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<style>
+/* ===== GİRİŞ ekranı ===== */
+body{background:var(--bg-soft);}
+.gr{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+
+/* --- sol: görsel --- */
+.gr-sol{position:relative;overflow:hidden;background:var(--side);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:var(--s7) var(--s6);}
+.gr-sol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.58;}
+.gr-sol .perde{position:absolute;inset:0;background:var(--violet-deep);
+  opacity:.62;mix-blend-mode:multiply;}
+.gr-marka{position:relative;z-index:1;display:flex;align-items:center;
+  margin-bottom:auto;}
+.gr-marka img{position:static;width:48px;height:48px;opacity:1;border-radius:999px;
+  box-shadow:0 2px 8px rgba(0,0,0,.34);flex:0 0 auto;}
+.gr-marka .mt{margin-left:var(--s3);line-height:1.25;}
+.gr-marka b{display:block;font-size:var(--f-lg);font-weight:700;color:#fff;
+  letter-spacing:-.01em;}
+.gr-marka span{display:block;font-size:var(--f-xs);color:#D8CEFF;}
+
+.gr-soz{position:relative;z-index:1;max-width:30ch;}
+.gr-soz h2{margin:0 0 var(--s3);font-size:28px;font-weight:700;color:#fff;
+  letter-spacing:-.02em;line-height:1.25;}
+.gr-soz p{margin:0;font-size:var(--f-md);color:#D8CEFF;line-height:1.6;}
+
+.gr-sayi{position:relative;z-index:1;display:flex;gap:var(--s6);
+  margin-top:var(--s6);padding-top:var(--s5);
+  border-top:1px solid rgba(255,255,255,.22);}
+.gr-sayi div b{display:block;font-size:var(--f-xl);font-weight:700;color:#fff;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.gr-sayi div span{display:block;font-size:var(--f-xs);color:#D8CEFF;margin-top:2px;}
+
+/* --- sağ: form --- */
+.gr-sag{display:flex;align-items:center;justify-content:center;
+  padding:var(--s6) var(--s5);}
+.gr-kart{width:100%;max-width:382px;}
+
+.gr-bas{margin-bottom:var(--s6);}
+.gr-bas h1{margin:0 0 var(--s2);font-size:var(--f-xl);font-weight:700;
+  letter-spacing:-.015em;}
+.gr-bas p{margin:0;font-size:var(--f-sm);color:var(--muted);}
+
+.alan{margin-bottom:var(--s4);}
+.alan label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+/* panel.css'teki .kutu ile çakışmasın diye ayrı ad (23.12) */
+.alan .sarma{position:relative;}
+.alan input{width:100%;height:46px;padding:0 var(--s4);
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);
+  box-shadow:inset 0 1px 0 #fff, var(--shadow);
+  font-family:inherit;font-size:var(--f-sm);color:var(--ink);outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;}
+.alan input:focus{border-color:var(--violet);
+  box-shadow:inset 0 1px 0 #fff, 0 0 0 3px rgba(83,19,174,.12);}
+.alan input[type=password]{padding-right:46px;letter-spacing:.14em;}
+.goz{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:34px;height:34px;border:0;border-radius:8px;background:transparent;
+  cursor:pointer;display:grid;place-items:center;
+  transition:background .15s ease;}
+.goz:hover{background:var(--violet-wash);}
+.goz:focus-visible{outline:2px solid var(--violet);outline-offset:1px;}
+.goz svg{width:18px;height:18px;display:block;stroke:var(--muted);stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+.satir{display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:var(--s5);gap:var(--s3);flex-wrap:wrap;}
+.hatirla{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;}
+.hatirla input{width:17px;height:17px;accent-color:var(--violet);cursor:pointer;margin:0;}
+.unuttum{font-size:13px;font-weight:600;color:var(--violet-deep);text-decoration:none;}
+.unuttum:hover{text-decoration:underline;}
+
+.gir{width:100%;height:48px;border:1px solid var(--violet);border-radius:10px;
+  background:var(--violet);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);
+  font-family:inherit;font-size:var(--f-md);font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;}
+.gir:hover{background:var(--violet-deep);border-color:var(--violet-deep);
+  transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow-hover);}
+.gir:active{transform:translateY(0);box-shadow:var(--shadow-press);}
+.gir:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.gir .ic{width:17px;height:17px;flex:0 0 auto;display:block;}
+.gir .ic svg{width:17px;height:17px;display:block;stroke:#fff;stroke-width:1.7;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* hata */
+.hata{display:flex;align-items:flex-start;gap:var(--s3);margin-bottom:var(--s4);
+  padding:var(--s3) var(--s4);border-radius:10px;
+  background:#F7E4DC;border:1px solid #E8C4B2;}
+.hata[hidden]{display:none;}
+.hata .ic{width:18px;height:18px;flex:0 0 auto;display:block;margin-top:1px;}
+.hata .ic svg{width:18px;height:18px;display:block;stroke:#A8431F;stroke-width:1.7;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.hata p{margin:0;font-size:13px;color:#8E3A1A;line-height:1.5;}
+
+/* rol seçici (önizleme) */
+.rol{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line);}
+.rol > p{margin:0 0 var(--s3);font-size:11.5px;font-weight:700;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;}
+.rol-sec{display:flex;flex-direction:column;gap:var(--s2);}
+.rl{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;
+  padding:11px var(--s4);border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--surface);box-shadow:var(--shadow);cursor:pointer;
+  font-family:inherit;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;}
+.rl:hover{background:var(--violet-wash);border-color:#C6B9E2;transform:translateY(-1px);}
+.rl:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.rl .ic{width:32px;height:32px;flex:0 0 auto;border-radius:9px;
+  background:var(--violet-wash);display:grid;place-items:center;}
+.rl .ic svg{width:17px;height:17px;display:block;stroke:var(--violet);stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.rl .mt{flex:1;min-width:0;}
+.rl b{display:block;font-size:13.5px;font-weight:600;}
+.rl small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
+.rl .ok{width:15px;height:15px;flex:0 0 auto;display:block;}
+.rl .ok svg{width:15px;height:15px;display:block;stroke:var(--muted);stroke-width:1.8;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+.gr-dip{margin-top:var(--s5);text-align:center;font-size:11.5px;color:var(--muted);
+  line-height:1.6;}
+.gr-dip a{color:var(--violet-deep);text-decoration:none;font-weight:600;}
+.gr-dip a:hover{text-decoration:underline;}
+
+/* kırılım */
+@media (max-width:880px){
+  .gr{grid-template-columns:1fr;}
+  .gr-sol{display:none;}
+  .gr-sag{min-height:100vh;padding:var(--s5) var(--s4);align-items:flex-start;
+    padding-top:var(--s7);}
+  .gr-kart{max-width:none;}
+  /* mobilde marka yukarı taşınır */
+  .mob-marka{display:flex;}
+}
+.mob-marka{display:none;align-items:center;margin-bottom:var(--s6);}
+.mob-marka img{width:44px;height:44px;border-radius:999px;flex:0 0 auto;
+  box-shadow:0 1px 4px rgba(31,27,46,.22);}
+.mob-marka .mt{margin-left:var(--s3);line-height:1.25;}
+.mob-marka b{display:block;font-size:var(--f-md);font-weight:700;letter-spacing:-.01em;}
+.mob-marka span{display:block;font-size:var(--f-xs);color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="gr">
+
+  <!-- ===== SOL: görsel ===== -->
+  <section class="gr-sol" aria-hidden="true">
+    <img src="foto/slider-1.jpg" alt="">
+    <span class="perde"></span>
+
+    <div class="gr-marka">
+      <img src="foto/logo.png" alt="Medussa Tattoo">
+      <span class="mt"><b>Medussa Tattoo</b><span>Alanya · Since 2002</span></span>
+    </div>
+
+    <div class="gr-soz">
+      <h2>Günün işini tek ekrandan yönet</h2>
+      <p>Randevu, muvafakat, ödeme ve bakım takibi — hepsi aynı yerde, sekiz dilde.</p>
+    </div>
+
+    <div class="gr-sayi">
+      <div><b>24</b><span>yıllık stüdyo</span></div>
+      <div><b>3</b><span>artist</span></div>
+      <div><b>8</b><span>dil</span></div>
+    </div>
+  </section>
+
+  <!-- ===== SAĞ: form ===== -->
+  <section class="gr-sag">
+    <div class="gr-kart">
+
+      <div class="mob-marka">
+        <img src="foto/logo.png" alt="Medussa Tattoo">
+        <span class="mt"><b>Medussa Tattoo</b><span>Alanya · Since 2002</span></span>
+      </div>
+
+      <div class="gr-bas">
+        <h1>Panele giriş</h1>
+        <p>Stüdyo hesabınızla oturum açın.</p>
+      </div>
+
+      <div class="hata" id="hata" hidden>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4.4M12 16.6v.1"/><path d="M10.3 4.4L3 17.2a2 2 0 0 0 1.7 3h14.6a2 2 0 0 0 1.7-3L13.7 4.4a2 2 0 0 0-3.4 0z"/></svg></span>
+        <p id="hataMt">E-posta veya parola hatalı.</p>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="alan">
+          <label for="eposta">E-posta</label>
+          <div class="sarma">
+            <input type="email" id="eposta" name="eposta" autocomplete="username"
+                   placeholder="ad@medussatattoo.com" required>
+          </div>
+        </div>
+
+        <div class="alan">
+          <label for="parola">Parola</label>
+          <div class="sarma">
+            <input type="password" id="parola" name="parola" autocomplete="current-password"
+                   placeholder="••••••••" required>
+            <button type="button" class="goz" id="goz" aria-label="Parolayı göster">
+              <svg viewBox="0 0 24 24" id="gozIkon">
+                <path d="M2.4 12s3.6-6.4 9.6-6.4S21.6 12 21.6 12s-3.6 6.4-9.6 6.4S2.4 12 2.4 12z"/>
+                <circle cx="12" cy="12" r="2.8"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="satir">
+          <label class="hatirla"><input type="checkbox" id="hatirla" checked> Beni hatırla</label>
+          <a class="unuttum" href="#">Parolamı unuttum</a>
+        </div>
+
+        <button type="submit" class="gir">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M14.5 16.5L19 12l-4.5-4.5"/><path d="M19 12H9.5"/><path d="M12 19.5H6.5A1.5 1.5 0 0 1 5 18V6a1.5 1.5 0 0 1 1.5-1.5H12"/></svg></span>
+          Giriş Yap
+        </button>
+      </form>
+
+      <!-- önizleme: rol seçimi -->
+      <div class="rol">
+        <p>Önizleme · rol seçerek girin</p>
+        <div class="rol-sec">
+          <button class="rl" data-git="bolumler.html">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.8V20h11V9.8"/></svg></span>
+            <span class="mt"><b>Enis · Stüdyo Sahibi</b><small>Bölümler ekranına açılır</small></span>
+            <span class="ok"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+          </button>
+          <button class="rl" data-git="bugun.html">
+            <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3.4"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.6v3.5M15.7 3.6v3.5"/></svg></span>
+            <span class="mt"><b>Resepsiyon</b><small>Bugün ekranına açılır</small></span>
+            <span class="ok"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+          </button>
+          <button class="rl" data-git="artist-gun.html">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3.6 19.4c2.6 0 2.6-2.8 4.4-8.6 1.2-3.9 2.6-5.6 3.9-5.2 1.3.4 1.1 2.6-.4 6.4-1.3 3.3-2.3 5.4-1.2 6 1.3.7 3-2 4.6-2 1.4 0 1.2 1.8 2.6 1.8 1 0 1.9-.6 2.9-1.6"/></svg></span>
+            <span class="mt"><b>Artist · Mert</b><small>Kendi gününe açılır (telefon)</small></span>
+            <span class="ok"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="gr-dip">
+        Parolanızı mı unuttunuz? Stüdyo yöneticisi sıfırlayabilir.<br>
+        <a href="#">Yardım</a> · <a href="#">Gizlilik</a>
+      </p>
+
+    </div>
+  </section>
+</div>
+
+<script>
+/* parola göster / gizle */
+var pr = document.getElementById('parola');
+var gz = document.getElementById('goz');
+var AC = '<path d="M2.4 12s3.6-6.4 9.6-6.4S21.6 12 21.6 12s-3.6 6.4-9.6 6.4S2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.8"/>';
+var KP = '<path d="M9.9 5.9A8.6 8.6 0 0 1 12 5.6c6 0 9.6 6.4 9.6 6.4a17 17 0 0 1-3.1 3.9M6.6 7.8A17 17 0 0 0 2.4 12s3.6 6.4 9.6 6.4c1.5 0 2.8-.4 4-1"/><path d="M10.1 10.1a2.8 2.8 0 0 0 3.8 3.8"/><path d="M3.6 3.6l16.8 16.8"/>';
+gz.addEventListener('click', function(){
+  var acik = pr.type === 'text';
+  pr.type = acik ? 'password' : 'text';
+  document.getElementById('gozIkon').innerHTML = acik ? AC : KP;
+  gz.setAttribute('aria-label', acik ? 'Parolayı göster' : 'Parolayı gizle');
+  pr.focus();
+});
+
+/* form — örnek doğrulama */
+document.getElementById('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var h = document.getElementById('hata'), m = document.getElementById('hataMt');
+  var ep = document.getElementById('eposta').value.trim();
+  var pa = pr.value;
+  if(!ep || !pa){
+    m.textContent = 'E-posta ve parola alanlarını doldurun.';
+    h.hidden = false; return;
+  }
+  if(ep.indexOf('@') < 1){
+    m.textContent = 'Geçerli bir e-posta adresi girin.';
+    h.hidden = false; return;
+  }
+  m.textContent = 'Bu bir tasarım önizlemesi — gerçek giriş henüz bağlı değil. Aşağıdan rol seçerek panele girebilirsiniz.';
+  h.hidden = false;
+});
+
+/* rol seçimi */
+document.querySelectorAll('.rl').forEach(function(b){
+  b.addEventListener('click', function(){ location.href = this.dataset.git; });
+});
+</script>
+</body>
+</html>

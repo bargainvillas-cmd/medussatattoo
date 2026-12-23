@@ -111,7 +111,7 @@ function menuKur(){
     h+='</div>';
   });
   h+='<div class="side-foot"><p class="last">Son giriş: <span id="lastLogin">—</span></p>'
-   + '<button class="out"><span class="ic">'+CIKIS_IKON+'</span><span>Çıkış</span></button></div>';
+   + '<button class="out" onclick="location.href=\'giris.html\'"><span class="ic">'+CIKIS_IKON+'</span><span>Çıkış</span></button></div>';
   yan.insertAdjacentHTML('beforeend', h);
 }
 
