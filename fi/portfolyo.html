@@ -19,9 +19,25 @@
   max-width:56ch;line-height:1.65;}
 
 /* süzgeç çubuğu */
-.suz-bar{position:sticky;top:57px;z-index:20;background:rgba(255,255,255,.96);
-  backdrop-filter:saturate(1.6) blur(8px);
-  border-bottom:1px solid var(--line);padding:var(--s4) 0;margin-bottom:var(--s5);}
+/* 23.12 — süzgeç çubuğu
+   1) top değeri 57 px'e sabitti, menü 65 px'di: aradaki 8 px'ten
+      fotoğraflar sızıyordu. Artık menü yüksekliğini JS ölçüp
+      --menu-y değişkenine yazıyor, çubuk ona oturuyor.
+   2) Aşağı kaydırınca çubuk yukarı kayıp gizleniyor (tam ekran görüntü),
+      yukarı kaydırınca geri geliyor. Sayfanın en üstünde hep açık. */
+.suz-bar{position:sticky;top:var(--menu-y,65px);z-index:50;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);padding:var(--s4) 0;margin-bottom:var(--s5);
+  transition:transform .26s cubic-bezier(.4,0,.2,1), box-shadow .2s ease;
+  will-change:transform;}
+/* kendi boyu kadar yukarı: alt kenarı menünün alt kenarına oturur,
+   menü z-index 60 olduğu için tamamen onun arkasında kalır */
+.suz-bar.gizli{transform:translateY(-100%);box-shadow:none;pointer-events:none;}
+.suz-bar.yuzuyor{box-shadow:0 6px 18px rgba(31,27,46,.10);}
+
+/* çubuk gizliyken etkin süzgecin adı menüde kalır: müşteri
+   neye baktığını hep bilir, tıklayınca çubuk geri gelir */
+.etkin-cip{display:none;}
   background:var(--surface);box-shadow:var(--shadow);font-family:inherit;font-size:13px;
   font-weight:600;color:var(--ink);cursor:pointer;
   display:inline-flex;align-items:center;gap:7px;
@@ -100,7 +116,7 @@
 
 
 @media (max-width:720px){
-  .suz-bar{top:53px;padding:var(--s3) 0;}
+  .suz-bar{padding:var(--s3) 0;}
   }
 
 /* 23.12 — süzgeçler .cip standardına geçti, kutular eşit yükseklikte hizalı */
@@ -638,11 +654,17 @@ function suzgecYaz(){
       suzgecYaz(); ekle();
       /* 23.12: scrollIntoView ızgaranın ortasına atıyor, ilk satır
          sticky çubuğun altında kalıyordu. Çubuğun hemen altına indir. */
+      /* 23.12: çubuk artık kaydırmayla gizlenebildiği için anlık
+         konumundan hesaplamak yanlış. Süzgeçten sonra çubuğu açıp
+         ızgaranın ilk satırını onun tam altına getiriyoruz. */
       var cubuk = document.querySelector('.suz-bar');
       var alan  = document.querySelector('.pf-alan');
-      var altSinir = cubuk ? cubuk.getBoundingClientRect().bottom : 0;
-      var fark = alan.getBoundingClientRect().top - altSinir - 14;
-      window.scrollTo({top: window.pageYOffset + fark, behavior: 'smooth'});
+      if(cubuk) cubuk.classList.remove('gizli');
+      var mY = parseInt(getComputedStyle(document.documentElement)
+                 .getPropertyValue('--menu-y'), 10) || 65;
+      var cY = cubuk ? cubuk.offsetHeight : 0;
+      var hedef = alan.getBoundingClientRect().top + window.pageYOffset - mY - cY - 14;
+      window.scrollTo({top: Math.max(0, hedef), behavior: 'smooth'});
     });
   });
 }
@@ -720,6 +742,63 @@ ucGozlemci.observe(document.getElementById('yukleUcu'));
 
 suzgecYaz();
 ekle();
+
+/* ------------------------------------------------------------------
+   SÜZGEÇ ÇUBUĞU — aşağı kaydırınca gizlenir, yukarı kaydırınca gelir
+   (Gökhan'ın önerisi, 23.12). Amaç: işleri tam ekran görebilmek.
+   Kurallar:
+     - sayfanın en üstünde çubuk her zaman açık
+     - aşağı doğru 10 px'ten fazla kaydırınca gizlenir
+     - yukarı doğru en ufak hareket geri getirir
+     - klavyeyle gezinenler için: çubuğa odak gelince geri gelir
+------------------------------------------------------------------ */
+(function(){
+  var cubuk = document.querySelector('.suz-bar');
+  if(!cubuk) return;
+  var sonY = window.pageYOffset, birikim = 0;
+
+  /* Fare tekerleği tek seferde değil, onlarca küçük adımda kaydırıyor.
+     Adım başına eşik koyunca hiçbiri eşiği geçmiyordu; bu yüzden yön
+     değişene kadar mesafeyi biriktiriyoruz. (23.12) */
+  var ASAGI = 70;   /* bu kadar aşağı inince çubuk gizlenir */
+  var YUKARI = 24;  /* bu kadar yukarı çıkınca hemen geri gelir */
+
+  function menuY(){
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--menu-y');
+    return parseInt(v, 10) || 65;
+  }
+  function ac(){ cubuk.classList.remove('gizli'); }
+  function kapat(){ cubuk.classList.add('gizli'); }
+
+  function bak(){
+    var y = window.pageYOffset;
+    var fark = y - sonY;
+    sonY = y;
+
+    /* sayfanın başındayken çubuk her zaman açık */
+    if(y <= menuY() + cubuk.offsetHeight + 40){
+      birikim = 0; ac(); cubuk.classList.remove('yuzuyor'); return;
+    }
+    /* yön değiştiyse birikimi sıfırla */
+    if((fark > 0) !== (birikim > 0)) birikim = 0;
+    birikim += fark;
+
+    if(birikim > ASAGI){ kapat(); birikim = ASAGI; }
+    else if(birikim < -YUKARI){ ac(); cubuk.classList.add('yuzuyor'); birikim = -YUKARI; }
+  }
+
+  /* Doğrudan çağrı + zaman kısıtı. requestAnimationFrame'e bağlamak
+     bazı ortamlarda hiç tetiklenmemesine yol açıyordu. */
+  var sonCagri = 0;
+  window.addEventListener('scroll', function(){
+    var t = Date.now();
+    if(t - sonCagri < 50) return;
+    sonCagri = t;
+    bak();
+  }, {passive:true});
+
+  cubuk.addEventListener('focusin', ac);
+})();
 </script>
 <script async src="https://www.instagram.com/embed.js"></script>
 </body>

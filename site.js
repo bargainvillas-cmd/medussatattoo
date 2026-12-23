@@ -245,3 +245,22 @@
   var m = document.getElementById('anaMenu');
   if(m) m.addEventListener('click', function(e){ if(e.target.tagName === 'A') kapat(); });
 })();
+
+/* ------------------------------------------------------------------
+   MENÜ YÜKSEKLİĞİ (23.12)
+   Yapışkan ikinci çubuklar (portfolyo süzgeci) menünün tam altına
+   otursun diye yüksekliği ölçüp --menu-y değişkenine yazıyoruz.
+   Sabit 57px yazılıydı, menü 65px'ti: aradaki boşluktan içerik sızıyordu.
+------------------------------------------------------------------ */
+(function(){
+  var nav = document.querySelector('.nav');
+  if(!nav) return;
+  function olc(){
+    document.documentElement.style.setProperty(
+      '--menu-y', Math.round(nav.getBoundingClientRect().height) + 'px');
+  }
+  olc();
+  window.addEventListener('resize', olc);
+  if(window.ResizeObserver) new ResizeObserver(olc).observe(nav);
+  window.addEventListener('load', olc);
+})();
