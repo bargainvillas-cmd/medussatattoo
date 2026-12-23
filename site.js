@@ -109,3 +109,94 @@
   document.addEventListener('click',kapat);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') kapat(); });
 })();
+
+/* ------------------------------------------------------------------
+   MÜŞTERİ YORUMLARI — kaydırmalı ray
+   Ray'in kendisi native scroller: JS olmasa da parmakla kaydırılır.
+   ------------------------------------------------------------------ */
+(function(){
+  var ray = document.getElementById('yrmRay');
+  if(!ray) return;
+  var kartlar = [].slice.call(ray.querySelectorAll('.yk'));
+  if(!kartlar.length) return;
+  var geri = document.getElementById('yrmGeri'),
+      ileri = document.getElementById('yrmIleri'),
+      say  = document.getElementById('yrmSay'),
+      duruk = window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      zaman = null;
+
+  function etkin(){
+    var sol = ray.scrollLeft, en = 1e9, k = 0;
+    for(var i=0;i<kartlar.length;i++){
+      var f = Math.abs(kartlar[i].offsetLeft - ray.offsetLeft - sol);
+      if(f < en){ en = f; k = i; }
+    }
+    return k;
+  }
+  function yaz(){
+    var i = etkin();
+    if(say) say.textContent = (i+1) + ' / ' + kartlar.length;
+    var son = ray.scrollLeft >= ray.scrollWidth - ray.clientWidth - 2;
+    if(geri)  geri.disabled  = ray.scrollLeft <= 2;
+    if(ileri) ileri.disabled = son;
+  }
+  function git(yon){
+    var i = Math.min(kartlar.length-1, Math.max(0, etkin() + yon));
+    ray.scrollTo({left: kartlar[i].offsetLeft - ray.offsetLeft,
+                  behavior: duruk ? 'auto' : 'smooth'});
+  }
+  if(geri)  geri.addEventListener('click',  function(){ git(-1); dur(); });
+  if(ileri) ileri.addEventListener('click', function(){ git(1);  dur(); });
+  ray.addEventListener('scroll', function(){
+    clearTimeout(ray._t); ray._t = setTimeout(yaz, 90);
+  });
+  ray.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight'){ e.preventDefault(); git(1);  dur(); }
+    if(e.key === 'ArrowLeft'){  e.preventDefault(); git(-1); dur(); }
+  });
+
+  /* uzun yorumu aç/kapa */
+  ray.addEventListener('click', function(e){
+    var v = e.target.closest ? e.target.closest('.yk-dev') : null;
+    if(!v) return;
+    var kart = v.closest('.yk'), acik = kart.classList.toggle('acik');
+    v.setAttribute('aria-expanded', String(acik));
+    v.textContent = acik ? 'Kısalt' : 'Devamını oku';
+    dur();
+  });
+
+  /* orijinal metni aç/kapa — müşterinin kendi sözü */
+  ray.addEventListener('click', function(e){
+    var d = e.target.closest ? e.target.closest('.yk-ac') : null;
+    if(!d) return;
+    var kutu = d.closest('.yk').querySelector('.yk-o');
+    if(!kutu) return;
+    var acik = !kutu.hidden;
+    kutu.hidden = acik;
+    d.setAttribute('aria-expanded', String(!acik));
+    d.textContent = acik ? 'Orijinali göster' : 'Orijinali gizle';
+    dur();
+  });
+
+  /* 6 saniyede bir ilerler; sona gelince başa döner.
+     Kullanıcı dokununca durur — okuyan birini kaçırmamak için. */
+  function kur(){
+    if(duruk) return;
+    zaman = setInterval(function(){
+      var son = ray.scrollLeft >= ray.scrollWidth - ray.clientWidth - 2;
+      if(son) ray.scrollTo({left:0, behavior:'smooth'});
+      else git(1);
+    }, 6000);
+  }
+  function dur(){ clearInterval(zaman); zaman = null; }
+  ray.addEventListener('pointerdown', dur);
+  ray.addEventListener('focusin', dur);
+
+  yaz();
+  /* görünür olunca başlat, ekrandan çıkınca durdur */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(g){
+      g.forEach(function(x){ if(x.isIntersecting){ if(!zaman) kur(); } else dur(); });
+    }, {threshold:.25}).observe(ray);
+  } else kur();
+})();

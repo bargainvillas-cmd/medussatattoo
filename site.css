@@ -419,6 +419,105 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
   .ft-alt-in{flex-direction:column;align-items:flex-start;gap:6px;}
 }
 
+
+/* =====================================================================
+   MÜŞTERİ YORUMLARI — Google'dan çekilen 78 metinli yorum
+   ===================================================================== */
+.yorumlar{background:var(--bg-soft);}
+.yrm{display:grid;grid-template-columns:260px 1fr;gap:var(--s6);align-items:start;}
+
+/* --- sol: puan özeti --- */
+.yrm-ozet{background:var(--violet-deep);border-radius:var(--r);
+  padding:var(--s6) var(--s5);text-align:center;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), var(--shadow-up);
+  position:sticky;top:96px;}
+.yo-puan{display:block;font-size:52px;font-weight:700;line-height:1;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+.yrm-ozet .yz{margin:var(--s3) 0 var(--s2);}
+.yo-adet{display:block;font-size:13px;color:#D8CEFF;margin-bottom:var(--s5);}
+.yo-btn{width:100%;justify-content:center;}
+
+/* --- yıldızlar --- */
+.yz{display:inline-flex;gap:3px;align-items:center;}
+.yz svg{width:17px;height:17px;display:block;}
+.yz svg.dolu{fill:var(--gold);stroke:none;}
+.yz svg.bos{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.45;}
+
+/* --- sağ: kaydırmalı ray --- */
+.yrm-sag{min-width:0;}
+.yrm-ray{display:flex;gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;padding:var(--s1) var(--s1) var(--s4);
+  scrollbar-width:none;-ms-overflow-style:none;}
+.yrm-ray::-webkit-scrollbar{display:none;}
+.yrm-ray:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:var(--r);}
+
+.yk{flex:0 0 332px;min-width:0;scroll-snap-align:start;
+  display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  padding:var(--s5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);}
+.yk .yz{margin-bottom:var(--s3);}
+.yk-m{margin:0;flex:1;}
+.yk-m p{margin:0;font-size:14px;line-height:1.62;color:var(--ink);}
+/* 23.12: en uzun yorum butun kartlari 386px'e cikariyordu; ortalama yorum
+   108 karakter. Uzun olanlar 7 satirda kesilir, isteyen acar. */
+.yk.uzun .yk-m p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;
+  overflow:hidden;}
+.yk.uzun.acik .yk-m p{-webkit-line-clamp:unset;overflow:visible;}
+.yk-dev{align-self:flex-start;margin-top:var(--s2);font-size:12px;font-weight:600;
+  color:var(--violet);background:none;border:0;padding:2px 0;cursor:pointer;
+  font-family:inherit;text-decoration:underline;text-underline-offset:2px;}
+.yk-dev:hover{color:var(--violet-deep);}
+.yk-dev:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:3px;}
+.yk-kim{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);}
+.yk-kim b{font-size:13.5px;font-weight:600;color:var(--ink);}
+.yk-kim span{font-size:12px;color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums;}
+
+/* çeviri satırı — müşterinin kendi sözü bir tık uzakta */
+.yk-cev{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:var(--s3);}
+.yk-et{font-size:11.5px;color:var(--muted);}
+.yk-ac{font-size:11.5px;font-weight:600;color:var(--violet);background:none;
+  border:0;padding:2px 0;cursor:pointer;text-decoration:underline;
+  text-underline-offset:2px;font-family:inherit;}
+.yk-ac:hover{color:var(--violet-deep);}
+.yk-ac:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:3px;}
+.yk-o{margin:var(--s3) 0 0;padding:var(--s3);background:var(--violet-wash);
+  border-radius:8px;}
+.yk-o p{margin:0;font-size:13px;line-height:1.55;color:#4A4760;}
+
+/* --- alt kumanda --- */
+.yrm-alt{display:flex;align-items:center;gap:var(--s3);}
+.yrm-ok{width:40px;height:40px;flex:0 0 auto;border-radius:10px;
+  background:var(--surface);border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow);
+  display:grid;place-items:center;cursor:pointer;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;}
+.yrm-ok svg{width:19px;height:19px;stroke:var(--violet-deep);stroke-width:1.9;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.yrm-ok:hover{background:var(--violet-wash);transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow-hover);}
+.yrm-ok:active{transform:none;box-shadow:var(--shadow-press);}
+.yrm-ok:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.yrm-ok[disabled]{opacity:.38;cursor:default;transform:none;}
+.yrm-say{font-size:13px;font-weight:600;color:var(--muted);
+  font-variant-numeric:tabular-nums;}
+
+@media (max-width:900px){
+  .yrm{grid-template-columns:1fr;gap:var(--s5);}
+  .yrm-ozet{position:static;display:flex;align-items:center;justify-content:center;
+    gap:var(--s4);flex-wrap:wrap;padding:var(--s4) var(--s5);text-align:left;}
+  .yo-puan{font-size:38px;}
+  .yrm-ozet .yz{margin:0;}
+  .yo-adet{margin:0;}
+  .yo-btn{width:auto;}
+}
+@media (max-width:520px){
+  .yk{flex-basis:84vw;}
+  .yrm-ozet{flex-direction:column;text-align:center;gap:var(--s2);padding:var(--s5);}
+  .yo-btn{width:100%;margin-top:var(--s3);}
+}
+
 /* ================= KIRILIM ================= */
 @media (max-width:1100px){ .temalar{grid-template-columns:repeat(3,1fr);} .isler{grid-template-columns:repeat(2,1fr);} .guven{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:767px){
