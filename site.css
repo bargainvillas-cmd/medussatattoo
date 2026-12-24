@@ -557,7 +557,12 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
    aralıklar eşit. auto-FILL kullanılır (auto-fit değil): son satırda
    eksik varsa kalanlar esnemez, hepsi aynı boyda kalır.
    ===================================================================== */
-.cip-gr{display:grid;gap:var(--s2);
+/* 24.12 — grid-auto-rows:1fr ŞART. Izgara her satırı kendi içeriğine göre
+   boyutlandırıyordu: kartlar iki satıra düştüğünde kısa metinli satır
+   2 px alçak kalıyordu (Rusça, 1024 px tablet, hizmet kartları 73/75).
+   Tablet denetimi eklenince çıktı; telefonda kartlar tek sütun olduğu
+   için hiç görünmüyordu. 1fr bütün satırları en yükseğe eşitler. */
+.cip-gr{display:grid;gap:var(--s2);grid-auto-rows:1fr;
   grid-template-columns:repeat(auto-fill,minmax(var(--cip-en,152px),1fr));}
 .cip-gr.dar{--cip-en:122px;}
 .cip-gr.genis{--cip-en:176px;}
@@ -834,6 +839,15 @@ a.trust .dis svg{stroke-width:2;}
   background:var(--surface);border-top:1px solid var(--line-strong);
   box-shadow:0 -6px 20px rgba(31,27,46,.14);}
 .dil-serit.acik{display:flex;}
+/* 24.12 akşamı — şerit 153 px ve alta SABİT. body'de alt dolgu olmayınca
+   sayfanın son 153 pikseli kalıcı olarak şeridin altında kalıyordu:
+   kaydırsanız da kurtaramıyordunuz. Şerit açıkken sayfaya o kadar dolgu
+   eklenir; şerit kapanınca dolgu da gider. */
+body:has(.dil-serit.acik){padding-bottom:160px;}
+@supports not selector(:has(*)){
+  /* :has desteklemeyen eski motorlar için JS .serit-var sınıfını ekler */
+  body.serit-var{padding-bottom:160px;}
+}
 /* 24.12 akşamı: mobil menü açıkken şerit gizlenir, yoksa alta sabit şerit
    (z-index:60) menünün (z-index:40) son maddelerini örtüp dokunuşu yutuyor.
    Üç sınıf birden yazıldı ki .acik ile çakışmasın, sıradan bağımsız kazansın. */

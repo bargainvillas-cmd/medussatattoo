@@ -40,9 +40,14 @@ SAYFA = ['anasayfa.html', 'portfolyo.html', 'hijyen.html', 'randevu.html',
          'hakkimizda.html', 'sss.html', 'bakim.html', 'piercing.html',
          'stiller.html', 'gecici-dovme.html', 'artistler.html', 'iletisim.html']
 
-# 3 genislik x Turkce, sonra 390 px x uzun kelimeli diller
-PLAN = [(360, 'tr'), (390, 'tr'), (412, 'tr'),
-        (390, 'ru'), (390, 'de'), (390, 'pl')]
+# Telefon, TABLET ve masaustu. 24.12 aksami Gokhan sordu: "tablette?"
+# Kapi yalniz 360/390/412'ye bakiyordu — tablet acikta kalmisti.
+# 768 ve 1024 kritik: menu kirilimi 959 px, yani 768 mobil duzen,
+# 1024 masaustu duzen. Ikisi de denetlenir.
+PLAN = [(360, 'tr'), (390, 'tr'), (412, 'tr'),       # telefon
+        (768, 'tr'), (820, 'tr'), (1024, 'tr'),      # tablet (dikey/yatay)
+        (390, 'ru'), (390, 'de'), (390, 'pl'),       # uzun kelimeli diller, telefon
+        (768, 'de'), (1024, 'ru')]                   # uzun kelimeli diller, tablet
 
 
 def yol(dil, sayfa):
@@ -188,6 +193,56 @@ JS = r"""
     }
   });
 
+  /* ---------- G. GORUNMEZ ORTU — SAYFANIN TAMAMINDA ----------
+     24.12'de iki kez bir sey dokunusu yuttu ve ikisi de GOZLE GORUNMEZDI:
+       1. Dil seridi (fixed, z-index 60) acik menunun son maddelerini ortu.
+       2. .malt::before koprusu medya sorgusuna alinmayinca mobilde
+          "Ana Sayfa" ve "Hijyen" baglantilarinin alt kenarini yuttu.
+     O sirada ortu denetimi YALNIZ acik menude calisiyordu; ikisi de
+     onun disindaydi. Artik sayfadaki her tiklanabilir ogenin uc noktasi
+     (ust kenar, orta, alt kenar) denetlenir — parmak hepsine denk gelir.
+     Kendi ::before/::after'ini ortu sayma: oge kendi alanini genisletiyor.
+
+     ONEMLI: once oge EKRANIN ORTASINA kaydirilir. Alta sabit bir serit
+     o an ekranin altindaki her seyi ortuyor gorunur — bu normaldir,
+     kullanici kaydirip kurtarir. Gercek sorun, oge ORTADAYKEN bile
+     ortuluyse vardir. Ilk surum bunu yapmadi ve her sayfada 8 sahte
+     uyari uretti. */
+  const tiklanabilir = [...document.querySelectorAll('a[href], button, summary')]
+    .filter(gor).slice(0, 120);
+  for (const e of tiklanabilir) {
+    e.scrollIntoView({block: 'center', behavior: 'instant'});
+    const r = e.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    const x = r.left + r.width / 2;
+    for (const [ad, y] of [['üst', r.top + 2], ['orta', r.top + r.height / 2], ['alt', r.bottom - 2]]) {
+      if (x < 0 || x > innerWidth || y < 0 || y > innerHeight) continue;
+      const u = document.elementFromPoint(x, y);
+      if (!u || u === e || e.contains(u) || u.contains(e)) continue;
+      const t = (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 22);
+      if (!t) continue;
+
+      /* GORUNUR mu, GORUNMEZ mi? Ayrim onemli:
+         - Gorunmez ortu (seffaf zemin, kenarligi yok): kullanici baglantiyi
+           goruyor, dokunuyor, hicbir sey olmuyor. HER ZAMAN hata.
+           24.12'deki .malt::before koprusu tam buydu.
+         - Gorunur oge (yapiskan suzgec cubugu gibi): kullanici ustundekini
+           gorur, kaydirir. Yalnizca ogenin ORTASINI ortuyorsa hata;
+           kenarindan 2-3 px yemesi normaldir.
+         Bu ayrim olmadan yapiskan her cubuk sahte uyari uretiyordu. */
+      const uc = getComputedStyle(u);
+      const zemin = uc.backgroundColor || '';
+      const saydam = (zemin === 'transparent' || /rgba\(.*,\s*0\)$/.test(zemin)) &&
+                     uc.borderStyle === 'none' &&
+                     (!u.textContent || !u.textContent.trim());
+      if (!saydam && ad !== 'orta') continue;
+
+      cik.push('"' + t + '" ' + ad + ' kenarını ' +
+               u.tagName + '.' + String(u.className).slice(0, 22) +
+               (saydam ? ' (görünmez) ' : ' ') + 'örtüyor');
+    }
+  }
+
   /* ---------- F. yatay tasma ----------
      innerWidth'e BAKILMAZ: mobil taslamada icerik genisleyince tarayici
      yerlesim gorunumunu de buyutuyor, innerWidth icerikle birlikte artiyor
@@ -219,6 +274,12 @@ def dil_kutusu(pg, sorun, et):
     if r['sol'] < 8 or r['sag'] > r['en'] - 8:
         sorun.append('%s: dil listesi ekran kenarına taşıyor (sol %.0f, sağ %.0f / %d)'
                      % (et, r['sol'], r['sag'], r['en']))
+    # 24.12: KAPATMAYI UNUTMA. Acik birakilinca randevunun sonraki
+    # adimlarinda listenin altindaki her baglantiyi "ortulu" sanip
+    # 17 sahte uyari urettik. Denetim kendi biraktigi izi temizler.
+    pg.evaluate("()=>{const l=document.getElementById('langList');"
+                "if(l) l.classList.remove('acik');}")
+    pg.wait_for_timeout(120)
 
 
 BOZUK = [
@@ -230,6 +291,15 @@ BOZUK = [
     ("cip yuksekligi farkli", 1, "()=>{const c=document.querySelector('#bolgeler .cip'); if(c) c.style.height='70px';}", "kart yukseklikleri"),
     ("satir kacik", 1, "()=>{const c=document.querySelector('#bolgeler .cip'); if(c) c.style.marginTop='9px';}", "ust kenarlar|kart yukseklikleri"),
     ("yatay tasma", 1, "()=>{document.body.style.minWidth='900px';}", "yatay kayma"),
+    ("gorunmez ortu", 1, "()=>{const d=document.createElement('div');"
+     "d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99';"
+     "document.body.appendChild(d);}", "görünmez"),
+    # Ortu senaryolari TAM EKRAN olmali: denetim ogeyi ortaya kaydiriyor,
+    # sabit konumlu kucuk bir ortu kaydirmadan sonra altindan cikiyor.
+    # Ilk surumde bu yuzden "gorunur ortu" senaryosu kendi kendine kacti.
+    ("gorunur ortu", 1, "()=>{const d=document.createElement('div');"
+     "d.style.cssText='position:fixed;inset:0;background:#fff;border:1px solid #000;z-index:99';"
+     "d.textContent='.';document.body.appendChild(d);}", "örtüyor"),
 ]
 
 
@@ -274,15 +344,19 @@ def main():
         print('  kapi kendi testinden gecti (%d bozuk durum yakalandi)' % len(BOZUK))
 
         for g, dil in PLAN:
-            ctx = b.new_context(viewport={'width': g, 'height': 844},
-                                has_touch=True, is_mobile=True)
+            # 768 px ve ustu tablet/masaustu: dokunmatik taklidi KAPATILIR,
+            # yoksa hover kurallari devreye girmez ve denetim gercegi yansitmaz.
+            dokunmatik = g < 768
+            ctx = b.new_context(viewport={'width': g, 'height': 1180 if g >= 768 else 844},
+                                has_touch=dokunmatik, is_mobile=dokunmatik)
             pg = ctx.new_page()
             pg.on('pageerror', lambda e: sorun.append('JS hatası: %s' % e))
             for sf in SAYFA:
                 pg.goto(yol(dil, sf)); pg.wait_for_timeout(300)
                 olcum += 1
                 et = '%dpx/%s/%s' % (g, dil, sf.replace('.html', ''))
-                for x in pg.evaluate(JS, [ESIK, TAP, g]):
+                esik_tap = TAP if g < 768 else 32
+                for x in pg.evaluate(JS, [ESIK, esik_tap, g]):
                     sorun.append('%s: %s' % (et, x))
                 dil_kutusu(pg, sorun, et)
                 # randevu akisinin her adimi ayri olculur
@@ -290,7 +364,7 @@ def main():
                     for adim in (2, 3, 4):
                         pg.evaluate("n=>git(n)", adim); pg.wait_for_timeout(250)
                         olcum += 1
-                        for x in pg.evaluate(JS, [ESIK, TAP, g]):
+                        for x in pg.evaluate(JS, [ESIK, esik_tap, g]):
                             sorun.append('%s adım%d: %s' % (et, adim, x))
             print('  %dpx/%s tamam' % (g, dil))
             ctx.close()

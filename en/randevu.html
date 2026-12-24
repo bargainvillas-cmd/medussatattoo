@@ -64,8 +64,6 @@
 
 /* bölge listesi */
 /* artist kartları */
-.artistler-sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));
-  gap:var(--s3);}
 .ar{display:flex;flex-direction:column;align-items:center;gap:var(--s2);
   padding:var(--s4) var(--s3);border:1px solid var(--line-strong);border-radius:var(--r);
   background:var(--surface);box-shadow:var(--shadow);cursor:pointer;font-family:inherit;
@@ -280,7 +278,6 @@
 .rv-bas{margin-bottom:var(--s4);}
 
 /* artist kartları daha derli toplu */
-.artistler-sec{gap:var(--s3);}
 
 /* ---------- 23.12: ADIM DÜĞMELERİ HER ZAMAN EKRANDA ----------------
    Takvimli bir randevu akışını 800 px'e sıkıştırmak dokunma hedeflerini
@@ -461,13 +458,8 @@
 
         <!-- 2 · Artist ve zaman -->
         <section class="sayfa" id="s2" hidden>
-          <h2>Artist and Time</h2>
-          <p class="alt">If you don't pick an artist we'll assign whoever is free that day. On busy days the green dot marks an open slot.</p>
-
-          <div class="sec-grup">
-            <label>Artist</label>
-            <div class="artistler-sec" id="artistler"></div>
-          </div>
+          <h2>Time</h2>
+          <p class="alt">İşinize Uygun Artisti Biz Atarız. Yoğun Günlerde Yeşil Nokta Boş Saati Gösterir.</p>
 
           <!-- 23.12: takvim ve saatler yan yana — adım tek ekrana sığsın -->
           <div class="zaman-iki">
@@ -620,7 +612,6 @@
           <div class="oz-sat"><span class="l">Size</span><span class="v" id="ozBoyut">—</span></div>
           <div class="oz-sat"><span class="l">Area</span><span class="v bos" id="ozBolge">Not Selected</span></div>
           <div class="oz-sat"><span class="l">Colour</span><span class="v" id="ozRenk">—</span></div>
-          <div class="oz-sat"><span class="l">Artist</span><span class="v bos" id="ozArtist">No Preference</span></div>
           <div class="oz-sat"><span class="l">Date</span><span class="v bos" id="ozTarih">Not Selected</span></div>
           <div class="oz-sat"><span class="l">Duration</span><span class="v" id="ozSure" data-bir="hours|minutes|.">—</span></div>
 
@@ -795,16 +786,10 @@ var RENK = [
   {k:'siyah', ad:'Black & Grey', alt:'Standard', carpan:1},
   {k:'renkli', ad:'Colour',   alt:'+%15',     carpan:1.15}
 ];
-var ARTIST = [
-  {k:'', ad:'No Preference', bas:'?', uz:'Whoever is Free That Day', puan:null},
-  {k:'Mert',  ad:'Mert',  bas:'M', uz:'Realism · Portrait · Cover-Up', puan:'4.9'},
-  {k:'Deniz', ad:'Deniz', bas:'D', uz:'Minimal · Fine Line · Lettering',   puan:'4.8'},
-  {k:'Ayça',  ad:'Ayça',  bas:'A', uz:'Piercing · Small Tattoo',       puan:'4.9'}
-];
 var SAAT = ['11:00','12:30','14:00','15:30','17:00','18:30','20:00'];
 
 var S = {hizmet:'dovme', boyut:'m', bolge:'', renk:'siyah',
-         artist:'', gun:null, saat:'', odeme:'kart'};
+         gun:null, saat:'', odeme:'kart'};
 var adim = 1;
 
 /* ---------- yardımcılar ---------- */
@@ -883,17 +868,6 @@ function cizSecimler(){
     });
   }
 
-  /* artist */
-  document.getElementById('artistler').innerHTML = ARTIST.map(function(a){
-    return '<button class="ar' + (S.artist === a.k ? ' on' : '') + '">' +
-      '<span class="yuz">' + a.bas + '</span>' +
-      '<b>' + a.ad + '</b>' +
-      (a.puan ? '<span class="puan"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>' + a.puan + '</span>' : '') +
-      '<small>' + a.uz + '</small></button>';
-  }).join('');
-  document.querySelectorAll('#artistler .ar').forEach(function(b, i){
-    b.addEventListener('click', function(){ S.artist = ARTIST[i].k; cizSecimler(); ozetYaz(); });
-  });
 
   /* ödeme */
 }
@@ -953,9 +927,6 @@ function ozetYaz(){
   var renkVar = (S.hizmet === 'dovme' || S.hizmet === 'kapatma');
   orr.textContent = renkVar ? RENK.filter(function(r){return r.k===S.renk;})[0].ad : '—';
 
-  var oa = document.getElementById('ozArtist');
-  oa.textContent = S.artist || 'No Preference';
-  oa.classList.toggle('bos', !S.artist);
 
   var ot = document.getElementById('ozTarih');
   ot.textContent = S.gun ? (ik(S.gun) + '.12.2026' + (S.saat ? ' · ' + S.saat : '')) : 'Not Selected';

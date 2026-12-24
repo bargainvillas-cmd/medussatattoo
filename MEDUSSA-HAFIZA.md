@@ -1,0 +1,135 @@
+# MEDUSSA — ÇALIŞMA HAFIZASI
+
+> Bu dosya her oturumun **başında okunur**, **sonunda bir satır eklenir**.
+> Amaç: aynı hatayı iki kez yapmamak ve aynı komutu iki kez yazmamak.
+> Uzun anlatım `DEVIR-NOTU-*.md` dosyasında; burada yalnız **davranış değiştiren** şeyler var.
+
+---
+
+## A. ÖNCE BUNLARI OKU (tuzaklar)
+
+Her biri bu projede **gerçekten yaşandı**. Sıra, tekrarlanma ihtimaline göre.
+
+### A1 · Boru hattını eksik çalıştırma — 24.12'de İKİ KEZ oldu
+Türkçe kaynağa dokunduysan **üçü de** çalışacak: `ceviri.py` → `uret.py` (9 dil) → `seo.py`.
+`uret.py` yalnız anasayfadaki yorum şeridini basar; sayfaları **`ceviri.py`** üretir.
+Birini atlarsan düzeltme Türkçede görünür, 8 dilde görünmez.
+**Çözüm:** elle yazma, `python3 yap.py` çalıştır. Sırayı o biliyor.
+
+### A2 · Ölçmeyen kalite kapısı — en tehlikelisi
+`page.evaluate` **TEK argüman** geçirir. `(A, B) =>` yazarsan B tanımsız kalır,
+karşılaştırmalar sessizce `false` döner, kapı "SORUN: 0" der ve hiçbir şeye bakmaz.
+Diziyi **açarak** al: `([A, B, C]) =>`.
+**Kural:** yeni denetim, bile bile bozulmuş durumlara karşı sınanmadan kullanılmaz.
+`kk_mobil.py` bunu kendi içinde yapar; geçemezse sonuç vermeyi reddeder.
+
+### A3 · Programatik tıklama fareyi hareket ettirmez
+`click()` imleci yürütmez. Hover'a bağlı her şey `page.mouse.move()` ile **adım adım**
+denetlenir (`denet_fare.py`). Menünün 6 px ölü bölgesi tam bu yüzden kaçmıştı.
+
+### A4 · Görünmez örtü dokunuşu yutar — bu projede İKİ KEZ
+1. Dil şeridi (`z-index:60`) açık mobil menünün (`40`) son maddelerini örttü → 40 bulgu.
+2. Menü köprüsü `.malt::before` medya sorgusuna alınmadı → mobilde iki bağlantıyı yuttu.
+**Kural:** `position:fixed` veya negatif kenarlı `::before/::after` eklediysen,
+aynı ekranda açılan her panelle katman çakışmasını ÖLÇ. Göz göremez.
+
+### A5 · `getBoundingClientRect` sözde öğeyi görmez
+Dokunma alanı `::after` ile büyütüldüyse öge hâlâ küçük ölçer. Araç kör olabilir,
+düzeltme gerçek olabilir. Ölçüm aracına güvenmeden önce **aracı doğrula**.
+
+### A6 · Anahtarı elle yazma
+546 çeviri için `(ad, sıra)` anahtarlarını elle yazdım, 10'un 8'i yanlıştı.
+Anahtar her zaman **kaynak dosyadan üretilir**. `yorum_dil.py` böyle üretilir.
+
+### A7 · PowerShell'e çok satırlı `if/else` yapıştırılmaz
+Blok kapanınca çalışır, sonraki satırdaki `else` ayrı komut sanılır.
+Koşul **tek satırda** yazılır. Yarım blokta terminal `>>` bekler; boş satırda Enter kapatır.
+
+### A8 · Seçici fazla geniş olunca sahte alarm
+`[class*="-gr"]` etiket+ızgara kaplarını da yakaladı, her sayfada sahte uyarı verdi.
+Denetim yalnız **gerçekten tekrar eden kardeşleri** karşılaştırmalı.
+
+### A9 · `min-height` + `aspect-ratio` çarpışır
+Tarayıcı yükseklikten genişlik türetir. 390 px'te 234 px taşma yarattı.
+
+### A10 · Izgarada `grid-auto-rows:1fr` yoksa satırlar eşitlenmez
+Kartlar iki satıra düştüğünde her satır kendi içeriğine göre boyutlanır.
+Rusça 1024 px'te hizmet kartları 73/75 çıktı. **Telefonda görünmez** —
+orada kartlar tek sütun. Tablet denetimi eklenince çıktı.
+
+### A11 · Alta sabit şerit sayfanın sonunu kalıcı örter
+Dil şeridi 153 px ve `position:fixed`. `body`'de alt dolgu yoksa sayfanın son
+153 pikseli kaydırılsa da kurtarılamaz. Çözüm: şerit açıkken `padding-bottom`.
+**Kural:** alta sabit her çubuk, yüksekliği kadar alt dolgu ister.
+
+### A12 · Denetim kendi bıraktığı izi temizlemeli
+Dil kutusunu açıp kapatmadım; sonraki ölçümler listenin altında kalıp
+17 sahte uyarı üretti. Bir denetim durumu değiştirdiyse geri alır.
+
+### A13 · Görünür örtü ile görünmez örtü aynı şey değil
+Yapışkan süzgeç çubuğu "Takip Et"in üst 3 pikselini yiyor — kullanıcı çubuğu
+görür, kaydırır, sorun değil. Ama şeffaf bir `::before` aynı şeyi yaparsa
+kullanıcı bağlantıyı görür, dokunur, hiçbir şey olmaz. Denetim ikisini ayırır:
+görünmez örtü her zaman hata; görünür öge yalnız **ortayı** örtüyorsa hata.
+
+### A14 · Bozuk durum senaryosu da yanlış olabilir
+"Görünür örtü" senaryosunu sabit konumda öğenin o anki yerine koydum; denetim
+öğeyi ortaya kaydırınca örtünün altından çıktı ve senaryo kendi kendine kaçtı.
+Ekran geneli etkileyen senaryo **tam ekran** olmalı.
+
+### A15 · Yorum bloğu kapatılmadan kod yazılmaz
+`*/` koymadan açıklama sürdürdüm, kapı `SyntaxError: Unexpected identifier` ile
+çöktü. `yap.py` yakaladı ve depoya yazmayı reddetti.
+
+### A16 · device_commit_files yalnız outputs altından okur
+`stagedPath must be a file under /mnt/user-data/outputs/` — çalışma dizininden
+doğrudan yazılamaz, önce kopyalanır.
+
+### A17 · Türkçe harf denetimi yanlış ölçüt
+ö, ü, ç İsveççe/Almanca/Fince metinde de var. Türkçeye özgü olan: **ı İ ğ Ğ ş Ş**.
+
+---
+
+## B. SABİT KURALLAR
+
+| Konu | Kural |
+|---|---|
+| Yazım | **Title Case** — görünen her kelimenin baş harfi büyük |
+| Depo | `bargainvillas-cmd/medussatattoo` — **herkese açık**. Müşteri verisi, anahtar, parola konmaz |
+| Artist adları | Sitede geçmez, yalnız panelde. Gerçek Google yorumlarındaki adlar istisna (yorum tahrif edilmez) |
+| Yorumlar | Birebir alıntı. Düşük puanlılar da gösterilir, yumuşatılmaz |
+| Adres | Çevrilmez — tabelada okunacak, Haritalar'a yazılacak |
+| Push komutu | Kendi sonucunu kontrol etmeli (`$LASTEXITCODE`), tek satır `if/else` |
+| Dosya teslimi | Masaüstü **ve** `G:\Drive'ım\Medussa-Tattoo` — ofis ayrı makine |
+| Randevu | Artist seçimi YOK (24.12 kararı). Müşteri stüdyoyla muhatap, artisti stüdyo atar |
+| Fiyat | Sitede yok. Stüdyoda, model ve ölçü görüldükten sonra |
+
+---
+
+## C. HIZLI BAŞLANGIÇ
+
+```bash
+python3 yap.py          # boru hattı + bütün kapılar  (~25 dk)
+python3 yap.py hizli    # boru hattı + mobil kapı      (~8 dk)
+python3 yap.py kapi     # yalnız kapılar, kod değişmediyse
+```
+
+Kapı temiz çıkmadan depoya yazılmaz.
+
+---
+
+## D. DEVİR SATIRLARI
+
+Biçim: `TARİH SAAT · ALAN · NE YAPILDI · ÖLÇÜM · SIRADAKİ`
+Sorun veya bekleyen karar varsa satır ⚠️ ile başlar. **Var olan satırlara dokunulmaz.**
+
+2026-12-24 06:20 · yedek · veri/ + test/ + devir notu depoya alındı · 27 dosya · kalite düzeltmeleri
+2026-12-24 06:40 · menü · açılır menüde 6 px ölü bölge kapatıldı (köprü + 220 ms gecikme) · 27 grup × 9 dil, sorun 0 · yorum çevirisi
+2026-12-24 06:45 · yorum · 78 yorum × 7 dil = 546 çeviri; "Orijinalini Gör" Google bağlantısı oldu · 9 dilde İngilizce kalan 0 · mobil kontrol
+2026-12-24 17:50 · mobil · dil şeridi menünün son maddelerini örtüyordu, menü açıkken gizlenir · 40 bulgu → 0 · Gökhan'ın ekran görüntüleri
+2026-12-24 19:00 · hiza · telefon kutusu eşitlendi, dil listesi ortalandı, 28 ikon 16,00 birime alındı, form uyarıları canlı temizlenir, 52 dokunma hedefi 44'e çıkarıldı · kk_mobil 90 ölçüm → 0 · artist kararı
+2026-12-24 19:35 · randevu · artist seçimi akıştan çıkarıldı (uydurma puanlar da gitti); müşteri stüdyoyla muhatap · JS hatası 0 · tablet denetimi
+2026-12-24 19:40 · kapı · kk_mobil'e tablet (768/820/1024) eklendi, dokunma eşiği cihaza göre ayrıldı · 165 ölçüm, 1 bulgu: Rusça 1024'te kart 2 px farklı · ızgara düzeltildi
+2026-12-24 19:55 · ızgara · .cip-gr'a grid-auto-rows:1fr — satırlar eşitlendi · tablet 0 · tek komut denemesi
+2026-12-24 20:05 · araç · yap.py yazıldı: boru hattı + 5 kapı tek komutta, sıra koda gömüldü · 618 sn, hepsi temiz · yetenek önerisi
+2026-12-24 21:10 · örtü · görünmez örtü denetimi sayfanın tamamına yayıldı; dil şeridi alt dolgusu (153 px) eklendi; görünür/görünmez ayrımı yapıldı · 5 kapı temiz, kendi testi 9 senaryo · Enis formu

@@ -437,14 +437,17 @@ window.medussaDilYolu = function(yeni){
                       '<path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></svg>';
     kapat.addEventListener('click', function(){
       tercihYaz(sayfa);                        /* bu dilde kalmayı seçti */
-      serit.classList.remove('acik');
-      setTimeout(function(){ serit.remove(); }, 0);
+      serit.classList.remove('acik'); document.body.classList.remove('serit-var');
+      setTimeout(function(){ serit.remove(); document.body.classList.remove('serit-var'); }, 0);
     });
 
     serit.appendChild(bay); serit.appendChild(p);
     serit.appendChild(a);   serit.appendChild(kapat);
     document.body.appendChild(serit);
     serit.classList.add('acik');
+    // :has desteklemeyen motorlar icin yedek: body'ye sinif ekle.
+    // CSS tarafi body:has(.dil-serit.acik) ile ayni dolguyu verir.
+    document.body.classList.add('serit-var');
   }
   if(document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', kur);
