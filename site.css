@@ -42,7 +42,9 @@ body{
   border-bottom:1px solid var(--line);
 }
 .nav .in{max-width:1200px;margin:0 auto;padding:var(--s3) var(--s5);display:flex;align-items:center;}
-.logo{display:flex;align-items:center;text-decoration:none;}
+/* 24.12: logo bağlantısının dokunma hedefi 34x34 idi, 44'ün altında.
+   Görüntü aynı kalır; yalnız dokunulabilir alan büyür. */
+.logo{display:flex;align-items:center;text-decoration:none;min-height:44px;}
 .logo .sig{width:34px;height:34px;flex:0 0 auto;display:block;}
 .logo .sig img{width:34px;height:34px;display:block;border-radius:999px;}
 .logo .nm{margin-left:10px;line-height:1.1;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--violet-deep);}
@@ -76,8 +78,13 @@ body{
 .lang .ok svg{width:12px;height:12px;display:block;stroke:var(--muted);stroke-width:1.8;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
 .lang[aria-expanded="true"] .ok{transform:translateY(-0.3px) rotate(180deg);}
+/* 24.12: right:0 ile düğmeye SAĞDAN yaslıydı. Liste 182 px, düğme 93 px
+   olduğu için 89 px sola taşıyor, hizasız duruyordu. Artık düğmenin
+   ortasına göre ortalanır. max-width ekranın 16 px kenar boşluğunu korur;
+   ortalama ekran dışına taşarsa tarayıcı kutuyu içeride tutar. */
 .lang-list{
-  position:absolute;right:0;top:46px;min-width:182px;z-index:40;
+  position:absolute;left:50%;transform:translateX(-50%);top:46px;
+  min-width:182px;max-width:calc(100vw - 32px);z-index:40;
   background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
   box-shadow:var(--shadow-up);padding:6px;display:none;
 }
@@ -760,7 +767,14 @@ a.trust .dis svg{stroke-width:2;}
    girince mouseleave tetikleniyor, menü kapanıyor, bağlantıya tıklanamıyordu.
    Bu görünmez şerit boşluğu doldurur: fare listenin üstüne çıkmadan önce
    hâlâ .mgrup'un içinde sayılır. Görünümde hiçbir şey değişmez. */
-.malt::before{content:"";position:absolute;left:0;right:0;top:-7px;height:7px;}
+/* YALNIZ MASAÜSTÜ. 24.12 akşamı bulundu: medya sorgusu olmadan bu köprü
+   mobilde de uygulanıyordu. Orada .malt static olduğu için ::before
+   .mgrup'a göre konumlanıp grubun 7 px üstüne, yani "Ana Sayfa" ve
+   "Hijyen" bağlantılarının alt kenarına biniyor ve dokunuşu yutuyordu.
+   Mobilde gruplar düz liste; hover yok, köprüye de gerek yok. */
+@media (min-width:960px){
+  .malt::before{content:"";position:absolute;left:0;right:0;top:-7px;height:7px;}
+}
 .mgrup.acik .malt{display:flex;}
 .malt a{display:flex;align-items:center;height:40px;padding:0 var(--s3);
   border-radius:9px;color:var(--ink);text-decoration:none;
@@ -798,6 +812,11 @@ a.trust .dis svg{stroke-width:2;}
 @media (min-width:960px) and (max-width:1000px){
   .cta-top{padding-left:var(--s3);padding-right:var(--s3);}
 }
+/* 24.12: telefonda üst CTA 42x40 idi, dokunma hedefi 44'ün altında.
+   Masaüstünde fare var, 40 px yeterli; yalnız dar ekranda büyütülür. */
+@media (max-width:959px){
+  .cta-top{height:44px;}
+}
 
 
 /* ==================================================================
@@ -815,6 +834,10 @@ a.trust .dis svg{stroke-width:2;}
   background:var(--surface);border-top:1px solid var(--line-strong);
   box-shadow:0 -6px 20px rgba(31,27,46,.14);}
 .dil-serit.acik{display:flex;}
+/* 24.12 akşamı: mobil menü açıkken şerit gizlenir, yoksa alta sabit şerit
+   (z-index:60) menünün (z-index:40) son maddelerini örtüp dokunuşu yutuyor.
+   Üç sınıf birden yazıldı ki .acik ile çakışmasın, sıradan bağımsız kazansın. */
+.dil-serit.acik.menu-acik{display:none;}
 .dil-serit .bayrak{width:24px;height:16px;flex:0 0 auto;display:block;}
 .dil-serit .bayrak svg{width:24px;height:16px;display:block;border-radius:3px;
   box-shadow:0 0 0 1px rgba(31,27,46,.18);}
@@ -824,7 +847,8 @@ a.trust .dis svg{stroke-width:2;}
   font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;}
 .dil-serit .gec:hover{background:var(--violet-deep);}
 .dil-serit .kapat{display:inline-flex;align-items:center;justify-content:center;
-  flex:0 0 auto;width:40px;height:40px;padding:0;border:1px solid var(--line-strong);
+  /* 24.12: 40x40 idi, dokunma hedefi 44'ün altında kalıyordu. */
+  flex:0 0 auto;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);
   border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer;}
 .dil-serit .kapat:hover{background:var(--violet-wash);color:var(--ink);}
 .dil-serit .kapat svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;

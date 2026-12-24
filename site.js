@@ -236,13 +236,25 @@ window.medussaDilYolu = function(yeni){
   if(!ac || !seri) return;
   var AD_AC = ac.getAttribute('data-ac') || 'Menu';
   var AD_KAPAT = ac.getAttribute('data-kapat') || 'Close';
+  /* 24.12 akşamı — TELEFONDA MENÜNÜN SON MADDELERİNE BASILAMIYORDU.
+     Dil karşılama şeridi alta sabit ve z-index:60; açık mobil menü ise
+     z-index:40. 360 ve 390 px'te menü ekranın altına kadar uzadığı için
+     son maddeler (İletişim, Bakım Rehberi, Hakkımızda) şeridin altında
+     kalıyor, dokunuş şeride gidiyordu. Ölçümle bulundu: 40 bulgu, tek sebep.
+     Menü açıkken şerit gizlenir — şerit pasif bir öneri, menü aktif işlem.
+     Menü kapanınca şerit kendiliğinden geri gelir (sınıf kalkar). */
+  function seritGizle(gizle){
+    var ds = document.querySelector('.dil-serit');
+    if(ds) ds.classList.toggle('menu-acik', !!gizle);
+  }
   function kapat(){ seri.classList.remove('acik'); ac.setAttribute('aria-expanded','false');
-                    ac.setAttribute('aria-label', AD_AC); }
+                    ac.setAttribute('aria-label', AD_AC); seritGizle(false); }
   ac.addEventListener('click', function(e){
     e.stopPropagation();
     var acik = seri.classList.toggle('acik');
     ac.setAttribute('aria-expanded', acik ? 'true' : 'false');
     ac.setAttribute('aria-label', acik ? AD_KAPAT : AD_AC);
+    seritGizle(acik);
   });
   document.addEventListener('click', function(e){
     if(seri.classList.contains('acik') && !seri.contains(e.target)) kapat();

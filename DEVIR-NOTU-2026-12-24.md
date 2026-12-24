@@ -104,9 +104,10 @@ Bu, 23 Aralık'taki "veritabanı Enis beklenmeden başlayabilir" kararını geç
 
 ## 5. Gökhan'ın kararı bekleyenler
 
-- **Fiyat çelişkisi.** Randevudan fiyat kaldırıldı ama `fiyat.html` hâlâ aralık ve kapora gösteriyor. İkisi çelişiyor.
+- ~~Fiyat çelişkisi~~ **ÇÖZÜLDÜ (24.12 doğrulandı).** `fiyat.html` artık tek cümle: "Fiyat bilgisi artık stüdyoda veriliyor." Sayfaya yalnız `index.html` (iç önizleme) bağlanıyor, müşteriye açık menüde yok. Rakam kalmadı.
 - **Ana sayfa kök taşıması.** Ana sayfa `anasayfa.html`; yayında `/` olmalı. Kökteki `index.html` iç önizleme, müşteriye açık olmamalı. Taşıma bütün iç bağlantıları ve dil geçiş mantığını etkiler.
-- **Artist puanları.** Randevu akışında 4,9 / 4,8 / 4,9 yazıyor. **Bu rakamlar uydurma** — Google kişi bazında puan vermiyor, panelde de toplanmıyor. Artistler sayfasına taşınmadı; randevudan da kaldırılmalı mı?
+- **Artist puanları — HÂLÂ CANLI, EN ACİLİ.** 24.12'de ölçüldü: randevu akışının **2. adımında** üç puan rozeti yıldız ikonuyla görünüyor — Mert 4.9, Deniz 4.8, Ayça 4.9. `randevu.html` içindeki `ARTIST` dizisinde `puan:'4.9'` olarak sabit yazılı.
+  **Bu rakamlar uydurma.** Google kişi bazında puan vermiyor, panelde de toplanmıyor. Yani müşteriye gerçek gibi gösterilen bir veri, gerçek değil. Üç seçenek: (a) rozetleri kaldır, (b) yerine gerçek bir şey koy (ör. "2002'den beri"), (c) panel artist puanı toplamaya başlayınca geri getir. Karar verilene kadar bırakmak doğru değil — site yayında.
 - **Takma ad çelişkisi.** Site Mert/Deniz/Ayça gösteriyor ama ana sayfadaki gerçek Google yorumlarında "Karina" ve "Alexander" geçiyor. Takma adlar kimseyi gizlemiyor.
 
 ---
@@ -166,7 +167,39 @@ Bu, 23 Aralık'taki "veritabanı Enis beklenmeden başlayabilir" kararını geç
    bozuktu. **Hover'a bağlı her şey `page.mouse.move()` ile, adım adım denetlenir.**
    Bunun için `test/denet_fare.py` yazıldı; hover'lı bir şey eklendiğinde testi
    oraya yazın. Düzeltme: `.malt::before` görünmez köprü + 220 ms kapanma gecikmesi.
-10. **Türkçe harf denetimi yanlış ölçüt.** ö, ü, ç İsveççe/Almanca/Fince metinde de var; denetim doğru çeviriyi "çevrilmemiş" sanıyordu. Yalnız ı İ ğ Ğ ş Ş Türkçeye özgü.
+10. **Bir düzeltme başka bir hata doğurabilir — medya sorgusunu unutma.**
+    Menü köprüsü (`.malt::before`) medya sorgusuna alınmamıştı. Masaüstünde
+    doğru çalışıyordu; mobilde `.malt` static olduğu için `::before`
+    `.mgrup`'a göre konumlanıp grubun 7 px üstüne, yani "Ana Sayfa" ve
+    "Hijyen" bağlantılarının alt kenarına bindi ve dokunuşu yuttu.
+    **Kural:** hover'a dayalı her kural `@media (min-width:960px)` içine.
+11. **Üst üste binen sabit öğe — telefonda en sinsi hata.**
+    Dil karşılama şeridi alta sabit, `z-index:60`; açık mobil menü `z-index:40`.
+    360 ve 390 px'te menü ekranın altına uzadığı için son maddeler
+    (İletişim, Bakım Rehberi, Hakkımızda, Kontakt, Контакты, O Nas) şeridin
+    altında kalıyordu. Görüntü kusursuz, dokunuş çalışmıyor. **40 bulgu, tek sebep.**
+    Düzeltme: menü açıkken şerit gizlenir (`.dil-serit.acik.menu-acik`).
+    **Kural:** `position:fixed` bir öğe eklendiğinde, aynı ekranda açılan her
+    panelle katman çakışması ölçülür. Göz bunu göremez.
+12. **EN TEHLİKELİSİ: hiçbir şey ölçmeyen kalite kapısı.**
+    `kk_mobil.py`'nin ilk sürümü "90 ölçüm, SORUN: 0" dedi. Sahte güvendi.
+    `page.evaluate` **TEK argüman** geçirir; `(ESIK, TAP) =>` yazılmıştı,
+    `ESIK` diziyi aldı, `TAP` tanımsız kaldı, her karşılaştırma sessizce
+    `false` döndü. Kapı hiçbir şeye bakmıyordu. Diziyi **açarak** alın:
+    `([ESIK, TAP, GEN]) =>`.
+    **Kural:** her yeni denetim, bile bile bozulmuş durumlara karşı
+    sınanmadan kullanılmaz. `kk_mobil.py` bunu kendi içinde yapar
+    (`kendi_testi`): 7 bozuk durumdan birini bile kaçırırsa sonucu
+    vermeyi reddeder. Düzeltilince aynı kapı **67 gerçek sorun** buldu.
+13. **`getBoundingClientRect` sözde öğeyi görmez.**
+    "Takip Et" rozetinin dokunma alanı `::after` ile 45x44'e çıkarılmıştı
+    ama kapı hâlâ 31x26 ölçüp hata veriyordu. Düzeltme gerçek, araç kördü.
+    Kapı artık `::after`/`::before`'un negatif kenarlarını etkin alana ekler.
+14. **Türkçe kaynağı düzeltmek yetmez — boru hattı çalıştırılmalı.**
+    `randevu.html`'deki telefon kutusu düzeltildi, 9 dil sürümünde 2 px
+    kaçıklık sürdü; çünkü her dil AYRI DOSYA. Kapı bunu yakaladı.
+    Türkçe kaynağa her dokunuşta: `ceviri.py` → `uret.py` (9 dil) → `seo.py`.
+15. **Türkçe harf denetimi yanlış ölçüt.** ö, ü, ç İsveççe/Almanca/Fince metinde de var; denetim doğru çeviriyi "çevrilmemiş" sanıyordu. Yalnız ı İ ğ Ğ ş Ş Türkçeye özgü.
 
 ---
 
@@ -214,7 +247,48 @@ ya yorumlardaki adlar olduğu gibi kabul edilir. Yorumları değiştirmek seçen
 
 ---
 
-## 12. Kalite kapısı sonucu — 24 Aralık 2026
+## 12. Mobil dokunma denetimi — 24 Aralık 2026 akşamı
+
+`test/denet_dokunma.py` yazıldı. `kk_site.py` mobil **genişlikleri** ölçüyordu
+(taşma, kontrast, kırık görsel); hiçbiri **dokunma** değildi. İki hata tam
+oradan çıktı (bkz. bölüm 9, madde 10 ve 11).
+
+Betik `has_touch=True, is_mobile=True` ile çalışır — bu şart, yoksa hover
+kuralları devreye girer ve test gerçeği yansıtmaz. Ölçtüğü:
+
+| Ne | Nasıl |
+|---|---|
+| Görünmez örtü | Her bağlantının üst kenarı, ortası ve alt kenarında `elementFromPoint` |
+| Menü bağlantıları | Her birine ayrı ayrı gerçek `tap()`, gezinme doğrulanır |
+| Yorum slider'ı | İleri okuna basılır, `scrollLeft` değişti mi |
+| SSS akordeonu | `summary`'ye dokunulur, `open` oldu mu |
+
+**Son sonuç:** 3 genişlik (360/390/412) × 5 dil = 15 kombinasyon, **sorun 0**.
+
+---
+
+## 13. Gökhan'ın telefondan bulduğu dört hata — 24 Aralık akşamı
+
+Gökhan telefondan ekran görüntüsü gönderdi. **Dördü de gerçekti ve makine
+hiçbirini yakalamamıştı.** Ölçülüp düzeltildi:
+
+| Bulgu | Ölçüm | Sebep | Düzeltme |
+|---|---|---|---|
+| Telefon kutusu eşit değil | ülke 46 px, numara 44 px | `.ulke-ac`'a `height:46px` sabit yazılmış | sabit kaldırıldı, `align-items:stretch` eşitler |
+| Form mantık hatası | geçerli ad yazılınca uyarı kalıyor | doğrulama yalnız düğmeye basınca çalışıyordu | her alan düzelince kendi uyarısını siler |
+| Dil kutusu kaçık | 89 px sola taşıyor | `right:0` ile düğmeye sağdan yaslı | düğme ortasına göre ortalı (sapma 0,01 px) |
+| İkonlar hizasız | çizim yüksekliği 14–17,4 birim | her ikon kendi viewBox'ında farklı yer kaplıyor | hepsi 16,00 birim, merkez (12,12), çizgi kalınlığı ölçeğe göre düzeltildi |
+
+Ardından yazılan `test/kk_mobil.py` **67 sorun daha** buldu: 52 küçük dokunma
+hedefi (takvim günleri 39x39, üst CTA 42x40, Takip Et 31x26), 9 eşit olmayan
+ikon çizimi, 6 kaçık yan yana kutu. Hepsi düzeltildi.
+
+**Ders:** Gökhan'ın gözü makinenin ölçmediği yeri buluyor. Ekran görüntüsü
+geldiğinde önce ÖLÇ, sonra düzelt, sonra o ölçümü kalıcı kapıya ekle.
+
+---
+
+## 14. Kalite kapısı sonucu — 24 Aralık 2026
 
 Bu yedek alınırken çalıştırılan tam kontrol. Betikler `test/` klasöründe.
 

@@ -181,13 +181,24 @@
    Telefonda Instagram evrensel bağlantısı uygulamayı doğrudan profilde
    açar (uygulama kuruluysa), orada Takip tek dokunuş. Hiçbir site
    dışarıdan takip başlatamaz; bu, mümkün olan en kısa yol. */
-.is-et .takip{grid-column:3;justify-self:end;pointer-events:auto;
+/* 24.12: rozet 31x26 idi, parmak hedefi 44'ün altında kalıyordu. Rozetin
+   GÖRÜNÜMÜ değişmez — ::after ile görünmez bir dokunma alanı eklenir,
+   yükseklik 44'e çıkar. Kart tasarımı aynı kalır, düğme basılabilir olur. */
+.is-et .takip{grid-column:3;justify-self:end;pointer-events:auto;position:relative;
   display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 7px;
   border-radius:999px;background:var(--violet);color:#fff;text-decoration:none;
   font-size:11px;font-weight:700;line-height:1;white-space:nowrap;
   border:1px solid var(--violet);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 1px 3px rgba(31,27,46,.18);
   transition:transform .15s ease, box-shadow .15s ease, background .15s ease;}
+/* Dokunma alanı YALNIZ dokunmatikte ve YALNIZ dikey büyür.
+   24.12: ilk sürüm yanlara da (-7px) taşıyordu; kalite kapısı masaüstünde
+   63 iç taşma bildirdi. Görünmez bir örtünün komşu öğenin tıklamasını
+   yutması bu projede bir kez yaşandı (dil şeridi) — tekrarlanmaz.
+   Dikey 9+9 = 26+18 = 44 px, kural sağlanır; yanlara hiç taşmaz. */
+@media (hover:none) and (pointer:coarse){
+  .is-et .takip::after{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px;}
+}
 /* 24.12: site.css'deki ".is span" kuralı (gri, display:block) kartın
    içindeki takip düğmesinin yazısını da yakalıyordu — mor zeminde gri
    yazı, ölçülen kontrast 1,89:1 (AA 4,5 ister). Düğme kendi rengini
@@ -467,20 +478,20 @@
    ====================================================================== */
 
 var IKON = {
-  hepsi: '<rect x="3.6" y="3.6" width="7.2" height="7.2" rx="2"/><rect x="13.2" y="3.6" width="7.2" height="7.2" rx="2"/><rect x="3.6" y="13.2" width="7.2" height="7.2" rx="2"/><rect x="13.2" y="13.2" width="7.2" height="7.2" rx="2"/>',
-  hayvan: '<path d="M5.5 11.5c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6c0 2.4-1.4 4-3 5.2-1 .8-1.4 1.6-1.5 2.8h-4c-.1-1.2-.5-2-1.5-2.8-1.6-1.2-3-2.8-3-5.2z"/><path d="M8 5.2L6.4 3M16 5.2L17.6 3"/>',
-  cicek: '<circle cx="12" cy="10.5" r="2.4"/><path d="M12 8.1c0-2.4 1.2-4.1 2.8-4.1 1.3 0 2 1.1 2 2.4 0 2-1.9 3.3-4.8 4.1"/><path d="M12 8.1c0-2.4-1.2-4.1-2.8-4.1-1.3 0-2 1.1-2 2.4 0 2 1.9 3.3 4.8 4.1"/><path d="M12 12.9v7.5"/>',
-  renkli: '<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4"/><circle cx="9.4" cy="9.6" r="1.1"/><circle cx="9.4" cy="14.4" r="1.1"/><circle cx="13.6" cy="12" r="1.1"/>',
-  portre: '<circle cx="12" cy="8.8" r="3.9"/><path d="M4.6 20c0-4 3.3-6.5 7.4-6.5s7.4 2.5 7.4 6.5"/>',
-  semboller: '<path d="M12 3.8l7 4v5.2c0 3.6-2.9 6.2-7 7.2-4.1-1-7-3.6-7-7.2V7.8z"/><path d="M9.4 12.2l1.9 1.9 3.4-3.6"/>',
-  kapatma: '<path d="M4.6 15.4l6-6a3.4 3.4 0 0 1 4.8 0l4 4"/><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.8"/><circle cx="9" cy="9" r="1.4"/>',
-  kafatasi: '<path d="M12 3.4c4 0 7 3 7 6.8 0 2.4-1 3.8-1 5.2v1.4H6v-1.4c0-1.4-1-2.8-1-5.2 0-3.8 3-6.8 7-6.8z"/><circle cx="9.4" cy="10.6" r="1.5"/><circle cx="14.6" cy="10.6" r="1.5"/><path d="M9.4 20.6v-3.8M12 20.6v-3.8M14.6 20.6v-3.8"/>',
-  yazi: '<path d="M5 18.5c2.4-1.6 4.1-4 5-7.1.9 3.1 2.6 5.5 5 7.1"/><path d="M4.5 12.5h15"/><path d="M8 6.5h8"/>',
-  minimal: '<circle cx="12" cy="12" r="7.6"/><path d="M12 8.6v6.8"/>',
-  mitoloji: '<path d="M7.5 9.8a4.5 4.5 0 0 1 9 0c0 2-1 3-1 4.4v1.3h-7v-1.3c0-1.4-1-2.4-1-4.4z"/><path d="M9.5 18.5h5M10 20.8h4"/><circle cx="10" cy="10" r=".9"/><circle cx="14" cy="10" r=".9"/>',
-  japon: '<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8c-2.6 2.4-2.6 13.4 0 16.4"/><path d="M4.4 9.4h15.2M4.4 14.6h15.2"/>',
-  manzara: '<path d="M3.4 17.8l5-6.4 3.4 4.2 2.6-3.2 6.2 5.4z"/><circle cx="7.6" cy="7.2" r="2"/><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.6"/>',
-  video: '<rect x="3.4" y="5.4" width="17.2" height="13.2" rx="3"/><path d="M10.4 9.6l4.6 2.4-4.6 2.4z"/>'
+  hepsi: '<g transform="translate(0.571 0.571) scale(0.9524)" stroke-width="1.575"><rect x="3.6" y="3.6" width="7.2" height="7.2" rx="2"/><rect x="13.2" y="3.6" width="7.2" height="7.2" rx="2"/><rect x="3.6" y="13.2" width="7.2" height="7.2" rx="2"/><rect x="13.2" y="13.2" width="7.2" height="7.2" rx="2"/></g>',
+  hayvan: '<g transform="translate(0.364 1.091) scale(0.9697)" stroke-width="1.547"><path d="M5.5 11.5c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6c0 2.4-1.4 4-3 5.2-1 .8-1.4 1.6-1.5 2.8h-4c-.1-1.2-.5-2-1.5-2.8-1.6-1.2-3-2.8-3-5.2z"/><path d="M8 5.2L6.4 3M16 5.2L17.6 3"/></g>',
+  cicek: '<g transform="translate(0.293 0.098) scale(0.9756)" stroke-width="1.537"><circle cx="12" cy="10.5" r="2.4"/><path d="M12 8.1c0-2.4 1.2-4.1 2.8-4.1 1.3 0 2 1.1 2 2.4 0 2-1.9 3.3-4.8 4.1"/><path d="M12 8.1c0-2.4-1.2-4.1-2.8-4.1-1.3 0-2 1.1-2 2.4 0 2 1.9 3.3 4.8 4.1"/><path d="M12 12.9v7.5"/></g>',
+  renkli: '<g transform="translate(0.293 0.293) scale(0.9756)" stroke-width="1.538"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4"/><circle cx="9.4" cy="9.6" r="1.1"/><circle cx="9.4" cy="14.4" r="1.1"/><circle cx="13.6" cy="12" r="1.1"/></g>',
+  portre: '<g transform="translate(-0.715 -1.192) scale(1.0596)" stroke-width="1.416"><circle cx="12" cy="8.8" r="3.9"/><path d="M4.6 20c0-4 3.3-6.5 7.4-6.5s7.4 2.5 7.4 6.5"/></g>',
+  semboller: '<g transform="translate(0.293 0.293) scale(0.9756)" stroke-width="1.538"><path d="M12 3.8l7 4v5.2c0 3.6-2.9 6.2-7 7.2-4.1-1-7-3.6-7-7.2V7.8z"/><path d="M9.4 12.2l1.9 1.9 3.4-3.6"/></g>',
+  kapatma: '<g transform="translate(-0.632 -0.632) scale(1.0526)" stroke-width="1.425"><path d="M4.6 15.4l6-6a3.4 3.4 0 0 1 4.8 0l4 4"/><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.8"/><circle cx="9" cy="9" r="1.4"/></g>',
+  kafatasi: '<g transform="translate(0.837 0.837) scale(0.9302)" stroke-width="1.613"><path d="M12 3.4c4 0 7 3 7 6.8 0 2.4-1 3.8-1 5.2v1.4H6v-1.4c0-1.4-1-2.8-1-5.2 0-3.8 3-6.8 7-6.8z"/><circle cx="9.4" cy="10.6" r="1.5"/><circle cx="14.6" cy="10.6" r="1.5"/><path d="M9.4 20.6v-3.8M12 20.6v-3.8M14.6 20.6v-3.8"/></g>',
+  yazi: '<g transform="translate(-4.000 -4.667) scale(1.3333)" stroke-width="1.125"><path d="M5 18.5c2.4-1.6 4.1-4 5-7.1.9 3.1 2.6 5.5 5 7.1"/><path d="M4.5 12.5h15"/><path d="M8 6.5h8"/></g>',
+  minimal: '<g transform="translate(-0.632 -0.632) scale(1.0526)" stroke-width="1.425"><circle cx="12" cy="12" r="7.6"/><path d="M12 8.6v6.8"/></g>',
+  mitoloji: '<g transform="translate(-0.387 -1.471) scale(1.0323)" stroke-width="1.453"><path d="M7.5 9.8a4.5 4.5 0 0 1 9 0c0 2-1 3-1 4.4v1.3h-7v-1.3c0-1.4-1-2.4-1-4.4z"/><path d="M9.5 18.5h5M10 20.8h4"/><circle cx="10" cy="10" r=".9"/><circle cx="14" cy="10" r=".9"/></g>',
+  japon: '<g transform="translate(0.293 0.293) scale(0.9756)" stroke-width="1.538"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8c-2.6 2.4-2.6 13.4 0 16.4"/><path d="M4.4 9.4h15.2M4.4 14.6h15.2"/></g>',
+  manzara: '<g transform="translate(-0.632 -0.632) scale(1.0526)" stroke-width="1.425"><path d="M3.4 17.8l5-6.4 3.4 4.2 2.6-3.2 6.2 5.4z"/><circle cx="7.6" cy="7.2" r="2"/><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.6"/></g>',
+  video: '<g transform="translate(-2.545 -2.545) scale(1.2121)" stroke-width="1.238"><rect x="3.4" y="5.4" width="17.2" height="13.2" rx="3"/><path d="M10.4 9.6l4.6 2.4-4.6 2.4z"/></g>'
 };
 
 var TEMA = [
