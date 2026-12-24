@@ -50,6 +50,13 @@
 .bl-ust{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;
   padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
 .bl-kim{flex:1;min-width:0;}
+
+/* 24.12: musteriler.html ile aynı sorun — 390 px'te eylem bloğu isim
+   sütununu 14 px'e sıkıştırıyordu. Dar ekranda kendi satırına iner. */
+@media (max-width:560px){
+  .bl-eylem{flex:1 1 100%;}
+  .bl-kim{min-width:140px;}
+}
 .bl-kim h2{margin:0;font-size:var(--f-xl);font-weight:700;letter-spacing:-.015em;}
 .bl-kim p{margin:2px 0 0;font-size:13.5px;color:var(--muted);}
 .bl-eylem{display:flex;gap:var(--s2);flex-wrap:wrap;}

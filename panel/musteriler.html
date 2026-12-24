@@ -74,6 +74,15 @@
 .mk-ust{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;
   padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);}
 .mk-kim{flex:1;min-width:0;}
+
+/* 24.12: 390 px'te eylem bloğu 217 px alıp isim sütununu 21 px'e
+   sıkıştırıyordu (ölçüldü) — isim okunmuyordu. .mk-kim min-width:0
+   olduğu için satır "sığıyor" sanılıp hiç kırılmıyordu. Dar ekranda
+   eylemler kendi satırına iner, isme tam genişlik kalır. */
+@media (max-width:560px){
+  .mk-eylem{flex:1 1 100%;}
+  .mk-kim{min-width:140px;}
+}
 .mk-kim h2{margin:0;font-size:var(--f-xl);font-weight:700;letter-spacing:-.015em;}
 .mk-kim p{margin:2px 0 0;font-size:13.5px;color:var(--muted);}
 .mk-eylem{display:flex;gap:var(--s2);}

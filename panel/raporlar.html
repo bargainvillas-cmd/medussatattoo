@@ -71,7 +71,10 @@
 .vurgu-kutu b{font-weight:700;}
 
 /* --- tema talebi --- */
-.temalar{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);}
+/* 24.12: 1fr'in alt sınırı "auto" yani içerik boyu; uzun bir kelime
+   sütunu payından geniş yapıp kaptan 46 px taşırıyordu (1280 px'te
+   ölçüldü). minmax(0,1fr) alt sınırı sıfırlar, sütun payına uyar. */
+.temalar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);}
 .tema-k{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);
   border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);}
 .tema-k .ic{width:32px;height:32px;flex:0 0 auto;border-radius:9px;

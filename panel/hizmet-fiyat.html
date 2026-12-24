@@ -35,6 +35,10 @@
 .tbl tbody tr:hover{background:var(--violet-wash);}
 .tbl .sag{text-align:right;}
 .tbl-sar{overflow-x:auto;margin:0 calc(-1 * var(--s5));padding:0 var(--s5);}
+/* 24.12: eksi kenar boşluğu numarası tam genişlikteki kart için;
+   .hesap bir ızgara hücresi olduğundan orada hücreden 24 px taşıyordu
+   (ölçüldü: kutu 742, içerik 766). Izgara içinde sıfırlanır. */
+.hesap .tbl-sar{margin:0;padding:0;}
 
 .hesap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--s5);align-items:start;}
 .hesap > *{min-width:0;}

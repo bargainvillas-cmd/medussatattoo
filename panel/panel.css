@@ -472,3 +472,18 @@ body.min .out .ic{margin-right:0;}
   background:var(--surface);border-top:1px solid var(--line);
   box-shadow:0 -6px 16px rgba(31,27,46,.08);}
 .alt-serit .sag{margin-left:auto;display:flex;gap:var(--s2);}
+
+
+/* 24.12: dar ekranda (414/390 px) uzun kelimeler kutudan taşıyordu —
+   bugun.html'de 15 ölçümde görüldü. Sitede aynı düzeltme site.css'e
+   yazılmıştı, panel kendi dosyasını kullandığı için buraya da gerekti.
+   break-word yalnız sığmayan kelimeyi böler, normal metni etkilemez. */
+body{overflow-wrap:break-word;}
+
+/* 24.12: panel içindeki tablolar dar ekranda kaptan taşıyordu
+   (medya.html 390 px: tablo 441, kap 356 — 101 px taşma). Tablo tek
+   başına kendi yatay kaydırmasını alır; sayfanın kendisi kaymaz.
+   Bu, "yalnız tablo, kod ve diyagram daha geniş olabilir, her biri
+   kendi overflow-x:auto kabında" kuralının panel karşılığı. */
+.pnl-ic:has(> .tablo){overflow-x:auto;}
+@supports not selector(:has(*)){ .pnl-ic{overflow-x:auto;} }
