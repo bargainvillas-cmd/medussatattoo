@@ -152,7 +152,21 @@ Bu, 23 Aralık'taki "veritabanı Enis beklenmeden başlayabilir" kararını geç
 5. **CSS seçici fazla geniş.** `.ar .bas span` harf dairesini de yakaladı ve sonra geldiği için ezdi.
 6. **`src` taşıyan `<script>` etiketinin içindeki kod sessizce yok sayılır.** İki kez yaşandı, hata bile vermiyor.
 7. **Dil değiştirici eski sayfa listesine bağlıydı.** Site 4 sayfadan 12'ye çıkınca 8 sayfada kullanıcıyı ana sayfaya atıyordu. Listeler tersine çevrilmeli: istisnayı sayın, kuralı değil.
-8. **Türkçe harf denetimi yanlış ölçüt.** ö, ü, ç İsveççe/Almanca/Fince metinde de var; denetim doğru çeviriyi "çevrilmemiş" sanıyordu. Yalnız ı İ ğ Ğ ş Ş Türkçeye özgü.
+8. **PowerShell'e çok satırlı `if/else` yapıştırılmaz.** Blok kapandığı anda
+   çalışır, bir sonraki satırdaki `else` ayrı komut sanılır ve
+   "The term 'else' is not recognized" hatası verir. Koşul **tek satırda**
+   yazılmalı:
+   `if ($LASTEXITCODE -eq 0) { Write-Host "TAMAM" } else { Write-Host "HATA" }`
+   Yarım kalan blokta terminal `>>` ile bekler; boş satırda Enter kapatır.
+9. **Programatik tıklama fareyi hareket ettirmez — en pahalı hata.** 24 Aralık'ta
+   üst menünün açılır gruplarına TIKLANAMIYORDU: başlık 49 px'te bitiyor, liste
+   55 px'te başlıyordu, aradaki **6 px ölü bölgede** `mouseleave` tetiklenip menü
+   kapanıyordu. `denet_menu.py` ve `uctan_uca.py` bunu kaçırdı, çünkü ikisi de
+   `click()` kullanıyordu: imleç ölü bölgeden hiç geçmedi, test yeşil yandı, site
+   bozuktu. **Hover'a bağlı her şey `page.mouse.move()` ile, adım adım denetlenir.**
+   Bunun için `test/denet_fare.py` yazıldı; hover'lı bir şey eklendiğinde testi
+   oraya yazın. Düzeltme: `.malt::before` görünmez köprü + 220 ms kapanma gecikmesi.
+10. **Türkçe harf denetimi yanlış ölçüt.** ö, ü, ç İsveççe/Almanca/Fince metinde de var; denetim doğru çeviriyi "çevrilmemiş" sanıyordu. Yalnız ı İ ğ Ğ ş Ş Türkçeye özgü.
 
 ---
 
@@ -170,7 +184,37 @@ Kaybolursa yeniden yazmak günler alır. Depoya da koymayı düşünün — içi
 
 ---
 
-## 11. Kalite kapısı sonucu — 24 Aralık 2026
+## 11. Yorumlar artık 9 dilde — 24 Aralık 2026
+
+`yorumlar.py`'deki kayıtlarda yalnız üç metin vardı: `o` (orijinal), `tr`, `en`.
+Site 9 dilde yayınlanıyor, dolayısıyla **sv, no, da, fi, ru, de, pl sayfalarında
+78 yorumun neredeyse hepsi İngilizce görünüyordu** — `uret.py` `return y['en']`
+satırına düşüyordu. Gökhan bunu beş pakette üst üste söylemişti.
+
+Çözüm: **`veri/yorum_dil.py`** — 78 yorum × 7 dil = **546 çeviri**.
+
+| Nokta | Karar |
+|---|---|
+| Anahtar | `(ad, sıra)` ikilisi, dizin değil. Yeni yorum eklenince dizinler kayar, bu kaymaz. |
+| Üretim | Dosya **elle yazılmaz**. Anahtarlar `yorumlar.py`'den okunur, yanlış eşleşme imkânsız. |
+| Denetim | `yorum_dil.denetim(Y)` eksik ve fazla kaydı bildirir; ikisi de boş olmalı. |
+| Sıra | Yorum o dilde yazıldıysa **müşterinin kendi cümlesi** gösterilir, çeviri değil. |
+| Negatifler | Filtrelenmedi, yumuşatılmadı. Üç düşük puanlı yorum da aynen çevrildi. |
+| Artist adları | Müşterinin yazdığı adlar (Karina, Daria, Milya, Ümit, Alexander) korundu. Yorum metnini değiştirmek yorumu tahrif etmek olur. |
+
+**"Orijinalini Gör"** artık `<button>` değil, Google'ın yorum listesine giden
+`<a target="_blank" rel="noopener">`. **Sınır:** Google yorum başına kalıcı adres
+vermiyor; bağlantı stüdyonun 119 yorumunun tamamını açar, o tek yorumu değil.
+
+### Açık kalan çelişki
+Site artistleri **Mert / Deniz / Ayça** takma adlarıyla gösteriyor, ama gerçek
+Google yorumlarında **Karina, Daria, Milya, Ümit, Alexander** geçiyor ve bu adlar
+artık 9 dilde sayfada duruyor. Enis'in kararı gerekiyor: ya takma adlar bırakılır,
+ya yorumlardaki adlar olduğu gibi kabul edilir. Yorumları değiştirmek seçenek değil.
+
+---
+
+## 12. Kalite kapısı sonucu — 24 Aralık 2026
 
 Bu yedek alınırken çalıştırılan tam kontrol. Betikler `test/` klasöründe.
 

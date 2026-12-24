@@ -188,6 +188,12 @@
   border:1px solid var(--violet);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 1px 3px rgba(31,27,46,.18);
   transition:transform .15s ease, box-shadow .15s ease, background .15s ease;}
+/* 24.12: site.css'deki ".is span" kuralı (gri, display:block) kartın
+   içindeki takip düğmesinin yazısını da yakalıyordu — mor zeminde gri
+   yazı, ölçülen kontrast 1,89:1 (AA 4,5 ister). Düğme kendi rengini
+   dayatıyor. Aynı hata sınıfı bugün üçüncü kez: seçici fazla geniş. */
+.is-et .takip span{display:inline;color:inherit;font-size:inherit;
+  font-weight:inherit;margin:0;line-height:1;}
 .is-et .takip img{width:15px;height:15px;display:block;border-radius:4px;flex:0 0 auto;}
 .is-et .takip:hover{background:var(--violet-deep);transform:translateY(-2px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 3px 9px rgba(31,27,46,.24);}

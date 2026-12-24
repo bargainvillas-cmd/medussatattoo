@@ -197,17 +197,11 @@ window.medussaDilYolu = function(yeni){
     dur();
   });
 
-  /* orijinal metni aç/kapa — müşterinin kendi sözü */
+  /* 24.12 — "Orijinali göster" açıp kapatan düğme buradan kaldırıldı.
+     Artık .yk-ac bir bağlantı: Google'daki yorum listesini yeni sekmede
+     açar. Tıklanınca kayan şerit dursun, dönen slider okuyanı kaçırmasın. */
   ray.addEventListener('click', function(e){
-    var d = e.target.closest ? e.target.closest('.yk-ac') : null;
-    if(!d) return;
-    var kutu = d.closest('.yk').querySelector('.yk-o');
-    if(!kutu) return;
-    var acik = !kutu.hidden;
-    kutu.hidden = acik;
-    d.setAttribute('aria-expanded', String(!acik));
-    d.textContent = acik ? 'Orijinali göster' : 'Orijinali gizle';
-    dur();
+    if(e.target.closest && e.target.closest('.yk-ac')) dur();
   });
 
   /* 6 saniyede bir ilerler; sona gelince başa döner.
@@ -318,13 +312,24 @@ window.medussaDilYolu = function(yeni){
         var ilk = g.querySelector('.malt a'); if(ilk) ilk.focus();
       }
     });
+    // 24.12: kapanma gecikmeli. Fare başlıktan listeye inerken bir an
+    // ikisinin de dışında kalabiliyor (çapraz hareket). Anında kapatmak
+    // bağlantıyı tıklanamaz yapıyordu; 220 ms bekleyip fare geri gelirse
+    // iptal ediyoruz. CSS'teki .malt::before köprüsüyle birlikte çalışır.
+    var sayac = null;
+    function kapatmayiIptal(){ if(sayac){ clearTimeout(sayac); sayac = null; } }
     g.addEventListener('mouseenter', function(){
+      kapatmayiIptal();
       if(genis.matches && hoverli.matches){ hepsiniKapat(g); g.classList.add('acik');
         dug.setAttribute('aria-expanded','true'); }
     });
     g.addEventListener('mouseleave', function(){
-      if(genis.matches && hoverli.matches){ g.classList.remove('acik');
-        dug.setAttribute('aria-expanded','false'); }
+      if(genis.matches && hoverli.matches){
+        kapatmayiIptal();
+        sayac = setTimeout(function(){
+          g.classList.remove('acik'); dug.setAttribute('aria-expanded','false');
+        }, 220);
+      }
     });
     g.addEventListener('focusout', function(e){
       if(genis.matches && !g.contains(e.relatedTarget)){

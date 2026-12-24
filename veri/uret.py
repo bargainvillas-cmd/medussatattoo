@@ -3,6 +3,7 @@
 import re, sys, json, html
 sys.path.insert(0, '/home/claude/medussa/veri')
 from yorumlar import Y, DILLER, TOPLAM_YORUM, ORTALAMA
+from yorum_dil import CEV, denetim as _dil_denetim
 
 import os
 DIL = os.environ.get('DIL', 'tr')
@@ -50,11 +51,22 @@ DEVAM = {'tr':'Devamını oku','en':'Read more','da':'Læs mere','ru':'Чита�
          'de':'Mehr lesen','sv':'Läs mer','no':'Les mer','fi':'Lue lisää','pl':'Czytaj dalej'}
 
 def yorum_metni(y):
+    """Yorumun SAYFANIN DİLİNDEKİ metni.
+
+    24.12 — önceden kayıtlarda yalnız o/tr/en vardı; sv, no, da, fi, ru, de, pl
+    sayfalarında bu işlev son satıra düşüyor ve 78 yorumun neredeyse hepsi
+    o dillerde İngilizce görünüyordu. yorum_dil.CEV eksik 7 dili tamamlar.
+    Sıra önemli: yorum o dilde yazıldıysa müşterinin KENDİ cümlesi gösterilir,
+    çeviri değil.
+    """
+    if y['dil'] == DIL and y['o'].strip():
+        return y['o']                                   # müşterinin kendi kaleminden
     if DIL in y and y[DIL].strip():
-        return y[DIL]
-    if y['dil'] == DIL:
-        return y['o']
-    return y['en']
+        return y[DIL]                                   # tr, en
+    c = CEV.get((y['ad'], y['sira']), {}).get(DIL, '')
+    if c.strip():
+        return c                                        # sv, no, da, fi, ru, de, pl
+    return y['en']                                      # olmazsa İngilizce
 
 SOZ = {
  'tr': dict(baslik="Müşterilerimiz Ne Diyor?",
@@ -113,6 +125,13 @@ SOZ = {
             yildiz='%d / 5 Tähteä'),
 }[DIL]
 
+# Stüdyonun Google yorum listesi. kart() bunu kullandığı için ONDAN ÖNCE
+# tanımlı olmak zorunda. Google yorum başına kalıcı adres vermiyor; bu
+# bağlantı 119 yorumun tamamını açar.
+GOOGLE = ("https://www.google.com/search?q=medussa+tattoo+alanya&amp;uds="
+          "AE2AFgZ2jEs7pfCtrwfpxOWhzAe2PX1j6m5AEJvj8EDYIo32elT_xksmYHzI8-2Oo7MGuRILHG1hyCD5Z9VMcpn-wD3HBgRsFQUM80Ev27SC8IqdNS5UON166JDb7MoGsy_-8NVQTuJv")
+
+
 def yildiz(p):
     """5 SVG yildiz — p tanesi dolu."""
     # 24.12: etiket sabit Türkçeydi; ceviri.py bu dosyadan ÖNCE çalıştığı için
@@ -144,12 +163,19 @@ def kart(y, i):
         # sayfanın dilinde, altında tek bir "Orijinalini Gör" bağlantısı durur.
         # Hangi dilden çevrildiği bilgisi linkin aria-label'ında kalır:
         # ekranda yer kaplamaz ama ekran okuyucu ve arama motoru görür.
+        # 24.12: bu bir <button> idi, orijinal metni sayfa içinde açıp kapatıyordu.
+        # Gökhan'ın istediği: Google'daki gerçek yoruma gitsin. Artık bağlantı.
+        # Google yorum başına kalıcı adres vermiyor; bağlantı stüdyonun yorum
+        # listesini açar. Hangi dilden çevrildiği aria-label'da kalır.
         dilad = DILLER[y['dil']][2] if DIL == 'tr' else DIL_AD.get(DIL, {}).get(y['dil'], DILLER[y['dil']][1])
         p.append('<div class="yk-cev">'
-                 '<button type="button" class="yk-ac" aria-expanded="false" aria-label="%s">%s</button>'
-                 '</div>' % (k(SOZ['cevrildi'] % dilad), k(SOZ['orjAc'])))
-        p.append('<blockquote class="yk-o" hidden lang="%s"><p>%s</p></blockquote>'
-                 % (y['dil'], k(y['o'])))
+                 '<a class="yk-ac" href="%s" target="_blank" rel="noopener" aria-label="%s">'
+                 '<svg viewBox="0 0 24 24" aria-hidden="true">'
+                 '<path d="M14 4h6v6M20 4l-8.5 8.5"/>'
+                 '<path d="M18 13.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V7.5A1.5 1.5 0 0 1 5 6h5.5"/>'
+                 '</svg>%s</a>'
+                 '</div>' % (GOOGLE, k('%s — %s' % (SOZ['cevrildi'] % dilad, SOZ['orjAc'])),
+                             k(SOZ['orjAc'])))
     p.append('<footer class="yk-kim"><b>%s</b><span>%s</span></footer>'
              % (k(y['ad']), k(tarih_cevir(y['tarih']))))
     p.append('</article>')
@@ -157,9 +183,6 @@ def kart(y, i):
 
 sirali = sorted(Y, key=lambda y: -y['sira'])
 kartlar = '\n        '.join(kart(y, i) for i, y in enumerate(sirali))
-
-GOOGLE = ("https://www.google.com/search?q=medussa+tattoo+alanya&amp;uds="
-          "AE2AFgZ2jEs7pfCtrwfpxOWhzAe2PX1j6m5AEJvj8EDYIo32elT_xksmYHzI8-2Oo7MGuRILHG1hyCD5Z9VMcpn-wD3HBgRsFQUM80Ev27SC8IqdNS5UON166JDb7MoGsy_-8NVQTuJv")
 
 BOLUM = '''
 <!-- MÜŞTERİ YORUMLARI -->

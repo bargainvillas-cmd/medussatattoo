@@ -181,6 +181,13 @@ body{
 .btn.white:hover{background:#F6F2FF;}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#3A2600;box-shadow:inset 0 1px 0 rgba(255,255,255,.40), 0 2px 8px rgba(0,0,0,.26);}
 .btn.gold:hover{background:#FFB224;}
+/* 24.12: temel .btn fotoğraf üstü için tasarlandı — rgba(255,255,255,.12)
+   zemin, beyaz yazı. Açık zeminli bir sayfada (hakkimizda, --bg-soft)
+   kullanılınca beyaz yazı beyaz zeminde kalıyor: PİKSELDEN ÖLÇÜLDÜ 1,06:1,
+   düğme okunmuyordu. Açık zeminli sayfalar bu varyantı kullanır. */
+.btn.mor{background:var(--violet);border-color:var(--violet-deep);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.btn.mor:hover{background:var(--violet-deep);}
 .btn:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 
 /* kontroller */
@@ -489,16 +496,17 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
 /* 24.12: burada iki şey vardı — "İngilizceden çevrildi" etiketi ve
    "Orijinali göster" düğmesi. Tek link bırakıldı: yorum zaten sayfanın
    dilinde. Hangi dilden çevrildiği linkin aria-label'ında duruyor. */
-.yk-cev{display:flex;align-items:baseline;margin-top:var(--s3);min-height:17px;}
-.yk-ac{flex:0 0 auto;}
-.yk-ac{font-size:11.5px;font-weight:600;color:var(--violet);background:none;
+.yk-cev{display:flex;align-items:center;margin-top:var(--s3);min-height:17px;}
+/* 24.12: eskiden sayfa içinde orijinali açıp kapatan bir <button> idi.
+   Artık Google'daki gerçek yorum listesine giden bir bağlantı. */
+.yk-ac{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:600;color:var(--violet);background:none;
   border:0;padding:2px 0;cursor:pointer;text-decoration:underline;
   text-underline-offset:2px;font-family:inherit;}
 .yk-ac:hover{color:var(--violet-deep);}
 .yk-ac:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:3px;}
-.yk-o{margin:var(--s3) 0 0;padding:var(--s3);background:var(--violet-wash);
-  border-radius:8px;}
-.yk-o p{margin:0;font-size:13px;line-height:1.55;color:#4A4760;}
+.yk-ac svg{width:11px;height:11px;flex:0 0 auto;fill:none;stroke:currentColor;
+  stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;}
 
 /* --- alt kumanda --- */
 .yrm-alt{display:flex;align-items:center;gap:var(--s3);}
@@ -603,11 +611,14 @@ a.trust .dis svg{width:13px;height:13px;display:block;stroke:currentColor;stroke
 
 
 /* --- WhatsApp: markanın kendi yeşili, beyaz yazı, hafif gölge --- */
-.btn.wa{background:#1DA851;border-color:#1DA851;color:#fff;
+/* 24.12: WhatsApp marka yeşili #1DA851 üzerinde beyaz yazı 3,10:1 —
+   AA 4,5 istiyor. Aynı ton korunarak en açık geçer değere indirildi:
+   #178841 = 4,53:1. Marka yeşili olarak hâlâ tanınıyor. */
+.btn.wa{background:#178841;border-color:#178841;color:#fff;
   text-shadow:0 1px 2px rgba(0,0,0,.22);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),
              0 1px 2px rgba(10,70,36,.22), 0 4px 12px rgba(10,70,36,.20);}
-.btn.wa:hover{background:#178741;border-color:#178741;
+.btn.wa:hover{background:#137236;border-color:#137236;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),
              0 2px 4px rgba(10,70,36,.22), 0 8px 20px rgba(10,70,36,.26);}
 .btn.wa:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 1px 1px rgba(10,70,36,.26);}
@@ -744,6 +755,12 @@ a.trust .dis svg{stroke-width:2;}
   display:none;flex-direction:column;padding:var(--s2);
   background:var(--surface);border:1px solid var(--line-strong);
   border-radius:var(--r);box-shadow:var(--shadow-up);}
+/* 24.12 — ÖLÜ BÖLGE KÖPRÜSÜ.
+   Başlık 49 px'te bitiyor, liste 55 px'te başlıyordu. Fare aradaki 6 px'e
+   girince mouseleave tetikleniyor, menü kapanıyor, bağlantıya tıklanamıyordu.
+   Bu görünmez şerit boşluğu doldurur: fare listenin üstüne çıkmadan önce
+   hâlâ .mgrup'un içinde sayılır. Görünümde hiçbir şey değişmez. */
+.malt::before{content:"";position:absolute;left:0;right:0;top:-7px;height:7px;}
 .mgrup.acik .malt{display:flex;}
 .malt a{display:flex;align-items:center;height:40px;padding:0 var(--s3);
   border-radius:9px;color:var(--ink);text-decoration:none;
