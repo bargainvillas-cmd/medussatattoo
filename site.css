@@ -26,6 +26,11 @@ html,body{margin:0;padding:0;}
 body{
   font-family:Montserrat,system-ui,-apple-system,sans-serif;
   font-size:var(--f-sm);line-height:1.55;color:var(--ink);background:var(--bg);
+  /* 24.12: Danca/Almanca/Fince birleşik kelimeler ("Autoklavens
+     Steriliseringstemperatur", "Hygieneschulungsnachweis") dar kutulara
+     sığmayıp kenardan taşıyordu (ölçüldü: 390 px'te 15 px, 768 px'te 24 px).
+     break-word yalnız sığmayan kelimeyi böler; normal metni etkilemez. */
+  overflow-wrap:break-word;
 }
 .wrap{max-width:1200px;margin:0 auto;padding:0 var(--s5);}
 
@@ -643,7 +648,12 @@ a.trust .dis svg{stroke-width:2;}
   fill:none;stroke-linecap:round;}
 .nav-ac:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
 
-@media (max-width:767px){
+/* 24.12: menüye SSS ve Bakım eklenince madde sayısı 6'ya çıktı. Şerit
+   768 px'te 55 px taşıyordu (ölçüldü: başlık içeriği 823 px). Dokuz dilde
+   gereken en geniş yer ~913 px (Lehçe: Strona Główna / Nasze Prace /
+   Higiena / O Nas / FAQ / Pielęgnacja). Kırılım 767'den 959'a çekildi;
+   ara genişlikte menü sıkışacağına açılır menüye geçiyor. */
+@media (max-width:959px){
   .nav .in{position:relative;}
   .nav-ac{display:inline-flex;}
   .links{position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:40;
@@ -679,9 +689,12 @@ a.trust .dis svg{stroke-width:2;}
 
 /* ================= KIRILIM ================= */
 @media (max-width:1100px){ .temalar{grid-template-columns:repeat(3,1fr);} .isler{grid-template-columns:repeat(2,1fr);} .guven{grid-template-columns:repeat(2,1fr);} }
+/* 24.12: masaüstü menü bağlantıları artık 959 px'te gizleniyor (yukarıdaki
+   açılır menü kırılımıyla aynı değer olmalı; 767'de kalsaydı 768-959
+   arasında hem düğme hem yatay menü görünür, şerit taşardı). */
+@media (max-width:959px){ .links a{display:none;} }
 @media (max-width:767px){
   .wrap,.nav .in,.copy,.ctrl{padding-left:var(--s4);padding-right:var(--s4);}
-  .links a{display:none;}
   .track{height:520px;}
   .temalar{grid-template-columns:repeat(2,1fr);}
   .isler{grid-template-columns:1fr;}

@@ -84,6 +84,14 @@
   .hk-adres{grid-template-columns:auto minmax(0,1fr);gap:var(--s3) var(--s4);}
   .hk-adres .yol{grid-column:1 / -1;justify-content:center;}
 }
+/* 24.12: canlı Google Haritalar gömmesi. Yatay dikdörtgen (21:9),
+   dar ekranda 4:3'e döner ki sokak okunur kalsın. Müşteri yakınlaştırıp
+   kaydırabilir, tam ekran açabilir. */
+.hk-harita{margin-top:var(--s4);border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--line-strong);box-shadow:var(--shadow);
+  aspect-ratio:21/9;background:var(--violet-wash);}
+.hk-harita iframe{width:100%;height:100%;border:0;display:block;}
+@media (max-width:720px){ .hk-harita{aspect-ratio:4/3;} }
 .hk-dg{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5);}
 @media (max-width:900px){
   .hk-izgara{grid-template-columns:repeat(2,1fr);}
@@ -151,6 +159,8 @@
       <a href="portfolyo.html">Our Work</a>
             <a href="hijyen.html">Hygiene</a>
       <a href="hakkimizda.html" aria-current="page">About Us</a>
+      <a href="sss.html">FAQ</a>
+      <a href="bakim.html">Aftercare</a>
     </nav>
     <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
             aria-controls="anaMenu" aria-label="Open Menu"
@@ -239,6 +249,15 @@
               Get Directions
             </a>
           </address>
+
+
+          <div class="hk-harita">
+            <iframe
+              src="https://www.google.com/maps?q=Medussa%20Tattoo%20Alanya%2C%20%C5%9Eekerhane%20Mah.%20M%C3%BCft%C3%BCler%20Sok.%20No%3A9%2F1%2C%20Alanya&amp;z=16&amp;output=embed"
+              title="Medussa Tattoo Alanya — Harita"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
 
           <div class="hk-dg">
             <a class="btn" href="randevu.html">
@@ -338,10 +357,10 @@
         <p>Track Your Appointment, Get Aftercare Reminders, Message Your Artist. For Now the Code Opens This Site; When the App Launches It Will Take You to the Store.</p>
         <div class="uyg-magaza">
           <span class="mg" aria-disabled="true">
-            <img src="../foto/app-store-rozet.png" alt="Download on the App Store" width="202" height="60" loading="lazy" decoding="async">
+            <img src="../foto/app-store-rozet.png" alt="Download on the App Store" width="415" height="120" loading="lazy" decoding="async">
           </span>
           <span class="mg" aria-disabled="true">
-            <img src="../foto/google-play-rozet.png" alt="Get it on Google Play" width="200" height="60" loading="lazy" decoding="async">
+            <img src="../foto/google-play-rozet.png" alt="Get it on Google Play" width="389" height="111" loading="lazy" decoding="async">
           </span>
         </div>
         </div>
