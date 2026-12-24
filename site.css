@@ -718,3 +718,106 @@ a.trust .dis svg{stroke-width:2;}
    display:none DEĞİL: o, h1'i erişilebilirlik ağacından da siler. */
 .seo-h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
   overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
+
+
+/* ==================================================================
+   24.12 — AÇILIR GRUPLU MENÜ
+   Sayfa sayısı 13'e çıkınca düz menü sığmıyordu (ölçüldü: altı maddede
+   bile Lehçe 913 px istiyordu). Üst şeritte beş başlık kalıyor, alt
+   sayfalar grup altında açılıyor. 959 px altında gruplar düz listeye
+   dönüşüyor — telefonda açılır menü içinde ikinci açılır menü olmaz.
+   ================================================================== */
+.mgrup{position:relative;display:flex;align-items:center;}
+.mbas{display:inline-flex;align-items:center;gap:5px;height:34px;
+  padding:0 var(--s3);margin:0;border:0;border-radius:9px;cursor:pointer;
+  background:transparent;color:var(--ink);font:inherit;font-size:var(--f-sm);
+  font-weight:600;letter-spacing:-.01em;white-space:nowrap;}
+.mbas:hover,.mgrup.acik .mbas{background:var(--violet-wash);}
+.mbas:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.mbas .ok{width:13px;height:13px;flex:0 0 auto;stroke:currentColor;stroke-width:2.1;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s;}
+.mgrup.acik .mbas .ok{transform:rotate(180deg);}
+/* grup aktif sayfayı taşıyorsa başlık da işaretlenir */
+.mgrup.secili .mbas{color:var(--violet-deep);}
+
+.malt{position:absolute;top:calc(100% + 6px);left:0;z-index:50;min-width:206px;
+  display:none;flex-direction:column;padding:var(--s2);
+  background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:var(--r);box-shadow:var(--shadow-up);}
+.mgrup.acik .malt{display:flex;}
+.malt a{display:flex;align-items:center;height:40px;padding:0 var(--s3);
+  border-radius:9px;color:var(--ink);text-decoration:none;
+  font-size:var(--f-sm);font-weight:600;white-space:nowrap;}
+.malt a:hover{background:var(--violet-wash);}
+.malt a[aria-current="page"]{color:var(--violet-deep);background:var(--violet-wash);}
+
+/* 959 px altı: gruplar düz liste. Başlık tıklanamaz bir ayraca dönüşür,
+   alt bağlantılar normal satır olur — iç içe açılır menü yok. */
+@media (max-width:959px){
+  .mgrup{display:block;}
+  .nav.acik .mbas{display:flex;width:100%;height:34px;padding:0;margin-top:var(--s3);
+    background:transparent;cursor:default;pointer-events:none;
+    font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);}
+  .nav.acik .mbas .ok{display:none;}
+  .malt{position:static;display:flex;min-width:0;padding:0;border:0;
+    border-radius:0;box-shadow:none;background:transparent;}
+  .nav.acik .malt a{height:48px;padding:0;font-size:var(--f-md);
+    border-bottom:1px solid var(--line);}
+  .nav.acik .malt a:last-child{border-bottom:0;}
+  .nav:not(.acik) .mgrup{display:none;}
+}
+
+/* 24.12: altıncı üst madde (İletişim) eklenince Rusça 1000 px'te 8 px,
+   Almanca 15 px taşıyordu (ölçüldü). Kırılımı 1023'e çekmek 1024 px
+   dizüstülerde menüyü gizlerdi; onun yerine 1100 px altında yatay dolgu
+   12'den 8 px'e iniyor — altı öğede 48 px kazanç, taşmanın üç katı.
+   Açılır menü içindeki bağlantılar (.malt a) etkilenmez. */
+@media (min-width:960px) and (max-width:1100px){
+  .links > a, .mbas{padding-left:var(--s2);padding-right:var(--s2);}
+}
+/* Almanca kırılımın tam dibinde (960 px) 7 px daha taşıyordu — en uzun
+   düğme metni onda ("Termin Buchen"). O dar bantta düğme dolgusu da iner. */
+@media (min-width:960px) and (max-width:1000px){
+  .cta-top{padding-left:var(--s3);padding-right:var(--s3);}
+}
+
+
+/* ==================================================================
+   24.12 — DİL ŞERİDİ
+   Tam sayfa karşılama yerine nazik öneri: ziyaretçinin tarayıcı dili
+   sayfanınkinden farklıysa altta ince bir şerit çıkar, KENDİ dilinde.
+   Üste değil alta sabit: üstte olsaydı yüklendikten sonra içeriği
+   aşağı iter ve CLS (düzen kayması) yaratırdı — Google bunu cezalandırıyor.
+   Altta sabit olunca hiçbir şey kaymıyor ve telefonda başparmakla erişilir.
+   ================================================================== */
+.dil-serit{position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:none;align-items:center;gap:var(--s4);
+  padding:var(--s3) max(var(--s5), env(safe-area-inset-left, 0px));
+  padding-bottom:calc(var(--s3) + env(safe-area-inset-bottom, 0px));
+  background:var(--surface);border-top:1px solid var(--line-strong);
+  box-shadow:0 -6px 20px rgba(31,27,46,.14);}
+.dil-serit.acik{display:flex;}
+.dil-serit .bayrak{width:24px;height:16px;flex:0 0 auto;display:block;}
+.dil-serit .bayrak svg{width:24px;height:16px;display:block;border-radius:3px;
+  box-shadow:0 0 0 1px rgba(31,27,46,.18);}
+.dil-serit p{flex:1;min-width:0;margin:0;font-size:13.5px;line-height:1.5;color:var(--ink);}
+.dil-serit .gec{display:inline-flex;align-items:center;flex:0 0 auto;height:40px;
+  padding:0 var(--s5);border-radius:999px;background:var(--violet);color:#fff;
+  font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;}
+.dil-serit .gec:hover{background:var(--violet-deep);}
+.dil-serit .kapat{display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;width:40px;height:40px;padding:0;border:1px solid var(--line-strong);
+  border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer;}
+.dil-serit .kapat:hover{background:var(--violet-wash);color:var(--ink);}
+.dil-serit .kapat svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;
+  fill:none;stroke-linecap:round;}
+.dil-serit .kapat:focus-visible,.dil-serit .gec:focus-visible{
+  outline:2px solid var(--violet);outline-offset:2px;}
+@media (max-width:640px){
+  .dil-serit{flex-wrap:wrap;gap:var(--s3);}
+  .dil-serit p{flex:1 1 100%;order:1;font-size:13px;}
+  .dil-serit .bayrak{order:0;}
+  .dil-serit .kapat{order:0;margin-left:auto;}
+  .dil-serit .gec{order:2;flex:1 1 100%;justify-content:center;}
+}

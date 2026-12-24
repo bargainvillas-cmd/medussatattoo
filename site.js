@@ -89,6 +89,30 @@
   cizgi(); kur();
 })();
 
+
+/* ------------------------------------------------------------------
+   DİL YOLU (24.12)
+   Hem başlıktaki dil seçici hem de dil şeridi aynı hesabı kullanıyor.
+   ESKİ HATA: çevrili sayfalar dört isimle sayılıyordu; sayfa sayısı
+   12'ye çıkınca sss, bakim, piercing, stiller, gecici-dovme, artistler,
+   iletisim, hakkimizda sayfalarında dil değiştirmek kullanıcıyı ana
+   sayfaya atıyordu. Liste tersine çevrildi: dil sürümü OLMAYAN üç sayfa
+   sayılıyor, gerisi adıyla taşınıyor — yeni sayfa eklendiğinde burayı
+   güncellemek gerekmiyor.
+------------------------------------------------------------------ */
+window.medussaDilYolu = function(yeni){
+  var HAZIR = ['tr','en','sv','no','da','fi','ru','de','pl'];
+  var CEVRILMEYEN = ['index.html','form.html','fiyat.html',''];
+  if(HAZIR.indexOf(yeni) === -1) return null;
+  var yol = location.pathname.split('/'),
+      dosya = yol.pop(),
+      mevcut = yol[yol.length-1];
+  if(HAZIR.indexOf(mevcut) > -1) yol.pop();
+  if(CEVRILMEYEN.indexOf(dosya) > -1) dosya = 'anasayfa.html';
+  if(yeni !== 'tr') yol.push(yeni);
+  return yol.join('/') + '/' + dosya;
+};
+
 /* ---------- Dil seçimi ---------- */
 (function(){
   var btn=document.getElementById('langBtn'),
@@ -111,20 +135,8 @@
     kapat();
     /* o dilin sürümüne git. Türkçe kökte, diğerleri /<kod>/ altında.
        Hazır olmayan dil için sayfa değişmez; seçim görsel kalır. */
-    var HAZIR = ['tr','en','sv','no','da','fi','ru','de','pl'];
-    /* Yalnız bu dört sayfanın dil sürümü var. Başka bir sayfadaysak
-       (index.html, fiyat.html gibi) o dilin ana sayfasına gideriz —
-       yoksa 404'e düşüyordu. */
-    var CEVRILI = ['anasayfa.html','portfolyo.html','hijyen.html','randevu.html'];
-    var yeni = b.dataset.kod;
-    if(HAZIR.indexOf(yeni) === -1) return;
-    var yol = location.pathname.split('/'),
-        dosya = yol.pop(),
-        mevcut = yol[yol.length-1];
-    if(HAZIR.indexOf(mevcut) > -1) yol.pop();
-    if(CEVRILI.indexOf(dosya) === -1) dosya = 'anasayfa.html';
-    if(yeni !== 'tr') yol.push(yeni);
-    location.href = yol.join('/') + '/' + dosya;
+    var hedef = window.medussaDilYolu(b.dataset.kod);
+    if(hedef) location.href = hedef;
   });
   document.addEventListener('click',kapat);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') kapat(); });
@@ -263,4 +275,161 @@
   window.addEventListener('resize', olc);
   if(window.ResizeObserver) new ResizeObserver(olc).observe(nav);
   window.addEventListener('load', olc);
+})();
+
+
+/* ------------------------------------------------------------------
+   AÇILIR GRUPLU MENÜ (24.12)
+   Masaüstünde tıkla-aç; üzerine gelince de açılır (yalnız gerçek
+   imleci olan cihazlarda — dokunmatikte hover "yapışır"). Escape ve
+   dışarı tıklama kapatır. 959 px altında gruplar düz listedir, bu
+   yüzden orada hiçbir şey bağlanmaz.
+------------------------------------------------------------------ */
+(function(){
+  var gruplar = [].slice.call(document.querySelectorAll('.mgrup'));
+  if(!gruplar.length) return;
+  var genis = window.matchMedia('(min-width:960px)');
+  var hoverli = window.matchMedia('(hover:hover) and (pointer:fine)');
+
+  function hepsiniKapat(haric){
+    gruplar.forEach(function(g){
+      if(g !== haric){ g.classList.remove('acik');
+        var d = g.querySelector('.mbas'); if(d) d.setAttribute('aria-expanded','false'); }
+    });
+  }
+  gruplar.forEach(function(g){
+    var dug = g.querySelector('.mbas');
+    if(!dug) return;
+    // grup içinde aktif sayfa varsa başlığı işaretle
+    if(g.querySelector('a[aria-current="page"]')) g.classList.add('secili');
+    dug.addEventListener('click', function(e){
+      if(!genis.matches) return;          // telefonda grup düz liste
+      e.stopPropagation();
+      var acik = !g.classList.contains('acik');
+      hepsiniKapat(g);
+      g.classList.toggle('acik', acik);
+      dug.setAttribute('aria-expanded', acik ? 'true' : 'false');
+    });
+    dug.addEventListener('keydown', function(e){
+      if(!genis.matches) return;
+      if(e.key === 'ArrowDown'){
+        e.preventDefault(); hepsiniKapat(g); g.classList.add('acik');
+        dug.setAttribute('aria-expanded','true');
+        var ilk = g.querySelector('.malt a'); if(ilk) ilk.focus();
+      }
+    });
+    g.addEventListener('mouseenter', function(){
+      if(genis.matches && hoverli.matches){ hepsiniKapat(g); g.classList.add('acik');
+        dug.setAttribute('aria-expanded','true'); }
+    });
+    g.addEventListener('mouseleave', function(){
+      if(genis.matches && hoverli.matches){ g.classList.remove('acik');
+        dug.setAttribute('aria-expanded','false'); }
+    });
+    g.addEventListener('focusout', function(e){
+      if(genis.matches && !g.contains(e.relatedTarget)){
+        g.classList.remove('acik'); dug.setAttribute('aria-expanded','false'); }
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest || !e.target.closest('.mgrup')) hepsiniKapat(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      var acik = document.querySelector('.mgrup.acik');
+      hepsiniKapat(null);
+      if(acik){ var d = acik.querySelector('.mbas'); if(d) d.focus(); }
+    }
+  });
+  // genişlikten dara geçilince açık grup kalmasın
+  genis.addEventListener('change', function(){ hepsiniKapat(null); });
+})();
+
+/* ------------------------------------------------------------------
+   DİL ŞERİDİ (24.12)
+   Metinler burada duruyor, sözlükten gelmiyor: şerit ziyaretçinin
+   tarayıcı diline göre yazılır, sayfanın diline göre değil. Bir İsveçli
+   Türkçe sayfaya düştüğünde öneriyi İSVEÇÇE görmeli, yoksa anlamaz.
+   Bayrak işaretleri baştaki dil menüsünden kopyalanıyor — ikinci bir
+   kopya tutulmuyor.
+------------------------------------------------------------------ */
+(function(){
+  var SOZ = {
+    tr: ['Bu sayfa Türkçe olarak da var.',        'Türkçeye Geç',        'Kapat'],
+    en: ['This page is also available in English.','Switch to English',  'Close'],
+    sv: ['Den här sidan finns även på svenska.',  'Byt till svenska',    'Stäng'],
+    no: ['Denne siden finnes også på norsk.',     'Bytt til norsk',      'Lukk'],
+    da: ['Denne side findes også på dansk.',      'Skift til dansk',     'Luk'],
+    fi: ['Tämä sivu on saatavilla myös suomeksi.','Vaihda suomeksi',     'Sulje'],
+    ru: ['Эта страница также доступна на русском.','Перейти на русский', 'Закрыть'],
+    de: ['Diese Seite gibt es auch auf Deutsch.', 'Auf Deutsch wechseln','Schließen'],
+    pl: ['Ta strona jest dostępna także po polsku.','Przełącz na polski','Zamknij']
+  };
+  /* sayfanın <html lang> değeri: Norveççe sayfalar nb yazıyor */
+  var SAYFA_KOD = {tr:'tr', en:'en', sv:'sv', nb:'no', no:'no',
+                   da:'da', fi:'fi', ru:'ru', de:'de', pl:'pl'};
+  var ANAHTAR = 'medussa-dil';
+
+  function tercih(){
+    try { return localStorage.getItem(ANAHTAR); } catch(e){ return null; }
+  }
+  function tercihYaz(v){
+    try { localStorage.setItem(ANAHTAR, v); } catch(e){}
+  }
+  /* tarayıcının istediği ilk desteklenen dil */
+  function tarayiciDili(){
+    var liste = navigator.languages && navigator.languages.length
+                ? navigator.languages : [navigator.language || ''];
+    for(var i=0;i<liste.length;i++){
+      var k = String(liste[i]).toLowerCase().split('-')[0];
+      if(k === 'nb' || k === 'nn') k = 'no';
+      if(SOZ[k]) return k;
+    }
+    return null;
+  }
+
+  function kur(){
+    if(tercih()) return;                       /* bir kez karar verdi */
+    var sayfa = SAYFA_KOD[(document.documentElement.lang || 'tr').toLowerCase()] || 'tr';
+    var istenen = tarayiciDili();
+    if(!istenen || istenen === sayfa) return;  /* zaten doğru dilde */
+    var hedef = window.medussaDilYolu && window.medussaDilYolu(istenen);
+    if(!hedef) return;
+
+    var metin = SOZ[istenen];
+    var serit = document.createElement('div');
+    serit.className = 'dil-serit';
+    serit.setAttribute('role','region');
+    serit.setAttribute('aria-label', metin[0]);
+    serit.lang = istenen === 'no' ? 'nb' : istenen;
+
+    var bay = document.createElement('span');
+    bay.className = 'bayrak';
+    var kaynak = document.querySelector('#langList [data-kod="' + istenen + '"] .bayrak');
+    if(kaynak) bay.innerHTML = kaynak.innerHTML;
+
+    var p = document.createElement('p'); p.textContent = metin[0];
+    var a = document.createElement('a');
+    a.className = 'gec'; a.href = hedef; a.textContent = metin[1];
+    a.addEventListener('click', function(){ tercihYaz(istenen); });
+
+    var kapat = document.createElement('button');
+    kapat.type = 'button'; kapat.className = 'kapat';
+    kapat.setAttribute('aria-label', metin[2]);
+    kapat.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+                      '<path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></svg>';
+    kapat.addEventListener('click', function(){
+      tercihYaz(sayfa);                        /* bu dilde kalmayı seçti */
+      serit.classList.remove('acik');
+      setTimeout(function(){ serit.remove(); }, 0);
+    });
+
+    serit.appendChild(bay); serit.appendChild(p);
+    serit.appendChild(a);   serit.appendChild(kapat);
+    document.body.appendChild(serit);
+    serit.classList.add('acik');
+  }
+  if(document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', kur);
+  else kur();
 })();
