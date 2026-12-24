@@ -29,10 +29,22 @@
 /* 24.12: dokuz dilin bayrakları. Üç sütuna sabitlenmiş ızgara — satır
    sarsa bile bayraklar birbirinin altına tam hizalı gelir; flex-wrap
    son satırı ortalayınca aşağıdaki bayraklar kayıyordu. */
-.hk-k .hk-bayrak{display:grid;grid-template-columns:repeat(3, 21px);
-  justify-content:center;gap:7px 9px;margin-top:var(--s3);}
-.hk-k .hk-bayrak svg{width:21px;height:14px;display:block;border-radius:2px;
-  box-shadow:0 0 0 1px rgba(31,27,46,.16);}
+/* 24.12: puan kartı artık bağlantı — tıklayınca canlı Google yorumlarına
+   gider. Yıldız rakamla aynı satırda, optik merkeze oturması için
+   rakamın gövde ortasına hizalandı (satır kutusunun ortasına değil). */
+.hk-puan{text-decoration:none;color:inherit;display:block;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
+.hk-puan:hover{transform:translateY(-2px);box-shadow:var(--shadow-up);border-color:#C6B9E2;}
+.hk-puan:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+.hk-k b .yz{width:25px;height:25px;margin-left:8px;fill:var(--gold,#F2A20C);
+  stroke:none;vertical-align:-2.4px;}   /* ölçüldü: -3px'te yıldız 0,58 px aşağıdaydı */
+.hk-git{display:inline-flex;align-items:center;gap:5px;margin-top:var(--s3);
+  font-size:11.5px;font-weight:700;color:var(--violet);
+  text-decoration:underline;text-underline-offset:2px;}
+.hk-k .hk-bayrak{display:grid;grid-template-columns:repeat(3, 26px);
+  justify-content:center;gap:11px 14px;margin-top:var(--s4);}
+.hk-k .hk-bayrak svg{width:26px;height:17px;display:block;border-radius:3px;
+  box-shadow:0 0 0 1px rgba(31,27,46,.18);}
 .hk-metin{background:var(--bg-soft);border-top:1px solid var(--line);padding:var(--s7) 0;}
 .hk-iki{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);}
 .hk-iki > *{min-width:0;}
@@ -40,6 +52,38 @@
 .hk-metin p{margin:0 0 var(--s4);font-size:var(--f-md);color:var(--muted);line-height:1.75;}
 .hk-iki > div > h2:not(:first-child){margin-top:var(--s6);}
 .hk-liste{margin:0 0 var(--s4);padding-left:var(--s5);color:var(--muted);font-size:var(--f-md);line-height:1.9;}
+/* 24.12: adres düz paragraftı. Artık kart: ikon, iki satır açık adres
+   ve yol tarifi düğmesi. Düğme Google Haritalar'ın yol tarifi adresine
+   gider — telefonda Haritalar uygulamasını doğrudan navigasyonda açar. */
+.hk-adres{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:var(--s4);align-items:center;font-style:normal;margin-top:var(--s4);
+  background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:var(--s5);}
+.hk-adres .ik{width:40px;height:40px;flex:0 0 auto;border-radius:11px;
+  background:var(--violet-wash);display:grid;place-items:center;}
+.hk-adres .ik svg{width:21px;height:21px;stroke:var(--violet);stroke-width:1.6;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.hk-adres .mt{min-width:0;}
+.hk-adres b{display:block;font-size:var(--f-md);font-weight:700;margin-bottom:3px;}
+.hk-adres .sk{display:block;font-size:13.5px;color:var(--ink);line-height:1.55;}
+.hk-adres .ac{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);
+  line-height:1.55;}
+.hk-adres .yol{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+  height:42px;padding:0 var(--s5) 0 var(--s4);border-radius:999px;
+  background:var(--violet);color:#fff;text-decoration:none;white-space:nowrap;
+  font-size:var(--f-sm);font-weight:700;border:1px solid var(--violet);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;}
+.hk-adres .yol .ic{width:17px;height:17px;flex:0 0 auto;}
+.hk-adres .yol svg{width:17px;height:17px;stroke:#fff;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;}
+.hk-adres .yol:hover{background:var(--violet-deep);transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow-hover);}
+.hk-adres .yol:focus-visible{outline:2px solid var(--violet-deep);outline-offset:2px;}
+@media (max-width:720px){
+  .hk-adres{grid-template-columns:auto minmax(0,1fr);gap:var(--s3) var(--s4);}
+  .hk-adres .yol{grid-column:1 / -1;justify-content:center;}
+}
 .hk-dg{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5);}
 @media (max-width:900px){
   .hk-izgara{grid-template-columns:repeat(2,1fr);}
@@ -151,7 +195,7 @@
         <div class="hk-k"><b>24</b><span>År på Samma Plats</span></div>
         <div class="hk-k"><b>3</b><span>Certifierade Artister</span></div>
         <div class="hk-k"><b>9</b><span>Språk Vi Talar</span><span class="hk-bayrak" aria-hidden="false"><svg viewBox="0 0 21 14" role="img" aria-label="Türkçe"><rect width="21" height="14" fill="#E30A17"/><circle cx="8.1" cy="7" r="3.2" fill="#fff"/><circle cx="9.1" cy="7" r="2.55" fill="#E30A17"/><path d="M12.25 7l2.5-.82-1.55 2.12V5.7l1.55 2.12z" fill="#fff"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Svenska"><rect width="21" height="14" fill="#006AA7"/><rect x="6.3" width="2.6" height="14" fill="#FECC00"/><rect y="5.7" width="21" height="2.6" fill="#FECC00"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Norsk"><rect width="21" height="14" fill="#BA0C2F"/><rect x="5.3" width="4.6" height="14" fill="#fff"/><rect y="4.7" width="21" height="4.6" fill="#fff"/><rect x="6.5" width="2.2" height="14" fill="#00205B"/><rect y="5.9" width="21" height="2.2" fill="#00205B"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Dansk"><rect width="21" height="14" fill="#C8102E"/><rect x="6.3" width="2.6" height="14" fill="#fff"/><rect y="5.7" width="21" height="2.6" fill="#fff"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Suomi"><rect width="21" height="14" fill="#fff"/><rect x="6.1" width="3" height="14" fill="#003580"/><rect y="5.5" width="21" height="3" fill="#003580"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Русский"><rect width="21" height="14" fill="#fff"/><rect y="4.667" width="21" height="4.666" fill="#0039A6"/><rect y="9.333" width="21" height="4.667" fill="#D52B1E"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="English"><rect width="21" height="14" fill="#012169"/><path d="M0 0l21 14M21 0L0 14" stroke="#fff" stroke-width="2.6"/><path d="M0 0l21 14M21 0L0 14" stroke="#C8102E" stroke-width="1.5"/><path d="M10.5 0v14M0 7h21" stroke="#fff" stroke-width="4.2"/><path d="M10.5 0v14M0 7h21" stroke="#C8102E" stroke-width="2.4"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Deutsch"><rect width="21" height="14" fill="#000"/><rect y="4.667" width="21" height="4.666" fill="#DD0000"/><rect y="9.333" width="21" height="4.667" fill="#FFCE00"/></svg><svg viewBox="0 0 21 14" role="img" aria-label="Polski"><rect width="21" height="14" fill="#fff"/><rect y="7" width="21" height="7" fill="#DC143C"/></svg></span></div>
-        <div class="hk-k"><b>4,7</b><span>119 Google-omdömen</span></div>
+        <a class="hk-k hk-puan" href="https://www.google.com/search?q=medussa+tattoo+alanya&amp;uds=AE2AFgZ2jEs7pfCtrwfpxOWhzAe2PX1j6m5AEJvj8EDYIo32elT_xksmYHzI8-2Oo7MGuRILHG1hyCD5Z9VMcpn-wD3HBgRsFQUM80Ev27SC8IqdNS5UON166JDb7MoGsy_-8NVQTuJv" target="_blank" rel="noopener"><b>4,7<svg class="yz" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.1l2.74 5.55 6.13.9-4.44 4.32 1.05 6.1L12 17.1l-5.48 2.88 1.05-6.1L3.13 9.55l6.13-.9z"/></svg></b><span>119 Google-omdömen</span><span class="hk-git">Se på Google</span></a>
       </div>
     </div>
   </section>
@@ -181,15 +225,25 @@
             <li>Tillfällig Tatuering</li>
           </ul>
           <h2>Var Du Hittar Oss</h2>
-          <p>Şekerhane Mahallesi, Müftüler Sokak No: 9/1, Alanya. Öppet Sju Dagar i Veckan; Sommar- och Vintertider Skiljer Sig.</p>
+
+          <address class="hk-adres">
+            <span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s6.6-5.6 6.6-10.2a6.6 6.6 0 1 0-13.2 0C5.4 15.6 12 21.2 12 21.2z"/><circle cx="12" cy="11" r="2.4"/></svg></span>
+            <span class="mt">
+              <b>Medussa Tattoo Alanya</b>
+              <span class="sk">Şekerhane Mahallesi, Müftüler Sokak No:&nbsp;9/1</span>
+              <span class="sk">07400 Alanya / Antalya</span>
+              <span class="ac">Öppet Sju Dagar i Veckan; Våra Sommar- och Vintertider Skiljer Sig.</span>
+            </span>
+            <a class="yol" href="https://www.google.com/maps/dir/?api=1&amp;destination=Medussa+Tattoo+Alanya%2C+%C5%9Eekerhane+Mah.+M%C3%BCft%C3%BCler+Sok.+No%3A9%2F1%2C+Alanya%2C+Antalya" target="_blank" rel="noopener">
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 12L4.1 19.4l2.6-7.4-2.6-7.4z"/><path d="M6.7 12h13.9"/></svg></span>
+              Vägbeskrivning
+            </a>
+          </address>
+
           <div class="hk-dg">
             <a class="btn" href="randevu.html">
-              <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.4v3.5M15.7 3.4v3.5"/><path d="M8.6 14.2l2 2 4.4-4.4"/></svg></span>
+              <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.4v3.5M15.7 3.4v3.5"/></svg></span>
               Boka Tid
-            </a>
-            <a class="btn ikincil" href="https://maps.google.com/?q=Medussa+Tattoo+Alanya" target="_blank" rel="noopener">
-              <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21.2s6.6-5.6 6.6-10.2a6.6 6.6 0 1 0-13.2 0C5.4 15.6 12 21.2 12 21.2z"/><circle cx="12" cy="11" r="2.4"/></svg></span>
-              Visa på Karta
             </a>
           </div>
         </div>
