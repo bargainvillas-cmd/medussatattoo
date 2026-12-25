@@ -728,3 +728,6 @@ EN = {
     'İlk': 'First',
     'El': 'Hand',
 }
+
+# piercing sayfası görsel açıklamaları
+EN.update({'Piercingli Kulak Ve Altın Takılar': 'Pierced Ear With Gold Jewellery', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Ear Piercing With a Hoop and Barbell', 'Burun Ve Dudak Piercingli Kadın': 'Woman With Nose and Lip Piercings', 'Göbek Piercingi': 'Navel Piercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Gloved Hands Opening Sterile Packaging'})

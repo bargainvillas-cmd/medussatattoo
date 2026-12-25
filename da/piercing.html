@@ -101,6 +101,18 @@
   border-left:2px solid #146B30;border-bottom:2px solid #146B30;transform:rotate(-45deg);}
 .pr-hij .git{font-size:13px;font-weight:700;color:var(--violet);text-decoration:underline;}
 
+/* görseller */
+.pr-ust .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:var(--s6);max-width:calc(1000px + var(--s5)*2);}
+.pr-foto{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--r);}
+.pr-ust .pr-foto{aspect-ratio:4/5;box-shadow:var(--shadow);}
+.pr-k .pr-foto{aspect-ratio:4/3;margin:0 0 var(--s4);}
+.pr-hij{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:center;gap:var(--s5);}
+.pr-hij .pr-foto{aspect-ratio:3/2;}
+@media (max-width:760px){
+  .pr-ust .wrap,.pr-hij{grid-template-columns:minmax(0,1fr);}
+  .pr-ust .pr-foto{max-width:360px;margin:0 auto;}
+}
+
 /* yaş kuralı */
 .pr-yas{max-width:1000px;margin:var(--s5) auto 0;display:flex;align-items:flex-start;
   gap:var(--s4);background:var(--surface);border:1px solid var(--line-strong);
@@ -179,15 +191,17 @@
 <main>
   <section class="pr-ust">
     <div class="wrap">
+      <div>
       <h1>Piercing i Alanya</h1>
-      <p>Øre, ansigt og krop. I et studie med bevilling fra Alanya Kommune, med samme steriliseringskæde som til tatoveringer. Du kan komme ind uden aftale.</p>
+      <p>Øre, ansigt og krop. I et studie med bevilling fra Alanya Kommune, med samme steriliseringskæde som til tatoveringer. Du kan komme ind uden aftale.</p></div>
+      <img class="pr-foto" src="../foto/alanya-piercing-kapak.jpg" alt="Piercet Øre Med Guldsmykker" width="800" height="1000" fetchpriority="high" decoding="async">
     </div>
   </section>
 
   <section class="pr-bol">
     <div class="wrap">
       <h2>Hvor Piercer Vi?</h2>
-      <div class="pr-izgara"><article class="pr-k"><h3>Øre</h3><p>Det sted, vi piercer mest. Fra øreflippen til brusken, i hvert punkt — bruskpiercinger heler væsentligt langsommere end flippen.</p><ul><li>Øreflip</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><h3>Ansigt</h3><p>Ansigtspiercinger skal passe både til placeringen og til dine træk. Hvor den skal sidde, bestemmer vi sammen foran spejlet.</p><ul><li>Nostril</li><li>Septum</li><li>Læbe</li><li>Øjenbryn</li></ul></article><article class="pr-k"><h3>Krop</h3><p>Kropspiercinger gnider mod tøjet og kræver derfor mere omtanke, mens de heler.</p><ul><li>Navle</li><li>Brystvorte</li></ul></article></div>
+      <div class="pr-izgara"><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-kulak.jpg" alt="Ørepiercing Med Ring Og Stav" width="800" height="600" loading="lazy" decoding="async"><h3>Øre</h3><p>Det sted, vi piercer mest. Fra øreflippen til brusken, i hvert punkt — bruskpiercinger heler væsentligt langsommere end flippen.</p><ul><li>Øreflip</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-yuz.jpg" alt="Kvinde Med Næse- Og Læbepiercing" width="800" height="600" loading="lazy" decoding="async"><h3>Ansigt</h3><p>Ansigtspiercinger skal passe både til placeringen og til dine træk. Hvor den skal sidde, bestemmer vi sammen foran spejlet.</p><ul><li>Nostril</li><li>Septum</li><li>Læbe</li><li>Øjenbryn</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-vucut.jpg" alt="Navlepiercing" width="800" height="600" loading="lazy" decoding="async"><h3>Krop</h3><p>Kropspiercinger gnider mod tøjet og kræver derfor mere omtanke, mens de heler.</p><ul><li>Navle</li><li>Brystvorte</li></ul></article></div>
 
       <h2>Hvor Lang Tid Tager Helingen?</h2>
       <div class="pr-tablo">
@@ -199,9 +213,11 @@
       <p class="pr-not">Det er gennemsnit; de varierer med person, placering og eftervejledning. En piercing kan se helet ud udvendigt, mens den stadig heler indvendigt — skift ikke smykke for tidligt.</p>
 
       <div class="pr-hij">
+        <img class="pr-foto" src="../foto/alanya-piercing-hijyen.jpg" alt="Hænder Med Handsker Åbner Steril Emballage" width="900" height="600" loading="lazy" decoding="async">
+        <div>
         <h2>Hygiejne</h2>
         <ul><li>Nål og smykke åbnes fra forseglet steril emballage foran dig.</li><li>Metaldele, der genbruges, steriliseres i autoklave ved 134°C.</li><li>Vi bruger nitrilhandsker; ved latexallergi bruges der ikke latex i noget trin.</li><li>Brugte nåle ryger bagefter i beholderen til kanyler og skarpt affald.</li></ul>
-        <a class="git" href="hijyen.html">Hvad vi gør, trin for trin, står på siden Hygiejne</a>
+        <a class="git" href="hijyen.html">Hvad vi gør, trin for trin, står på siden Hygiejne</a></div>
       </div>
 
       <div class="pr-yas">

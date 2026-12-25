@@ -664,3 +664,6 @@ DA = {
     'İlk': 'Første',
     'El': 'Hånd',
 }
+
+# piercing sayfası görsel açıklamaları
+DA.update({'Piercingli Kulak Ve Altın Takılar': 'Piercet Øre Med Guldsmykker', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Ørepiercing Med Ring Og Stav', 'Burun Ve Dudak Piercingli Kadın': 'Kvinde Med Næse- Og Læbepiercing', 'Göbek Piercingi': 'Navlepiercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Hænder Med Handsker Åbner Steril Emballage'})

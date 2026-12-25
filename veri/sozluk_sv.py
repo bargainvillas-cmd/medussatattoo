@@ -664,3 +664,6 @@ SV = {
     'İlk': 'Första',
     'El': 'Hand',
 }
+
+# piercing sayfası görsel açıklamaları
+SV.update({'Piercingli Kulak Ve Altın Takılar': 'Piercat Öra Med Guldsmycken', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Öronpiercing Med Ring Och Stav', 'Burun Ve Dudak Piercingli Kadın': 'Kvinna Med Näs- Och Läpp-Piercing', 'Göbek Piercingi': 'Navelpiercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Handskklädda Händer Öppnar En Steril Förpackning'})

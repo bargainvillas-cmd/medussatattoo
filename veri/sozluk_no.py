@@ -664,3 +664,6 @@ NO = {
     'İlk': 'Første',
     'El': 'Hånd',
 }
+
+# piercing sayfası görsel açıklamaları
+NO.update({'Piercingli Kulak Ve Altın Takılar': 'Pierset Øre Med Gullsmykker', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Ørepiercing Med Ring Og Stav', 'Burun Ve Dudak Piercingli Kadın': 'Kvinne Med Nese- Og Leppepiercing', 'Göbek Piercingi': 'Navlepiercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Hender Med Hansker Åpner Steril Emballasje'})

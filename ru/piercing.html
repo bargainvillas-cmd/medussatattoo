@@ -101,6 +101,18 @@
   border-left:2px solid #146B30;border-bottom:2px solid #146B30;transform:rotate(-45deg);}
 .pr-hij .git{font-size:13px;font-weight:700;color:var(--violet);text-decoration:underline;}
 
+/* görseller */
+.pr-ust .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:var(--s6);max-width:calc(1000px + var(--s5)*2);}
+.pr-foto{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--r);}
+.pr-ust .pr-foto{aspect-ratio:4/5;box-shadow:var(--shadow);}
+.pr-k .pr-foto{aspect-ratio:4/3;margin:0 0 var(--s4);}
+.pr-hij{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:center;gap:var(--s5);}
+.pr-hij .pr-foto{aspect-ratio:3/2;}
+@media (max-width:760px){
+  .pr-ust .wrap,.pr-hij{grid-template-columns:minmax(0,1fr);}
+  .pr-ust .pr-foto{max-width:360px;margin:0 auto;}
+}
+
 /* yaş kuralı */
 .pr-yas{max-width:1000px;margin:var(--s5) auto 0;display:flex;align-items:flex-start;
   gap:var(--s4);background:var(--surface);border:1px solid var(--line-strong);
@@ -179,15 +191,17 @@
 <main>
   <section class="pr-ust">
     <div class="wrap">
+      <div>
       <h1>Пирсинг в Аланье</h1>
-      <p>Ухо, лицо и тело. В студии с разрешением муниципалитета Аланьи, с той же цепочкой стерилизации, что и при тату. Можно прийти и без записи.</p>
+      <p>Ухо, лицо и тело. В студии с разрешением муниципалитета Аланьи, с той же цепочкой стерилизации, что и при тату. Можно прийти и без записи.</p></div>
+      <img class="pr-foto" src="../foto/alanya-piercing-kapak.jpg" alt="Проколотое Ухо С Золотыми Украшениями" width="800" height="1000" fetchpriority="high" decoding="async">
     </div>
   </section>
 
   <section class="pr-bol">
     <div class="wrap">
       <h2>Что Мы Прокалываем?</h2>
-      <div class="pr-izgara"><article class="pr-k"><h3>Ухо</h3><p>Место, которое мы прокалываем чаще всего. От мочки до хряща, в любой точке — проколы в хряще заживают гораздо дольше мочки.</p><ul><li>Мочка</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><h3>Лицо</h3><p>Проколы на лице должны подходить и по месту, и к чертам лица. Где он встанет, решаем вместе у зеркала.</p><ul><li>Nostril</li><li>Septum</li><li>Губа</li><li>Бровь</li></ul></article><article class="pr-k"><h3>Тело</h3><p>Проколы на теле трутся об одежду, поэтому при заживлении требуют больше внимания.</p><ul><li>Пупок</li><li>Сосок</li></ul></article></div>
+      <div class="pr-izgara"><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-kulak.jpg" alt="Пирсинг Уха С Кольцом И Штангой" width="800" height="600" loading="lazy" decoding="async"><h3>Ухо</h3><p>Место, которое мы прокалываем чаще всего. От мочки до хряща, в любой точке — проколы в хряще заживают гораздо дольше мочки.</p><ul><li>Мочка</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-yuz.jpg" alt="Девушка С Пирсингом Носа И Губы" width="800" height="600" loading="lazy" decoding="async"><h3>Лицо</h3><p>Проколы на лице должны подходить и по месту, и к чертам лица. Где он встанет, решаем вместе у зеркала.</p><ul><li>Nostril</li><li>Septum</li><li>Губа</li><li>Бровь</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-vucut.jpg" alt="Пирсинг Пупка" width="800" height="600" loading="lazy" decoding="async"><h3>Тело</h3><p>Проколы на теле трутся об одежду, поэтому при заживлении требуют больше внимания.</p><ul><li>Пупок</li><li>Сосок</li></ul></article></div>
 
       <h2>Сколько Длится Заживление?</h2>
       <div class="pr-tablo">
@@ -199,9 +213,11 @@
       <p class="pr-not">Это средние сроки; они зависят от человека, места и ухода. Прокол может выглядеть закрытым снаружи, пока внутри ещё заживает — не меняйте украшение раньше времени.</p>
 
       <div class="pr-hij">
+        <img class="pr-foto" src="../foto/alanya-piercing-hijyen.jpg" alt="Руки В Перчатках Открывают Стерильную Упаковку" width="900" height="600" loading="lazy" decoding="async">
+        <div>
         <h2>Гигиена</h2>
         <ul><li>Игла и украшение вскрываются из запечатанной стерильной упаковки при вас.</li><li>Многоразовые металлические части стерилизуются в автоклаве при 134°C.</li><li>Мы работаем в нитриловых перчатках; при аллергии на латекс латекс не используется ни на одном этапе.</li><li>Использованные иглы отправляются в контейнер для острых медицинских отходов.</li></ul>
-        <a class="git" href="hijyen.html">Что мы делаем шаг за шагом, описано на странице «Гигиена»</a>
+        <a class="git" href="hijyen.html">Что мы делаем шаг за шагом, описано на странице «Гигиена»</a></div>
       </div>
 
       <div class="pr-yas">

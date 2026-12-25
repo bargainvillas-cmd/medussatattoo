@@ -101,6 +101,18 @@
   border-left:2px solid #146B30;border-bottom:2px solid #146B30;transform:rotate(-45deg);}
 .pr-hij .git{font-size:13px;font-weight:700;color:var(--violet);text-decoration:underline;}
 
+/* görseller */
+.pr-ust .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:var(--s6);max-width:calc(1000px + var(--s5)*2);}
+.pr-foto{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--r);}
+.pr-ust .pr-foto{aspect-ratio:4/5;box-shadow:var(--shadow);}
+.pr-k .pr-foto{aspect-ratio:4/3;margin:0 0 var(--s4);}
+.pr-hij{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:center;gap:var(--s5);}
+.pr-hij .pr-foto{aspect-ratio:3/2;}
+@media (max-width:760px){
+  .pr-ust .wrap,.pr-hij{grid-template-columns:minmax(0,1fr);}
+  .pr-ust .pr-foto{max-width:360px;margin:0 auto;}
+}
+
 /* yaş kuralı */
 .pr-yas{max-width:1000px;margin:var(--s5) auto 0;display:flex;align-items:flex-start;
   gap:var(--s4);background:var(--surface);border:1px solid var(--line-strong);
@@ -179,15 +191,17 @@
 <main>
   <section class="pr-ust">
     <div class="wrap">
+      <div>
       <h1>Lävistykset Alanyassa</h1>
-      <p>Korva, kasvot ja vartalo. Alanyan kaupungin luvan saaneessa studiossa, samalla sterilointiketjulla kuin tatuoinneissa. Voit tulla myös ilman ajanvarausta.</p>
+      <p>Korva, kasvot ja vartalo. Alanyan kaupungin luvan saaneessa studiossa, samalla sterilointiketjulla kuin tatuoinneissa. Voit tulla myös ilman ajanvarausta.</p></div>
+      <img class="pr-foto" src="../foto/alanya-piercing-kapak.jpg" alt="Lävistetty Korva Ja Kultakorut" width="800" height="1000" fetchpriority="high" decoding="async">
     </div>
   </section>
 
   <section class="pr-bol">
     <div class="wrap">
       <h2>Mihin Teemme Lävistyksiä?</h2>
-      <div class="pr-izgara"><article class="pr-k"><h3>Korva</h3><p>Yleisin lävistyskohtamme. Korvanlehdestä rustoon, joka kohtaan — rustolävistykset paranevat huomattavasti hitaammin kuin korvanlehti.</p><ul><li>Korvanlehti</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><h3>Kasvot</h3><p>Kasvolävistyksen on sovittava sekä paikkaan että kasvonpiirteisiin. Mihin se tulee, päätämme yhdessä peilin edessä.</p><ul><li>Nostril</li><li>Septum</li><li>Huuli</li><li>Kulmakarva</li></ul></article><article class="pr-k"><h3>Vartalo</h3><p>Vartalolävistykset hankaavat vaatteisiin ja vaativat siksi parantuessaan enemmän huomiota.</p><ul><li>Napa</li><li>Nänni</li></ul></article></div>
+      <div class="pr-izgara"><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-kulak.jpg" alt="Korvalävistys Renkaalla Ja Tangolla" width="800" height="600" loading="lazy" decoding="async"><h3>Korva</h3><p>Yleisin lävistyskohtamme. Korvanlehdestä rustoon, joka kohtaan — rustolävistykset paranevat huomattavasti hitaammin kuin korvanlehti.</p><ul><li>Korvanlehti</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-yuz.jpg" alt="Nainen, Jolla On Nenä- Ja Huulilävistykset" width="800" height="600" loading="lazy" decoding="async"><h3>Kasvot</h3><p>Kasvolävistyksen on sovittava sekä paikkaan että kasvonpiirteisiin. Mihin se tulee, päätämme yhdessä peilin edessä.</p><ul><li>Nostril</li><li>Septum</li><li>Huuli</li><li>Kulmakarva</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-vucut.jpg" alt="Napalävistys" width="800" height="600" loading="lazy" decoding="async"><h3>Vartalo</h3><p>Vartalolävistykset hankaavat vaatteisiin ja vaativat siksi parantuessaan enemmän huomiota.</p><ul><li>Napa</li><li>Nänni</li></ul></article></div>
 
       <h2>Kauanko Paraneminen Kestää?</h2>
       <div class="pr-tablo">
@@ -199,9 +213,11 @@
       <p class="pr-not">Nämä ovat keskiarvoja; ne vaihtelevat ihmisen, kohdan ja jälkihoidon mukaan. Lävistys voi näyttää ulkoa umpeutuneelta, vaikka sisällä paraneminen jatkuu — älä vaihda korua liian aikaisin.</p>
 
       <div class="pr-hij">
+        <img class="pr-foto" src="../foto/alanya-piercing-hijyen.jpg" alt="Hansikoidut Kädet Avaavat Steriiliä Pakkausta" width="900" height="600" loading="lazy" decoding="async">
+        <div>
         <h2>Hygienia</h2>
         <ul><li>Neula ja koru avataan suljetusta steriilistä pakkauksesta silmiesi edessä.</li><li>Uudelleen käytettävät metalliosat steriloidaan autoklaavissa 134 °C:ssa.</li><li>Käytämme nitriilikäsineitä; lateksiallergian kohdalla lateksia ei käytetä missään vaiheessa.</li><li>Käytetyt neulat menevät jälkeenpäin viiltävän ja pistävän jätteen astiaan.</li></ul>
-        <a class="git" href="hijyen.html">Mitä teemme vaihe vaiheelta, lukee Hygienia-sivulla</a>
+        <a class="git" href="hijyen.html">Mitä teemme vaihe vaiheelta, lukee Hygienia-sivulla</a></div>
       </div>
 
       <div class="pr-yas">

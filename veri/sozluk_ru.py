@@ -664,3 +664,6 @@ RU = {
     'İlk': 'Первые',
     'El': 'Кисть',
 }
+
+# piercing sayfası görsel açıklamaları
+RU.update({'Piercingli Kulak Ve Altın Takılar': 'Проколотое Ухо С Золотыми Украшениями', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Пирсинг Уха С Кольцом И Штангой', 'Burun Ve Dudak Piercingli Kadın': 'Девушка С Пирсингом Носа И Губы', 'Göbek Piercingi': 'Пирсинг Пупка', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Руки В Перчатках Открывают Стерильную Упаковку'})

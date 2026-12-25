@@ -648,3 +648,6 @@ PL = {
     'İlk': 'Pierwsze',
     'El': 'Dłoń',
 }
+
+# piercing sayfası görsel açıklamaları
+PL.update({'Piercingli Kulak Ve Altın Takılar': 'Przekłute Ucho Ze Złotą Biżuterią', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Piercing Ucha Z Kółkiem I Sztangą', 'Burun Ve Dudak Piercingli Kadın': 'Kobieta Z Piercingiem Nosa I Wargi', 'Göbek Piercingi': 'Piercing Pępka', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Dłonie W Rękawiczkach Otwierają Sterylne Opakowanie'})

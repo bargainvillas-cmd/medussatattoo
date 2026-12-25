@@ -101,6 +101,18 @@
   border-left:2px solid #146B30;border-bottom:2px solid #146B30;transform:rotate(-45deg);}
 .pr-hij .git{font-size:13px;font-weight:700;color:var(--violet);text-decoration:underline;}
 
+/* görseller */
+.pr-ust .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:var(--s6);max-width:calc(1000px + var(--s5)*2);}
+.pr-foto{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--r);}
+.pr-ust .pr-foto{aspect-ratio:4/5;box-shadow:var(--shadow);}
+.pr-k .pr-foto{aspect-ratio:4/3;margin:0 0 var(--s4);}
+.pr-hij{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:center;gap:var(--s5);}
+.pr-hij .pr-foto{aspect-ratio:3/2;}
+@media (max-width:760px){
+  .pr-ust .wrap,.pr-hij{grid-template-columns:minmax(0,1fr);}
+  .pr-ust .pr-foto{max-width:360px;margin:0 auto;}
+}
+
 /* yaş kuralı */
 .pr-yas{max-width:1000px;margin:var(--s5) auto 0;display:flex;align-items:flex-start;
   gap:var(--s4);background:var(--surface);border:1px solid var(--line-strong);
@@ -179,15 +191,17 @@
 <main>
   <section class="pr-ust">
     <div class="wrap">
+      <div>
       <h1>Piercing Alanya</h1>
-      <p>Ucho, twarz i ciało. W studiu z zezwoleniem gminy Alanya, z tym samym łańcuchem sterylizacji co przy tatuażach. Możesz przyjść bez umawiania się.</p>
+      <p>Ucho, twarz i ciało. W studiu z zezwoleniem gminy Alanya, z tym samym łańcuchem sterylizacji co przy tatuażach. Możesz przyjść bez umawiania się.</p></div>
+      <img class="pr-foto" src="../foto/alanya-piercing-kapak.jpg" alt="Przekłute Ucho Ze Złotą Biżuterią" width="800" height="1000" fetchpriority="high" decoding="async">
     </div>
   </section>
 
   <section class="pr-bol">
     <div class="wrap">
       <h2>Co Przekłuwamy?</h2>
-      <div class="pr-izgara"><article class="pr-k"><h3>Ucho</h3><p>Miejsce, które przekłuwamy najczęściej. Od płatka po chrząstkę, w każdym punkcie — przekłucia w chrząstce goją się znacznie dłużej niż płatek.</p><ul><li>Płatek</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><h3>Twarz</h3><p>Przekłucia na twarzy muszą pasować i do miejsca, i do rysów. Gdzie ma usiąść, ustalamy razem przed lustrem.</p><ul><li>Nostril</li><li>Septum</li><li>Warga</li><li>Brew</li></ul></article><article class="pr-k"><h3>Ciało</h3><p>Przekłucia na ciele ocierają się o ubranie, dlatego podczas gojenia wymagają więcej uwagi.</p><ul><li>Pępek</li><li>Brodawka</li></ul></article></div>
+      <div class="pr-izgara"><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-kulak.jpg" alt="Piercing Ucha Z Kółkiem I Sztangą" width="800" height="600" loading="lazy" decoding="async"><h3>Ucho</h3><p>Miejsce, które przekłuwamy najczęściej. Od płatka po chrząstkę, w każdym punkcie — przekłucia w chrząstce goją się znacznie dłużej niż płatek.</p><ul><li>Płatek</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-yuz.jpg" alt="Kobieta Z Piercingiem Nosa I Wargi" width="800" height="600" loading="lazy" decoding="async"><h3>Twarz</h3><p>Przekłucia na twarzy muszą pasować i do miejsca, i do rysów. Gdzie ma usiąść, ustalamy razem przed lustrem.</p><ul><li>Nostril</li><li>Septum</li><li>Warga</li><li>Brew</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-vucut.jpg" alt="Piercing Pępka" width="800" height="600" loading="lazy" decoding="async"><h3>Ciało</h3><p>Przekłucia na ciele ocierają się o ubranie, dlatego podczas gojenia wymagają więcej uwagi.</p><ul><li>Pępek</li><li>Brodawka</li></ul></article></div>
 
       <h2>Ile Trwa Gojenie?</h2>
       <div class="pr-tablo">
@@ -199,9 +213,11 @@
       <p class="pr-not">To wartości średnie; zależą od osoby, miejsca i pielęgnacji. Przekłucie może wyglądać na zamknięte z zewnątrz, gdy w środku wciąż się goi — nie zmieniaj biżuterii zbyt wcześnie.</p>
 
       <div class="pr-hij">
+        <img class="pr-foto" src="../foto/alanya-piercing-hijyen.jpg" alt="Dłonie W Rękawiczkach Otwierają Sterylne Opakowanie" width="900" height="600" loading="lazy" decoding="async">
+        <div>
         <h2>Higiena</h2>
         <ul><li>Igłę i biżuterię otwieramy z zamkniętego sterylnego opakowania na Twoich oczach.</li><li>Metalowe części wielorazowe sterylizujemy w autoklawie w 134°C.</li><li>Pracujemy w rękawiczkach nitrylowych; przy alergii na lateks lateks nie jest używany na żadnym etapie.</li><li>Zużyte igły trafiają potem do pojemnika na odpady ostre.</li></ul>
-        <a class="git" href="hijyen.html">To, co robimy krok po kroku, opisaliśmy na stronie Higiena</a>
+        <a class="git" href="hijyen.html">To, co robimy krok po kroku, opisaliśmy na stronie Higiena</a></div>
       </div>
 
       <div class="pr-yas">

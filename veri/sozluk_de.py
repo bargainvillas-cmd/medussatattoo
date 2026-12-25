@@ -664,3 +664,6 @@ DE = {
     'İlk': 'Erste',
     'El': 'Hand',
 }
+
+# piercing sayfası görsel açıklamaları
+DE.update({'Piercingli Kulak Ve Altın Takılar': 'Gepierctes Ohr Mit Goldschmuck', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Ohrpiercing Mit Ring Und Barbell', 'Burun Ve Dudak Piercingli Kadın': 'Frau Mit Nasen- Und Lippenpiercing', 'Göbek Piercingi': 'Bauchnabelpiercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Hände In Handschuhen Öffnen Eine Sterile Verpackung'})

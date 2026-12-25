@@ -101,6 +101,18 @@
   border-left:2px solid #146B30;border-bottom:2px solid #146B30;transform:rotate(-45deg);}
 .pr-hij .git{font-size:13px;font-weight:700;color:var(--violet);text-decoration:underline;}
 
+/* görseller */
+.pr-ust .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:var(--s6);max-width:calc(1000px + var(--s5)*2);}
+.pr-foto{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--r);}
+.pr-ust .pr-foto{aspect-ratio:4/5;box-shadow:var(--shadow);}
+.pr-k .pr-foto{aspect-ratio:4/3;margin:0 0 var(--s4);}
+.pr-hij{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:center;gap:var(--s5);}
+.pr-hij .pr-foto{aspect-ratio:3/2;}
+@media (max-width:760px){
+  .pr-ust .wrap,.pr-hij{grid-template-columns:minmax(0,1fr);}
+  .pr-ust .pr-foto{max-width:360px;margin:0 auto;}
+}
+
 /* yaş kuralı */
 .pr-yas{max-width:1000px;margin:var(--s5) auto 0;display:flex;align-items:flex-start;
   gap:var(--s4);background:var(--surface);border:1px solid var(--line-strong);
@@ -179,15 +191,17 @@
 <main>
   <section class="pr-ust">
     <div class="wrap">
+      <div>
       <h1>Piercing in Alanya</h1>
-      <p>Ear, Face and Body. In a Studio Licensed by Alanya Municipality, With the Same Sterilisation Chain as Our Tattoos. You Can Walk In Without an Appointment.</p>
+      <p>Ear, Face and Body. In a Studio Licensed by Alanya Municipality, With the Same Sterilisation Chain as Our Tattoos. You Can Walk In Without an Appointment.</p></div>
+      <img class="pr-foto" src="../foto/alanya-piercing-kapak.jpg" alt="Pierced Ear With Gold Jewellery" width="800" height="1000" fetchpriority="high" decoding="async">
     </div>
   </section>
 
   <section class="pr-bol">
     <div class="wrap">
       <h2>Where Do We Pierce?</h2>
-      <div class="pr-izgara"><article class="pr-k"><h3>Ear</h3><p>The Area We Pierce Most. From the Lobe to the Cartilage, Every Point — Cartilage Piercings Heal Far Slower Than the Lobe.</p><ul><li>Lobe</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><h3>Face</h3><p>Facial Piercings Have to Suit Both the Placement and Your Features. We Decide Where It Sits Together, at the Mirror.</p><ul><li>Nostril</li><li>Septum</li><li>Lip</li><li>Eyebrow</li></ul></article><article class="pr-k"><h3>Body</h3><p>Body Piercings Rub Against Clothing, So They Need More Care While Healing.</p><ul><li>Navel</li><li>Nipple</li></ul></article></div>
+      <div class="pr-izgara"><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-kulak.jpg" alt="Ear Piercing With a Hoop and Barbell" width="800" height="600" loading="lazy" decoding="async"><h3>Ear</h3><p>The Area We Pierce Most. From the Lobe to the Cartilage, Every Point — Cartilage Piercings Heal Far Slower Than the Lobe.</p><ul><li>Lobe</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-yuz.jpg" alt="Woman With Nose and Lip Piercings" width="800" height="600" loading="lazy" decoding="async"><h3>Face</h3><p>Facial Piercings Have to Suit Both the Placement and Your Features. We Decide Where It Sits Together, at the Mirror.</p><ul><li>Nostril</li><li>Septum</li><li>Lip</li><li>Eyebrow</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-vucut.jpg" alt="Navel Piercing" width="800" height="600" loading="lazy" decoding="async"><h3>Body</h3><p>Body Piercings Rub Against Clothing, So They Need More Care While Healing.</p><ul><li>Navel</li><li>Nipple</li></ul></article></div>
 
       <h2>How Long Does Healing Take?</h2>
       <div class="pr-tablo">
@@ -199,9 +213,11 @@
       <p class="pr-not">These Are Averages; They Vary With the Person, the Area and the Aftercare. A Piercing Can Look Closed on the Outside While It Is Still Healing Inside — Don't Change the Jewellery Early.</p>
 
       <div class="pr-hij">
+        <img class="pr-foto" src="../foto/alanya-piercing-hijyen.jpg" alt="Gloved Hands Opening Sterile Packaging" width="900" height="600" loading="lazy" decoding="async">
+        <div>
         <h2>Hygiene</h2>
         <ul><li>The Needle and the Jewellery Are Opened From Sealed Sterile Packaging in Front of You.</li><li>Reusable Metal Parts Are Sterilised in a 134°C Autoclave.</li><li>We Use Nitrile Gloves; No Latex Is Used at Any Stage for Anyone Allergic to It.</li><li>Used Needles Go Into the Sharps Container Afterwards.</li></ul>
-        <a class="git" href="hijyen.html">We Have Written Out What We Do, Step by Step, on the Hygiene Page</a>
+        <a class="git" href="hijyen.html">We Have Written Out What We Do, Step by Step, on the Hygiene Page</a></div>
       </div>
 
       <div class="pr-yas">

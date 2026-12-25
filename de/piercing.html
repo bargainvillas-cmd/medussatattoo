@@ -101,6 +101,18 @@
   border-left:2px solid #146B30;border-bottom:2px solid #146B30;transform:rotate(-45deg);}
 .pr-hij .git{font-size:13px;font-weight:700;color:var(--violet);text-decoration:underline;}
 
+/* görseller */
+.pr-ust .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:var(--s6);max-width:calc(1000px + var(--s5)*2);}
+.pr-foto{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--r);}
+.pr-ust .pr-foto{aspect-ratio:4/5;box-shadow:var(--shadow);}
+.pr-k .pr-foto{aspect-ratio:4/3;margin:0 0 var(--s4);}
+.pr-hij{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:center;gap:var(--s5);}
+.pr-hij .pr-foto{aspect-ratio:3/2;}
+@media (max-width:760px){
+  .pr-ust .wrap,.pr-hij{grid-template-columns:minmax(0,1fr);}
+  .pr-ust .pr-foto{max-width:360px;margin:0 auto;}
+}
+
 /* yaş kuralı */
 .pr-yas{max-width:1000px;margin:var(--s5) auto 0;display:flex;align-items:flex-start;
   gap:var(--s4);background:var(--surface);border:1px solid var(--line-strong);
@@ -179,15 +191,17 @@
 <main>
   <section class="pr-ust">
     <div class="wrap">
+      <div>
       <h1>Piercing in Alanya</h1>
-      <p>Ohr, Gesicht und Körper. In einem von der Stadt Alanya konzessionierten Studio, mit derselben Sterilisationskette wie beim Tätowieren. Sie können auch ohne Termin vorbeikommen.</p>
+      <p>Ohr, Gesicht und Körper. In einem von der Stadt Alanya konzessionierten Studio, mit derselben Sterilisationskette wie beim Tätowieren. Sie können auch ohne Termin vorbeikommen.</p></div>
+      <img class="pr-foto" src="../foto/alanya-piercing-kapak.jpg" alt="Gepierctes Ohr Mit Goldschmuck" width="800" height="1000" fetchpriority="high" decoding="async">
     </div>
   </section>
 
   <section class="pr-bol">
     <div class="wrap">
       <h2>Wo Stechen Wir?</h2>
-      <div class="pr-izgara"><article class="pr-k"><h3>Ohr</h3><p>Die Stelle, die wir am häufigsten stechen. Vom Läppchen bis zum Knorpel, an jeder Stelle — Knorpelpiercings heilen deutlich langsamer als das Läppchen.</p><ul><li>Läppchen</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><h3>Gesicht</h3><p>Gesichtspiercings müssen zur Platzierung und zu Ihren Zügen passen. Wo es sitzt, entscheiden wir gemeinsam vor dem Spiegel.</p><ul><li>Nostril</li><li>Septum</li><li>Lippe</li><li>Augenbraue</li></ul></article><article class="pr-k"><h3>Körper</h3><p>Körperpiercings reiben an der Kleidung und brauchen beim Abheilen deshalb mehr Aufmerksamkeit.</p><ul><li>Bauchnabel</li><li>Brustwarze</li></ul></article></div>
+      <div class="pr-izgara"><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-kulak.jpg" alt="Ohrpiercing Mit Ring Und Barbell" width="800" height="600" loading="lazy" decoding="async"><h3>Ohr</h3><p>Die Stelle, die wir am häufigsten stechen. Vom Läppchen bis zum Knorpel, an jeder Stelle — Knorpelpiercings heilen deutlich langsamer als das Läppchen.</p><ul><li>Läppchen</li><li>Helix</li><li>Industrial</li><li>Tragus</li><li>Daith</li><li>Conch</li><li>Rook</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-yuz.jpg" alt="Frau Mit Nasen- Und Lippenpiercing" width="800" height="600" loading="lazy" decoding="async"><h3>Gesicht</h3><p>Gesichtspiercings müssen zur Platzierung und zu Ihren Zügen passen. Wo es sitzt, entscheiden wir gemeinsam vor dem Spiegel.</p><ul><li>Nostril</li><li>Septum</li><li>Lippe</li><li>Augenbraue</li></ul></article><article class="pr-k"><img class="pr-foto" src="../foto/alanya-piercing-vucut.jpg" alt="Bauchnabelpiercing" width="800" height="600" loading="lazy" decoding="async"><h3>Körper</h3><p>Körperpiercings reiben an der Kleidung und brauchen beim Abheilen deshalb mehr Aufmerksamkeit.</p><ul><li>Bauchnabel</li><li>Brustwarze</li></ul></article></div>
 
       <h2>Wie Lange Dauert Das Abheilen?</h2>
       <div class="pr-tablo">
@@ -199,9 +213,11 @@
       <p class="pr-not">Das sind Durchschnittswerte; sie hängen von der Person, der Stelle und der Pflege ab. Ein Piercing kann außen geschlossen aussehen und innen noch heilen — wechseln Sie den Schmuck nicht zu früh.</p>
 
       <div class="pr-hij">
+        <img class="pr-foto" src="../foto/alanya-piercing-hijyen.jpg" alt="Hände In Handschuhen Öffnen Eine Sterile Verpackung" width="900" height="600" loading="lazy" decoding="async">
+        <div>
         <h2>Hygiene</h2>
         <ul><li>Nadel und Schmuck werden vor Ihren Augen aus versiegelter steriler Verpackung geöffnet.</li><li>Wiederverwendbare Metallteile werden im Autoklav bei 134°C sterilisiert.</li><li>Wir arbeiten mit Nitrilhandschuhen; bei Latexallergie wird in keinem Schritt Latex verwendet.</li><li>Gebrauchte Nadeln kommen danach in den Sicherheitsbehälter für scharfe Abfälle.</li></ul>
-        <a class="git" href="hijyen.html">Was wir Schritt für Schritt tun, steht auf der Hygiene-Seite</a>
+        <a class="git" href="hijyen.html">Was wir Schritt für Schritt tun, steht auf der Hygiene-Seite</a></div>
       </div>
 
       <div class="pr-yas">

@@ -664,3 +664,6 @@ FI = {
     'İlk': 'Ensimmäiset',
     'El': 'Käsi',
 }
+
+# piercing sayfası görsel açıklamaları
+FI.update({'Piercingli Kulak Ve Altın Takılar': 'Lävistetty Korva Ja Kultakorut', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Korvalävistys Renkaalla Ja Tangolla', 'Burun Ve Dudak Piercingli Kadın': 'Nainen, Jolla On Nenä- Ja Huulilävistykset', 'Göbek Piercingi': 'Napalävistys', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Hansikoidut Kädet Avaavat Steriiliä Pakkausta'})
