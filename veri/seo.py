@@ -471,6 +471,9 @@ def robots():
              # Gizli bir sey yok ama arama sonuclarinda gorunmemeliler.
              'Disallow: /veri/\n'
              'Disallow: /test/\n'
+             # Enis gorusme formu: musteriye acik degil, yalniz linki olan acar.
+             # Sayfanin kendisinde de noindex var; bu ikinci bir kemer.
+             'Disallow: /form/\n'
              '\n'
              'Sitemap: %s/sitemap.xml\n' % ALAN)
     io.open(os.path.join(KOK, 'robots.txt'), 'w', encoding='utf-8').write(g)
