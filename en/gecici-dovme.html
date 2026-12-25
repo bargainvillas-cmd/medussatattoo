@@ -91,6 +91,19 @@
   letter-spacing:normal;text-transform:none;white-space:nowrap;}
 .gc-tablo td{color:var(--muted);}
 .gc-tablo tr:last-child th,.gc-tablo tr:last-child td{border-bottom:0;}
+/* tablo: telefonda satır başlığı üstte, iki değer yan yana */
+@media (max-width:760px){
+  .gc-tablo table,.gc-tablo thead,.gc-tablo tbody{display:block;}
+  .gc-tablo tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);}
+  .gc-tablo tr:last-child{border-bottom:0;}
+  .gc-tablo th,.gc-tablo td{display:block;border-bottom:0;padding:var(--s3) var(--s4);
+    overflow-wrap:break-word;hyphens:auto;}
+  .gc-tablo thead th:first-child{display:none;}
+  .gc-tablo thead th{background:none;letter-spacing:.04em;}
+  .gc-tablo thead tr{background:var(--bg-soft);}
+  .gc-tablo tbody th{grid-column:1/-1;white-space:normal;padding-bottom:0;}
+  .gc-tablo td{padding-top:var(--s2,8px);}
+}
 
 /* bakım */
 .gc-bakim{max-width:1000px;margin:var(--s6) auto 0;background:var(--violet-wash);
