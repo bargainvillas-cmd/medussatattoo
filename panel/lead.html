@@ -35,7 +35,7 @@
   margin-top:1px;}
 .kyn svg{width:17px;height:17px;display:block;stroke-width:1.6;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
-.kyn.insta{background:#FCECF3;}  .kyn.insta svg{stroke:#C13584;}
+.kyn.insta{background:none;}  .kyn.insta img{display:block;width:32px;height:32px;}
 .kyn.wa{background:#E7F5EC;}     .kyn.wa svg{stroke:#188741;}
 .kyn.web{background:var(--violet-wash);} .kyn.web svg{stroke:var(--violet);}
 .kyn.tel{background:#EAF1FA;}    .kyn.tel svg{stroke:#2A5C96;}
@@ -109,6 +109,7 @@
 .kn-ust .ic svg{width:15px;height:15px;display:block;stroke:var(--violet);stroke-width:1.6;
   fill:none;stroke-linecap:round;stroke-linejoin:round;}
 .kn-ust .ic svg circle[fill]{stroke:none;}
+.kn-ust .ic img{width:15px;height:15px;display:block;}
 .kn-ust b{flex:1;min-width:0;font-size:12.5px;font-weight:600;}
 .kn-ust span{font-size:12px;font-weight:700;color:var(--violet-deep);
   font-variant-numeric:tabular-nums;}
@@ -237,7 +238,7 @@
           <ul class="kaynaklar">
             <li>
               <div class="kn-ust">
-                <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="#C13584" stroke="none"/></svg></span>
+                <span class="ic"><img src="../foto/instagram-ikon-48.png" alt=""></span>
                 <b>Instagram</b><span>%38</span>
               </div>
               <div class="kn-bar"><i style="width:38%"></i></div>
@@ -296,7 +297,7 @@
    Gerçek sistemde lead + lead_mesaj tablolarından gelir.
    ====================================================================== */
 var IKON = {
-  insta:'<svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1"/></svg>',
+  insta:'<img src="../foto/instagram-ikon-48.png" alt="">',
   wa:'<svg viewBox="0 0 24 24"><path d="M20.3 11.6a8.3 8.3 0 0 1-12.2 7.3L3.7 20.3l1.4-4.3A8.3 8.3 0 1 1 20.3 11.6z"/><path d="M9 9.4c0 3.2 2.4 5.6 5.6 5.6"/></svg>',
   web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6a13 13 0 0 1 0 16.8 13 13 0 0 1 0-16.8z"/></svg>',
   tel:'<svg viewBox="0 0 24 24"><path d="M6.8 4.4h3l1.4 3.6-1.9 1.3a10 10 0 0 0 5.4 5.4l1.3-1.9 3.6 1.4v3a1.8 1.8 0 0 1-2 1.8A15.4 15.4 0 0 1 5 6.4a1.8 1.8 0 0 1 1.8-2z"/></svg>',

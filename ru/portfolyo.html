@@ -70,6 +70,8 @@
   display:grid;place-items:center;}
 .iskelet .ic svg{width:23px;height:23px;stroke:var(--violet);stroke-width:1.5;fill:none;
   stroke-linecap:round;stroke-linejoin:round;}
+.iskelet .ig-ic{background:none;}
+.iskelet .ig-ic img{display:block;width:46px;height:46px;}
 .iskelet span{font-size:12px;color:var(--muted);font-weight:600;}
 .iskelet .cz{width:52%;height:6px;border-radius:999px;background:var(--violet-wash);
   overflow:hidden;position:relative;}
@@ -794,8 +796,7 @@ function kutu(i){
 
   el.innerHTML =
     '<div class="iskelet">' +
-      '<span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/>' +
-      '<circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1"/></svg></span>' +
+      '<span class="ic ig-ic"><img src="../foto/instagram-ikon-96.png" alt="" width="46" height="46"></span>' +
       '<span>Instagram\'dan yükleniyor</span>' +
       '<span class="cz"></span>' +
     '</div>' +
