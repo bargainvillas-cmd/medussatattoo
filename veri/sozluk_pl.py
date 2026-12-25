@@ -2,6 +2,11 @@
 """Türkçe -> PL sözlük. ceviri.py bu dosyayı okur."""
 
 PL = {
+    # 25.12: harita altindaki yol tarifi dugmesi
+    'Beni Buraya Götür': 'Zaprowadź Mnie',
+    # 25.12: Google'in kendi 'Haritalar'da ac' dugmesi sayfanin dilinde ciksin
+    'output=embed&amp;hl=tr': 'output=embed&amp;hl=pl',
+
     'Fiyatı siteye yazmıyoruz çünkü gerçek rakam modele, ölçüye ve bölgeye göre değişiyor ve önden verilen bir sayı neredeyse hep yanlış çıkıyor. Artistiniz kesin fiyatı stüdyoda, tasarımı gördükten ve ölçüyü belirledikten sonra söyler. Randevu almak ücretsizdir ve fiyatı duyduktan sonra vazgeçebilirsiniz.': 'Nie podajemy cen na stronie, bo rzeczywista kwota zależy od wzoru, rozmiaru i miejsca, a liczba podana z góry prawie zawsze okazuje się błędna. Dokładną cenę poda Ci artysta w studiu, kiedy zobaczy wzór i ustali rozmiar. Umówienie się jest bezpłatne i po usłyszeniu ceny możesz zrezygnować.',
     'İğne, kartuş, mürekkep kabı ve aplikatörler kapalı steril ambalajından sizin önünüzde açılır. Tekrar kullanılan metal parçalar 134°C otoklavda sterilize edilir ve her çevrimin gösterge şeridi dosyalanır. Nitril eldiven kullanıyoruz, lateks alerjisi olanlarda lateks hiçbir aşamada kullanılmaz.': 'Igły, wkłady, kapsle na tusz i aplikatory otwieramy z zamkniętego sterylnego opakowania na Twoich oczach. Metalowe części wielorazowe sterylizujemy w autoklawie w 134°C, a pasek wskaźnikowy z każdego cyklu trafia do dokumentacji. Pracujemy w rękawiczkach nitrylowych, a przy alergii na lateks lateks nie jest używany na żadnym etapie.',
     "Evet. Referans görselinizi WhatsApp'tan gönderin, artistiniz üzerine çalışsın. Hazır bir çizimi birebir kopyalamıyoruz; başka bir artistin işi olabilir ve sizin vücudunuza göre yeniden çizilmesi gerekir. Beğenmezseniz yeniden çizilir, iğne ancak onayınızdan sonra devreye girer.": 'Tak. Wyślij referencję na WhatsAppie, a artysta nad nią popracuje. Gotowego rysunku nie kopiujemy jeden do jednego — może być pracą innego artysty i trzeba go przerysować pod Twoje ciało. Jeśli Ci się nie spodoba, rysujemy od nowa; igła idzie w ruch dopiero po Twojej akceptacji.',
@@ -651,3 +656,6 @@ PL = {
 
 # piercing sayfası görsel açıklamaları
 PL.update({'Piercingli Kulak Ve Altın Takılar': 'Przekłute Ucho Ze Złotą Biżuterią', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Piercing Ucha Z Kółkiem I Sztangą', 'Burun Ve Dudak Piercingli Kadın': 'Kobieta Z Piercingiem Nosa I Wargi', 'Göbek Piercingi': 'Piercing Pępka', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Dłonie W Rękawiczkach Otwierają Sterylne Opakowanie'})
+
+# geçici dövme sayfası görsel açıklamaları
+PL.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Tymczasowy Tatuaż Słońca Na Przedramieniu', 'Kolda Küçük Desenler Ve Kot Şort': 'Małe Wzory Na Ramieniu I Dżinsowe Szorty', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Sprawdzanie Umiejscowienia Wzoru Na Ramieniu'})

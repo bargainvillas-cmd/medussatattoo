@@ -2,6 +2,11 @@
 """Türkçe -> DE sözlük. ceviri.py bu dosyayı okur."""
 
 DE = {
+    # 25.12: harita altindaki yol tarifi dugmesi
+    'Beni Buraya Götür': 'Bring Mich Hin',
+    # 25.12: Google'in kendi 'Haritalar'da ac' dugmesi sayfanin dilinde ciksin
+    'output=embed&amp;hl=tr': 'output=embed&amp;hl=de',
+
     'Fiyatı siteye yazmıyoruz çünkü gerçek rakam modele, ölçüye ve bölgeye göre değişiyor ve önden verilen bir sayı neredeyse hep yanlış çıkıyor. Artistiniz kesin fiyatı stüdyoda, tasarımı gördükten ve ölçüyü belirledikten sonra söyler. Randevu almak ücretsizdir ve fiyatı duyduktan sonra vazgeçebilirsiniz.': 'Wir nennen keine Preise auf der Website, weil der tatsächliche Betrag vom Motiv, der Größe und der Körperstelle abhängt und eine Zahl im Voraus fast immer falsch ist. Den genauen Preis nennt Ihnen Ihr Tätowierer im Studio, sobald er das Motiv gesehen und die Größe festgelegt hat. Die Buchung ist kostenlos, und Sie können nach dem Preis immer noch absagen.',
     'İğne, kartuş, mürekkep kabı ve aplikatörler kapalı steril ambalajından sizin önünüzde açılır. Tekrar kullanılan metal parçalar 134°C otoklavda sterilize edilir ve her çevrimin gösterge şeridi dosyalanır. Nitril eldiven kullanıyoruz, lateks alerjisi olanlarda lateks hiçbir aşamada kullanılmaz.': 'Nadeln, Kartuschen, Farbkappen und Applikatoren werden vor Ihren Augen aus versiegelter steriler Verpackung geöffnet. Wiederverwendbare Metallteile werden im Autoklav bei 134°C sterilisiert, und der Indikatorstreifen jedes Zyklus wird aufbewahrt. Wir arbeiten mit Nitrilhandschuhen; bei Latexallergie wird in keinem Schritt Latex verwendet.',
     "Evet. Referans görselinizi WhatsApp'tan gönderin, artistiniz üzerine çalışsın. Hazır bir çizimi birebir kopyalamıyoruz; başka bir artistin işi olabilir ve sizin vücudunuza göre yeniden çizilmesi gerekir. Beğenmezseniz yeniden çizilir, iğne ancak onayınızdan sonra devreye girer.": 'Ja. Schicken Sie Ihre Vorlage über WhatsApp, Ihr Tätowierer arbeitet damit. Eine fertige Zeichnung kopieren wir nicht eins zu eins — sie kann von einem anderen Tätowierer stammen und muss für Ihren Körper neu gezeichnet werden. Gefällt es Ihnen nicht, wird neu gezeichnet; die Nadel kommt erst nach Ihrer Freigabe.',
@@ -667,3 +672,6 @@ DE = {
 
 # piercing sayfası görsel açıklamaları
 DE.update({'Piercingli Kulak Ve Altın Takılar': 'Gepierctes Ohr Mit Goldschmuck', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Ohrpiercing Mit Ring Und Barbell', 'Burun Ve Dudak Piercingli Kadın': 'Frau Mit Nasen- Und Lippenpiercing', 'Göbek Piercingi': 'Bauchnabelpiercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Hände In Handschuhen Öffnen Eine Sterile Verpackung'})
+
+# geçici dövme sayfası görsel açıklamaları
+DE.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Temporäres Sonnen-Tattoo Am Unterarm', 'Kolda Küçük Desenler Ve Kot Şort': 'Kleine Motive Am Arm Und Jeansshorts', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Die Platzierung Eines Motivs Am Arm Wird Geprüft'})

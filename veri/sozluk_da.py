@@ -2,6 +2,11 @@
 """Türkçe -> DA sözlük. ceviri.py bu dosyayı okur."""
 
 DA = {
+    # 25.12: harita altindaki yol tarifi dugmesi
+    'Beni Buraya Götür': 'Tag Mig Derhen',
+    # 25.12: Google'in kendi 'Haritalar'da ac' dugmesi sayfanin dilinde ciksin
+    'output=embed&amp;hl=tr': 'output=embed&amp;hl=da',
+
     'Fiyatı siteye yazmıyoruz çünkü gerçek rakam modele, ölçüye ve bölgeye göre değişiyor ve önden verilen bir sayı neredeyse hep yanlış çıkıyor. Artistiniz kesin fiyatı stüdyoda, tasarımı gördükten ve ölçüyü belirledikten sonra söyler. Randevu almak ücretsizdir ve fiyatı duyduktan sonra vazgeçebilirsiniz.': 'Vi sætter ikke priser på hjemmesiden, fordi det reelle beløb afhænger af motivet, størrelsen og placeringen, og et tal givet på forhånd bliver næsten altid forkert. Din artist giver dig den præcise pris i studiet, når hun har set motivet og fastlagt størrelsen. Det er gratis at booke, og du kan sige nej tak efter at have hørt prisen.',
     'İğne, kartuş, mürekkep kabı ve aplikatörler kapalı steril ambalajından sizin önünüzde açılır. Tekrar kullanılan metal parçalar 134°C otoklavda sterilize edilir ve her çevrimin gösterge şeridi dosyalanır. Nitril eldiven kullanıyoruz, lateks alerjisi olanlarda lateks hiçbir aşamada kullanılmaz.': 'Nåle, kassetter, farvekopper og applikatorer åbnes fra forseglet steril emballage foran dig. Metaldele, der genbruges, steriliseres i autoklave ved 134°C, og indikatorstrimlen fra hver cyklus gemmes i mappen. Vi bruger nitrilhandsker, og ved latexallergi bruges der ikke latex i noget trin.',
     "Evet. Referans görselinizi WhatsApp'tan gönderin, artistiniz üzerine çalışsın. Hazır bir çizimi birebir kopyalamıyoruz; başka bir artistin işi olabilir ve sizin vücudunuza göre yeniden çizilmesi gerekir. Beğenmezseniz yeniden çizilir, iğne ancak onayınızdan sonra devreye girer.": 'Ja. Send din reference på WhatsApp, så arbejder din artist ud fra den. En færdig tegning kopierer vi ikke én til én — den kan være en anden artists arbejde, og den skal tegnes om til din krop. Kan du ikke lide den, tegnes den om; nålen kommer først frem, når du har godkendt.',
@@ -667,3 +672,6 @@ DA = {
 
 # piercing sayfası görsel açıklamaları
 DA.update({'Piercingli Kulak Ve Altın Takılar': 'Piercet Øre Med Guldsmykker', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Ørepiercing Med Ring Og Stav', 'Burun Ve Dudak Piercingli Kadın': 'Kvinde Med Næse- Og Læbepiercing', 'Göbek Piercingi': 'Navlepiercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Hænder Med Handsker Åbner Steril Emballage'})
+
+# geçici dövme sayfası görsel açıklamaları
+DA.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Midlertidig Soltatovering På Underarmen', 'Kolda Küçük Desenler Ve Kot Şort': 'Små Motiver På Armen Og Cowboyshorts', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Tjek Af Motivets Placering På Armen'})

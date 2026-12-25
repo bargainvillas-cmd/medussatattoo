@@ -2,6 +2,11 @@
 """Türkçe -> EN sözlük. ceviri.py bu dosyayı okur."""
 
 EN = {
+    # 25.12: harita altindaki yol tarifi dugmesi
+    'Beni Buraya Götür': 'Take Me There',
+    # 25.12: Google'in kendi 'Haritalar'da ac' dugmesi sayfanin dilinde ciksin
+    'output=embed&amp;hl=tr': 'output=embed&amp;hl=en',
+
     'Fiyatı siteye yazmıyoruz çünkü gerçek rakam modele, ölçüye ve bölgeye göre değişiyor ve önden verilen bir sayı neredeyse hep yanlış çıkıyor. Artistiniz kesin fiyatı stüdyoda, tasarımı gördükten ve ölçüyü belirledikten sonra söyler. Randevu almak ücretsizdir ve fiyatı duyduktan sonra vazgeçebilirsiniz.': "We don't publish prices because the real figure depends on the design, the size and the area, and a number given up front is almost always wrong. Your artist gives you the exact price at the studio, once they have seen the design and settled the size. Booking is free and you can walk away after hearing the price.",
     'Üç şeye: <b>boyut</b>, <b>bölge</b> ve <b>renk</b>. Boyut süreyi belirler, bölge zorluğu artırır, renkli çalışma daha uzun sürer. Tasarımın karmaşıklığı da etkiler — çok ince detaylı bir çalışma aynı boyuttaki sade bir çalışmadan uzun sürer. Artistiniz tasarımı gördükten sonra kesin tutarı söyler.': 'Three Things: <b>size</b>, <b>area</b> and <b>colour</b>. Size Sets the Time, the Area Adds Difficulty, and Colour Work Takes Longer. Complexity Matters Too — a Highly Detailed Piece Takes Longer Than a Simple One of the Same Size. Your Artist Gives You the Exact Figure Once They Have Seen the Design.',
     'İğne, kartuş, mürekkep kabı ve aplikatörler kapalı steril ambalajından sizin önünüzde açılır. Tekrar kullanılan metal parçalar 134°C otoklavda sterilize edilir ve her çevrimin gösterge şeridi dosyalanır. Nitril eldiven kullanıyoruz, lateks alerjisi olanlarda lateks hiçbir aşamada kullanılmaz.': 'Needles, cartridges, ink caps and applicators are opened from sealed sterile packaging in front of you. Reusable metal parts are sterilised in a 134°C autoclave and the indicator strip from every cycle is kept on file. We use nitrile gloves, and if you have a latex allergy no latex is used at any stage.',
@@ -731,3 +736,6 @@ EN = {
 
 # piercing sayfası görsel açıklamaları
 EN.update({'Piercingli Kulak Ve Altın Takılar': 'Pierced Ear With Gold Jewellery', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Ear Piercing With a Hoop and Barbell', 'Burun Ve Dudak Piercingli Kadın': 'Woman With Nose and Lip Piercings', 'Göbek Piercingi': 'Navel Piercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Gloved Hands Opening Sterile Packaging'})
+
+# geçici dövme sayfası görsel açıklamaları
+EN.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Temporary Sun Tattoo on a Forearm', 'Kolda Küçük Desenler Ve Kot Şort': 'Small Designs on an Arm With Denim Shorts', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Checking the Placement of a Design on the Arm'})

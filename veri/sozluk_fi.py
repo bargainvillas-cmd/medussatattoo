@@ -2,6 +2,11 @@
 """Türkçe -> FI sözlük. ceviri.py bu dosyayı okur."""
 
 FI = {
+    # 25.12: harita altindaki yol tarifi dugmesi
+    'Beni Buraya Götür': 'Vie Minut Perille',
+    # 25.12: Google'in kendi 'Haritalar'da ac' dugmesi sayfanin dilinde ciksin
+    'output=embed&amp;hl=tr': 'output=embed&amp;hl=fi',
+
     'Fiyatı siteye yazmıyoruz çünkü gerçek rakam modele, ölçüye ve bölgeye göre değişiyor ve önden verilen bir sayı neredeyse hep yanlış çıkıyor. Artistiniz kesin fiyatı stüdyoda, tasarımı gördükten ve ölçüyü belirledikten sonra söyler. Randevu almak ücretsizdir ve fiyatı duyduktan sonra vazgeçebilirsiniz.': 'Emme ilmoita hintoja sivustolla, koska todellinen summa riippuu kuviosta, koosta ja paikasta, ja etukäteen annettu luku menee lähes aina pieleen. Artistisi kertoo tarkan hinnan studiolla, kun hän on nähnyt kuvion ja päättänyt koon. Varaaminen on ilmaista, ja voit perua kuultuasi hinnan.',
     'İğne, kartuş, mürekkep kabı ve aplikatörler kapalı steril ambalajından sizin önünüzde açılır. Tekrar kullanılan metal parçalar 134°C otoklavda sterilize edilir ve her çevrimin gösterge şeridi dosyalanır. Nitril eldiven kullanıyoruz, lateks alerjisi olanlarda lateks hiçbir aşamada kullanılmaz.': 'Neulat, patruunat, värikupit ja applikaattorit avataan suljetusta steriilistä pakkauksesta silmiesi edessä. Uudelleen käytettävät metalliosat steriloidaan autoklaavissa 134 °C:ssa, ja jokaisen syklin indikaattoriliuska arkistoidaan. Käytämme nitriilikäsineitä, ja lateksiallergian kohdalla lateksia ei käytetä missään vaiheessa.',
     "Evet. Referans görselinizi WhatsApp'tan gönderin, artistiniz üzerine çalışsın. Hazır bir çizimi birebir kopyalamıyoruz; başka bir artistin işi olabilir ve sizin vücudunuza göre yeniden çizilmesi gerekir. Beğenmezseniz yeniden çizilir, iğne ancak onayınızdan sonra devreye girer.": 'Kyllä. Lähetä referenssisi WhatsAppissa, niin artistisi työstää sitä. Valmista piirrosta emme kopioi sellaisenaan — se voi olla toisen artistin työ, ja se pitää piirtää uudelleen sinun kehollesi. Jos et pidä siitä, se piirretään uudelleen; neula otetaan käteen vasta sinun hyväksynnälläsi.',
@@ -667,3 +672,6 @@ FI = {
 
 # piercing sayfası görsel açıklamaları
 FI.update({'Piercingli Kulak Ve Altın Takılar': 'Lävistetty Korva Ja Kultakorut', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Korvalävistys Renkaalla Ja Tangolla', 'Burun Ve Dudak Piercingli Kadın': 'Nainen, Jolla On Nenä- Ja Huulilävistykset', 'Göbek Piercingi': 'Napalävistys', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Hansikoidut Kädet Avaavat Steriiliä Pakkausta'})
+
+# geçici dövme sayfası görsel açıklamaları
+FI.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Väliaikainen Aurinkotatuointi Kyynärvarressa', 'Kolda Küçük Desenler Ve Kot Şort': 'Pieniä Kuvioita Käsivarressa Ja Farkkushortsit', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Kuvion Paikkaa Käsivarressa Tarkistetaan'})

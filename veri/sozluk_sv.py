@@ -2,6 +2,11 @@
 """Türkçe -> SV sözlük. ceviri.py bu dosyayı okur."""
 
 SV = {
+    # 25.12: harita altindaki yol tarifi dugmesi
+    'Beni Buraya Götür': 'Ta Mig Dit',
+    # 25.12: Google'in kendi 'Haritalar'da ac' dugmesi sayfanin dilinde ciksin
+    'output=embed&amp;hl=tr': 'output=embed&amp;hl=sv',
+
     'Fiyatı siteye yazmıyoruz çünkü gerçek rakam modele, ölçüye ve bölgeye göre değişiyor ve önden verilen bir sayı neredeyse hep yanlış çıkıyor. Artistiniz kesin fiyatı stüdyoda, tasarımı gördükten ve ölçüyü belirledikten sonra söyler. Randevu almak ücretsizdir ve fiyatı duyduktan sonra vazgeçebilirsiniz.': 'Vi sätter inte ut priser på sajten, för den verkliga summan beror på motivet, storleken och placeringen, och en siffra som ges i förväg blir nästan alltid fel. Din artist ger dig det exakta priset i studion, när hen sett motivet och bestämt storleken. Att boka är gratis, och du kan tacka nej efter att ha hört priset.',
     'İğne, kartuş, mürekkep kabı ve aplikatörler kapalı steril ambalajından sizin önünüzde açılır. Tekrar kullanılan metal parçalar 134°C otoklavda sterilize edilir ve her çevrimin gösterge şeridi dosyalanır. Nitril eldiven kullanıyoruz, lateks alerjisi olanlarda lateks hiçbir aşamada kullanılmaz.': 'Nålar, kassetter, färgkoppar och applikatorer öppnas ur förseglad steril förpackning framför dig. Metalldelar som återanvänds steriliseras i autoklav vid 134°C, och indikatorremsan från varje cykel sparas i pärm. Vi använder nitrilhandskar, och vid latexallergi används inget latex i något steg.',
     "Evet. Referans görselinizi WhatsApp'tan gönderin, artistiniz üzerine çalışsın. Hazır bir çizimi birebir kopyalamıyoruz; başka bir artistin işi olabilir ve sizin vücudunuza göre yeniden çizilmesi gerekir. Beğenmezseniz yeniden çizilir, iğne ancak onayınızdan sonra devreye girer.": 'Ja. Skicka din referens på WhatsApp, så arbetar din artist utifrån den. En färdig teckning kopierar vi inte rakt av — den kan vara en annan artists arbete och måste ritas om för din kropp. Gillar du den inte ritas den om; nålen kommer fram först när du godkänt.',
@@ -667,3 +672,6 @@ SV = {
 
 # piercing sayfası görsel açıklamaları
 SV.update({'Piercingli Kulak Ve Altın Takılar': 'Piercat Öra Med Guldsmycken', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Öronpiercing Med Ring Och Stav', 'Burun Ve Dudak Piercingli Kadın': 'Kvinna Med Näs- Och Läpp-Piercing', 'Göbek Piercingi': 'Navelpiercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Handskklädda Händer Öppnar En Steril Förpackning'})
+
+# geçici dövme sayfası görsel açıklamaları
+SV.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Tillfällig Soltatuering På Underarmen', 'Kolda Küçük Desenler Ve Kot Şort': 'Små Motiv På Armen Och Jeansshorts', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Kontroll Av Motivets Placering På Armen'})

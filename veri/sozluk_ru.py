@@ -2,6 +2,11 @@
 """Türkçe -> RU sözlük. ceviri.py bu dosyayı okur."""
 
 RU = {
+    # 25.12: harita altindaki yol tarifi dugmesi
+    'Beni Buraya Götür': 'Проложить Маршрут',
+    # 25.12: Google'in kendi 'Haritalar'da ac' dugmesi sayfanin dilinde ciksin
+    'output=embed&amp;hl=tr': 'output=embed&amp;hl=ru',
+
     'Fiyatı siteye yazmıyoruz çünkü gerçek rakam modele, ölçüye ve bölgeye göre değişiyor ve önden verilen bir sayı neredeyse hep yanlış çıkıyor. Artistiniz kesin fiyatı stüdyoda, tasarımı gördükten ve ölçüyü belirledikten sonra söyler. Randevu almak ücretsizdir ve fiyatı duyduktan sonra vazgeçebilirsiniz.': 'Мы не указываем цены на сайте, потому что реальная сумма зависит от эскиза, размера и места, а названное заранее число почти всегда оказывается неверным. Точную цену мастер назовёт в студии, когда увидит эскиз и определит размер. Запись бесплатна, и после названной цены вы можете отказаться.',
     'İğne, kartuş, mürekkep kabı ve aplikatörler kapalı steril ambalajından sizin önünüzde açılır. Tekrar kullanılan metal parçalar 134°C otoklavda sterilize edilir ve her çevrimin gösterge şeridi dosyalanır. Nitril eldiven kullanıyoruz, lateks alerjisi olanlarda lateks hiçbir aşamada kullanılmaz.': 'Иглы, картриджи, колпачки для краски и аппликаторы вскрываются из запечатанной стерильной упаковки при вас. Многоразовые металлические части стерилизуются в автоклаве при 134°C, индикаторная полоска каждого цикла подшивается в журнал. Мы работаем в нитриловых перчатках; при аллергии на латекс латекс не используется ни на одном этапе.',
     "Evet. Referans görselinizi WhatsApp'tan gönderin, artistiniz üzerine çalışsın. Hazır bir çizimi birebir kopyalamıyoruz; başka bir artistin işi olabilir ve sizin vücudunuza göre yeniden çizilmesi gerekir. Beğenmezseniz yeniden çizilir, iğne ancak onayınızdan sonra devreye girer.": 'Да. Пришлите референс в WhatsApp, мастер поработает над ним. Готовый рисунок мы не копируем один в один — он может быть чужой работой, и его нужно перерисовать под ваше тело. Если вам не понравится — перерисуем; игла берётся в руки только после вашего одобрения.',
@@ -667,3 +672,6 @@ RU = {
 
 # piercing sayfası görsel açıklamaları
 RU.update({'Piercingli Kulak Ve Altın Takılar': 'Проколотое Ухо С Золотыми Украшениями', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Пирсинг Уха С Кольцом И Штангой', 'Burun Ve Dudak Piercingli Kadın': 'Девушка С Пирсингом Носа И Губы', 'Göbek Piercingi': 'Пирсинг Пупка', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Руки В Перчатках Открывают Стерильную Упаковку'})
+
+# geçici dövme sayfası görsel açıklamaları
+RU.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Временная Татуировка Солнца На Предплечье', 'Kolda Küçük Desenler Ve Kot Şort': 'Маленькие Рисунки На Руке И Джинсовые Шорты', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Проверка Расположения Рисунка На Руке'})

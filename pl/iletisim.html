@@ -82,11 +82,23 @@
 .il-dug a .mt{min-width:0;}
 .il-dug a .mt b{display:block;font-weight:700;}
 .il-dug a .mt span{display:block;font-size:11.5px;font-weight:600;color:var(--muted);}
-.il-dug a.ana{background:var(--violet);border-color:var(--violet-deep);color:#fff;}
-.il-dug a.ana:hover{background:var(--violet-deep);}
-.il-dug a.ana .ik{background:rgba(255,255,255,.16);}
-.il-dug a.ana .ik svg{stroke:#fff;}
-.il-dug a.ana .mt span{color:#E6DCFF;}
+/* 25.12: WhatsApp düğmesi markanın birebir yeşili — Gökhan'ın kararı.
+   ÖLÇÜM: #25D366 üzerinde beyaz yazı 1,98:1. AA eşiği 4,5:1, altında kalıyor.
+   Eşiği geçen koyu sürüm #188741 (4,58:1) denendi, marka yeşili tercih edildi.
+   Alt satır 12 px / 600'e çıkarıldı; oran değişmiyor ama gövde kalınlaşıyor. */
+.il-dug a.ana{background:#25D366;border-color:#1DAF57;color:#fff;}
+.il-dug a.ana:hover{background:#20BD5A;border-color:#1A9E4E;}
+.il-dug a.ana .ik{background:rgba(255,255,255,.22);}
+.il-dug a.ana .ik svg{stroke:#fff;stroke-width:1.9;}
+.il-dug a.ana .mt span{color:#fff;font-size:12px;font-weight:600;}
+
+/* Instagram — kendi marka gradyanı, ikon beyaz. Gradyan CSS ile çiziliyor,
+   dosya yok. Düğmenin gövdesi beyaz kalıyor: iki renkli düğme yan yana
+   olunca sayfa karnaval oluyor, marka yalnız ikon rozetinde duruyor. */
+.il-dug a.ig .ik{background:radial-gradient(circle at 28% 108%,
+  #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%);
+  border:0;}
+.il-dug a.ig .ik svg{stroke:#fff;stroke-width:1.9;}
 
 /* saat satırı */
 .il-saat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s3) var(--s4);
@@ -99,16 +111,31 @@
 /* 24.12: harita 4/3 oranda kalınca sol sütun ondan uzun oluyor ve altında
    boşluk kalıyordu. Masaüstünde sütun boyunu dolduruyor (yapışkan, sayfa
    kayarken görünür kalsın); dar ekranda orana dönüyor. */
+/* 25.12: haritanın altına yol tarifi düğmesi girdi. Yapışkanlık artık
+   haritada değil, ikisini saran sütunda — düğme haritayla birlikte kalsın. */
+.il-sag{position:sticky;top:calc(var(--menu-y, 65px) + 16px);
+  display:flex;flex-direction:column;gap:var(--s3);
+  height:calc(100vh - var(--menu-y, 65px) - 64px);min-height:380px;max-height:660px;}
 .il-harita{border-radius:var(--r);overflow:hidden;border:1px solid var(--line-strong);
-  box-shadow:var(--shadow);background:var(--violet-wash);
-  position:sticky;top:calc(var(--menu-y, 65px) + 16px);
-  height:calc(100vh - var(--menu-y, 65px) - 64px);min-height:380px;max-height:620px;}
+  box-shadow:var(--shadow);background:var(--violet-wash);flex:1;min-height:0;}
 .il-harita iframe{width:100%;height:100%;border:0;display:block;}
+/* yol tarifi düğmesi — haritanın hemen altı, tam genişlik */
+.il-yol{display:flex;align-items:center;justify-content:center;gap:var(--s2);
+  min-height:var(--tap);padding:0 var(--s4);flex:0 0 auto;
+  background:var(--violet);border:1px solid var(--violet-deep);
+  border-radius:var(--r);box-shadow:var(--shadow);
+  color:#fff;text-decoration:none;font-size:var(--f-md);font-weight:700;
+  transition:background .15s ease,box-shadow .15s ease;}
+.il-yol:hover{background:var(--violet-deep);box-shadow:var(--shadow-hover);}
+.il-yol:active{box-shadow:var(--shadow-press);}
+.il-yol svg{width:19px;height:19px;stroke:#fff;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
 /* min-height ve aspect-ratio birlikte: tarayıcı 380 px yükseklikten
    16/10 ile 608 px genişlik türetiyor ve 390 px ekranda taşıyordu.
    Dar ekranda min-height sıfırlanır, oranı genişlik belirler. */
-@media (max-width:860px){ .il-harita{position:static;height:auto;
-  min-height:0;max-height:none;aspect-ratio:16/10;} }
+@media (max-width:860px){ .il-sag{position:static;height:auto;
+  min-height:0;max-height:none;}
+  .il-harita{aspect-ratio:16/10;} }
 </style>
 </head>
 <body>
@@ -209,14 +236,17 @@
               <a class="ana" href="https://wa.me/905333608956" target="_blank" rel="noopener"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.2 21l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path d="M8.6 7.9c.2 0 .4 0 .5.4l.8 1.9c.1.2.1.3 0 .5l-.4.5c-.1.1-.2.2-.1.4.1.3.6 1.2 1.4 1.9.9.8 1.7 1.2 2 1.3.2.1.3 0 .4-.1l.6-.8c.2-.2.3-.2.6-.1l1.7.8c.2.1.3.2.4.3 0 .2 0 .7-.2 1.2-.2.6-1.2 1.2-1.7 1.2-.4 0-.9.2-3.1-.6-2.6-1-4.4-3.7-4.5-3.9-.1-.2-1.1-1.4-1.1-2.7s.6-1.9.9-2.2z"/></svg></span><span class="mt"><b>WhatsApp</b><span>Zadaj Pytanie, Wyślij Zdjęcie</span></span></a>
               <a class="" href="randevu.html"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.4v3.5M15.7 3.4v3.5"/><path d="M8.6 14.2l2 2 4.4-4.4"/></svg></span><span class="mt"><b>Umów Wizytę</b><span>Cztery Kroki, Dwie Minuty</span></span></a>
               <a class="" href="https://www.google.com/maps/dir/?api=1&amp;destination=Medussa+Tattoo+Alanya%2C+%C5%9Eekerhane+Mah.+M%C3%BCftüler+Sok.+No%3A9%2F1%2C+Alanya%2C+Antalya" target="_blank" rel="noopener"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="mt"><b>Wyznacz Trasę</b><span>Trasa W Mapach Google</span></span></a>
-              <a class="" href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.6"/><circle cx="12" cy="12" r="3.9"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg></span><span class="mt"><b>Instagram</b><span>Nowe Prace I Kadry Ze Studia</span></span></a>
+              <a class="ig" href="https://www.instagram.com/medussatattooalanya/" target="_blank" rel="noopener"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.6"/><circle cx="12" cy="12" r="3.9"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg></span><span class="mt"><b>Instagram</b><span>Nowe Prace I Kadry Ze Studia</span></span></a>
             </div>
           </div>
         </div>
 
-        <div class="il-harita">
-          <iframe src="https://www.google.com/maps?q=Medussa%20Tattoo%20Alanya%2C%20%C5%9Eekerhane%20Mah.%20M%C3%BCftüler%20Sok.%20No%3A9%2F1%2C%20Alanya&amp;z=16&amp;output=embed" title="Medussa Tattoo Alanya — Harita" loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="il-sag">
+          <div class="il-harita">
+            <iframe src="https://www.google.com/maps?q=Medussa%20Tattoo%20Alanya%2C%20%C5%9Eekerhane%20Mah.%20M%C3%BCftüler%20Sok.%20No%3A9%2F1%2C%20Alanya&amp;z=16&amp;output=embed&amp;hl=pl" title="Medussa Tattoo Alanya — Harita" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <a class="il-yol" href="https://www.google.com/maps/dir/?api=1&amp;destination=Medussa+Tattoo+Alanya%2C+%C5%9Eekerhane+Mah.+M%C3%BCftüler+Sok.+No%3A9%2F1%2C+Alanya%2C+Antalya&amp;travelmode=driving" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 21 21l-9-4.2L3 21z"/></svg><span>Zaprowadź Mnie</span></a>
         </div>
 
       </div>

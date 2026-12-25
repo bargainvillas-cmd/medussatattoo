@@ -2,6 +2,11 @@
 """Türkçe -> NO sözlük. ceviri.py bu dosyayı okur."""
 
 NO = {
+    # 25.12: harita altindaki yol tarifi dugmesi
+    'Beni Buraya Götür': 'Ta Meg Dit',
+    # 25.12: Google'in kendi 'Haritalar'da ac' dugmesi sayfanin dilinde ciksin
+    'output=embed&amp;hl=tr': 'output=embed&amp;hl=no',
+
     'Fiyatı siteye yazmıyoruz çünkü gerçek rakam modele, ölçüye ve bölgeye göre değişiyor ve önden verilen bir sayı neredeyse hep yanlış çıkıyor. Artistiniz kesin fiyatı stüdyoda, tasarımı gördükten ve ölçüyü belirledikten sonra söyler. Randevu almak ücretsizdir ve fiyatı duyduktan sonra vazgeçebilirsiniz.': 'Vi oppgir ikke priser på nettsiden, fordi den virkelige summen avhenger av motivet, størrelsen og plasseringen, og et tall gitt på forhånd blir nesten alltid feil. Artisten din gir deg den nøyaktige prisen i studioet, når hen har sett motivet og bestemt størrelsen. Å bestille er gratis, og du kan takke nei etter å ha hørt prisen.',
     'İğne, kartuş, mürekkep kabı ve aplikatörler kapalı steril ambalajından sizin önünüzde açılır. Tekrar kullanılan metal parçalar 134°C otoklavda sterilize edilir ve her çevrimin gösterge şeridi dosyalanır. Nitril eldiven kullanıyoruz, lateks alerjisi olanlarda lateks hiçbir aşamada kullanılmaz.': 'Nåler, kassetter, fargekopper og applikatorer åpnes fra forseglet steril emballasje foran deg. Metalldeler som brukes om igjen, steriliseres i autoklav ved 134°C, og indikatorstrimmelen fra hver syklus arkiveres. Vi bruker nitrilhansker, og ved lateksallergi brukes ikke lateks i noe trinn.',
     "Evet. Referans görselinizi WhatsApp'tan gönderin, artistiniz üzerine çalışsın. Hazır bir çizimi birebir kopyalamıyoruz; başka bir artistin işi olabilir ve sizin vücudunuza göre yeniden çizilmesi gerekir. Beğenmezseniz yeniden çizilir, iğne ancak onayınızdan sonra devreye girer.": 'Ja. Send referansen din på WhatsApp, så jobber artisten din ut fra den. En ferdig tegning kopierer vi ikke rett av — den kan være en annen artists arbeid, og den må tegnes om for kroppen din. Liker du den ikke, tegnes den om; nålen kommer fram først når du har godkjent.',
@@ -667,3 +672,6 @@ NO = {
 
 # piercing sayfası görsel açıklamaları
 NO.update({'Piercingli Kulak Ve Altın Takılar': 'Pierset Øre Med Gullsmykker', 'Halka Ve Barbell Takılı Kulak Piercingi': 'Ørepiercing Med Ring Og Stav', 'Burun Ve Dudak Piercingli Kadın': 'Kvinne Med Nese- Og Leppepiercing', 'Göbek Piercingi': 'Navlepiercing', 'Eldivenli Ellerle Steril Ambalaj Açılıyor': 'Hender Med Hansker Åpner Steril Emballasje'})
+
+# geçici dövme sayfası görsel açıklamaları
+NO.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Midlertidig Soltatovering På Underarmen', 'Kolda Küçük Desenler Ve Kot Şort': 'Små Motiver På Armen Og Dongerishorts', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Sjekk Av Motivets Plassering På Armen'})
