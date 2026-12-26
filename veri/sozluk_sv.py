@@ -217,7 +217,7 @@ SV = {
     'Güneşe ve Solaryuma Çıkarmayın.': 'Håll Den Borta Från Solen Och Solariet.',
     'Kalıcı Bir İş, Ustasına Yakışır': 'Något för Livet — Alltså Gjort Ordentligt',
     'Otoklav Sterilizasyon Sıcaklığı': 'Autoklavens Steriliseringstemperatur',
-    'Realistik ve Portre Çalışmaları': 'Realism och Porträtt',
+    'Realistik Ve Portre Çalışmaları': 'Realism och Porträtt',
     'Yeni İşler Ve Stüdyodan Kareler': 'Nya Arbeten Och Bilder Från Studion',
     'Çoğu Tasarım Yarım Saatte Biter': 'De flesta motiv är klara på en halvtimme',
     'Hangi Dillerde Konuşuyorsunuz?': 'Vilka Språk Talar Ni?',
@@ -675,3 +675,30 @@ SV.update({'Piercingli Kulak Ve Altın Takılar': 'Piercat Öra Med Guldsmycken'
 
 # geçici dövme sayfası görsel açıklamaları
 SV.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Tillfällig Soltatuering På Underarmen', 'Kolda Küçük Desenler Ve Kot Şort': 'Små Motiv På Armen Och Jeansshorts', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Kontroll Av Motivets Placering På Armen'})
+
+# 26.12 mobil duzeltmeleri
+SV.update({
+ "Her Stil İçin Ayrı Usta. Tasarımınıza En Uygun Artiste Stüdyoda Yönlendiriyoruz.": "En Egen Specialist för Varje Stil. I Studion Hänvisar Vi Dig till den Artist Som Passar Din Design Bäst.",
+ "Realistik Ve Portre": "Realism och Porträtt",
+ "Minimal Ve Fine Line": "Minimalism och Fine Line",
+ "Piercing Ve Küçük Dövme": "Piercing och Små Tatueringar",
+ "Fotoğraftan Çalışır. Gölge Ve Ton Geçişiyle Derinlik Veren İşler Ve Eski Dövmelerin Üstüne Yapılan Kapatmalar Bu Alanda.": "Utgår från Ett Foto. Verk med Djup Genom Skuggning och Tonövergångar, och Cover-Ups över Gamla Tatueringar.",
+ "Tek Kalınlıkta İnce Çizgi Ve Sade Kompozisyon. İlk Dövmesini Yaptıranlar Çoğunlukla Bu Tarzı Seçiyor.": "En Enda Linjetjocklek och Ren Komposition. De Som Gör Sin Första Tatuering Väljer Oftast Den Här Stilen.",
+ "Kulak, Yüz Ve Vücut Piercingleri İle Küçük Ölçekli Dövmeler. Takı Seçimi Ve Yerleşim Birlikte Belirlenir.": "Piercingar i Öra, Ansikte och Kropp samt Små Tatueringar. Vi Väljer Smycke och Placering Tillsammans.",
+ "Seçimleriniz Özete İşlenir.": "Dina Val Visas i Sammanfattningen.",
+ "— Hassas Bölgelerde Süre Uzayabilir": "— Känsliga Områden Kan Ta Längre Tid",
+ "Canlı Tonlar": "Livliga Toner",
+ "1 – 2 Hafta Kalır": "Håller i 1 – 2 Veckor",
+ "Randevunu Takip Et, Bakım Hatırlatmalarını Al, Stüdyoyla Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.": "Följ Din Bokning, Få Påminnelser om Skötsel, Skriv till Studion. Just Nu Öppnar Koden Den Här Sidan; När Appen Lanseras Tar Den Dig till Butiken.",
+ "3 cm'e Kadar": "Upp till 3 cm",
+ "25 cm Üzeri": "Över 25 cm",
+ "1–2 Hafta": "1–2 Veckor",
+ "6–8 Hafta": "6–8 Veckor",
+ "15–25 cm": "15–25 cm",
+ "6–12 Ay": "6–12 Månader",
+ "8–15 cm": "8–15 cm",
+ "9–12 Ay": "9–12 Månader",
+ "3–8 cm": "3–8 cm",
+ "4–6 Ay": "4–6 Månader",
+ "6–9 Ay": "6–9 Månader"
+})

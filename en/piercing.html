@@ -212,7 +212,7 @@
       <div class="pr-tablo">
         <table>
           <thead><tr><th>Area</th><th>Full Healing</th></tr></thead>
-          <tbody><tr><td>Earlobe</td><td>6–8 weeks</td></tr><tr><td>Helix</td><td>6–12 months</td></tr><tr><td>Industrial</td><td>9–12 months</td></tr><tr><td>Tragus</td><td>6–9 months</td></tr><tr><td>Daith</td><td>6–9 months</td></tr><tr><td>Conch</td><td>6–9 months</td></tr><tr><td>Rook</td><td>6–12 months</td></tr><tr><td>Nostril</td><td>4–6 months</td></tr><tr><td>Septum</td><td>6–8 weeks</td></tr><tr><td>Lip</td><td>6–8 weeks</td></tr><tr><td>Eyebrow</td><td>6–8 weeks</td></tr><tr><td>Navel</td><td>6–12 months</td></tr><tr><td>Nipple</td><td>9–12 months</td></tr></tbody>
+          <tbody><tr><td>Earlobe</td><td>6–8 Weeks</td></tr><tr><td>Helix</td><td>6–12 Months</td></tr><tr><td>Industrial</td><td>9–12 Months</td></tr><tr><td>Tragus</td><td>6–9 Months</td></tr><tr><td>Daith</td><td>6–9 Months</td></tr><tr><td>Conch</td><td>6–9 Months</td></tr><tr><td>Rook</td><td>6–12 Months</td></tr><tr><td>Nostril</td><td>4–6 Months</td></tr><tr><td>Septum</td><td>6–8 Weeks</td></tr><tr><td>Lip</td><td>6–8 Weeks</td></tr><tr><td>Eyebrow</td><td>6–8 Weeks</td></tr><tr><td>Navel</td><td>6–12 Months</td></tr><tr><td>Nipple</td><td>9–12 Months</td></tr></tbody>
         </table>
       </div>
       <p class="pr-not">These Are Averages; They Vary With the Person, the Area and the Aftercare. A Piercing Can Look Closed on the Outside While It Is Still Healing Inside — Don't Change the Jewellery Early.</p>
@@ -315,7 +315,7 @@
       <div class="uyg-mt">
         <span class="uyg-et">Coming Soon</span>
         <b>The Medussa Tattoo App</b>
-        <p>Track Your Appointment, Get Aftercare Reminders, Message Your Artist. For Now the Code Opens This Site; When the App Launches It Will Take You to the Store.</p>
+        <p>Track Your Appointment, Get Aftercare Reminders, Message the Studio. For Now the Code Opens This Site; When the App Launches It Will Take You to the Store.</p>
         <div class="uyg-magaza">
           <span class="mg" aria-disabled="true">
             <img src="../foto/app-store-rozet.png" alt="Download on the App Store" width="415" height="120" loading="lazy" decoding="async">
@@ -338,5 +338,6 @@
 </footer>
 
 <script src="../site.js"></script>
+<script>document.querySelectorAll('.pr-tablo td:last-child').forEach(function(t){var p=t.textContent.trim().split(' ');if(p.length<2)return;var a=document.createElement('span');a.className='sr';a.textContent=p.shift();t.textContent='';t.appendChild(a);t.appendChild(document.createTextNode(p.join(' ')));});</script>
 </body>
 </html>

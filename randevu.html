@@ -426,7 +426,7 @@
         <!-- 1 · İşlem -->
         <section class="sayfa" id="s1">
           <h2>Ne Yaptırmak İstiyorsunuz?</h2>
-          <p class="alt">Seçimleriniz Sağ Taraftaki Özete İşlenir. Fiyat Burada Verilmez, Stüdyoda Konuşulur.</p>
+          <p class="alt">Seçimleriniz Özete İşlenir.</p>
 
           <div class="sec-grup">
             <label>İşlem Türü</label>
@@ -439,7 +439,7 @@
           </div>
 
           <div class="sec-grup">
-            <label>Vücut Bölgesi <span style="font-weight:500;color:var(--muted)">— Hassas Bölgeler Biraz Daha Yüksek</span></label>
+            <label>Vücut Bölgesi <span style="font-weight:500;color:var(--muted)">— Hassas Bölgelerde Süre Uzayabilir</span></label>
             <div class="cip-gr dar bolgeler" id="bolgeler"></div>
           </div>
 
@@ -614,11 +614,6 @@
           <div class="oz-sat"><span class="l">Renk</span><span class="v" id="ozRenk">—</span></div>
           <div class="oz-sat"><span class="l">Tarih</span><span class="v bos" id="ozTarih">Seçilmedi</span></div>
           <div class="oz-sat"><span class="l">Süre</span><span class="v" id="ozSure" data-bir="saat|dakika|,">—</span></div>
-
-          <div class="oz-not">
-            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2"/><path d="M12 7.9h.01"/></svg></span>
-            <p>Fiyat Burada Verilmez. Modeli ve Ölçüyü Stüdyoda Netleştirdikten Sonra Artistiniz Size Kesin Fiyatı Kendisi Söyler. Randevu Ücretsizdir.</p>
-          </div>
         </div>
         <p class="oz-not">
           <b>Randevu Ücretsizdir.</b> Onayınız Olmadan Hiçbir İşlem Başlamaz.
@@ -712,7 +707,7 @@
       <div class="uyg-mt">
         <span class="uyg-et">Yakında</span>
         <b>Medussa Tattoo Uygulaması</b>
-        <p>Randevunu Takip Et, Bakım Hatırlatmalarını Al, Artistinle Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.</p>
+        <p>Randevunu Takip Et, Bakım Hatırlatmalarını Al, Stüdyoyla Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.</p>
         <div class="uyg-magaza">
           <span class="mg" aria-disabled="true">
             <img src="foto/app-store-rozet.png" alt="Download on the App Store" width="415" height="120" loading="lazy" decoding="async">
@@ -750,10 +745,10 @@ var HIZMET = [
 
 var BOYUT = [
   {k:'xs', ad:'Çok Küçük', alt:'3 cm\'e kadar'},
-  {k:'s',  ad:'Küçük',     alt:'3–8 Cm'},
-  {k:'m',  ad:'Orta',      alt:'8–15 Cm'},
-  {k:'l',  ad:'Büyük',     alt:'15–25 Cm'},
-  {k:'xl', ad:'Çok Büyük', alt:'25 Cm Üzeri'}
+  {k:'s',  ad:'Küçük',     alt:'3–8 cm'},
+  {k:'m',  ad:'Orta',      alt:'8–15 cm'},
+  {k:'l',  ad:'Büyük',     alt:'15–25 cm'},
+  {k:'xl', ad:'Çok Büyük', alt:'25 cm Üzeri'}
 ];
 
 var BOLGE_IKON = {
@@ -784,7 +779,7 @@ var BOLGE = ['Kol','Ön Kol','Omuz','Sırt (Üst)','Sırt (Alt)','Göğüs','Kab
   'Bacak','Baldır','Ayak Bileği','Bilek','El','Boyun','Ense'];
 var RENK = [
   {k:'siyah', ad:'Siyah-Gri', alt:'Standart', carpan:1},
-  {k:'renkli', ad:'Renkli',   alt:'+%15',     carpan:1.15}
+  {k:'renkli', ad:'Renkli',   alt:'Canlı Tonlar', carpan:1.15}
 ];
 var SAAT = ['11:00','12:30','14:00','15:30','17:00','18:30','20:00'];
 

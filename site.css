@@ -876,3 +876,59 @@ body:has(.dil-serit.acik){padding-bottom:160px;}
   .dil-serit .kapat{order:0;margin-left:auto;}
   .dil-serit .gec{order:2;flex:1 1 100%;justify-content:center;}
 }
+
+/* =====================================================================
+   26.12 — Gokhan'in telefon ekran goruntuleri (mobil duzeltmeleri)
+   ===================================================================== */
+:root{--muted:#1F1B2E;}
+.ft-not,.ft-alt-in,.ft-dil span{color:#D8CEFF;}
+/* bakim: saat / takvim */
+body .bk .gun .br{display:flex;align-items:center;justify-content:center;gap:5px;}
+body .bk .gun .br-ik{width:14px;height:14px;flex:0 0 auto;stroke:var(--violet);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+body .bk .mt p,body .bk-yapma li{text-transform:capitalize;}
+@media (max-width:560px){body .bk .gun .br{justify-content:flex-start;}}
+/* haklar: simge basligin saginda */
+body .hk{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:var(--s3);row-gap:var(--s2);align-items:center;}
+body .hk .ic{grid-column:2;grid-row:1;margin:0;}
+body .hk b{grid-column:1;grid-row:1;margin:0;}
+body .hk p{grid-column:1/-1;grid-row:2;align-self:start;}
+/* malzeme: simge paragrafa, etiket paragrafin altina ortali */
+body .ml{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:var(--s4);row-gap:0;justify-items:stretch;}
+body .ml .mt{display:contents;}
+body .ml .mt b{grid-column:2;grid-row:1;}
+body .ml .mt p{grid-column:2;grid-row:2;align-self:start;}
+body .ml .ic{grid-column:1;grid-row:2;align-self:center;}
+body .ml .tek{grid-column:2;grid-row:3;justify-self:center;}
+/* artist kartlari */
+body .ar{text-align:center;}
+body .ar .bas{justify-content:center;}
+body .ar .etiketler{justify-content:center;gap:8px;margin:auto 0 0;}
+/* gecici dovme etiketi */
+body .gc-rz{background:var(--surface);border:1px solid var(--line-strong);box-shadow:var(--shadow);height:36px;line-height:1;justify-content:center;}
+body .gc-rz svg{display:block;flex:0 0 auto;}
+/* iyilesme tablosu */
+.pr-tablo .sr{display:inline-block;min-width:3.4em;}
+/* ornekleri gor */
+body .st .git{align-self:center;justify-content:center;height:44px;min-width:200px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:var(--shadow);}
+body .st .git:hover{background:var(--violet-wash);color:var(--violet-deep);border-color:#C6B9E2;}
+/* alt bilgi: dokunma alani */
+body .ft-sosyal a{width:44px;height:44px;}
+@media (max-width:980px){
+  body .ft-sosyal{justify-content:center;}
+  body .uyg-et{margin:0 auto var(--s4);}
+  body .uyg-in{row-gap:var(--s4);}
+}
+@media (max-width:600px){
+  body .kicker.buyuk{height:auto;min-height:32px;padding:6px 14px;justify-content:center;text-align:center;line-height:1.35;font-size:11px;letter-spacing:.04em;max-width:100%;}
+  body .kicker.buyuk .ki{width:14px;height:14px;flex:0 0 auto;}
+  body .kicker.buyuk .ki svg{width:14px;height:14px;}
+  /* alt alta dugmeler slider noktalarinin ustune binmesin */
+  body .slider .track{height:660px;}
+  body .slide .copy{padding-bottom:64px;}
+  body .slide .acts>a{max-width:none;}
+  /* dugmeler: alt alta, esit, tek satir */
+  body .acts,body .son .acts,body .kp-dg{flex-direction:column;align-items:center;width:100%;gap:10px;}
+  body .acts>a,body .acts>button,body .kp-dg>a{width:100%;max-width:340px;min-height:48px;justify-content:center;text-align:center;margin:0 auto;}
+  body .ig-dg{width:100%;max-width:340px;height:auto;min-height:52px;justify-content:center;text-align:center;padding-top:8px;padding-bottom:8px;}
+  body .ig-dg span{line-height:1.35;}
+}

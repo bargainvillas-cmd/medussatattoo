@@ -217,7 +217,7 @@ RU = {
     'Güneşe ve Solaryuma Çıkarmayın.': 'Не Выходите На Солнце И В Солярий.',
     'Kalıcı Bir İş, Ustasına Yakışır': 'Работа Навсегда — Значит, Сделанная Как Надо',
     'Otoklav Sterilizasyon Sıcaklığı': 'Температура стерилизации в автоклаве',
-    'Realistik ve Portre Çalışmaları': 'Реализм и портреты',
+    'Realistik Ve Portre Çalışmaları': 'Реализм и портреты',
     'Yeni İşler Ve Stüdyodan Kareler': 'Новые работы и кадры из студии',
     'Çoğu Tasarım Yarım Saatte Biter': 'Большинство рисунков делается за полчаса',
     'Hangi Dillerde Konuşuyorsunuz?': 'На Каких Языках Вы Говорите?',
@@ -675,3 +675,30 @@ RU.update({'Piercingli Kulak Ve Altın Takılar': 'Проколотое Ухо �
 
 # geçici dövme sayfası görsel açıklamaları
 RU.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Временная Татуировка Солнца На Предплечье', 'Kolda Küçük Desenler Ve Kot Şort': 'Маленькие Рисунки На Руке И Джинсовые Шорты', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Проверка Расположения Рисунка На Руке'})
+
+# 26.12 mobil duzeltmeleri
+RU.update({
+ "Her Stil İçin Ayrı Usta. Tasarımınıza En Uygun Artiste Stüdyoda Yönlendiriyoruz.": "Для Каждого Стиля — Свой Мастер. В Студии Мы Направим Вас к Тому, Кто Лучше Всего Выполнит Ваш Эскиз.",
+ "Realistik Ve Portre": "Реализм и Портрет",
+ "Minimal Ve Fine Line": "Минимализм и Fine Line",
+ "Piercing Ve Küçük Dövme": "Пирсинг и Маленькие Тату",
+ "Fotoğraftan Çalışır. Gölge Ve Ton Geçişiyle Derinlik Veren İşler Ve Eski Dövmelerin Üstüne Yapılan Kapatmalar Bu Alanda.": "Работа по Фотографии. Объёмные Работы с Тенями и Переходами Тона, а Также Перекрытие Старых Тату.",
+ "Tek Kalınlıkta İnce Çizgi Ve Sade Kompozisyon. İlk Dövmesini Yaptıranlar Çoğunlukla Bu Tarzı Seçiyor.": "Линия Одной Толщины и Чистая Композиция. Те, Кто Делает Первое Тату, Чаще Всего Выбирают Этот Стиль.",
+ "Kulak, Yüz Ve Vücut Piercingleri İle Küçük Ölçekli Dövmeler. Takı Seçimi Ve Yerleşim Birlikte Belirlenir.": "Пирсинг Ушей, Лица и Тела и Маленькие Тату. Украшение и Место Выбираем Вместе.",
+ "Seçimleriniz Özete İşlenir.": "Ваш Выбор Отображается в Сводке.",
+ "— Hassas Bölgelerde Süre Uzayabilir": "— На Чувствительных Зонах Может Занять Дольше",
+ "Canlı Tonlar": "Яркие Тона",
+ "1 – 2 Hafta Kalır": "Держится 1 – 2 Недели",
+ "Randevunu Takip Et, Bakım Hatırlatmalarını Al, Stüdyoyla Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.": "Следите за Записью, Получайте Напоминания об Уходе, Пишите Студии. Пока Код Открывает Этот Сайт; Когда Приложение Выйдет, Он Приведёт в Магазин.",
+ "3 cm'e Kadar": "До 3 см",
+ "25 cm Üzeri": "более 25 см",
+ "1–2 Hafta": "1–2 Недели",
+ "6–8 Hafta": "6–8 Недели",
+ "15–25 cm": "15–25 см",
+ "6–12 Ay": "6–12 Месяцев",
+ "8–15 cm": "8–15 см",
+ "9–12 Ay": "9–12 Месяцев",
+ "3–8 cm": "3–8 см",
+ "4–6 Ay": "4–6 Месяцев",
+ "6–9 Ay": "6–9 Месяцев"
+})

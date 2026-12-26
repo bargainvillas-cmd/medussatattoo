@@ -426,7 +426,7 @@
         <!-- 1 · İşlem -->
         <section class="sayfa" id="s1">
           <h2>Hva Vil Du Ha Laget?</h2>
-          <p class="alt">Valgene Dine Vises i Oversikten til Høyre. Ingen Priser Her — Dem Snakker Vi Om i Studioet.</p>
+          <p class="alt">Valgene Dine Vises i Sammendraget.</p>
 
           <div class="sec-grup">
             <label>Type Arbeid</label>
@@ -439,7 +439,7 @@
           </div>
 
           <div class="sec-grup">
-            <label>Kroppsdel <span style="font-weight:500;color:var(--muted)">— Ømfintlige Områder Tar Litt Lengre Tid</span></label>
+            <label>Kroppsdel <span style="font-weight:500;color:var(--muted)">— Følsomme Områder Kan Ta Lengre Tid</span></label>
             <div class="cip-gr dar bolgeler" id="bolgeler"></div>
           </div>
 
@@ -614,11 +614,6 @@
           <div class="oz-sat"><span class="l">Farge</span><span class="v" id="ozRenk">—</span></div>
           <div class="oz-sat"><span class="l">Dato</span><span class="v bos" id="ozTarih">Ikke Valgt</span></div>
           <div class="oz-sat"><span class="l">Varighet</span><span class="v" id="ozSure" data-bir="timer|minutter|,">—</span></div>
-
-          <div class="oz-not">
-            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2"/><path d="M12 7.9h.01"/></svg></span>
-            <p>Ingen Pris Oppgis Her. Når Motiv og Størrelse er Avklart i Studioet, Gir Tatovøren Deg Den Endelige Prisen. Selve Bestillingen er Gratis.</p>
-          </div>
         </div>
         <p class="oz-not">
           <b>Timebestilling Er Gratis.</b> Ingenting Starter Uten Din Godkjenning.
@@ -712,7 +707,7 @@
       <div class="uyg-mt">
         <span class="uyg-et">Snart</span>
         <b>Medussa Tattoo-appen</b>
-        <p>Følg Bestillingen Din, Få Påminnelser Om Stell og Skriv med Tatovøren Din. Akkurat Nå Åpner Koden Denne Siden; Når Appen Kommer, Fører Den til Butikken.</p>
+        <p>Følg Timen Din, Få Påminnelser om Etterbehandling, Skriv til Studioet. Foreløpig Åpner Koden Denne Siden; Når Appen Lanseres Tar Den Deg til Butikken.</p>
         <div class="uyg-magaza">
           <span class="mg" aria-disabled="true">
             <img src="../foto/app-store-rozet.png" alt="Download on the App Store" width="415" height="120" loading="lazy" decoding="async">
@@ -750,10 +745,10 @@ var HIZMET = [
 
 var BOYUT = [
   {k:'xs', ad:'Svært Liten', alt:'Opptil 3 cm'},
-  {k:'s',  ad:'Liten',     alt:'3–8 Cm'},
-  {k:'m',  ad:'Middels',      alt:'8–15 Cm'},
-  {k:'l',  ad:'Stor',     alt:'15–25 Cm'},
-  {k:'xl', ad:'Svært Stor', alt:'Over 25 Cm'}
+  {k:'s',  ad:'Liten',     alt:'3–8 cm'},
+  {k:'m',  ad:'Middels',      alt:'8–15 cm'},
+  {k:'l',  ad:'Stor',     alt:'15–25 cm'},
+  {k:'xl', ad:'Svært Stor', alt:'Over 25 cm'}
 ];
 
 var BOLGE_IKON = {
@@ -784,7 +779,7 @@ var BOLGE = ['Arm','Underarm','Skulder','Rygg (Øvre)','Rygg (Nedre)','Bryst','R
   'Bein','Legg','Ankel','Håndledd','Hånd','Hals','Nakke'];
 var RENK = [
   {k:'siyah', ad:'Svart & Grått', alt:'Standard', carpan:1},
-  {k:'renkli', ad:'Farger',   alt:'+%15',     carpan:1.15}
+  {k:'renkli', ad:'Farger',   alt:'Livlige Toner', carpan:1.15}
 ];
 var SAAT = ['11:00','12:30','14:00','15:30','17:00','18:30','20:00'];
 

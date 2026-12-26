@@ -214,7 +214,7 @@ PL = {
     'Güneşe ve Solaryuma Çıkarmayın.': 'Trzymaj Z Dala Od Słońca I Solarium.',
     'Kalıcı Bir İş, Ustasına Yakışır': 'Praca na Całe Życie Zasługuje na Fachowca',
     'Otoklav Sterilizasyon Sıcaklığı': 'Temperatura Sterylizacji w Autoklawie',
-    'Realistik ve Portre Çalışmaları': 'Realizm i Portrety',
+    'Realistik Ve Portre Çalışmaları': 'Realizm i Portrety',
     'Yeni İşler Ve Stüdyodan Kareler': 'Nowe Prace I Kadry Ze Studia',
     'Çoğu Tasarım Yarım Saatte Biter': 'Większość wzorów powstaje w pół godziny',
     'Hangi Dillerde Konuşuyorsunuz?': 'W Jakich Językach Rozmawiacie?',
@@ -659,3 +659,28 @@ PL.update({'Piercingli Kulak Ve Altın Takılar': 'Przekłute Ucho Ze Złotą Bi
 
 # geçici dövme sayfası görsel açıklamaları
 PL.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Tymczasowy Tatuaż Słońca Na Przedramieniu', 'Kolda Küçük Desenler Ve Kot Şort': 'Małe Wzory Na Ramieniu I Dżinsowe Szorty', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Sprawdzanie Umiejscowienia Wzoru Na Ramieniu'})
+
+# 26.12 mobil duzeltmeleri
+PL.update({
+ "Her Stil İçin Ayrı Usta. Tasarımınıza En Uygun Artiste Stüdyoda Yönlendiriyoruz.": "Do Każdego Stylu Inny Specjalista. W Studiu Kierujemy Cię do Artysty, Który Najlepiej Wykona Twój Projekt.",
+ "Realistik Ve Portre": "Realizm i Portret",
+ "Minimal Ve Fine Line": "Minimalizm i Fine Line",
+ "Piercing Ve Küçük Dövme": "Piercing i Małe Tatuaże",
+ "Fotoğraftan Çalışır. Gölge Ve Ton Geçişiyle Derinlik Veren İşler Ve Eski Dövmelerin Üstüne Yapılan Kapatmalar Bu Alanda.": "Praca na Podstawie Zdjęcia. Prace z Głębią Budowaną Cieniem i Przejściami Tonów oraz Cover-upy Starych Tatuaży.",
+ "Tek Kalınlıkta İnce Çizgi Ve Sade Kompozisyon. İlk Dövmesini Yaptıranlar Çoğunlukla Bu Tarzı Seçiyor.": "Jedna Grubość Linii i Czysta Kompozycja. Osoby Robiące Pierwszy Tatuaż Najczęściej Wybierają Ten Styl.",
+ "Kulak, Yüz Ve Vücut Piercingleri İle Küçük Ölçekli Dövmeler. Takı Seçimi Ve Yerleşim Birlikte Belirlenir.": "Piercing Uszu, Twarzy i Ciała oraz Małe Tatuaże. Biżuterię i Umiejscowienie Ustalamy Razem.",
+ "Seçimleriniz Özete İşlenir.": "Twoje Wybory Pojawią się w Podsumowaniu.",
+ "— Hassas Bölgelerde Süre Uzayabilir": "— Wrażliwe Miejsca Mogą Wymagać Więcej Czasu",
+ "Canlı Tonlar": "Żywe Odcienie",
+ "1 – 2 Hafta Kalır": "Trzyma się 1 – 2 Tygodnie",
+ "Randevunu Takip Et, Bakım Hatırlatmalarını Al, Stüdyoyla Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.": "Śledź Wizytę, Otrzymuj Przypomnienia o Pielęgnacji, Pisz do Studia. Na Razie Kod Otwiera Tę Stronę; Gdy Aplikacja Się Ukaże, Przeniesie do Sklepu.",
+ "25 cm Üzeri": "Powyżej 25 cm",
+ "6–8 Hafta": "6–8 Tygodni",
+ "15–25 cm": "15–25 cm",
+ "6–12 Ay": "6–12 Miesięcy",
+ "8–15 cm": "8–15 cm",
+ "9–12 Ay": "9–12 Miesięcy",
+ "3–8 cm": "3–8 cm",
+ "4–6 Ay": "4–6 Miesięcy",
+ "6–9 Ay": "6–9 Miesięcy"
+})

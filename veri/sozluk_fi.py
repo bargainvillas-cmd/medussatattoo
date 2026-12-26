@@ -217,7 +217,7 @@ FI = {
     'Güneşe ve Solaryuma Çıkarmayın.': 'Pidä Se Poissa Auringosta Ja Solariumista.',
     'Kalıcı Bir İş, Ustasına Yakışır': 'Ikuinen Työ — Siis Tehty Kunnolla',
     'Otoklav Sterilizasyon Sıcaklığı': 'Autoklaavin Sterilointilämpötila',
-    'Realistik ve Portre Çalışmaları': 'Realismi ja Muotokuvat',
+    'Realistik Ve Portre Çalışmaları': 'Realismi ja Muotokuvat',
     'Yeni İşler Ve Stüdyodan Kareler': 'Uusia Töitä Ja Kuvia Studiolta',
     'Çoğu Tasarım Yarım Saatte Biter': 'Useimmat kuviot valmistuvat puolessa tunnissa',
     'Hangi Dillerde Konuşuyorsunuz?': 'Mitä Kieliä Puhutte?',
@@ -675,3 +675,30 @@ FI.update({'Piercingli Kulak Ve Altın Takılar': 'Lävistetty Korva Ja Kultakor
 
 # geçici dövme sayfası görsel açıklamaları
 FI.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Väliaikainen Aurinkotatuointi Kyynärvarressa', 'Kolda Küçük Desenler Ve Kot Şort': 'Pieniä Kuvioita Käsivarressa Ja Farkkushortsit', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Kuvion Paikkaa Käsivarressa Tarkistetaan'})
+
+# 26.12 mobil duzeltmeleri
+FI.update({
+ "Her Stil İçin Ayrı Usta. Tasarımınıza En Uygun Artiste Stüdyoda Yönlendiriyoruz.": "Jokaiselle Tyylille Oma Osaaja. Studiolla Ohjaamme Sinut Työllesi Sopivimmalle Taiteilijalle.",
+ "Realistik Ve Portre": "Realismi ja Muotokuva",
+ "Minimal Ve Fine Line": "Minimalismi ja Fine Line",
+ "Piercing Ve Küçük Dövme": "Lävistykset ja Pienet Tatuoinnit",
+ "Fotoğraftan Çalışır. Gölge Ve Ton Geçişiyle Derinlik Veren İşler Ve Eski Dövmelerin Üstüne Yapılan Kapatmalar Bu Alanda.": "Työstetään Valokuvasta. Varjostuksilla ja Sävyliu'uilla Syvyyttä Saavat Työt Sekä Vanhojen Tatuointien Peittotyöt.",
+ "Tek Kalınlıkta İnce Çizgi Ve Sade Kompozisyon. İlk Dövmesini Yaptıranlar Çoğunlukla Bu Tarzı Seçiyor.": "Yksi Viivanpaksuus ja Selkeä Sommitelma. Ensimmäistä Tatuointiaan Ottavat Valitsevat Useimmiten Tämän Tyylin.",
+ "Kulak, Yüz Ve Vücut Piercingleri İle Küçük Ölçekli Dövmeler. Takı Seçimi Ve Yerleşim Birlikte Belirlenir.": "Korvan, Kasvojen ja Kehon Lävistykset Sekä Pienet Tatuoinnit. Korun ja Paikan Valitsemme Yhdessä.",
+ "Seçimleriniz Özete İşlenir.": "Valintasi Näkyvät Yhteenvedossa.",
+ "— Hassas Bölgelerde Süre Uzayabilir": "— Herkillä Alueilla Työ Voi Kestää Pidempään",
+ "Canlı Tonlar": "Kirkkaat Sävyt",
+ "1 – 2 Hafta Kalır": "Kestää 1 – 2 Viikkoa",
+ "Randevunu Takip Et, Bakım Hatırlatmalarını Al, Stüdyoyla Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.": "Seuraa Varaustasi, Saa Hoitomuistutukset ja Viestittele Studion Kanssa. Nyt Koodi Avaa Tämän Sivuston; Kun Sovellus Julkaistaan, Se Vie Kauppaan.",
+ "3 cm'e Kadar": "Enintään 3 cm",
+ "25 cm Üzeri": "Yli 25 cm",
+ "1–2 Hafta": "1–2 Viikkoa",
+ "6–8 Hafta": "6–8 Viikkoa",
+ "15–25 cm": "15–25 cm",
+ "6–12 Ay": "6–12 Kuukautta",
+ "8–15 cm": "8–15 cm",
+ "9–12 Ay": "9–12 Kuukautta",
+ "3–8 cm": "3–8 cm",
+ "4–6 Ay": "4–6 Kuukautta",
+ "6–9 Ay": "6–9 Kuukautta"
+})

@@ -212,7 +212,7 @@
       <div class="pr-tablo">
         <table>
           <thead><tr><th>Bölge</th><th>Tam İyileşme</th></tr></thead>
-          <tbody><tr><td>Kulak Memesi (Lob)</td><td>6–8 hafta</td></tr><tr><td>Helix</td><td>6–12 ay</td></tr><tr><td>Industrial</td><td>9–12 ay</td></tr><tr><td>Tragus</td><td>6–9 ay</td></tr><tr><td>Daith</td><td>6–9 ay</td></tr><tr><td>Conch</td><td>6–9 ay</td></tr><tr><td>Rook</td><td>6–12 ay</td></tr><tr><td>Nostril</td><td>4–6 ay</td></tr><tr><td>Septum</td><td>6–8 hafta</td></tr><tr><td>Dudak</td><td>6–8 hafta</td></tr><tr><td>Kaş</td><td>6–8 hafta</td></tr><tr><td>Göbek</td><td>6–12 ay</td></tr><tr><td>Meme Ucu</td><td>9–12 ay</td></tr></tbody>
+          <tbody><tr><td>Kulak Memesi (Lob)</td><td>6–8 Hafta</td></tr><tr><td>Helix</td><td>6–12 Ay</td></tr><tr><td>Industrial</td><td>9–12 Ay</td></tr><tr><td>Tragus</td><td>6–9 Ay</td></tr><tr><td>Daith</td><td>6–9 Ay</td></tr><tr><td>Conch</td><td>6–9 Ay</td></tr><tr><td>Rook</td><td>6–12 Ay</td></tr><tr><td>Nostril</td><td>4–6 Ay</td></tr><tr><td>Septum</td><td>6–8 Hafta</td></tr><tr><td>Dudak</td><td>6–8 Hafta</td></tr><tr><td>Kaş</td><td>6–8 Hafta</td></tr><tr><td>Göbek</td><td>6–12 Ay</td></tr><tr><td>Meme Ucu</td><td>9–12 Ay</td></tr></tbody>
         </table>
       </div>
       <p class="pr-not">Süreler Ortalamadır; Kişiye, Bölgeye Ve Bakıma Göre Değişir. Delik Dışarıdan Kapanmış Görünse De İçeride İyileşme Sürebilir — Takıyı Erken Değiştirmeyin.</p>
@@ -315,7 +315,7 @@
       <div class="uyg-mt">
         <span class="uyg-et">Yakında</span>
         <b>Medussa Tattoo Uygulaması</b>
-        <p>Randevunu Takip Et, Bakım Hatırlatmalarını Al, Artistinle Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.</p>
+        <p>Randevunu Takip Et, Bakım Hatırlatmalarını Al, Stüdyoyla Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.</p>
         <div class="uyg-magaza">
           <span class="mg" aria-disabled="true">
             <img src="foto/app-store-rozet.png" alt="Download on the App Store" width="415" height="120" loading="lazy" decoding="async">
@@ -338,5 +338,6 @@
 </footer>
 
 <script src="site.js"></script>
+<script>document.querySelectorAll('.pr-tablo td:last-child').forEach(function(t){var p=t.textContent.trim().split(' ');if(p.length<2)return;var a=document.createElement('span');a.className='sr';a.textContent=p.shift();t.textContent='';t.appendChild(a);t.appendChild(document.createTextNode(p.join(' ')));});</script>
 </body>
 </html>

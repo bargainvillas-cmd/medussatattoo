@@ -212,7 +212,7 @@
       <div class="pr-tablo">
         <table>
           <thead><tr><th>Miejsce</th><th>Pełne Wygojenie</th></tr></thead>
-          <tbody><tr><td>Płatek Ucha</td><td>6–8 tygodni</td></tr><tr><td>Helix</td><td>6–12 miesięcy</td></tr><tr><td>Industrial</td><td>9–12 miesięcy</td></tr><tr><td>Tragus</td><td>6–9 miesięcy</td></tr><tr><td>Daith</td><td>6–9 miesięcy</td></tr><tr><td>Conch</td><td>6–9 miesięcy</td></tr><tr><td>Rook</td><td>6–12 miesięcy</td></tr><tr><td>Nostril</td><td>4–6 miesięcy</td></tr><tr><td>Septum</td><td>6–8 tygodni</td></tr><tr><td>Warga</td><td>6–8 tygodni</td></tr><tr><td>Brew</td><td>6–8 tygodni</td></tr><tr><td>Pępek</td><td>6–12 miesięcy</td></tr><tr><td>Brodawka</td><td>9–12 miesięcy</td></tr></tbody>
+          <tbody><tr><td>Płatek Ucha</td><td>6–8 Tygodni</td></tr><tr><td>Helix</td><td>6–12 Miesięcy</td></tr><tr><td>Industrial</td><td>9–12 Miesięcy</td></tr><tr><td>Tragus</td><td>6–9 Miesięcy</td></tr><tr><td>Daith</td><td>6–9 Miesięcy</td></tr><tr><td>Conch</td><td>6–9 Miesięcy</td></tr><tr><td>Rook</td><td>6–12 Miesięcy</td></tr><tr><td>Nostril</td><td>4–6 Miesięcy</td></tr><tr><td>Septum</td><td>6–8 Tygodni</td></tr><tr><td>Warga</td><td>6–8 Tygodni</td></tr><tr><td>Brew</td><td>6–8 Tygodni</td></tr><tr><td>Pępek</td><td>6–12 Miesięcy</td></tr><tr><td>Brodawka</td><td>9–12 Miesięcy</td></tr></tbody>
         </table>
       </div>
       <p class="pr-not">To wartości średnie; zależą od osoby, miejsca i pielęgnacji. Przekłucie może wyglądać na zamknięte z zewnątrz, gdy w środku wciąż się goi — nie zmieniaj biżuterii zbyt wcześnie.</p>
@@ -315,7 +315,7 @@
       <div class="uyg-mt">
         <span class="uyg-et">Wkrótce</span>
         <b>Aplikacja Medussa Tattoo</b>
-        <p>Śledź Swoją Wizytę, Odbieraj Przypomnienia o Pielęgnacji, Pisz ze Swoim Artystą. Na Razie Kod Otwiera Stronę; Gdy Aplikacja Wyjdzie, Przeniesie do Sklepu.</p>
+        <p>Śledź Wizytę, Otrzymuj Przypomnienia o Pielęgnacji, Pisz do Studia. Na Razie Kod Otwiera Tę Stronę; Gdy Aplikacja Się Ukaże, Przeniesie do Sklepu.</p>
         <div class="uyg-magaza">
           <span class="mg" aria-disabled="true">
             <img src="../foto/app-store-rozet.png" alt="Download on the App Store" width="415" height="120" loading="lazy" decoding="async">
@@ -338,5 +338,6 @@
 </footer>
 
 <script src="../site.js"></script>
+<script>document.querySelectorAll('.pr-tablo td:last-child').forEach(function(t){var p=t.textContent.trim().split(' ');if(p.length<2)return;var a=document.createElement('span');a.className='sr';a.textContent=p.shift();t.textContent='';t.appendChild(a);t.appendChild(document.createTextNode(p.join(' ')));});</script>
 </body>
 </html>

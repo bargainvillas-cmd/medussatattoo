@@ -88,6 +88,14 @@ doğrudan yazılamaz, önce kopyalanır.
 ### A17 · Türkçe harf denetimi yanlış ölçüt
 ö, ü, ç İsveççe/Almanca/Fince metinde de var. Türkçeye özgü olan: **ı İ ğ Ğ ş Ş**.
 
+### A18 · Sunucu betiğinde parola ekranda görünebilir
+`artisan` parola sorusu sunucuda girişi gizleyemedi; "görünmez" denildi, ekran görüntüsüne düştü.
+**Kural:** gizleneceği denenmemiş bir giriş için "görünmez" deme; parola sonrası ekran görüntüsü isteme.
+
+### A19 · SSH penceresinde sağ tık boş yapıştırabilir
+Veritabanı bağlantısı "using password: NO" verdi. **Kural:** parolayı Gökhan elle yazar;
+önce veritabanının panelde gerçekten oluşturulduğu kontrol edilir.
+
 ---
 
 ## B. SABİT KURALLAR
@@ -138,3 +146,5 @@ Sorun veya bekleyen karar varsa satır ⚠️ ile başlar. **Var olan satırlara
 ⚠️ 2026-12-25 11:21 · sözlükler · 11:18’de başka oturum veri/sozluk_*.py dosyalarını piercing alt metinleri olmadan yazdı; piercing + geçici dövme alt metinleri sona yeniden eklendi (harita satırları korundu) · ceviri.py denemesi 8 dil aynı · iki sohbet aynı anda bu depoda çalışmasın
 2026-12-25 11:30 · geçici dövme tablo · telefonda (≤760px) satır başlığı üstte, iki değer yan yana · 9 dil × 320–1440: kesilen 0, taşma 0; yap.py kapıları çalıştırılmadı · push
 2026-12-25 11:35 · Site+Panel · Piercing düğmeleri beyaz, gölgeli, eşit ve kartlar arası hizalı (subgrid); Instagram simgesi her yerde Gökhan'ın instagram.png dosyası (alt bilgi, portfolyo, iletişim, panel) · 9 dil × 6 genişlik: taşma 0, hiza farkı 0, sığmayan etiket 0; yap.py kapıları çalıştırılmadı · Push bekliyor
+⚠️ 2026-12-26 01:25 · Panel+yedek · panel ayrı hosting'e kuruldu, tam yedek ve devir notu alındı · 55 tablo, giriş sayfası 200; SSL ve ilk giriş denenmedi · Enis A kaydı ekleyecek, sonra SSL ve giriş kontrolü
+2026-12-26 12:30 · Site mobil · 11 ekran notu + randevu fiyat ipuçları, artist adları ve "Bu Artistle Randevu Al" düğmesi kaldırıldı; slider rozeti, alt bilgi, tablo, gri yazılar düzeltildi (9 dil) · 5 kapı temiz, 9 dil 360/390 px taşma 0 · Gökhan push edecek, sonra telefondan kontrol

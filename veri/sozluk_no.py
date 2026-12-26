@@ -217,7 +217,7 @@ NO = {
     'Güneşe ve Solaryuma Çıkarmayın.': 'Hold Den Unna Sola Og Solariet.',
     'Kalıcı Bir İş, Ustasına Yakışır': 'Noe for Livet — Altså Gjort Ordentlig',
     'Otoklav Sterilizasyon Sıcaklığı': 'Steriliseringstemperatur i Autoklaven',
-    'Realistik ve Portre Çalışmaları': 'Realisme og Portrett',
+    'Realistik Ve Portre Çalışmaları': 'Realisme og Portrett',
     'Yeni İşler Ve Stüdyodan Kareler': 'Nye Arbeider Og Bilder Fra Studioet',
     'Çoğu Tasarım Yarım Saatte Biter': 'De fleste motiver er ferdige på en halvtime',
     'Hangi Dillerde Konuşuyorsunuz?': 'Hvilke Språk Snakker Dere?',
@@ -675,3 +675,30 @@ NO.update({'Piercingli Kulak Ve Altın Takılar': 'Pierset Øre Med Gullsmykker'
 
 # geçici dövme sayfası görsel açıklamaları
 NO.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Midlertidig Soltatovering På Underarmen', 'Kolda Küçük Desenler Ve Kot Şort': 'Små Motiver På Armen Og Dongerishorts', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Sjekk Av Motivets Plassering På Armen'})
+
+# 26.12 mobil duzeltmeleri
+NO.update({
+ "Her Stil İçin Ayrı Usta. Tasarımınıza En Uygun Artiste Stüdyoda Yönlendiriyoruz.": "En Egen Spesialist for Hver Stil. I Studioet Viser Vi Deg til Artisten Som Passer Designet Ditt Best.",
+ "Realistik Ve Portre": "Realisme og Portrett",
+ "Minimal Ve Fine Line": "Minimalisme og Fine Line",
+ "Piercing Ve Küçük Dövme": "Piercing og Små Tatoveringer",
+ "Fotoğraftan Çalışır. Gölge Ve Ton Geçişiyle Derinlik Veren İşler Ve Eski Dövmelerin Üstüne Yapılan Kapatmalar Bu Alanda.": "Laget Ut Fra Et Foto. Arbeider med Dybde Gjennom Skygger og Toneoverganger, og Cover-Ups over Gamle Tatoveringer.",
+ "Tek Kalınlıkta İnce Çizgi Ve Sade Kompozisyon. İlk Dövmesini Yaptıranlar Çoğunlukla Bu Tarzı Seçiyor.": "Én Linjetykkelse og Ren Komposisjon. De Som Tar Sin Første Tatovering Velger Oftest Denne Stilen.",
+ "Kulak, Yüz Ve Vücut Piercingleri İle Küçük Ölçekli Dövmeler. Takı Seçimi Ve Yerleşim Birlikte Belirlenir.": "Piercinger i Øre, Ansikt og Kropp samt Små Tatoveringer. Vi Velger Smykke og Plassering Sammen.",
+ "Seçimleriniz Özete İşlenir.": "Valgene Dine Vises i Sammendraget.",
+ "— Hassas Bölgelerde Süre Uzayabilir": "— Følsomme Områder Kan Ta Lengre Tid",
+ "Canlı Tonlar": "Livlige Toner",
+ "1 – 2 Hafta Kalır": "Varer i 1 – 2 Uker",
+ "Randevunu Takip Et, Bakım Hatırlatmalarını Al, Stüdyoyla Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.": "Følg Timen Din, Få Påminnelser om Etterbehandling, Skriv til Studioet. Foreløpig Åpner Koden Denne Siden; Når Appen Lanseres Tar Den Deg til Butikken.",
+ "3 cm'e Kadar": "Opptil 3 cm",
+ "25 cm Üzeri": "Over 25 cm",
+ "1–2 Hafta": "1–2 Uker",
+ "6–8 Hafta": "6–8 Uker",
+ "15–25 cm": "15–25 cm",
+ "6–12 Ay": "6–12 Måneder",
+ "8–15 cm": "8–15 cm",
+ "9–12 Ay": "9–12 Måneder",
+ "3–8 cm": "3–8 cm",
+ "4–6 Ay": "4–6 Måneder",
+ "6–9 Ay": "6–9 Måneder"
+})

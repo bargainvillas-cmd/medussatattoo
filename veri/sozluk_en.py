@@ -246,7 +246,7 @@ EN = {
     'Güneşe ve Solaryuma Çıkarmayın.': 'Keep It Out of the Sun and Off Sunbeds.',
     'Kalıcı Bir İş, Ustasına Yakışır': 'Permanent Work, Done Properly',
     'Otoklav Sterilizasyon Sıcaklığı': 'Autoclave Sterilisation Temperature',
-    'Realistik ve Portre Çalışmaları': 'Realism and Portrait Work',
+    'Realistik Ve Portre Çalışmaları': 'Realism and Portrait Work',
     'Yeni İşler Ve Stüdyodan Kareler': 'New Work and Shots From the Studio',
     'Çoğu Tasarım Yarım Saatte Biter': 'Most Designs Are Done in Half an Hour',
     'Hangi Dillerde Konuşuyorsunuz?': 'What Languages Do You Speak?',
@@ -739,3 +739,30 @@ EN.update({'Piercingli Kulak Ve Altın Takılar': 'Pierced Ear With Gold Jewelle
 
 # geçici dövme sayfası görsel açıklamaları
 EN.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Temporary Sun Tattoo on a Forearm', 'Kolda Küçük Desenler Ve Kot Şort': 'Small Designs on an Arm With Denim Shorts', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Checking the Placement of a Design on the Arm'})
+
+# 26.12 mobil duzeltmeleri
+EN.update({
+ "Her Stil İçin Ayrı Usta. Tasarımınıza En Uygun Artiste Stüdyoda Yönlendiriyoruz.": "A Different Specialist for Each Style. At the Studio We Guide You to the Artist Best Suited to Your Design.",
+ "Realistik Ve Portre": "Realism and Portrait",
+ "Minimal Ve Fine Line": "Minimal and Fine Line",
+ "Piercing Ve Küçük Dövme": "Piercing and Small Tattoos",
+ "Fotoğraftan Çalışır. Gölge Ve Ton Geçişiyle Derinlik Veren İşler Ve Eski Dövmelerin Üstüne Yapılan Kapatmalar Bu Alanda.": "Worked From a Photograph. Pieces With Depth Built From Shading and Tonal Transitions, and Cover-Ups Over Old Tattoos.",
+ "Tek Kalınlıkta İnce Çizgi Ve Sade Kompozisyon. İlk Dövmesini Yaptıranlar Çoğunlukla Bu Tarzı Seçiyor.": "A Single Line Weight and a Clean Composition. People Getting Their First Tattoo Usually Choose This Style.",
+ "Kulak, Yüz Ve Vücut Piercingleri İle Küçük Ölçekli Dövmeler. Takı Seçimi Ve Yerleşim Birlikte Belirlenir.": "Ear, Face and Body Piercings, and Small-Scale Tattoos. We Settle the Jewellery and the Placement Together.",
+ "Seçimleriniz Özete İşlenir.": "Your Choices Appear in the Summary.",
+ "— Hassas Bölgelerde Süre Uzayabilir": "— Sensitive Areas May Take Longer",
+ "Canlı Tonlar": "Vivid Tones",
+ "1 – 2 Hafta Kalır": "Lasts 1 – 2 Weeks",
+ "Randevunu Takip Et, Bakım Hatırlatmalarını Al, Stüdyoyla Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.": "Track Your Appointment, Get Aftercare Reminders, Message the Studio. For Now the Code Opens This Site; When the App Launches It Will Take You to the Store.",
+ "3 cm'e Kadar": "Up to 3 cm",
+ "25 cm Üzeri": "Over 25 cm",
+ "1–2 Hafta": "1–2 Weeks",
+ "6–8 Hafta": "6–8 Weeks",
+ "15–25 cm": "15–25 cm",
+ "6–12 Ay": "6–12 Months",
+ "8–15 cm": "8–15 cm",
+ "9–12 Ay": "9–12 Months",
+ "3–8 cm": "3–8 cm",
+ "4–6 Ay": "4–6 Months",
+ "6–9 Ay": "6–9 Months"
+})

@@ -217,7 +217,7 @@ DE = {
     'Güneşe ve Solaryuma Çıkarmayın.': 'Nicht in die Sonne und Nicht ins Solarium.',
     'Kalıcı Bir İş, Ustasına Yakışır': 'Für Immer — Also Richtig Gemacht',
     'Otoklav Sterilizasyon Sıcaklığı': 'Sterilisationstemperatur im Autoklav',
-    'Realistik ve Portre Çalışmaları': 'Realistik und Porträt',
+    'Realistik Ve Portre Çalışmaları': 'Realistik und Porträt',
     'Yeni İşler Ve Stüdyodan Kareler': 'Neue Arbeiten und Bilder Aus Dem Studio',
     'Çoğu Tasarım Yarım Saatte Biter': 'Die meisten Motive sind in einer halben Stunde fertig',
     'Hangi Dillerde Konuşuyorsunuz?': 'Welche Sprachen Sprechen Sie?',
@@ -675,3 +675,30 @@ DE.update({'Piercingli Kulak Ve Altın Takılar': 'Gepierctes Ohr Mit Goldschmuc
 
 # geçici dövme sayfası görsel açıklamaları
 DE.update({'Ön Kolda Güneş Desenli Geçici Dövme': 'Temporäres Sonnen-Tattoo Am Unterarm', 'Kolda Küçük Desenler Ve Kot Şort': 'Kleine Motive Am Arm Und Jeansshorts', 'Koldaki Desenin Yerleşimine Bakılıyor': 'Die Platzierung Eines Motivs Am Arm Wird Geprüft'})
+
+# 26.12 mobil duzeltmeleri
+DE.update({
+ "Her Stil İçin Ayrı Usta. Tasarımınıza En Uygun Artiste Stüdyoda Yönlendiriyoruz.": "Für Jeden Stil ein Eigener Spezialist. Im Studio Vermitteln Wir Sie an den Artist, der am Besten zu Ihrem Motiv Passt.",
+ "Realistik Ve Portre": "Realismus und Porträt",
+ "Minimal Ve Fine Line": "Minimal und Fine Line",
+ "Piercing Ve Küçük Dövme": "Piercing und Kleine Tattoos",
+ "Fotoğraftan Çalışır. Gölge Ve Ton Geçişiyle Derinlik Veren İşler Ve Eski Dövmelerin Üstüne Yapılan Kapatmalar Bu Alanda.": "Gearbeitet nach Foto. Arbeiten mit Tiefe durch Schattierung und Tonverläufe sowie Cover-ups über Alten Tattoos.",
+ "Tek Kalınlıkta İnce Çizgi Ve Sade Kompozisyon. İlk Dövmesini Yaptıranlar Çoğunlukla Bu Tarzı Seçiyor.": "Eine Linienstärke und Klare Komposition. Wer Sein Erstes Tattoo Bekommt, Wählt Meist Diesen Stil.",
+ "Kulak, Yüz Ve Vücut Piercingleri İle Küçük Ölçekli Dövmeler. Takı Seçimi Ve Yerleşim Birlikte Belirlenir.": "Piercings an Ohr, Gesicht und Körper sowie Kleine Tattoos. Schmuck und Platzierung Legen Wir Gemeinsam Fest.",
+ "Seçimleriniz Özete İşlenir.": "Ihre Auswahl Erscheint in der Übersicht.",
+ "— Hassas Bölgelerde Süre Uzayabilir": "— Empfindliche Stellen Können Länger Dauern",
+ "Canlı Tonlar": "Lebendige Töne",
+ "1 – 2 Hafta Kalır": "Hält 1 – 2 Wochen",
+ "Randevunu Takip Et, Bakım Hatırlatmalarını Al, Stüdyoyla Yazış. Kod Şimdilik Siteyi Açar; Uygulama Çıktığında Mağazaya Götürecek.": "Termin Verfolgen, Pflegeerinnerungen Erhalten, dem Studio Schreiben. Momentan Öffnet der Code Diese Seite; Sobald die App da ist, Führt Er in den Store.",
+ "3 cm'e Kadar": "Bis 3 cm",
+ "25 cm Üzeri": "Über 25 cm",
+ "1–2 Hafta": "1–2 Wochen",
+ "6–8 Hafta": "6–8 Wochen",
+ "15–25 cm": "15–25 cm",
+ "6–12 Ay": "6–12 Monate",
+ "8–15 cm": "8–15 cm",
+ "9–12 Ay": "9–12 Monate",
+ "3–8 cm": "3–8 cm",
+ "4–6 Ay": "4–6 Monate",
+ "6–9 Ay": "6–9 Monate"
+})
