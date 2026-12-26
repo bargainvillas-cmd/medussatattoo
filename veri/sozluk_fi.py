@@ -733,3 +733,9 @@ FI.update({
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Pyyntösi on Valmiina WhatsAppissa. Se Saapuu Meille, Kun Painat Lähetä, ja Vastaamme Samana Päivänä.',
     "WhatsApp'ta Gönder": 'Lähetä WhatsAppissa',
 })
+
+# 26.12 SEO duzeltmeleri
+FI.update({
+    'Alanya Dövmeci — Medussa Tattoo Stüdyosu': 'Tatuointistudio Alanyassa — Medussa Tattoo',
+    'Realistik ve Portre Çalışmaları': 'Realismi Ja Muotokuvatyöt',
+})

@@ -733,3 +733,9 @@ SV.update({
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Din Förfrågan Är Klar i WhatsApp. Den Når Oss När Du Trycker på Skicka, och Vi Svarar Samma Dag.',
     "WhatsApp'ta Gönder": 'Skicka via WhatsApp',
 })
+
+# 26.12 SEO duzeltmeleri
+SV.update({
+    'Alanya Dövmeci — Medussa Tattoo Stüdyosu': 'Tatueringsstudio I Alanya — Medussa Tattoo',
+    'Realistik ve Portre Çalışmaları': 'Realism Och Porträttarbeten',
+})

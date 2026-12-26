@@ -715,3 +715,9 @@ PL.update({
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Twoja Prośba Jest Gotowa w WhatsApp. Dotrze do Nas, Gdy Naciśniesz Wyślij, a Odpowiemy Tego Samego Dnia.',
     "WhatsApp'ta Gönder": 'Wyślij przez WhatsApp',
 })
+
+# 26.12 SEO duzeltmeleri
+PL.update({
+    'Alanya Dövmeci — Medussa Tattoo Stüdyosu': 'Studio Tatuażu W Alanyi — Medussa Tattoo',
+    'Realistik ve Portre Çalışmaları': 'Prace Realistyczne I Portrety',
+})

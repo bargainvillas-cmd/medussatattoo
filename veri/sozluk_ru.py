@@ -733,3 +733,9 @@ RU.update({
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Ваша Заявка Готова в WhatsApp. Мы Получим Её, Когда Вы Нажмёте «Отправить», и Ответим в Тот Же День.',
     "WhatsApp'ta Gönder": 'Отправить в WhatsApp',
 })
+
+# 26.12 SEO duzeltmeleri
+RU.update({
+    'Alanya Dövmeci — Medussa Tattoo Stüdyosu': 'Тату-Салон В Аланье — Medussa Tattoo',
+    'Realistik ve Portre Çalışmaları': 'Реализм И Портретные Работы',
+})
