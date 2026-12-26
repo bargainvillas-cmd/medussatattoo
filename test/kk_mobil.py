@@ -52,7 +52,7 @@ PLAN = [(360, 'tr'), (390, 'tr'), (412, 'tr'),       # telefon
 
 def yol(dil, sayfa):
     p = KOK / sayfa if dil == 'tr' else KOK / dil / sayfa
-    return 'file://' + str(p)
+    return 'http://127.0.0.1:8765/' + str(p.relative_to(KOK))
 
 
 #  DIKKAT — page.evaluate TEK argüman geçirir. Burada bir kez

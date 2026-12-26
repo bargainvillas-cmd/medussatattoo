@@ -26,7 +26,7 @@ ALAN  = 'https://medussatattoo.com'          # canonical kök
 # gorunur ve ikisi birbirini zayiflatir. Bu yuzden hazirlikta noindex.
 # medussatattoo.com yayina alindiginda BU SATIR False yapilip seo.py yeniden
 # calistirilir; baska hicbir sey degismez.
-HAZIRLIK = True
+HAZIRLIK = False      # 26.12 23:20 Gökhan: site Google'a açıldı
 SAYFA = ['anasayfa.html', 'portfolyo.html', 'hijyen.html', 'randevu.html', 'hakkimizda.html', 'sss.html', 'bakim.html',
          'piercing.html', 'stiller.html', 'gecici-dovme.html',
          'artistler.html', 'iletisim.html']
@@ -276,6 +276,60 @@ META = {
                 'Kontakt z Medussa Tattoo Alanya: adres, mapa, trasa i WhatsApp. Şekerhane, centrum Alanyi. Otwarte siedem dni w tygodniu, dziewięć języków.'),
  },
 }
+# ---------------------------------------------------------------- 26.12 SEO ANA TALIMATI
+ANA = {
+ 'en': ('Medussa Tattoo Studio In Alanya | Tattoo & Piercing', 'Tattoo Studio In Alanya Since 2002. Custom Tattoos, Fine Line, Cover-Up And Piercing. Single-Use Needles, 134°C Autoclave. Free Booking.'),
+ 'sv': ('Medussa Tattoo Alanya | Tatueringsstudio & Piercing', 'Tatueringsstudio I Alanya Sedan 2002. Tatuering, Fine Line, Cover-Up Och Piercing. Engångsnålar Och Autoklav 134°C. Gratis Bokning.'),
+ 'no': ('Medussa Tattoo Alanya | Tatoveringsstudio & Piercing', 'Tatovering I Alanya Siden 2002. Fine Line, Cover-Up Og Piercing. Engangsnåler Og Autoklav Ved 134°C. Gratis Timebestilling.'),
+ 'da': ('Medussa Tattoo Alanya | Tatoveringsstudie & Piercing', 'Tatovering I Alanya Siden 2002. Fine Line, Cover-Up Og Piercing. Engangsnåle Og Autoklave Ved 134°C. Gratis Booking.'),
+ 'fi': ('Medussa Tattoo Alanya | Tatuointistudio & Lävistykset', 'Tatuointistudio Alanyassa Vuodesta 2002. Tatuoinnit, Fine Line, Peittotyöt Ja Lävistykset. Kertakäyttöneulat, Autoklaavi 134°C.'),
+ 'ru': ('Тату-Салон В Аланье Medussa | Тату И Пирсинг', 'Тату-Салон В Аланье С 2002 Года. Тату, Fine Line, Перекрытие И Пирсинг. Одноразовые Иглы, Автоклав 134°C. Бесплатная Запись.'),
+ 'de': ('Medussa Tattoo Studio In Alanya | Tattoo & Piercing', 'Tattoo Studio In Alanya Seit 2002. Tattoos, Fine Line, Cover-Up Und Piercing. Einwegnadeln, Autoklav 134°C. Kostenlose Buchung.'),
+ 'pl': ('Medussa Tattoo Alanya | Studio Tatuażu I Piercing', 'Studio Tatuażu W Alanyi Od 2002 Roku. Tatuaże, Fine Line, Cover Up I Piercing. Jednorazowe Igły, Autoklaw 134°C. Darmowa Rezerwacja.'),
+ 'tr': ('Alanya Dövmeci | Medussa Tattoo & Piercing Stüdyosu', 'Alanya Dövme Stüdyosu, 2002’den Beri. Dövme, Fine Line, Kapatma Ve Piercing. Tek Kullanımlık İğne, 134°C Otoklav. Randevu Ücretsiz.'),
+}
+for _d, _v in ANA.items():
+    META[_d]['anasayfa'] = _v
+
+_SIRA = ['portfolyo', 'artistler', 'stiller', 'piercing', 'gecici-dovme', 'hakkimizda', 'hijyen', 'sss', 'bakim', 'iletisim', 'randevu']
+# (title, H1) — sıra _SIRA ile aynı
+IC = {
+ 'en': [('Tattoo Designs In Alanya | Medussa Tattoo Work','Our Tattoo Work In Alanya'),('Tattoo Artists In Alanya | Medussa Tattoo','Tattoo Artists In Alanya'),('Tattoo Styles In Alanya: Realism, Fine Line, Cover-Up','Tattoo Styles In Alanya'),('Piercing Alanya | Ear, Nose & Body | Medussa Tattoo','Piercing In Alanya'),('Temporary Tattoo In Alanya | Medussa Tattoo','Temporary Tattoo In Alanya'),('About Medussa Tattoo | Tattoo Studio In Alanya','About Medussa Tattoo Alanya'),('Tattoo Hygiene In Alanya | Medussa Tattoo','Tattoo Hygiene And Safety'),('Tattoo In Alanya: Questions & Answers | Medussa','Tattoo Questions Answered'),('Tattoo Aftercare Guide | Medussa Tattoo Alanya','Tattoo Aftercare Guide'),('Contact Medussa Tattoo Studio In Alanya','Contact Our Tattoo Studio In Alanya'),('Book A Tattoo In Alanya | Medussa Tattoo','Book A Tattoo In Alanya')],
+ 'sv': [('Tatueringsmotiv I Alanya | Medussa Tattoo','Våra Tatueringar I Alanya'),('Tatuerare I Alanya | Medussa Tattoo','Tatuerare I Alanya'),('Tatueringsstilar I Alanya: Realism, Fine Line, Cover-Up','Tatueringsstilar I Alanya'),('Piercing Alanya | Öra, Näsa & Kropp | Medussa Tattoo','Piercing I Alanya'),('Tillfällig Tatuering I Alanya | Medussa Tattoo','Tillfällig Tatuering I Alanya'),('Om Medussa Tattoo | Tatueringsstudio I Alanya','Om Medussa Tattoo Alanya'),('Hygien Vid Tatuering I Alanya | Medussa Tattoo','Hygien Och Säkerhet Vid Tatuering'),('Tatuering I Alanya: Frågor Och Svar | Medussa','Svar På Frågor Om Tatuering'),('Skötselråd Efter Tatuering | Medussa Tattoo Alanya','Skötselråd Efter Tatuering'),('Kontakta Medussa Tattoo Studio I Alanya','Kontakta Vår Tatueringsstudio I Alanya'),('Boka Tatuering I Alanya | Medussa Tattoo','Boka Tatuering I Alanya')],
+ 'no': [('Tatoveringsmotiver I Alanya | Medussa Tattoo','Våre Tatoveringer I Alanya'),('Tatovører I Alanya | Medussa Tattoo','Tatovører I Alanya'),('Tatoveringsstiler I Alanya: Realisme, Fine Line','Tatoveringsstiler I Alanya'),('Piercing Alanya | Øre, Nese & Kropp | Medussa Tattoo','Piercing I Alanya'),('Midlertidig Tatovering I Alanya | Medussa Tattoo','Midlertidig Tatovering I Alanya'),('Om Medussa Tattoo | Tatoveringsstudio I Alanya','Om Medussa Tattoo Alanya'),('Hygiene Ved Tatovering I Alanya | Medussa Tattoo','Hygiene Og Sikkerhet Ved Tatovering'),('Tatovering I Alanya: Spørsmål Og Svar | Medussa','Svar På Spørsmål Om Tatovering'),('Etterbehandling Av Tatovering | Medussa Tattoo Alanya','Etterbehandling Av Tatovering'),('Kontakt Medussa Tattoo Studio I Alanya','Kontakt Vårt Tatoveringsstudio I Alanya'),('Bestill Tatovering I Alanya | Medussa Tattoo','Bestill Tatovering I Alanya')],
+ 'da': [('Tatoveringsmotiver I Alanya | Medussa Tattoo','Vores Tatoveringer I Alanya'),('Tatovører I Alanya | Medussa Tattoo','Tatovører I Alanya'),('Tatoveringsstile I Alanya: Realisme, Fine Line','Tatoveringsstile I Alanya'),('Piercing Alanya | Øre, Næse & Krop | Medussa Tattoo','Piercing I Alanya'),('Midlertidig Tatovering I Alanya | Medussa Tattoo','Midlertidig Tatovering I Alanya'),('Om Medussa Tattoo | Tatoveringsstudie I Alanya','Om Medussa Tattoo Alanya'),('Hygiejne Ved Tatovering I Alanya | Medussa Tattoo','Hygiejne Og Sikkerhed Ved Tatovering'),('Tatovering I Alanya: Spørgsmål Og Svar | Medussa','Svar På Spørgsmål Om Tatovering'),('Efterbehandling Af Tatovering | Medussa Tattoo Alanya','Efterbehandling Af Tatovering'),('Kontakt Medussa Tattoo Studie I Alanya','Kontakt Vores Tatoveringsstudie I Alanya'),('Book Tatovering I Alanya | Medussa Tattoo','Book Tatovering I Alanya')],
+ 'fi': [('Tatuointimallit Alanyassa | Medussa Tattoo','Tatuointityömme Alanyassa'),('Tatuoijat Alanyassa | Medussa Tattoo','Tatuoijat Alanyassa'),('Tatuointityylit Alanyassa: Realismi, Fine Line','Tatuointityylit Alanyassa'),('Lävistys Alanya | Korva, Nenä & Keho | Medussa Tattoo','Lävistykset Alanyassa'),('Väliaikainen Tatuointi Alanyassa | Medussa Tattoo','Väliaikainen Tatuointi Alanyassa'),('Medussa Tattoo | Tatuointistudio Alanyassa','Tietoa Medussa Tattoo Alanyasta'),('Tatuoinnin Hygienia Alanyassa | Medussa Tattoo','Tatuoinnin Hygienia Ja Turvallisuus'),('Tatuointi Alanyassa: Kysymykset Ja Vastaukset','Vastauksia Tatuointikysymyksiin'),('Tatuoinnin Hoito-Ohje | Medussa Tattoo Alanya','Tatuoinnin Hoito-Ohje'),('Ota Yhteyttä: Medussa Tattoo Studio Alanyassa','Ota Yhteyttä Tatuointistudioomme Alanyassa'),('Varaa Tatuointi Alanyassa | Medussa Tattoo','Varaa Tatuointi Alanyassa')],
+ 'ru': [('Эскизы Тату В Аланье | Работы Medussa Tattoo','Наши Тату В Аланье'),('Тату-Мастера В Аланье | Medussa Tattoo','Тату-Мастера В Аланье'),('Стили Тату В Аланье: Реализм, Fine Line, Перекрытие','Стили Тату В Аланье'),('Пирсинг Аланья | Уши, Нос И Тело | Medussa Tattoo','Пирсинг В Аланье'),('Временная Тату В Аланье | Medussa Tattoo','Временная Тату В Аланье'),('О Medussa Tattoo | Тату-Салон В Аланье','О Салоне Medussa Tattoo В Аланье'),('Гигиена Тату В Аланье | Medussa Tattoo','Гигиена И Безопасность Тату'),('Тату В Аланье: Вопросы И Ответы | Medussa','Ответы На Вопросы О Тату'),('Уход За Тату: Памятка | Medussa Tattoo Аланья','Уход За Тату'),('Контакты Тату-Салона Medussa В Аланье','Свяжитесь С Нашим Тату-Салоном В Аланье'),('Записаться На Тату В Аланье | Medussa Tattoo','Записаться На Тату В Аланье')],
+ 'de': [('Tattoo Motive Und Arbeiten | Medussa Tattoo Alanya','Tattoo Motive Aus Unserem Studio In Alanya'),('Unsere Tätowierer In Alanya | Medussa Tattoo','Unsere Tätowierer In Alanya'),('Tattoo Stile: Fine Line Bis Realismus | Medussa Alanya','Tattoo Stile In Unserem Studio In Alanya'),('Piercing In Alanya: Ohr, Gesicht, Körper | Medussa','Piercing In Alanya'),('Temporäres Tattoo Alanya: 1–2 Wochen | Medussa','Temporäres Tattoo In Alanya'),('Tattoo Studio Alanya Seit 2002 | Über Medussa','Über Medussa Tattoo In Alanya'),('Tattoo Hygiene Und Sterilisation | Medussa Alanya','Hygiene Und Sicherheit In Unserem Tattoo Studio'),('Tattoo In Der Türkei: Häufige Fragen | Medussa','Häufige Fragen Zum Tattoo In Der Türkei'),('Tattoo Pflege Bei Sonne Und Meer | Medussa Alanya','Tattoo Pflege: So Heilt Es Auch Im Urlaub Gut'),('Medussa Tattoo Alanya: Adresse Und Öffnungszeiten','Kontakt Und Anfahrt: Tattoo Studio In Alanya'),('Tattoo Termin In Alanya Buchen | Medussa Tattoo','Tattoo Termin In Alanya Buchen')],
+ 'pl': [('Wzory Tatuaży W Alanyi | Prace Medussa Tattoo','Nasze Tatuaże W Alanyi'),('Tatuażyści W Alanyi | Medussa Tattoo','Tatuażyści W Alanyi'),('Style Tatuażu W Alanyi: Realizm, Fine Line, Cover-Up','Style Tatuażu W Alanyi'),('Piercing Alanya | Ucho, Nos I Ciało | Medussa Tattoo','Piercing W Alanyi'),('Tatuaż Tymczasowy W Alanyi | Medussa Tattoo','Tatuaż Tymczasowy W Alanyi'),('O Medussa Tattoo | Studio Tatuażu W Alanyi','O Medussa Tattoo W Alanyi'),('Higiena Tatuażu W Alanyi | Medussa Tattoo','Higiena I Bezpieczeństwo Tatuażu'),('Tatuaż W Alanyi: Pytania I Odpowiedzi | Medussa','Odpowiedzi Na Pytania O Tatuaż'),('Pielęgnacja Tatuażu: Poradnik | Medussa Tattoo','Pielęgnacja Tatuażu'),('Kontakt Ze Studiem Medussa Tattoo W Alanyi','Skontaktuj Się Z Naszym Studiem W Alanyi'),('Umów Tatuaż W Alanyi | Medussa Tattoo','Umów Tatuaż W Alanyi')],
+}
+H1_IC = {}
+for _d, _l in IC.items():
+    assert len(_l) == len(_SIRA), _d
+    for _ad, (_t, _h) in zip(_SIRA, _l):
+        META[_d][_ad] = (_t, META[_d][_ad][1])
+        H1_IC.setdefault(_d, {})[_ad] = _h
+
+# Ana sayfa: görünen H1 ve iki anahtar kelimeli H2
+ANA_H = {
+ 'tr': ('Alanya Dövme Stüdyosu', "Alanya'da Yaptığımız Dövme Stilleri", "Alanya'daki Dövme İşlerimiz"),
+ 'en': ('Tattoo Studio In Alanya', 'Tattoo Styles We Do In Alanya', 'Our Tattoo Work In Alanya'),
+ 'sv': ('Tatueringsstudio I Alanya', 'Tatueringsstilar Vi Gör I Alanya', 'Våra Tatueringar I Alanya'),
+ 'no': ('Tatoveringsstudio I Alanya', 'Tatoveringsstiler Vi Lager I Alanya', 'Våre Tatoveringer I Alanya'),
+ 'da': ('Tatoveringsstudie I Alanya', 'Tatoveringsstile Vi Laver I Alanya', 'Vores Tatoveringer I Alanya'),
+ 'fi': ('Tatuointistudio Alanyassa', 'Tatuointityylit, Joita Teemme Alanyassa', 'Tatuointityömme Alanyassa'),
+ 'ru': ('Тату-Салон В Аланье', 'Стили Тату, Которые Мы Делаем В Аланье', 'Наши Тату-Работы В Аланье'),
+ 'de': ('Tattoo Studio In Alanya', 'Tattoo Stile, Die Wir In Alanya Stechen', 'Unsere Tattoo Arbeiten In Alanya'),
+ 'pl': ('Studio Tatuażu W Alanyi', 'Style Tatuażu, Które Robimy W Alanyi', 'Nasze Tatuaże W Alanyi'),
+}
+HIZMET = {
+ 'tr': ['Dövme', 'Piercing', 'Dövme Kapatma', 'Dövme Rötuşu'], 'en': ['Tattoo', 'Piercing', 'Tattoo Cover-Up', 'Tattoo Touch-Up'],
+ 'sv': ['Tatuering', 'Piercing', 'Cover-Up', 'Uppfräschning Av Tatuering'], 'no': ['Tatovering', 'Piercing', 'Cover-Up', 'Oppfriskning Av Tatovering'],
+ 'da': ['Tatovering', 'Piercing', 'Cover-Up', 'Opfriskning Af Tatovering'], 'fi': ['Tatuointi', 'Lävistys', 'Peittotatuointi', 'Tatuoinnin Korjaus'],
+ 'ru': ['Тату', 'Пирсинг', 'Перекрытие Тату', 'Коррекция Тату'], 'de': ['Tattoo', 'Piercing', 'Cover-Up', 'Tattoo Nachstechen'],
+ 'pl': ['Tatuaż', 'Piercing', 'Cover Up', 'Poprawka Tatuażu'],
+}
+
 # gorunmez h1 — sayfanin gercek konusu, her dilde ana sorgu
 H1 = {
  'tr': {'anasayfa':'Alanya Dövmeci — Medussa Tattoo Stüdyosu', 'sss':'Sık Sorulan Sorular', 'bakim':'Bakım Rehberi', 'piercing':'Alanya Piercing', 'stiller':'Dövme Stilleri', 'gecici-dovme':'Geçici Dövme', 'artistler':'Artistlerimiz', 'iletisim':'İletişim'},
@@ -291,14 +345,13 @@ H1 = {
 
 
 def _url(d, sayfa):
-    """Canonical adres. Türkçe kökte, digerleri /xx/ altinda."""
-    return '%s/%s%s' % (ALAN, '' if d == 'tr' else d + '/', sayfa)
+    """Canonical adres. Türkçe kökte, digerleri /xx/ altinda. Ana sayfa "/" ve "/xx/"."""
+    return '%s/%s%s' % (ALAN, '' if d == 'tr' else d + '/', '' if sayfa == 'anasayfa.html' else sayfa)
 
 
 def _jsonld(d):
-    """TattooParlor — rakamlar gercek: 4,7 / 119 Google yorumu, Since 2002.
-    openingHours YAZILMAZ: yaz/kis saatleri Enis'ten teyit edilmedi; yanlis
-    saat yazmak Google'da yanlis bilgi olarak gorunur."""
+    """TattooParlor. Kendi puanımız yazılmaz (Google göstermez). Çalışma saati yazılmaz:
+    sayfada yalnız yaz saati var, kış saati teyit edilmedi."""
     return {
       "@context": "https://schema.org",
       "@type": "TattooParlor",
@@ -322,21 +375,21 @@ def _jsonld(d):
       "areaServed": [{"@type": "City", "name": "Alanya"},
                      {"@type": "AdministrativeArea", "name": "Antalya"}],
       "sameAs": ["https://www.instagram.com/medussatattooalanya/"],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.7",
-        "reviewCount": "119",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "knowsLanguage": [YEREL[k][0] for k in DIL],
-      "makesOffer": [
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dövme / Tattoo"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Piercing"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dövme Kapatma / Cover Up"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dövme Rötuşu / Touch-up"}}
-      ]
+      "telephone": "+905333608956",
+      "geo": {"@type": "GeoCoordinates", "latitude": 36.5416787, "longitude": 31.9986397},
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Medussa+Tattoo+Alanya&query_place_id=ChIJxUszy3CY3BQRp5Zh-h6ioTs",
+      "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in HIZMET[d]]
     }
+
+
+def _kirinti(d, sayfa):
+    ad = sayfa.replace('.html', '')
+    son = H1_IC.get(d, {}).get(ad) or H1[d].get(ad) or META[d][ad][0].split('|')[0].strip()
+    ev = {'tr':'Ana Sayfa','en':'Home','sv':'Hem','no':'Hjem','da':'Forside','fi':'Etusivu','ru':'Главная','de':'Startseite','pl':'Strona Główna'}[d]
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": ev, "item": _url(d, 'anasayfa.html')},
+        {"@type": "ListItem", "position": 2, "name": son, "item": _url(d, sayfa)}]}
 
 
 def _bas(d, sayfa):
@@ -357,7 +410,7 @@ def _bas(d, sayfa):
     # hreflang kumesi — her sayfa kendisi dahil 9 dili ve x-default'u gosterir
     for k in DIL:
         p.append('<link rel="alternate" hreflang="%s" href="%s">' % (YEREL[k][0], _url(k, sayfa)))
-    p.append('<link rel="alternate" hreflang="x-default" href="%s">' % _url('tr', sayfa))
+    p.append('<link rel="alternate" hreflang="x-default" href="%s">' % _url('en', sayfa))
 
     p += ['<meta property="og:type" content="website">',
           '<meta property="og:site_name" content="Medussa Tattoo Alanya">',
@@ -383,11 +436,53 @@ def _bas(d, sayfa):
           '<link rel="manifest" href="%ssite.webmanifest">' % on,
           '<script type="application/ld+json">%s</script>'
           % json.dumps(_jsonld(d), ensure_ascii=False, separators=(',', ':'))]
+    if sayfa != 'anasayfa.html':
+        p.append('<script type="application/ld+json">%s</script>'
+                 % json.dumps(_kirinti(d, sayfa), ensure_ascii=False, separators=(',', ':')))
     return '\n'.join(p)
 
 
 # head icinde bizim yazdigimiz blogu isaretle: her calismada yenisiyle degissin
 AC, KAP = '<!-- SEO:BAS -->', '<!-- SEO:SON -->'
+
+
+def govde(s, d, sayfa):
+    """Gövdede yapılan her şey tekrar çalıştırmaya dayanıklıdır (ceviri.py Türkçe çıktıyı kopyalar)."""
+    ad = sayfa.replace('.html', '')
+    if ad == 'anasayfa':
+        s = re.sub(r'\n?<h1 class="seo-h1">[^<]*</h1>', '', s)
+        h1, h2a, h2b = ANA_H[d]
+        for desen, metin in ((r'(<h1 class="sl-h1">)[^<]*(</h1>)', h1), (r'(<h2 data-seo="stil">)[^<]*(</h2>)', h2a),
+                             (r'(<h2 data-seo="isler">)[^<]*(</h2>)', h2b)):
+            s, n = re.subn(desen, lambda m, t=metin: m.group(1) + t + m.group(2), s)
+            assert n == 1, (d, desen, n)
+    elif ad in H1_IC.get(d, {}):
+        s, n = re.subn(r'<h1>[^<]*</h1>', lambda m: '<h1>%s</h1>' % H1_IC[d][ad].replace('&', '&amp;'), s, count=1)
+        assert n == 1, (d, ad)
+
+    # Ana sayfa bağlantıları "/" ve "/xx/" olur.
+    ev = '/' if d == 'tr' else '/%s/' % d
+    s = re.sub(r'href="(?:/(?:(?:en|sv|no|da|fi|ru|de|pl)/)?|(?:\.\./)?anasayfa\.html)(#[^"]*)?"(?![^<>]*data-kod)',
+               lambda m: 'href="%s%s"' % (ev, m.group(1) or ''), s)
+
+    # Dil menüsü gerçek bağlantı.
+    def dil_bag(m):
+        k, ic = m.group(1), m.group(2)
+        if ad == 'anasayfa':
+            h = '/' if k == 'tr' else '/%s/' % k
+        else:
+            h = ('' if d == 'tr' else '../') + ('' if k == 'tr' else k + '/') + sayfa
+        return '<a href="%s" hreflang="%s" data-kod="%s"%s>%s</a>' % (
+            h, YEREL[k][0], k, ' aria-current="true"' if k == d else '', ic)
+
+    a = s.find('id="langList"')
+    if a > -1:
+        b = s.find('</div>', a)
+        menu = re.sub(r'<(?:button type="button"|a href="[^"]*" hreflang="[^"]*") data-kod="(\w\w)"(?: aria-current="true")?>(.*?)</(?:button|a)>',
+                      dil_bag, s[a:b], flags=re.S)
+        s = s[:a] + menu + s[b:]
+        s = re.sub(r'(<span id="langKod">)\w\w(</span>)', lambda m: m.group(1) + d.upper() + m.group(2), s)
+    return s
 
 
 def yaz(d, sayfa):
@@ -406,14 +501,7 @@ def yaz(d, sayfa):
         s = re.sub(r'[ \t]*<link\s+rel="(?:shortcut )?icon"[^>]*>\n?', '', s)
         s = s.replace('</head>', blok + '\n</head>', 1)
 
-    # Gorunmez h1 — YALNIZ sayfanin kendi h1'i yoksa.
-    # 24.12 HATA: kosul sadece seo-h1 var mi diye bakiyordu. Yeni sayfalara
-    # H1 kaydi eklenince gizli baslik gorunur h1'in yanina da dusdu ve yedi
-    # sayfa iki h1 ile cikti (olculdu: 63 sayfa). Artik gercek h1 araniyor.
-    ad = sayfa.replace('.html', '')
-    if ad in H1.get(d, {}) and '<h1' not in s:
-        s = re.sub(r'(</header>)',
-                   lambda m: m.group(1) + '\n<h1 class="seo-h1">%s</h1>' % H1[d][ad], s, count=1)
+    s = govde(s, d, sayfa)
 
     io.open(yol, 'w', encoding='utf-8').write(s)
     return True
@@ -447,7 +535,7 @@ def sitemap():
                 p.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
                          % (YEREL[k][0], _url(k, sayfa)))
             p.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>'
-                     % _url('tr', sayfa))
+                     % _url('en', sayfa))
             p.append('    <changefreq>weekly</changefreq>')
             p.append('    <priority>%s</priority>' % oncelik[sayfa])
             p.append('  </url>')

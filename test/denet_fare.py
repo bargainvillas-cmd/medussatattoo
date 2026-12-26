@@ -33,7 +33,7 @@ BEKLE = 12        # her adimdan sonra ms
 
 def yol(dil, sayfa='anasayfa.html'):
     p = KOK / sayfa if dil == 'tr' else KOK / dil / sayfa
-    return 'file://' + str(p)
+    return 'http://127.0.0.1:8765/' + str(p.relative_to(KOK))
 
 
 def imleci_yurut(pg, x, y0, y1):

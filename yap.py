@@ -82,6 +82,8 @@ KAPILAR = [
 
 def kapilar(sadece_mobil=False):
     print('\nKAPILAR')
+    subprocess.Popen([sys.executable, os.path.join(TEST, 'sunucu.py')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1)
     liste = KAPILAR[:1] if sadece_mobil else KAPILAR
     kirik = []
     for dosya, aciklama in liste:

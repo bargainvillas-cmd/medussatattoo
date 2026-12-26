@@ -2,7 +2,7 @@
 """Dil şeridi: tarayıcı dili taklit edilerek dokuz dilde denenir."""
 import asyncio
 from playwright.async_api import async_playwright
-KOK='file:///home/claude/medussa/onizleme/'
+KOK='http://127.0.0.1:8765/'
 # (tarayıcı dili, açılan sayfa, beklenen şerit dili ya da None)
 SENARYO = [
  ('sv-SE', '',        'sv'),   # İsveçli Türkçe sayfada -> İsveççe öneri

@@ -110,7 +110,7 @@ window.medussaDilYolu = function(yeni){
   if(HAZIR.indexOf(mevcut) > -1) yol.pop();
   if(CEVRILMEYEN.indexOf(dosya) > -1) dosya = 'anasayfa.html';
   if(yeni !== 'tr') yol.push(yeni);
-  return yol.join('/') + '/' + dosya;
+  return yol.join('/') + '/' + (dosya === 'anasayfa.html' ? '' : dosya);
 };
 
 /* 26.12: dil degisince sayfanin ayni yerinden devam edilir. Dil surumleri
@@ -152,8 +152,9 @@ window.medussaDilYolu = function(yeni){
     btn.setAttribute('aria-expanded', acik?'true':'false');
   });
   list.addEventListener('click',function(e){
-    var b=e.target.closest('button[data-kod]'); if(!b) return;
-    list.querySelectorAll('button[data-kod]').forEach(function(x){ x.removeAttribute('aria-current'); });
+    var b=e.target.closest('[data-kod]'); if(!b) return;
+    e.preventDefault();
+    list.querySelectorAll('[data-kod]').forEach(function(x){ x.removeAttribute('aria-current'); });
     b.setAttribute('aria-current','true');
     var bay=b.querySelector('.bayrak');
     if(bay) btn.querySelector('.bayrak').innerHTML=bay.innerHTML;

@@ -87,7 +87,7 @@ async def main():
         for d in DIL:
             on = '' if d=='tr' else d+'/'
             for s in SAYFA:
-                yol = 'file://%s/%s%s.html' % (KOK, on, s)
+                yol = 'http://127.0.0.1:8765/%s%s.html' % (on, s)
                 for g in GEN:
                     await pg.set_viewport_size({'width':g,'height':900})
                     await pg.goto(yol, wait_until='load')

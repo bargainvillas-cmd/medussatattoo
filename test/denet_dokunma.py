@@ -32,7 +32,7 @@ OLCU = [(360, 740), (390, 844), (412, 915)]
 
 def yol(dil, sayfa='anasayfa.html'):
     p = KOK / sayfa if dil == 'tr' else KOK / dil / sayfa
-    return 'file://' + str(p)
+    return 'http://127.0.0.1:8765/' + str(p.relative_to(KOK))
 
 
 def ortu_denetimi(pg, sorun, etiket):

@@ -8,7 +8,7 @@ async def main():
         b=await p.chromium.launch(); pg=await b.new_page()
         for d in DIL:
             on='' if d=='tr' else d+'/'
-            url='file:///home/claude/medussa/onizleme/%sanasayfa.html'%on
+            url='http://127.0.0.1:8765/%sanasayfa.html'%on
             # --- masaüstü: tıkla-aç ---
             await pg.set_viewport_size({'width':1440,'height':900})
             await pg.goto(url, wait_until='load')

@@ -3,7 +3,7 @@
 Statik denetimden farkı: sayfanın açılması değil, İŞLEYİP İŞLEMEDİĞİ ölçülür."""
 import asyncio, json
 from playwright.async_api import async_playwright
-KOK='file:///home/claude/medussa/onizleme/'
+KOK='http://127.0.0.1:8765/'
 DIL=['tr','en','sv','no','da','fi','ru','de','pl']
 SAYFA=['anasayfa','portfolyo','hijyen','randevu','hakkimizda','sss','bakim',
        'piercing','stiller','gecici-dovme','artistler','iletisim']
