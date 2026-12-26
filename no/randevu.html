@@ -739,7 +739,7 @@
 var HIZMET = [
   {k:'dovme',    ad:'Tatovering',         alt:'Permanent Tatovering'},
   {k:'piercing', ad:'Piercing',      alt:'Øre, Ansikt, Kropp'},
-  {k:'gecici',   ad:'Midlertidig Tatovering',  alt:'Varer 1–2 Uker'},
+  {k:'gecici',   ad:'Midlertidig Tatovering',  alt:'Varer i 1 – 2 Uker'},
   {k:'kapatma',  ad:'Cover-up',       alt:'Over en Gammel Tatovering'}
 ];
 
@@ -813,7 +813,26 @@ function git(n){
     document.getElementById('s' + i).hidden = (i !== n);
   }
   adimlarYaz();
-  window.scrollTo({top:0, behavior:'smooth'});
+  if(innerWidth <= 980) kaydir(document.getElementById('adimlar'));
+  else window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* 26.12: telefonda secim yapilinca sonraki bolum ekrana gelir */
+function kaydir(el){
+  if(!el) return;
+  var ust = document.querySelector('header');
+  var pay = (ust ? ust.offsetHeight : 70) + 12;
+  setTimeout(function(){
+    window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - pay, behavior:'smooth'});
+  }, 120);
+}
+function sonraki(id){
+  if(innerWidth > 980) return;
+  var g = document.getElementById(id).closest('.sec-grup').nextElementSibling;
+  while(g && g.hidden) g = g.nextElementSibling;
+  /* dugme cubugu zaten ekranda sabit */
+  if(g && g.classList.contains('adim-dg')) return;
+  kaydir(g);
 }
 
 /* ---------- seçenekleri çiz ---------- */
@@ -827,14 +846,14 @@ function cizSecimler(){
   document.getElementById('hizmetler').innerHTML =
     HIZMET.map(function(h){ return sc(h.ad, h.alt, S.hizmet === h.k); }).join('');
   document.querySelectorAll('#hizmetler .sc').forEach(function(b, i){
-    b.addEventListener('click', function(){ S.hizmet = HIZMET[i].k; cizSecimler(); ozetYaz(); });
+    b.addEventListener('click', function(){ S.hizmet = HIZMET[i].k; cizSecimler(); ozetYaz(); sonraki('hizmetler'); });
   });
 
   /* boyut */
   document.getElementById('boyutlar').innerHTML =
     BOYUT.map(function(b){ return sc(b.ad, b.alt, S.boyut === b.k); }).join('');
   document.querySelectorAll('#boyutlar .sc').forEach(function(b, i){
-    b.addEventListener('click', function(){ S.boyut = BOYUT[i].k; cizSecimler(); ozetYaz(); });
+    b.addEventListener('click', function(){ S.boyut = BOYUT[i].k; cizSecimler(); ozetYaz(); sonraki('boyutlar'); });
   });
 
   /* bölge */
@@ -847,7 +866,7 @@ function cizSecimler(){
   document.querySelectorAll('#bolgeler .cip').forEach(function(b, i){
     b.addEventListener('click', function(){
       S.bolge = (S.bolge === BOLGE[i]) ? '' : BOLGE[i];
-      cizSecimler(); ozetYaz();
+      cizSecimler(); ozetYaz(); if(S.bolge) sonraki('bolgeler');
     });
   });
 
@@ -859,7 +878,7 @@ function cizSecimler(){
     document.getElementById('renkler').innerHTML =
       RENK.map(function(r){ return sc(r.ad, r.alt, S.renk === r.k); }).join('');
     document.querySelectorAll('#renkler .sc').forEach(function(b, i){
-      b.addEventListener('click', function(){ S.renk = RENK[i].k; cizSecimler(); ozetYaz(); });
+      b.addEventListener('click', function(){ S.renk = RENK[i].k; cizSecimler(); ozetYaz(); sonraki('renkler'); });
     });
   }
 
@@ -885,7 +904,7 @@ function cizTakvim(){
   document.getElementById('takvim').innerHTML = h;
   document.querySelectorAll('.tg:not(:disabled)').forEach(function(b){
     b.addEventListener('click', function(){
-      S.gun = parseInt(this.dataset.g, 10); cizTakvim(); cizSaatler(); ozetYaz();
+      S.gun = parseInt(this.dataset.g, 10); cizTakvim(); cizSaatler(); ozetYaz(); sonraki('takvim');
     });
   });
 }
@@ -901,7 +920,7 @@ function cizSaatler(){
            (kapali ? ' disabled' : '') + '>' + s + '</button>';
   }).join('');
   document.querySelectorAll('.st:not(:disabled)').forEach(function(b){
-    b.addEventListener('click', function(){ S.saat = this.textContent; cizSaatler(); ozetYaz(); });
+    b.addEventListener('click', function(){ S.saat = this.textContent; cizSaatler(); ozetYaz(); sonraki('saatler'); });
   });
 }
 
@@ -937,6 +956,13 @@ function ozetYaz(){
 }
 
 /* ---------- gezinme ---------- */
+['ok18','okKvkk'].forEach(function(id, n){
+  document.getElementById(id).addEventListener('change', function(){
+    if(!this.checked || innerWidth > 980) return;
+    var kutu = this.closest('.onay-kutu');
+    kaydir(n === 0 ? kutu : kutu.parentElement.querySelector('.adim-dg') || document.querySelector('#s3 .adim-dg'));
+  });
+});
 document.querySelectorAll('[data-git]').forEach(function(b){
   b.addEventListener('click', function(){
     var hedef = parseInt(this.dataset.git, 10);
