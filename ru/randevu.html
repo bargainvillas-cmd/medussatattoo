@@ -858,6 +858,11 @@ function cizSecimler(){
   });
 
   /* boyut */
+  /* 26.12: piercingde boy sorulmaz; sure sabit (m) */
+  if(S.hizmet === 'piercing') S.boyut = 'm';
+  var boyYok = S.hizmet === 'piercing';
+  document.getElementById('boyutlar').closest('.sec-grup').hidden = boyYok;
+  document.getElementById('ozBoyut').closest('.oz-sat').hidden = boyYok;
   document.getElementById('boyutlar').innerHTML =
     BOYUT.map(function(b){ return sc(b.ad, b.alt, S.boyut === b.k); }).join('');
   document.querySelectorAll('#boyutlar .sc').forEach(function(b, i){
