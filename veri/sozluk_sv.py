@@ -613,6 +613,7 @@ SV = {
     'Bilek': 'Handled',
     'Bilgi': 'Information',
     'Boyun': 'Hals',
+    'Burun': 'Näsa',
     'Boyut': 'Storlek',
     'Bölge': 'Område',
     'Büyük': 'Stor',

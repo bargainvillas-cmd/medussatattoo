@@ -677,6 +677,7 @@ EN = {
     'Bilek': 'Wrist',
     'Bilgi': 'Information',
     'Boyun': 'Neck',
+    'Burun': 'Nose',
     'Boyut': 'Size',
     'Bölge': 'Area',
     'Büyük': 'Large',

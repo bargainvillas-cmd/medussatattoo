@@ -752,6 +752,11 @@ var BOYUT = [
 ];
 
 var BOLGE_IKON = {
+  'Øre': '<g stroke-width="1.5"><path d="M7 9.5a5.5 5.5 0 0 1 11 0c0 3.2-2.8 3.8-2.8 6.6a3.6 3.6 0 0 1-6.8 1.6"/><path d="M10 9.8a2.5 2.5 0 0 1 5 0c0 1.6-1.6 2-1.6 3.4"/></g>',
+  'Næse': '<g stroke-width="1.5"><path d="M11 4c0 5-4.5 9.5-4.5 12.5 0 1.6 1.4 2.6 3 2.2.8 1 1.6 1.3 2.5 1.3s1.7-.3 2.5-1.3c1.6.4 3-.6 3-2.2 0-1-.5-2.1-1.2-3.2"/></g>',
+  'Læbe': '<g stroke-width="1.5"><path d="M3.5 12c2.5-2.6 4.4-4.6 6-4.6 1 0 1.6.8 2.5.8s1.5-.8 2.5-.8c1.6 0 3.5 2 6 4.6-2.7 3-5.3 4.8-8.5 4.8S6.2 15 3.5 12z"/><path d="M3.5 12h17"/></g>',
+  'Øjenbryn': '<g stroke-width="1.5"><path d="M3.5 10.5c3-3.6 9-4.4 17-1.5"/><path d="M6 15.5c3.2-2.6 8.8-2.6 12 0"/><circle cx="12" cy="16" r="1.6"/></g>',
+  'Navle': '<g stroke-width="1.5"><path d="M7 4c1.6 5.2 1.6 10.8 0 16M17 4c-1.6 5.2-1.6 10.8 0 16"/><circle cx="12" cy="14" r="1.8"/></g>',
   'Arm': '<g transform="translate(0.966 0.690) scale(0.9195)" stroke-width="1.631"><path d="M9 3.6h3.4a2 2 0 0 1 2 2v4.2l2.2 3.4a3 3 0 0 1 .4 1.5v4.3a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V5.6a2 2 0 0 1 2-2z"/></g>',
   'Underarm': '<g transform="translate(-0.146 0.293) scale(0.9756)" stroke-width="1.537"><path d="M8.4 3.8h4.2v6.4l3.4 4.6a2.6 2.6 0 0 1 .5 1.5v3.9H8.4z"/><path d="M8.4 12.6h4.2"/></g>',
   'Skulder': '<g transform="translate(-0.152 0.354) scale(1.0127)" stroke-width="1.481"><path d="M4.4 19.4c0-4.6 3.4-8 7.6-8s7.6 3.4 7.6 8"/><circle cx="12" cy="6.6" r="3"/></g>',
@@ -777,6 +782,9 @@ var SURE = {
 
 var BOLGE = ['Arm','Underarm','Skulder','Ryg (Øvre)','Ryg (Nedre)','Bryst','Ribben',
   'Ben','Læg','Ankel','Håndled','Hånd','Hals','Nakke'];
+/* 26.12: piercing secilince dovme bolgeleri yerine bunlar */
+var BOLGE_PIERCING = ['Øre','Næse','Læbe','Øjenbryn','Navle'];
+function bolgeListe(){ return S.hizmet === 'piercing' ? BOLGE_PIERCING : BOLGE; }
 var RENK = [
   {k:'siyah', ad:'Sort & Grå', alt:'Standard', carpan:1},
   {k:'renkli', ad:'Farver',   alt:'Levende Toner', carpan:1.15}
@@ -857,7 +865,9 @@ function cizSecimler(){
   });
 
   /* bölge */
-  document.getElementById('bolgeler').innerHTML = BOLGE.map(function(b){
+  var liste = bolgeListe();
+  if(S.bolge && liste.indexOf(S.bolge) < 0) S.bolge = '';
+  document.getElementById('bolgeler').innerHTML = liste.map(function(b){
     return '<button type="button" class="cip' + (S.bolge === b ? ' on' : '') +
            '" aria-pressed="' + (S.bolge === b) + '">' +
            '<span class="ic"><svg viewBox="0 0 24 24">' + (BOLGE_IKON[b]||'') + '</svg></span>' +
@@ -865,7 +875,7 @@ function cizSecimler(){
   }).join('');
   document.querySelectorAll('#bolgeler .cip').forEach(function(b, i){
     b.addEventListener('click', function(){
-      S.bolge = (S.bolge === BOLGE[i]) ? '' : BOLGE[i];
+      S.bolge = (S.bolge === liste[i]) ? '' : liste[i];
       cizSecimler(); ozetYaz(); if(S.bolge) sonraki('bolgeler');
     });
   });

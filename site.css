@@ -949,3 +949,7 @@ body .ar .etiketler a:hover{background:var(--violet-wash);color:var(--violet-dee
   body .bk .gun .br{justify-content:center;line-height:14px;}
   body .bk .gun .br-ik{display:block;transform:translateY(-.5px);}
 }
+/* 26.12: piercing (5 secenek) — esit dugmeler, son satir ortali */
+body .bolgeler:has(> :nth-child(5):last-child){display:flex;flex-wrap:wrap;justify-content:center;}
+body .bolgeler:has(> :nth-child(5):last-child) > .cip{width:calc((100% - var(--s2))/2);min-height:44px;}
+@media (min-width:600px){ body .bolgeler:has(> :nth-child(5):last-child) > .cip{width:calc((100% - 2 * var(--s2))/3);} }

@@ -613,6 +613,7 @@ DE = {
     'Bilek': 'Handgelenk',
     'Bilgi': 'Informationen',
     'Boyun': 'Hals',
+    'Burun': 'Nase',
     'Boyut': 'Größe',
     'Bölge': 'Körperstelle',
     'Büyük': 'Groß',

@@ -613,6 +613,7 @@ NO = {
     'Bilek': 'Håndledd',
     'Bilgi': 'Informasjon',
     'Boyun': 'Hals',
+    'Burun': 'Nese',
     'Boyut': 'Størrelse',
     'Bölge': 'Område',
     'Büyük': 'Stor',

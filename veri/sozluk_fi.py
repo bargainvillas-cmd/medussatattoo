@@ -613,6 +613,7 @@ FI = {
     'Bilek': 'Ranne',
     'Bilgi': 'Tietoa',
     'Boyun': 'Kaula',
+    'Burun': 'Nenä',
     'Boyut': 'Koko',
     'Bölge': 'Alue',
     'Büyük': 'Suuri',

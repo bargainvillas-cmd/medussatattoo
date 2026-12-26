@@ -597,6 +597,7 @@ PL = {
     'Bilek': 'Nadgarstek',
     'Bilgi': 'Informacje',
     'Boyun': 'Szyja',
+    'Burun': 'Nos',
     'Boyut': 'Rozmiar',
     'Bölge': 'Miejsce',
     'Büyük': 'Duży',

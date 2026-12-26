@@ -613,6 +613,7 @@ DA = {
     'Bilek': 'Håndled',
     'Bilgi': 'Information',
     'Boyun': 'Hals',
+    'Burun': 'Næse',
     'Boyut': 'Størrelse',
     'Bölge': 'Område',
     'Büyük': 'Stor',
