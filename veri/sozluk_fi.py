@@ -704,20 +704,14 @@ FI.update({
  "6–9 Ay": "6–9 Kuukautta"
 })
 
-# 26.12: hakkimizda galerisi, takvim, saatler
+# 26.12: sesle yazma + WhatsApp ile gonderme
 FI.update({
- "Stüdyomuz": "Studiomme",
- "Medussa Tattoo Piercing Bölümü": "Medussa Tattoon Lävistysalue",
- "Medussa Tattoo Karşılama Alanı": "Medussa Tattoon Vastaanotto",
- "Dövme Modelleri Duvarı": "Tatuointimallien Seinä",
- "Stüdyodaki Medusa Rölyefi": "Studiomme Medusa-Reliefi",
- "Tattoo Tabelası": "Tattoo-Kyltti",
- "Piercing Tabelası": "Lävistyskyltti",
- "Göbek Piercing Takıları": "Napakorut",
- "Barbell Piercing Takıları": "Barbell-Lävistyskorut",
- "Tarih Ve Saat": "Päivä Ja Aika",
- "İşinize Uygun Artisti Biz Atarız. Yoğun Günlerde Yeşil Nokta Boş Saati Gösterir.": "Valitsemme Sinulle Sopivan Artistin. Kiireisinä Päivinä Vihreä Piste Näyttää Vapaan Ajan.",
- "Önceki Ay": "Edellinen Kuukausi",
- "Sonraki Ay": "Seuraava Kuukausi",
- "Yaz Sezonunda Her Gün 10:00 – 02:00. Kış Saatleri Farklıdır; Gelmeden Önce WhatsApp'tan Sorun.": "Kesäkausi: Joka Päivä 10:00 – 02:00. Talviajat Poikkeavat; Kysy WhatsAppissa Ennen Tuloa."
+    'Sesle Yaz': 'Sanele Teksti',
+    'Durdur': 'Lopeta',
+    'Ses, Tarayıcınızın Konuşma Tanıma Hizmetinde İşlenebilir.': 'Selaimen Puheentunnistuspalvelu Voi Käsitellä Ääntäsi.',
+    'Mikrofon Engelli. Tarayıcı Ayarlarından İzin Verin.': 'Mikrofoni on Estetty. Salli Se Selaimen Asetuksissa.',
+    'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Sanelu Epäonnistui. Yritä Uudelleen.',
+    'Son Bir Adım Kaldı': 'Vielä Yksi Vaihe',
+    "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Pyyntösi on Valmiina WhatsAppissa. Se Saapuu Meille, Kun Painat Lähetä, ja Vastaamme Samana Päivänä.',
+    "WhatsApp'ta Gönder": 'Lähetä WhatsAppissa',
 })

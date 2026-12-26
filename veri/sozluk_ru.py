@@ -704,20 +704,14 @@ RU.update({
  "6–9 Ay": "6–9 Месяцев"
 })
 
-# 26.12: hakkimizda galerisi, takvim, saatler
+# 26.12: sesle yazma + WhatsApp ile gonderme
 RU.update({
- "Stüdyomuz": "Наша Студия",
- "Medussa Tattoo Piercing Bölümü": "Зона Пирсинга Medussa Tattoo",
- "Medussa Tattoo Karşılama Alanı": "Зона Приёма Medussa Tattoo",
- "Dövme Modelleri Duvarı": "Стена С Эскизами Тату",
- "Stüdyodaki Medusa Rölyefi": "Барельеф Медузы В Нашей Студии",
- "Tattoo Tabelası": "Вывеска Tattoo",
- "Piercing Tabelası": "Вывеска Piercing",
- "Göbek Piercing Takıları": "Украшения Для Пирсинга Пупка",
- "Barbell Piercing Takıları": "Украшения-Штанги Для Пирсинга",
- "Tarih Ve Saat": "Дата И Время",
- "İşinize Uygun Artisti Biz Atarız. Yoğun Günlerde Yeşil Nokta Boş Saati Gösterir.": "Мы Сами Подберём Подходящего Мастера. В Загруженные Дни Зелёная Точка Показывает Свободное Время.",
- "Önceki Ay": "Предыдущий Месяц",
- "Sonraki Ay": "Следующий Месяц",
- "Yaz Sezonunda Her Gün 10:00 – 02:00. Kış Saatleri Farklıdır; Gelmeden Önce WhatsApp'tan Sorun.": "Летний Сезон: Ежедневно 10:00 – 02:00. Зимой Часы Другие; Уточните В WhatsApp Перед Визитом."
+    'Sesle Yaz': 'Диктовать Текст',
+    'Durdur': 'Стоп',
+    'Ses, Tarayıcınızın Konuşma Tanıma Hizmetinde İşlenebilir.': 'Ваш Голос Может Обрабатываться Службой Распознавания Речи Браузера.',
+    'Mikrofon Engelli. Tarayıcı Ayarlarından İzin Verin.': 'Микрофон Заблокирован. Разрешите Доступ в Настройках Браузера.',
+    'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Не Удалось Распознать Речь. Попробуйте Ещё Раз.',
+    'Son Bir Adım Kaldı': 'Остался Последний Шаг',
+    "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Ваша Заявка Готова в WhatsApp. Мы Получим Её, Когда Вы Нажмёте «Отправить», и Ответим в Тот Же День.',
+    "WhatsApp'ta Gönder": 'Отправить в WhatsApp',
 })

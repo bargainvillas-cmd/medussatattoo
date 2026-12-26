@@ -297,12 +297,23 @@
   .adim-dg{margin-left:calc(-1 * var(--s5));margin-right:calc(-1 * var(--s5));
     margin-bottom:calc(-1 * var(--s5));padding:var(--s3) var(--s5);}
 }
-.ay-bas{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3);}
-.ay-bas label{margin:0;font-size:12.5px;font-weight:700;}
-.ay-ok{display:flex;gap:6px;}
-.ay-ok button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);cursor:pointer;color:var(--ink);padding:0;}
-.ay-ok button:disabled{opacity:.34;cursor:not-allowed;}
-.ay-ok svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ---------- 26.12: sesle yazma ve WhatsApp dugmesi ---------- */
+.dikte-sat{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s3);}
+.dikte-sat[hidden]{display:none;}
+.dikte-not{flex:1 1 200px;padding-left:var(--s4);font-size:12px;line-height:1.5;color:var(--ink);}
+.dg.dikte,.dg.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;}
+.dg.dikte{color:var(--violet);}
+.dg.dikte:hover{background:var(--surface);}
+.dg.dikte.dinliyor{color:#C8102E;border-color:#C8102E;animation:dikte 1.2s ease-in-out infinite;}
+@keyframes dikte{50%{box-shadow:0 0 0 4px rgba(200,16,46,.18);}}
+@media (prefers-reduced-motion:reduce){.dg.dikte.dinliyor{animation:none;}}
+.dg.wa,.dg.wa:hover{background:linear-gradient(180deg,#2BDC6E,#25D366 55%,#20C25E);
+  border-color:#1DAF57;color:#fff;text-decoration:none;}
+.dg.wa .ic,.dg.wa .ic svg{width:20px;height:20px;}
+.dg.wa .wa-sim,.dg.wa .wa-sim path{stroke:none;}
+.dg.wa .wa-sim path:first-child{fill:#fff;}
+.dg.wa .wa-sim path+path{fill:#1DAF57;}
 </style>
 <!-- SEO:BAS -->
 <title>Book Tatovering | Medussa Tattoo Alanya</title>
@@ -382,9 +393,9 @@
         <div class="malt">
           <a href="sss.html">Ofte Stillede Spørgsmål</a>
           <a href="bakim.html">Eftervejledning</a>
+          <a href="hakkimizda.html">Om Os</a>
         </div>
       </div>
-      <a href="hakkimizda.html">Om Os</a>
       <a href="iletisim.html">Kontakt</a>
     </nav>
     <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
@@ -464,19 +475,13 @@
 
         <!-- 2 · Artist ve zaman -->
         <section class="sayfa" id="s2" hidden>
-          <h2>Dato Og Tid</h2>
-          <p class="alt">Vi Vælger Den Rette Artist Til Dig. På Travle Dage Viser En Grøn Prik En Ledig Tid.</p>
+          <h2>Tid</h2>
+          <p class="alt">İşinize Uygun Artisti Biz Atarız. Yoğun Günlerde Yeşil Nokta Boş Saati Gösterir.</p>
 
           <!-- 23.12: takvim ve saatler yan yana — adım tek ekrana sığsın -->
           <div class="zaman-iki">
             <div class="sec-grup">
-              <div class="ay-bas">
-                <label><span>Dato</span> · <span id="ayAd"></span></label>
-                <span class="ay-ok">
-                  <button type="button" id="ayGeri" aria-label="Forrige Måned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                  <button type="button" id="ayIleri" aria-label="Næste Måned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                </span>
-              </div>
+              <label>Dato · December 2026</label>
               <div class="rv-takvim" id="takvim"></div>
             </div>
             <div class="sec-grup">
@@ -537,8 +542,15 @@
             </div>
             <div class="al genis">
               <label for="fikir">Det Motiv Du Har i Tankerne</label>
-              <textarea id="fikir" placeholder="Skriv, hvad du tænker. Har du et referencebillede, kan du sende det på WhatsApp, når bookingen er bekræftet."></textarea>
+              <textarea id="fikir" maxlength="800" placeholder="Skriv, hvad du tænker. Har du et referencebillede, kan du sende det på WhatsApp, når bookingen er bekræftet."></textarea>
               <span class="ipuc">Din Tatovør Læser Det Før Aftalen og Ringer, Hvis Noget Skal Afklares.</span>
+              <div class="dikte-sat" id="dikteSat" hidden>
+                <button type="button" class="dg dikte" id="dikte" aria-pressed="false" data-yaz="Indtal Tekst" data-dur="Stop" data-engel="Mikrofonen Er Blokeret. Tillad Den i Browserens Indstillinger." data-hata="Taleindtastning Mislykkedes. Prøv Igen.">
+                  <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg></span>
+                  <span id="dikteYazi">Indtal Tekst</span>
+                </button>
+                <span class="dikte-not" id="dikteNot" role="status">Din Stemme Kan Blive Behandlet af Browserens Talegenkendelsestjeneste.</span>
+              </div>
             </div>
           </div>
 
@@ -603,13 +615,15 @@
         <section class="sayfa" id="s5" hidden>
           <div class="bitti-kutu">
             <span class="sim"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
-            <h2>Din Anmodning er Modtaget</h2>
-            <p>En Bekræftelse er Sendt på E-mail og WhatsApp. Du Får en Påmindelse Dagen Før.</p>
+            <h2>Et Sidste Trin</h2>
+            <p>Din Forespørgsel Er Klar i WhatsApp. Den Når Os, Når Du Trykker Send, og Vi Svarer Samme Dag.</p>
             <div class="ref-no" id="refNo">MD-0000</div>
             <div class="bitti-dg">
-              <button class="dg">Føj til Kalender</button>
-              <button class="dg">Rutevejledning</button>
-              <button class="dg birincil" onclick="location.href='anasayfa.html'">Forside</button>
+              <a class="dg wa" id="waGonder" href="https://wa.me/905333608956" target="_blank" rel="noopener">
+                <span class="ic"><svg class="wa-sim" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" stroke="none" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.7L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2z"/><path fill="#fff" stroke="none" d="M9.3 7.1c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.2 2.4.9 2.9.7 3.4.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3l-1.9-.9c-.3-.1-.5-.2-.7.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2z"/></svg></span>
+                <span>Send på WhatsApp</span>
+              </a>
+              <button class="dg" onclick="location.href='anasayfa.html'">Forside</button>
             </div>
           </div>
         </section>
@@ -914,42 +928,24 @@ function cizSecimler(){
 }
 
 /* ---------- takvim ---------- */
-var AY = 0;
-function simdi(){
-  var p = {};
-  new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Istanbul', year:'numeric', month:'2-digit',
-    day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'})
-    .formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
-  return {tarih: p.year + '-' + p.month + '-' + p.day, saat: p.hour + ':' + p.minute};
-}
-document.getElementById('ayGeri').addEventListener('click', function(){ AY--; cizTakvim(); });
-document.getElementById('ayIleri').addEventListener('click', function(){ AY++; cizTakvim(); });
 function cizTakvim(){
   var h = ['MAN','TIR','ONS','TOR','FRE','LØR','SØN']
           .map(function(g){ return '<div class="tk-bas">' + g + '</div>'; }).join('');
-  /* 26.12: gercek tarih (Alanya saati); gecmis gunler secilemez */
-  var bg = simdi(), bugunS = bg.tarih;
-  var y = +bugunS.slice(0,4), m = +bugunS.slice(5,7) - 1 + AY;
-  var ilk = new Date(Date.UTC(y, m, 1));
-  var yy = ilk.getUTCFullYear(), mm = ilk.getUTCMonth();
-  var ad = new Intl.DateTimeFormat(document.documentElement.lang || 'tr',
-             {month:'long', year:'numeric', timeZone:'UTC'}).format(ilk);
-  document.getElementById('ayAd').textContent = ad.charAt(0).toLocaleUpperCase(document.documentElement.lang) + ad.slice(1);
-  document.getElementById('ayGeri').disabled = AY <= 0;
-  document.getElementById('ayIleri').disabled = AY >= 5;
-  for(var b0 = (ilk.getUTCDay() + 6) % 7; b0 > 0; b0--) h += '<div></div>';
-  var son = new Date(Date.UTC(yy, mm + 1, 0)).getUTCDate();
-  for(var g = 1; g <= son; g++){
-    var t = yy + '-' + ik(mm + 1) + '-' + ik(g);
-    var kapali = t < bugunS || (t === bugunS && SAAT[SAAT.length - 1] <= bg.saat);
-    h += '<button class="tg' + (S.gun === t ? ' on' : '') + '"' +
-         (kapali ? ' disabled' : '') + ' data-g="' + t + '">' + g +
+  /* Aralık 2026: 1 Aralık Salı -> ilk sutunda 1 bosluk */
+  h += '<div></div>';
+  var bugun = 23;
+  for(var g = 1; g <= 31; g++){
+    var gecmis = g < bugun;
+    var dolu = [25,26,27].indexOf(g) > -1;     /* örnek: tamamen dolu günler */
+    var kapali = gecmis || dolu;
+    h += '<button class="tg' + (S.gun === g ? ' on' : '') + '"' +
+         (kapali ? ' disabled' : '') + ' data-g="' + g + '">' + g +
          (kapali ? '' : '<i></i>') + '</button>';
   }
   document.getElementById('takvim').innerHTML = h;
   document.querySelectorAll('.tg:not(:disabled)').forEach(function(b){
     b.addEventListener('click', function(){
-      S.gun = this.dataset.g; S.saat = ''; cizTakvim(); cizSaatler(); ozetYaz(); sonraki('takvim');
+      S.gun = parseInt(this.dataset.g, 10); cizTakvim(); cizSaatler(); ozetYaz(); sonraki('takvim');
     });
   });
 }
@@ -957,9 +953,10 @@ function cizTakvim(){
 function cizSaatler(){
   var dk = SURE[S.hizmet][S.boyut];
   document.getElementById('saatler').innerHTML = SAAT.map(function(s, i){
+    /* örnek: seçilen günde bazı saatler dolu */
+    var dolu = S.gun && ((S.gun + i) % 4 === 0);
     var uzun = (dk > 240 && i >= 4);   /* uzun işe akşam saatleri yetmez */
-    var bg = simdi();
-    var kapali = !S.gun || uzun || (S.gun === bg.tarih && s <= bg.saat);
+    var kapali = !S.gun || dolu || uzun;
     return '<button class="st' + (S.saat === s ? ' on' : '') + '"' +
            (kapali ? ' disabled' : '') + '>' + s + '</button>';
   }).join('');
@@ -987,7 +984,7 @@ function ozetYaz(){
 
 
   var ot = document.getElementById('ozTarih');
-  ot.textContent = S.gun ? (S.gun.split('-').reverse().join('.') + (S.saat ? ' · ' + S.saat : '')) : 'Ikke Valgt';
+  ot.textContent = S.gun ? (ik(S.gun) + '.12.2026' + (S.saat ? ' · ' + S.saat : '')) : 'Ikke Valgt';
   ot.classList.toggle('bos', !S.gun);
 
   /* 23.12: "saat/dakika" ve ondalık ayracı JS'te sabitti, hiçbir dile
@@ -1107,10 +1104,76 @@ function not(al, metin){
   n.textContent = metin;
 }
 
+/* etiketler sayfadan okunur: mesaj kendiliginden musterinin dilinde olur */
+function talepMetni(){
+  function yazi(sec){ var e = document.querySelector(sec); return e ? e.textContent.trim() : ''; }
+  var satir = ['Medussa Tattoo · ' + yazi('.oz-bas h3') + ' · ' + yazi('#refNo'), ''];
+  document.querySelectorAll('.oz-sat').forEach(function(r){
+    var v = r.querySelector('.v'), l = r.querySelector('.l');
+    if(!v || !l || v.classList.contains('bos') || v.textContent.trim() === '—') return;
+    satir.push(l.textContent.trim() + ': ' + v.textContent.trim());
+  });
+  [['ad'], ['tel'], ['eposta'], ['fikir']].forEach(function(x){
+    var id = x[0], el = document.getElementById(id);
+    if(!el || !el.value.trim()) return;
+    var et = el.closest('.al').querySelector('label');
+    var deger = id === 'tel' && window.telTam ? window.telTam() : el.value.trim();
+    satir.push((et ? et.textContent.trim() + ': ' : '') + deger);
+  });
+  return satir.join('\n');
+}
+
+/* ---------- 26.12: sesle yazma (tarayicinin kendi konusma tanimasi) ---------- */
+(function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var sat = document.getElementById('dikteSat');
+  if(!SR || !sat) return;                       /* destek yoksa dugme hic gorunmez */
+  var b = document.getElementById('dikte'), y = document.getElementById('dikteYazi');
+  var not = document.getElementById('dikteNot'), ta = document.getElementById('fikir');
+  var bilgi = not.textContent, r = null;
+  var DIL = {tr:'tr-TR', en:'en-GB', sv:'sv-SE', nb:'nb-NO', da:'da-DK',
+             fi:'fi-FI', ru:'ru-RU', de:'de-DE', pl:'pl-PL'};
+  sat.hidden = false;
+  function durum(acik){
+    b.classList.toggle('dinliyor', acik);
+    b.setAttribute('aria-pressed', acik);
+    y.textContent = acik ? b.dataset.dur : b.dataset.yaz;
+  }
+  b.addEventListener('click', function(){
+    if(r){ r.stop(); return; }
+    var taban = ta.value;
+    not.textContent = bilgi;
+    r = new SR();
+    r.lang = DIL[document.documentElement.lang] || 'tr-TR';
+    r.interimResults = true; r.continuous = false;
+    r.onresult = function(ev){
+      var t = '';
+      for(var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+      var ara = taban && !/\s$/.test(taban) ? ' ' : '';
+      ta.value = (taban + ara + t.replace(/^\s+/, '')).slice(0, ta.maxLength);
+    };
+    r.onerror = function(ev){
+      if(ev.error === 'aborted' || ev.error === 'no-speech') return;
+      not.textContent = (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')
+        ? b.dataset.engel : b.dataset.hata;
+    };
+    r.onend = function(){ r = null; durum(false); };
+    try { r.start(); durum(true); }
+    catch(e){ r = null; not.textContent = b.dataset.hata; }
+  });
+  document.querySelectorAll('[data-git]').forEach(function(x){
+    x.addEventListener('click', function(){ if(r) r.stop(); });
+  });
+})();
+
 document.getElementById('bitir').addEventListener('click', function(){
   var d = new Date();
   document.getElementById('refNo').textContent =
     'MD-' + ik(d.getDate()) + ik(d.getMonth() + 1) + '-' + Math.floor(100 + Math.random() * 900);
+  /* 26.12: talep hazir metinle studyonun WhatsApp'ina gider; Gonder'e musteri basar */
+  var adres = 'https://wa.me/905333608956?text=' + encodeURIComponent(talepMetni());
+  document.getElementById('waGonder').href = adres;
+  window.open(adres, '_blank', 'noopener');
   git(5);
 });
 

@@ -704,20 +704,14 @@ SV.update({
  "6–9 Ay": "6–9 Månader"
 })
 
-# 26.12: hakkimizda galerisi, takvim, saatler
+# 26.12: sesle yazma + WhatsApp ile gonderme
 SV.update({
- "Stüdyomuz": "Vår Studio",
- "Medussa Tattoo Piercing Bölümü": "Medussa Tattoos Piercingavdelning",
- "Medussa Tattoo Karşılama Alanı": "Medussa Tattoos Reception",
- "Dövme Modelleri Duvarı": "Vägg Med Tatueringsmotiv",
- "Stüdyodaki Medusa Rölyefi": "Medusareliefen I Vår Studio",
- "Tattoo Tabelası": "Tattoo-Skylt",
- "Piercing Tabelası": "Piercingskylt",
- "Göbek Piercing Takıları": "Smycken För Navelpiercing",
- "Barbell Piercing Takıları": "Barbellsmycken För Piercing",
- "Tarih Ve Saat": "Datum Och Tid",
- "İşinize Uygun Artisti Biz Atarız. Yoğun Günlerde Yeşil Nokta Boş Saati Gösterir.": "Vi Väljer Rätt Artist Åt Dig. Under Hektiska Dagar Visar En Grön Prick En Ledig Tid.",
- "Önceki Ay": "Föregående Månad",
- "Sonraki Ay": "Nästa Månad",
- "Yaz Sezonunda Her Gün 10:00 – 02:00. Kış Saatleri Farklıdır; Gelmeden Önce WhatsApp'tan Sorun.": "Sommarsäsong: Alla Dagar 10:00 – 02:00. Vintertiderna Skiljer Sig; Fråga Oss På WhatsApp Innan Du Kommer."
+    'Sesle Yaz': 'Tala In Text',
+    'Durdur': 'Stoppa',
+    'Ses, Tarayıcınızın Konuşma Tanıma Hizmetinde İşlenebilir.': 'Din Röst Kan Behandlas av Webbläsarens Taligenkänningstjänst.',
+    'Mikrofon Engelli. Tarayıcı Ayarlarından İzin Verin.': 'Mikrofonen Är Blockerad. Tillåt Den i Webbläsarens Inställningar.',
+    'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Röstinmatningen Misslyckades. Försök Igen.',
+    'Son Bir Adım Kaldı': 'Ett Sista Steg',
+    "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Din Förfrågan Är Klar i WhatsApp. Den Når Oss När Du Trycker på Skicka, och Vi Svarar Samma Dag.',
+    "WhatsApp'ta Gönder": 'Skicka via WhatsApp',
 })

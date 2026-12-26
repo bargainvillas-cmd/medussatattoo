@@ -686,20 +686,14 @@ PL.update({
  "6–9 Ay": "6–9 Miesięcy"
 })
 
-# 26.12: hakkimizda galerisi, takvim, saatler
+# 26.12: sesle yazma + WhatsApp ile gonderme
 PL.update({
- "Stüdyomuz": "Nasze Studio",
- "Medussa Tattoo Piercing Bölümü": "Strefa Piercingu Medussa Tattoo",
- "Medussa Tattoo Karşılama Alanı": "Recepcja Medussa Tattoo",
- "Dövme Modelleri Duvarı": "Ściana Z Wzorami Tatuaży",
- "Stüdyodaki Medusa Rölyefi": "Płaskorzeźba Meduzy W Naszym Studiu",
- "Tattoo Tabelası": "Szyld Tattoo",
- "Piercing Tabelası": "Szyld Piercing",
- "Göbek Piercing Takıları": "Biżuteria Do Piercingu Pępka",
- "Barbell Piercing Takıları": "Biżuteria Typu Barbell",
- "Tarih Ve Saat": "Data I Godzina",
- "İşinize Uygun Artisti Biz Atarız. Yoğun Günlerde Yeşil Nokta Boş Saati Gösterir.": "Dobierzemy Dla Ciebie Odpowiedniego Artystę. W Ruchliwe Dni Zielona Kropka Oznacza Wolny Termin.",
- "Önceki Ay": "Poprzedni Miesiąc",
- "Sonraki Ay": "Następny Miesiąc",
- "Yaz Sezonunda Her Gün 10:00 – 02:00. Kış Saatleri Farklıdır; Gelmeden Önce WhatsApp'tan Sorun.": "Sezon Letni: Codziennie 10:00 – 02:00. Zimą Godziny Są Inne; Przed Przyjściem Zapytaj Na WhatsAppie."
+    'Sesle Yaz': 'Podyktuj Tekst',
+    'Durdur': 'Zatrzymaj',
+    'Ses, Tarayıcınızın Konuşma Tanıma Hizmetinde İşlenebilir.': 'Twój Głos Może Być Przetwarzany przez Usługę Rozpoznawania Mowy Przeglądarki.',
+    'Mikrofon Engelli. Tarayıcı Ayarlarından İzin Verin.': 'Mikrofon Zablokowany. Zezwól na Dostęp w Ustawieniach Przeglądarki.',
+    'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Dyktowanie Nie Powiodło Się. Spróbuj Ponownie.',
+    'Son Bir Adım Kaldı': 'Został Ostatni Krok',
+    "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Twoja Prośba Jest Gotowa w WhatsApp. Dotrze do Nas, Gdy Naciśniesz Wyślij, a Odpowiemy Tego Samego Dnia.',
+    "WhatsApp'ta Gönder": 'Wyślij przez WhatsApp',
 })
