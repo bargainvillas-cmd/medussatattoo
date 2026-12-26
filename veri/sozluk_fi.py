@@ -731,6 +731,8 @@ FI.update({
     'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Sanelu Epäonnistui. Yritä Uudelleen.',
     'Son Bir Adım Kaldı': 'Vielä Yksi Vaihe',
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Pyyntösi on Valmiina WhatsAppissa. Se Saapuu Meille, Kun Painat Lähetä, ja Vastaamme Samana Päivänä.',
+    "WhatsApp ile Gönder": 'Lähetä WhatsAppilla',
+    'WhatsApp Açılır, Hazır Mesajı Gönderin. Aynı Gün Dönüş Yapalım.': 'WhatsApp Avautuu, Lähetä Valmis Viesti. Vastaamme Samana Päivänä.',
     "WhatsApp'ta Gönder": 'Lähetä WhatsAppissa',
 })
 

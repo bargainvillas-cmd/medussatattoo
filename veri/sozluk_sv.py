@@ -731,6 +731,8 @@ SV.update({
     'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Röstinmatningen Misslyckades. Försök Igen.',
     'Son Bir Adım Kaldı': 'Ett Sista Steg',
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Din Förfrågan Är Klar i WhatsApp. Den Når Oss När Du Trycker på Skicka, och Vi Svarar Samma Dag.',
+    "WhatsApp ile Gönder": 'Skicka via WhatsApp',
+    'WhatsApp Açılır, Hazır Mesajı Gönderin. Aynı Gün Dönüş Yapalım.': 'WhatsApp Öppnas, Skicka det Färdiga Meddelandet. Vi Svarar Samma Dag.',
     "WhatsApp'ta Gönder": 'Skicka via WhatsApp',
 })
 

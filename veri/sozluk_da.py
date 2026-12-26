@@ -731,6 +731,8 @@ DA.update({
     'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Taleindtastning Mislykkedes. Prøv Igen.',
     'Son Bir Adım Kaldı': 'Et Sidste Trin',
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Din Forespørgsel Er Klar i WhatsApp. Den Når Os, Når Du Trykker Send, og Vi Svarer Samme Dag.',
+    "WhatsApp ile Gönder": 'Send via WhatsApp',
+    'WhatsApp Açılır, Hazır Mesajı Gönderin. Aynı Gün Dönüş Yapalım.': 'WhatsApp Åbnes, Send den Færdige Besked. Vi Svarer Samme Dag.',
     "WhatsApp'ta Gönder": 'Send på WhatsApp',
 })
 

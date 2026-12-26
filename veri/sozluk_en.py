@@ -795,6 +795,8 @@ EN.update({
     'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Voice Typing Failed. Please Try Again.',
     'Son Bir Adım Kaldı': 'One Last Step',
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Your Request Is Ready in WhatsApp. It Reaches Us When You Press Send, and We Reply the Same Day.',
+    "WhatsApp ile Gönder": 'Send via WhatsApp',
+    'WhatsApp Açılır, Hazır Mesajı Gönderin. Aynı Gün Dönüş Yapalım.': "WhatsApp Opens, Send the Ready Message. We'll Reply the Same Day.",
     "WhatsApp'ta Gönder": 'Send on WhatsApp',
 })
 

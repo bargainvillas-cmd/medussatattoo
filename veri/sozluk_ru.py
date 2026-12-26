@@ -731,6 +731,8 @@ RU.update({
     'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Не Удалось Распознать Речь. Попробуйте Ещё Раз.',
     'Son Bir Adım Kaldı': 'Остался Последний Шаг',
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Ваша Заявка Готова в WhatsApp. Мы Получим Её, Когда Вы Нажмёте «Отправить», и Ответим в Тот Же День.',
+    "WhatsApp ile Gönder": 'Отправить через WhatsApp',
+    'WhatsApp Açılır, Hazır Mesajı Gönderin. Aynı Gün Dönüş Yapalım.': 'Откроется WhatsApp, отправьте готовое сообщение. Ответим в тот же день.',
     "WhatsApp'ta Gönder": 'Отправить в WhatsApp',
 })
 

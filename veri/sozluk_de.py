@@ -731,6 +731,8 @@ DE.update({
     'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Spracheingabe Fehlgeschlagen. Bitte Erneut Versuchen.',
     'Son Bir Adım Kaldı': 'Nur Noch Ein Schritt',
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Ihre Anfrage Liegt in WhatsApp Bereit. Sie Erreicht Uns, Sobald Sie auf Senden Tippen, und Wir Antworten Am Selben Tag.',
+    "WhatsApp ile Gönder": 'Mit WhatsApp Senden',
+    'WhatsApp Açılır, Hazır Mesajı Gönderin. Aynı Gün Dönüş Yapalım.': 'WhatsApp Öffnet Sich, Senden Sie die Fertige Nachricht. Wir Antworten Noch am Selben Tag.',
     "WhatsApp'ta Gönder": 'Per WhatsApp Senden',
 })
 

@@ -713,6 +713,8 @@ PL.update({
     'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Dyktowanie Nie Powiodło Się. Spróbuj Ponownie.',
     'Son Bir Adım Kaldı': 'Został Ostatni Krok',
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Twoja Prośba Jest Gotowa w WhatsApp. Dotrze do Nas, Gdy Naciśniesz Wyślij, a Odpowiemy Tego Samego Dnia.',
+    "WhatsApp ile Gönder": 'Wyślij przez WhatsApp',
+    'WhatsApp Açılır, Hazır Mesajı Gönderin. Aynı Gün Dönüş Yapalım.': 'Otworzy Się WhatsApp, Wyślij Gotową Wiadomość. Odpowiemy Tego Samego Dnia.',
     "WhatsApp'ta Gönder": 'Wyślij przez WhatsApp',
 })
 

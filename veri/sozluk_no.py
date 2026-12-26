@@ -731,6 +731,8 @@ NO.update({
     'Sesle Yazma Başarısız. Lütfen Tekrar Deneyin.': 'Taleinndata Mislyktes. Prøv Igjen.',
     'Son Bir Adım Kaldı': 'Ett Siste Steg',
     "Talebiniz WhatsApp'ta Hazır. Gönder'e Bastığınızda Bize Ulaşır, Aynı Gün Dönüş Yaparız.": 'Forespørselen Din Er Klar i WhatsApp. Den Når Oss Når Du Trykker på Send, og Vi Svarer Samme Dag.',
+    "WhatsApp ile Gönder": 'Send via WhatsApp',
+    'WhatsApp Açılır, Hazır Mesajı Gönderin. Aynı Gün Dönüş Yapalım.': 'WhatsApp Åpnes, Send den Ferdige Meldingen. Vi Svarer Samme Dag.',
     "WhatsApp'ta Gönder": 'Send på WhatsApp',
 })
 
