@@ -704,6 +704,24 @@ FI.update({
  "6–9 Ay": "6–9 Kuukautta"
 })
 
+# 26.12: hakkimizda galerisi, takvim, saatler
+FI.update({
+ "Stüdyomuz": "Studiomme",
+ "Medussa Tattoo Piercing Bölümü": "Medussa Tattoon Lävistysalue",
+ "Medussa Tattoo Karşılama Alanı": "Medussa Tattoon Vastaanotto",
+ "Dövme Modelleri Duvarı": "Tatuointimallien Seinä",
+ "Stüdyodaki Medusa Rölyefi": "Studiomme Medusa-Reliefi",
+ "Tattoo Tabelası": "Tattoo-Kyltti",
+ "Piercing Tabelası": "Lävistyskyltti",
+ "Göbek Piercing Takıları": "Napakorut",
+ "Barbell Piercing Takıları": "Barbell-Lävistyskorut",
+ "Tarih Ve Saat": "Päivä Ja Aika",
+ "İşinize Uygun Artisti Biz Atarız. Yoğun Günlerde Yeşil Nokta Boş Saati Gösterir.": "Valitsemme Sinulle Sopivan Artistin. Kiireisinä Päivinä Vihreä Piste Näyttää Vapaan Ajan.",
+ "Önceki Ay": "Edellinen Kuukausi",
+ "Sonraki Ay": "Seuraava Kuukausi",
+ "Yaz Sezonunda Her Gün 10:00 – 02:00. Kış Saatleri Farklıdır; Gelmeden Önce WhatsApp'tan Sorun.": "Kesäkausi: Joka Päivä 10:00 – 02:00. Talviajat Poikkeavat; Kysy WhatsAppissa Ennen Tuloa."
+})
+
 # 26.12: sesle yazma + WhatsApp ile gonderme
 FI.update({
     'Sesle Yaz': 'Sanele Teksti',
