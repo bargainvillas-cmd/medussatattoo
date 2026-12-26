@@ -113,6 +113,32 @@ window.medussaDilYolu = function(yeni){
   return yol.join('/') + '/' + dosya;
 };
 
+/* 26.12: dil degisince sayfanin ayni yerinden devam edilir. Dil surumleri
+   ayni yapida oldugu icin ekrandaki blogun sira numarasi saklanir. */
+(function(){
+  var SEC = 'main section, main article, main h1, main h2, main h3, main figure, footer';
+  var AD = 'medussa-yer';
+  window.medussaYerYaz = function(){
+    var l = document.querySelectorAll(SEC), i = -1, f = 0;
+    for(var k = 0; k < l.length; k++){
+      var t = l[k].getBoundingClientRect().top;
+      if(t <= 90){ i = k; f = t; }
+    }
+    try{
+      sessionStorage.setItem(AD, JSON.stringify({d: location.pathname.split('/').pop(), i: i, f: f, y: window.pageYOffset}));
+      if(window.medussaDurumYaz) window.medussaDurumYaz();
+    }catch(e){}
+  };
+  var v; try{ v = JSON.parse(sessionStorage.getItem(AD)); sessionStorage.removeItem(AD); }catch(e){}
+  if(!v || v.d !== location.pathname.split('/').pop() || v.y < 40) return;
+  function git(){
+    var el = document.querySelectorAll(SEC)[v.i];
+    var y = el ? el.getBoundingClientRect().top + window.pageYOffset - v.f : v.y;
+    window.scrollTo({top: y, behavior: 'instant'});
+  }
+  window.addEventListener('load', function(){ git(); setTimeout(git, 250); });
+})();
+
 /* ---------- Dil seçimi ---------- */
 (function(){
   var btn=document.getElementById('langBtn'),
@@ -136,7 +162,7 @@ window.medussaDilYolu = function(yeni){
     /* o dilin sürümüne git. Türkçe kökte, diğerleri /<kod>/ altında.
        Hazır olmayan dil için sayfa değişmez; seçim görsel kalır. */
     var hedef = window.medussaDilYolu(b.dataset.kod);
-    if(hedef) location.href = hedef;
+    if(hedef){ window.medussaYerYaz(); location.href = hedef; }
   });
   document.addEventListener('click',kapat);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') kapat(); });
@@ -428,7 +454,7 @@ window.medussaDilYolu = function(yeni){
     var p = document.createElement('p'); p.textContent = metin[0];
     var a = document.createElement('a');
     a.className = 'gec'; a.href = hedef; a.textContent = metin[1];
-    a.addEventListener('click', function(){ tercihYaz(istenen); });
+    a.addEventListener('click', function(){ tercihYaz(istenen); window.medussaYerYaz(); });
 
     var kapat = document.createElement('button');
     kapat.type = 'button'; kapat.className = 'kapat';

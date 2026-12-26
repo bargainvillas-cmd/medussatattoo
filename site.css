@@ -937,13 +937,6 @@ body .bk-uyari{background:var(--surface);border:1px solid var(--line-strong);box
 body .ar .etiketler a{height:44px;padding:0 16px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:var(--shadow);color:var(--violet-deep);justify-content:center;}
 body .ar .etiketler a:hover{background:var(--violet-wash);color:var(--violet-deep);}
 @media (max-width:600px){
-  body .ml{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:10px;row-gap:0;justify-items:center;text-align:center;}
-  body .ml .mt b{grid-column:1/-1;grid-row:1;}
-  body .ml .mt p{grid-column:1/-1;grid-row:2;margin-bottom:var(--s4);}
-  body .ml .ic{grid-column:2;grid-row:3;align-self:center;width:44px;height:44px;}
-  body .ml .tek{grid-column:3;grid-row:3;align-self:center;height:44px;margin:0;box-sizing:border-box;}
-  body .ml .tek.yok{display:none;}
-  body .ml:has(.tek.yok) .ic{grid-column:2/4;}
   body .bk{text-align:center;justify-items:center;}
   body .bk .gun{text-align:center;justify-self:center;}
   body .bk .gun .br{justify-content:center;line-height:14px;}
@@ -953,3 +946,22 @@ body .ar .etiketler a:hover{background:var(--violet-wash);color:var(--violet-dee
 body .bolgeler:has(> :nth-child(5):last-child){display:flex;flex-wrap:wrap;justify-content:center;}
 body .bolgeler:has(> :nth-child(5):last-child) > .cip{width:calc((100% - var(--s2))/2);min-height:44px;}
 @media (min-width:600px){ body .bolgeler:has(> :nth-child(5):last-child) > .cip{width:calc((100% - 2 * var(--s2))/3);} }
+
+/* 26.12: dolu WhatsApp simgesi */
+.btn .ic.wa-ik svg{fill:currentColor;stroke:none;}
+
+/* 26.12: menuye Hakkimizda eklendi — dar masaustunde sigmasi icin */
+@media (min-width:960px) and (max-width:1100px){
+  .nav .in{padding-left:var(--s3);padding-right:var(--s3);}
+  .links > a, .mbas{padding-left:5px;padding-right:5px;font-size:12.5px;}
+}
+
+/* 26.12: telefondaki malzeme karti duzeni butun genisliklerde — her sey karta ortali */
+body .ml{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:10px;row-gap:0;justify-items:center;text-align:center;}
+body .ml .mt b{grid-column:1/-1;grid-row:1;}
+body .ml .mt p{grid-column:1/-1;grid-row:2;margin-bottom:var(--s4);}
+body .ml .ic{grid-column:2;grid-row:3;align-self:center;width:44px;height:44px;}
+body .ml .tek{grid-column:3;grid-row:3;align-self:center;height:44px;margin:0;box-sizing:border-box;}
+body .ml .tek.yok{display:none;}
+body .ml:has(.tek.yok) .ic{grid-column:2/4;}
+body .ml .mt p{align-self:start;}

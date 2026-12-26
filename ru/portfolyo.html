@@ -218,6 +218,12 @@
   .is-et .takip span{display:none;}          /* dar ekranda yalnız ikon */
   .is-et .takip{padding:0 7px;}
 }
+/* 26.12: etiket satiri gommenin ustune binmez; yan yana kartlar esit boyda */
+.izgara{align-items:stretch;}
+.is{display:flex;flex-direction:column;}
+.is-et{position:static;margin-top:auto;padding:var(--s4);background:var(--surface);
+  border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r);}
+.is .instagram-media{margin-bottom:0!important;}
 </style>
 <!-- SEO:BAS -->
 <title>Эскизы тату и готовые работы | Medussa Tattoo Аланья</title>
@@ -297,9 +303,9 @@
         <div class="malt">
           <a href="sss.html">Частые Вопросы</a>
           <a href="bakim.html">Уход За Тату</a>
-          <a href="hakkimizda.html">О нас</a>
         </div>
       </div>
+      <a href="hakkimizda.html">О нас</a>
       <a href="iletisim.html">Контакты</a>
     </nav>
     <button class="nav-ac" id="navAc" type="button" aria-expanded="false"

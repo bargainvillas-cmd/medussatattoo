@@ -297,6 +297,12 @@
   .adim-dg{margin-left:calc(-1 * var(--s5));margin-right:calc(-1 * var(--s5));
     margin-bottom:calc(-1 * var(--s5));padding:var(--s3) var(--s5);}
 }
+.ay-bas{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3);}
+.ay-bas label{margin:0;font-size:12.5px;font-weight:700;}
+.ay-ok{display:flex;gap:6px;}
+.ay-ok button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);cursor:pointer;color:var(--ink);padding:0;}
+.ay-ok button:disabled{opacity:.34;cursor:not-allowed;}
+.ay-ok svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 </style>
 <!-- SEO:BAS -->
 <title>Записаться на тату | Medussa Tattoo Аланья</title>
@@ -376,9 +382,9 @@
         <div class="malt">
           <a href="sss.html">Частые Вопросы</a>
           <a href="bakim.html">Уход За Тату</a>
-          <a href="hakkimizda.html">О нас</a>
         </div>
       </div>
+      <a href="hakkimizda.html">О нас</a>
       <a href="iletisim.html">Контакты</a>
     </nav>
     <button class="nav-ac" id="navAc" type="button" aria-expanded="false"
@@ -458,13 +464,19 @@
 
         <!-- 2 · Artist ve zaman -->
         <section class="sayfa" id="s2" hidden>
-          <h2>Время</h2>
-          <p class="alt">İşinize Uygun Artisti Biz Atarız. Yoğun Günlerde Yeşil Nokta Boş Saati Gösterir.</p>
+          <h2>Дата И Время</h2>
+          <p class="alt">Мы Сами Подберём Подходящего Мастера. В Загруженные Дни Зелёная Точка Показывает Свободное Время.</p>
 
           <!-- 23.12: takvim ve saatler yan yana — adım tek ekrana sığsın -->
           <div class="zaman-iki">
             <div class="sec-grup">
-              <label>Дата · декабрь 2026</label>
+              <div class="ay-bas">
+                <label><span>Дата</span> · <span id="ayAd"></span></label>
+                <span class="ay-ok">
+                  <button type="button" id="ayGeri" aria-label="Предыдущий Месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                  <button type="button" id="ayIleri" aria-label="Следующий Месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                </span>
+              </div>
               <div class="rv-takvim" id="takvim"></div>
             </div>
             <div class="sec-grup">
@@ -902,24 +914,42 @@ function cizSecimler(){
 }
 
 /* ---------- takvim ---------- */
+var AY = 0;
+function simdi(){
+  var p = {};
+  new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Istanbul', year:'numeric', month:'2-digit',
+    day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'})
+    .formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+  return {tarih: p.year + '-' + p.month + '-' + p.day, saat: p.hour + ':' + p.minute};
+}
+document.getElementById('ayGeri').addEventListener('click', function(){ AY--; cizTakvim(); });
+document.getElementById('ayIleri').addEventListener('click', function(){ AY++; cizTakvim(); });
 function cizTakvim(){
   var h = ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС']
           .map(function(g){ return '<div class="tk-bas">' + g + '</div>'; }).join('');
-  /* Aralık 2026: 1 Aralık Salı -> ilk sutunda 1 bosluk */
-  h += '<div></div>';
-  var bugun = 23;
-  for(var g = 1; g <= 31; g++){
-    var gecmis = g < bugun;
-    var dolu = [25,26,27].indexOf(g) > -1;     /* örnek: tamamen dolu günler */
-    var kapali = gecmis || dolu;
-    h += '<button class="tg' + (S.gun === g ? ' on' : '') + '"' +
-         (kapali ? ' disabled' : '') + ' data-g="' + g + '">' + g +
+  /* 26.12: gercek tarih (Alanya saati); gecmis gunler secilemez */
+  var bg = simdi(), bugunS = bg.tarih;
+  var y = +bugunS.slice(0,4), m = +bugunS.slice(5,7) - 1 + AY;
+  var ilk = new Date(Date.UTC(y, m, 1));
+  var yy = ilk.getUTCFullYear(), mm = ilk.getUTCMonth();
+  var ad = new Intl.DateTimeFormat(document.documentElement.lang || 'tr',
+             {month:'long', year:'numeric', timeZone:'UTC'}).format(ilk);
+  document.getElementById('ayAd').textContent = ad.charAt(0).toLocaleUpperCase(document.documentElement.lang) + ad.slice(1);
+  document.getElementById('ayGeri').disabled = AY <= 0;
+  document.getElementById('ayIleri').disabled = AY >= 5;
+  for(var b0 = (ilk.getUTCDay() + 6) % 7; b0 > 0; b0--) h += '<div></div>';
+  var son = new Date(Date.UTC(yy, mm + 1, 0)).getUTCDate();
+  for(var g = 1; g <= son; g++){
+    var t = yy + '-' + ik(mm + 1) + '-' + ik(g);
+    var kapali = t < bugunS || (t === bugunS && SAAT[SAAT.length - 1] <= bg.saat);
+    h += '<button class="tg' + (S.gun === t ? ' on' : '') + '"' +
+         (kapali ? ' disabled' : '') + ' data-g="' + t + '">' + g +
          (kapali ? '' : '<i></i>') + '</button>';
   }
   document.getElementById('takvim').innerHTML = h;
   document.querySelectorAll('.tg:not(:disabled)').forEach(function(b){
     b.addEventListener('click', function(){
-      S.gun = parseInt(this.dataset.g, 10); cizTakvim(); cizSaatler(); ozetYaz(); sonraki('takvim');
+      S.gun = this.dataset.g; S.saat = ''; cizTakvim(); cizSaatler(); ozetYaz(); sonraki('takvim');
     });
   });
 }
@@ -927,10 +957,9 @@ function cizTakvim(){
 function cizSaatler(){
   var dk = SURE[S.hizmet][S.boyut];
   document.getElementById('saatler').innerHTML = SAAT.map(function(s, i){
-    /* örnek: seçilen günde bazı saatler dolu */
-    var dolu = S.gun && ((S.gun + i) % 4 === 0);
     var uzun = (dk > 240 && i >= 4);   /* uzun işe akşam saatleri yetmez */
-    var kapali = !S.gun || dolu || uzun;
+    var bg = simdi();
+    var kapali = !S.gun || uzun || (S.gun === bg.tarih && s <= bg.saat);
     return '<button class="st' + (S.saat === s ? ' on' : '') + '"' +
            (kapali ? ' disabled' : '') + '>' + s + '</button>';
   }).join('');
@@ -958,7 +987,7 @@ function ozetYaz(){
 
 
   var ot = document.getElementById('ozTarih');
-  ot.textContent = S.gun ? (ik(S.gun) + '.12.2026' + (S.saat ? ' · ' + S.saat : '')) : 'Не выбрано';
+  ot.textContent = S.gun ? (S.gun.split('-').reverse().join('.') + (S.saat ? ' · ' + S.saat : '')) : 'Не выбрано';
   ot.classList.toggle('bos', !S.gun);
 
   /* 23.12: "saat/dakika" ve ondalık ayracı JS'te sabitti, hiçbir dile

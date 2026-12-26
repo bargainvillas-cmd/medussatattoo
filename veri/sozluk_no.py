@@ -703,3 +703,21 @@ NO.update({
  "4–6 Ay": "4–6 Måneder",
  "6–9 Ay": "6–9 Måneder"
 })
+
+# 26.12: hakkimizda galerisi, takvim, saatler
+NO.update({
+ "Stüdyomuz": "Studioet Vårt",
+ "Medussa Tattoo Piercing Bölümü": "Medussa Tattoo Piercingavdeling",
+ "Medussa Tattoo Karşılama Alanı": "Medussa Tattoo Resepsjon",
+ "Dövme Modelleri Duvarı": "Vegg Med Tatoveringsmotiver",
+ "Stüdyodaki Medusa Rölyefi": "Medusarelieffet I Studioet Vårt",
+ "Tattoo Tabelası": "Tattoo-Skilt",
+ "Piercing Tabelası": "Piercingskilt",
+ "Göbek Piercing Takıları": "Smykker Til Navlepiercing",
+ "Barbell Piercing Takıları": "Barbellsmykker Til Piercing",
+ "Tarih Ve Saat": "Dato Og Tid",
+ "İşinize Uygun Artisti Biz Atarız. Yoğun Günlerde Yeşil Nokta Boş Saati Gösterir.": "Vi Velger Riktig Artist For Deg. På Travle Dager Viser En Grønn Prikk En Ledig Time.",
+ "Önceki Ay": "Forrige Måned",
+ "Sonraki Ay": "Neste Måned",
+ "Yaz Sezonunda Her Gün 10:00 – 02:00. Kış Saatleri Farklıdır; Gelmeden Önce WhatsApp'tan Sorun.": "Sommersesong: Hver Dag 10:00 – 02:00. Vintertidene Er Annerledes; Spør Oss På WhatsApp Før Du Kommer."
+})
