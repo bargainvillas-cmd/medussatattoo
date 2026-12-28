@@ -160,3 +160,4 @@ Sorun veya bekleyen karar varsa satır ⚠️ ile başlar. **Var olan satırlara
 
 ⚠️ 2026-12-28 12:33 · Web denetimi 2. tur · Safari+Chrome telefon/tablet ölçümü, haftalık kampanya, zıplama, hizalar, güvenlik kuralı (kopyada; gönderilmedi) · 5 kapı temiz, çakışma 0/864 · SIRADAKİ: Gökhan onayı, aydınlatma metni. TUZAK A21: ölçüm temizken görselleri gözle de bak; min-height sabit kutuda yazı bindirir.
 2026-12-28 14:30 · WEB · Hakkımızda: ofis fotoğrafları işlendi, 10 Polaroid kart, 9 dil · 81 görünümde hizalama hatası 0 · SIRADAKİ: canlıya alınca ölç
+2026-12-28 15:17 · WEB · Hakkımızda: kart fare üzerine gelince kalkıyor, Randevu Al adres düğmesiyle aynı hizada; alt bilgideki örnek tasarım yazısı 9 dilden kaldırıldı · 81 görünümde hata 0, 5 kapı temiz · SIRADAKİ: canlıya alınca ölç
