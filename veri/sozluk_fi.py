@@ -741,3 +741,6 @@ FI.update({
     'Alanya Dövmeci — Medussa Tattoo Stüdyosu': 'Tatuointistudio Alanyassa — Medussa Tattoo',
     'Realistik ve Portre Çalışmaları': 'Realismi Ja Muotokuvatyöt',
 })
+
+# Polaroid galeri yazilari (28.12)
+FI.update({'Karşılama Alanı': 'Vastaanotto', 'Piercing Bölümü': 'Lävistysalue', 'Tattoo Tabelası': 'Tatuointikyltti', 'Piercing Tabelası': 'Lävistyskyltti', 'Medusa Rölyefi': 'Medusareliefi', 'Model Duvarı': 'Malliseinä', 'Göbek Takıları': 'Napakorut', 'Barbell Takıları': 'Tankokorut', 'Medusa Detayı': 'Medusan Yksityiskohta', 'Stüdyomuzun Simgesi': 'Studion Tunnus'})

@@ -159,3 +159,4 @@ Sorun veya bekleyen karar varsa satır ⚠️ ile başlar. **Var olan satırlara
 2026-12-26 23:42 · SEO · SEO-ANA-TALIMAT A, B, C, E, D (title+H1) ve F uygulandı; Google'a açılış (HAZIRLIK=False), x-default en, ana sayfa '/', dil menüsü bağlantı; çalışma saati şemaya yazılmadı (Google 11:30–22:00, sayfada yalnız yaz) · 5 kapı temiz, 108 sayfa noindex 0, kırık 0 · sıradaki: push + yayin_kur.sh, sonra Search Console
 
 ⚠️ 2026-12-28 12:33 · Web denetimi 2. tur · Safari+Chrome telefon/tablet ölçümü, haftalık kampanya, zıplama, hizalar, güvenlik kuralı (kopyada; gönderilmedi) · 5 kapı temiz, çakışma 0/864 · SIRADAKİ: Gökhan onayı, aydınlatma metni. TUZAK A21: ölçüm temizken görselleri gözle de bak; min-height sabit kutuda yazı bindirir.
+2026-12-28 14:30 · WEB · Hakkımızda: ofis fotoğrafları işlendi, 10 Polaroid kart, 9 dil · 81 görünümde hizalama hatası 0 · SIRADAKİ: canlıya alınca ölç

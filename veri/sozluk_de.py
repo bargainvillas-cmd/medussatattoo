@@ -741,3 +741,6 @@ DE.update({
     'Alanya Dövmeci — Medussa Tattoo Stüdyosu': 'Tattoo Studio In Alanya — Medussa Tattoo',
     'Realistik ve Portre Çalışmaları': 'Realismus- Und Porträtarbeiten',
 })
+
+# Polaroid galeri yazilari (28.12)
+DE.update({'Karşılama Alanı': 'Empfang', 'Piercing Bölümü': 'Piercingbereich', 'Tattoo Tabelası': 'Tattoo-Schild', 'Piercing Tabelası': 'Piercing-Schild', 'Medusa Rölyefi': 'Medusa-Relief', 'Model Duvarı': 'Motivwand', 'Göbek Takıları': 'Nabelschmuck', 'Barbell Takıları': 'Barbell-Schmuck', 'Medusa Detayı': 'Medusa-Detail', 'Stüdyomuzun Simgesi': 'Unser Studiosymbol'})

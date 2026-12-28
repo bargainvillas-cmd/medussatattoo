@@ -100,8 +100,10 @@
 .hk-foto{padding:var(--s7) 0;}
 .hk-foto h2{margin:0 0 var(--s5);text-align:center;font-size:var(--f-sec);font-weight:700;letter-spacing:-.02em;}
 .hk-galeri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);}
-.hk-galeri img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);border:1px solid var(--line-strong);box-shadow:var(--shadow);}
-@media (min-width:900px){.hk-galeri{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);}}
+.hk-pola{margin:0;display:flex;flex-direction:column;background:#fff;padding:8px 8px 0;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px rgba(31,27,46,.10),0 8px 20px rgba(31,27,46,.12);}
+.hk-pola img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px;}
+.hk-pola figcaption{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 0;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink);}
+@media (min-width:900px){.hk-galeri{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4);}}
 </style>
 <!-- SEO:BAS -->
 <title>Hakkımızda | Alanya Dövme Stüdyosu Medussa Tattoo</title>
@@ -240,14 +242,46 @@
     <div class="wrap">
       <h2>Stüdyomuz</h2>
       <div class="hk-galeri">
-        <img src="foto/studyo-ic-mekan-piercing-bolumu.jpg" alt="Medussa Tattoo Piercing Bölümü" width="960" height="1280" loading="lazy" decoding="async">
-        <img src="foto/studyo-ic-mekan-karsilama.jpg" alt="Medussa Tattoo Karşılama Alanı" width="960" height="1280" loading="lazy" decoding="async">
-        <img src="foto/studyo-ic-mekan-model-duvari.jpg" alt="Dövme Modelleri Duvarı" width="960" height="1280" loading="lazy" decoding="async">
-        <img src="foto/studyo-medusa-rolyefi.jpg" alt="Stüdyodaki Medusa Rölyefi" width="960" height="1280" loading="lazy" decoding="async">
-        <img src="foto/studyo-tattoo-tabelasi.jpg" alt="Tattoo Tabelası" width="960" height="1280" loading="lazy" decoding="async">
-        <img src="foto/studyo-piercing-tabelasi.jpg" alt="Piercing Tabelası" width="960" height="1280" loading="lazy" decoding="async">
-        <img src="foto/studyo-gobek-takilari.jpg" alt="Göbek Piercing Takıları" width="960" height="1280" loading="lazy" decoding="async">
-        <img src="foto/studyo-barbell-takilari.jpg" alt="Barbell Piercing Takıları" width="960" height="1280" loading="lazy" decoding="async">
+        <figure class="hk-pola">
+          <img src="foto/studyo-ic-mekan-piercing-bolumu.jpg?v=2" alt="Medussa Tattoo Karşılama Alanı" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Karşılama Alanı</figcaption>
+        </figure>
+        <figure class="hk-pola">
+          <img src="foto/studyo-ic-mekan-karsilama.jpg?v=2" alt="Medussa Tattoo Piercing Bölümü" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Piercing Bölümü</figcaption>
+        </figure>
+        <figure class="hk-pola">
+          <img src="foto/studyo-tattoo-tabelasi.jpg?v=2" alt="Tattoo Tabelası" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Tattoo Tabelası</figcaption>
+        </figure>
+        <figure class="hk-pola">
+          <img src="foto/studyo-piercing-tabelasi.jpg?v=2" alt="Piercing Tabelası" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Piercing Tabelası</figcaption>
+        </figure>
+        <figure class="hk-pola">
+          <img src="foto/studyo-medusa-rolyefi.jpg?v=2" alt="Stüdyodaki Medusa Rölyefi" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Medusa Rölyefi</figcaption>
+        </figure>
+        <figure class="hk-pola">
+          <img src="foto/studyo-ic-mekan-model-duvari.jpg?v=2" alt="Dövme Modelleri Duvarı" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Model Duvarı</figcaption>
+        </figure>
+        <figure class="hk-pola">
+          <img src="foto/studyo-gobek-takilari.jpg?v=2" alt="Göbek Piercing Takıları" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Göbek Takıları</figcaption>
+        </figure>
+        <figure class="hk-pola">
+          <img src="foto/studyo-barbell-takilari.jpg?v=2" alt="Barbell Piercing Takıları" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Barbell Takıları</figcaption>
+        </figure>
+        <figure class="hk-pola">
+          <img src="foto/studyo-medusa-detay.jpg?v=2" alt="Medusa Detayı" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Medusa Detayı</figcaption>
+        </figure>
+        <figure class="hk-pola">
+          <img src="foto/studyo-medusa-duvar.jpg?v=2" alt="Stüdyomuzun Simgesi" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Stüdyomuzun Simgesi</figcaption>
+        </figure>
       </div>
     </div>
   </section>
