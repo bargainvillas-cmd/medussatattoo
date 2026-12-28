@@ -751,3 +751,4 @@ FI.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Tatuointimallin Valinta
 
 # 29.12 talep karti
 FI.update({'Referans Fotoğraf Ekle (İsteğe Bağlı)': 'Lisää Viitekuva (Valinnainen)', 'Fotoğrafı Kaldır': 'Poista Kuva', 'Talep Kartı': 'Pyyntökortti', 'Ardından Kart Resmini Aynı Sohbete Gönderin.': 'Lähetä Sitten Korttikuva Samaan Keskusteluun.', 'Kart Resmini Gönder': 'Lähetä Korttikuva', 'Ne Düşündüğünüzü Yazın. Referans Fotoğrafınızı Aşağıdan Ekleyebilirsiniz.': 'Kirjoita, mitä ajattelet. Voit lisätä viitekuvan alta.', 'Saat|Dakika|,': 'Tuntia|Minuuttia|,'})
+FI.update({'Kartınız Hazırlanıyor…': 'Korttiasi Valmistellaan…', 'Kartınız Ve Referans Fotoğrafınız 30 Gün Saklanır, Sonra Silinir.': 'Kortti Ja Viitekuva Säilytetään 30 Päivää Ja Poistetaan Sen Jälkeen.'})

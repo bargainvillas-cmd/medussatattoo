@@ -751,3 +751,4 @@ DE.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Tattoo-Motiv Im Studio 
 
 # 29.12 talep karti
 DE.update({'Referans Fotoğraf Ekle (İsteğe Bağlı)': 'Referenzfoto Hinzufügen (Optional)', 'Fotoğrafı Kaldır': 'Foto Entfernen', 'Talep Kartı': 'Anfragekarte', 'Ardından Kart Resmini Aynı Sohbete Gönderin.': 'Senden Sie Dann Das Kartenbild In Denselben Chat.', 'Kart Resmini Gönder': 'Kartenbild Senden', 'Ne Düşündüğünüzü Yazın. Referans Fotoğrafınızı Aşağıdan Ekleyebilirsiniz.': 'Schreiben Sie, was Ihnen vorschwebt. Ein Referenzfoto können Sie unten hinzufügen.', 'Saat|Dakika|,': 'Stunden|Minuten|,'})
+DE.update({'Kartınız Hazırlanıyor…': 'Deine Karte Wird Vorbereitet…', 'Kartınız Ve Referans Fotoğrafınız 30 Gün Saklanır, Sonra Silinir.': 'Karte Und Referenzfoto Werden 30 Tage Gespeichert Und Dann Gelöscht.'})

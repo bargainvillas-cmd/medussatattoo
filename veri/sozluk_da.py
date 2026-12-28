@@ -751,3 +751,4 @@ DA.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Vælg Tatoveringsmotiv 
 
 # 29.12 talep karti
 DA.update({'Referans Fotoğraf Ekle (İsteğe Bağlı)': 'Tilføj Referencebillede (Valgfrit)', 'Fotoğrafı Kaldır': 'Fjern Billedet', 'Talep Kartı': 'Forespørgselskort', 'Ardından Kart Resmini Aynı Sohbete Gönderin.': 'Send Derefter Kortbilledet I Samme Chat.', 'Kart Resmini Gönder': 'Send Kortbilledet', 'Ne Düşündüğünüzü Yazın. Referans Fotoğrafınızı Aşağıdan Ekleyebilirsiniz.': 'Skriv, hvad du tænker. Du kan tilføje et referencebillede nedenfor.', 'Saat|Dakika|,': 'Timer|Minutter|,'})
+DA.update({'Kartınız Hazırlanıyor…': 'Dit Kort Klargøres…', 'Kartınız Ve Referans Fotoğrafınız 30 Gün Saklanır, Sonra Silinir.': 'Dit Kort Og Referencefoto Gemmes I 30 Dage Og Slettes Derefter.'})

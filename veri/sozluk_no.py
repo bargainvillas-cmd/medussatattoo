@@ -751,3 +751,4 @@ NO.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Velg Tatoveringsmotiv P
 
 # 29.12 talep karti
 NO.update({'Referans Fotoğraf Ekle (İsteğe Bağlı)': 'Legg Til Referansebilde (Valgfritt)', 'Fotoğrafı Kaldır': 'Fjern Bildet', 'Talep Kartı': 'Forespørselskort', 'Ardından Kart Resmini Aynı Sohbete Gönderin.': 'Send Deretter Kortbildet I Samme Chat.', 'Kart Resmini Gönder': 'Send Kortbildet', 'Ne Düşündüğünüzü Yazın. Referans Fotoğrafınızı Aşağıdan Ekleyebilirsiniz.': 'Skriv hva du ser for deg. Du kan legge til et referansebilde nedenfor.', 'Saat|Dakika|,': 'Timer|Minutter|,'})
+NO.update({'Kartınız Hazırlanıyor…': 'Kortet Ditt Klargjøres…', 'Kartınız Ve Referans Fotoğrafınız 30 Gün Saklanır, Sonra Silinir.': 'Kortet Og Referansebildet Lagres I 30 Dager Og Slettes Deretter.'})

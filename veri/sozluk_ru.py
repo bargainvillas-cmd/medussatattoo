@@ -751,3 +751,4 @@ RU.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Выбор Эскиза
 
 # 29.12 talep karti
 RU.update({'Referans Fotoğraf Ekle (İsteğe Bağlı)': 'Добавить Фото-Референс (По Желанию)', 'Fotoğrafı Kaldır': 'Убрать Фото', 'Talep Kartı': 'Карточка Заявки', 'Ardından Kart Resmini Aynı Sohbete Gönderin.': 'Затем Отправьте Картинку Карточки В Тот Же Чат.', 'Kart Resmini Gönder': 'Отправить Карточку', 'Ne Düşündüğünüzü Yazın. Referans Fotoğrafınızı Aşağıdan Ekleyebilirsiniz.': 'Напишите, что вы задумали. Фото-референс можно добавить ниже.', 'Saat|Dakika|,': 'Ч|Мин|,'})
+RU.update({'Kartınız Hazırlanıyor…': 'Готовим Вашу Карточку…', 'Kartınız Ve Referans Fotoğrafınız 30 Gün Saklanır, Sonra Silinir.': 'Карточка И Фото-Референс Хранятся 30 Дней, Затем Удаляются.'})

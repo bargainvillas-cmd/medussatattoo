@@ -351,6 +351,8 @@
 }
 .pik{width:18px;height:18px;flex:0 0 auto;margin-left:8px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 #fotoSec:not([hidden]),#fotoSil{display:inline-flex;align-items:center;justify-content:center;color:#111;}
+.kart-not{margin:var(--s3) auto 0;max-width:38ch;font-size:13px;line-height:1.55;color:var(--ink);text-align:center;text-wrap:balance;}
+#bitir:disabled{cursor:progress;}
 </style>
 <!-- SEO:BAS -->
 <title>Umów Tatuaż W Alanyi | Medussa Tattoo</title>
@@ -657,6 +659,7 @@
               <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 12.5l2.2 2.2L15.5 10"/><circle cx="12" cy="12" r="8.4"/></svg></span>
               Wyślij przez WhatsApp
             </button>
+            <p class="kart-not" data-hazir="Przygotowujemy Twoją Kartę…">Karta I Zdjęcie Referencyjne Są Przechowywane 30 Dni, Potem Usuwane.</p>
           </div>
         </section>
 
@@ -675,9 +678,7 @@
               
             </div>
             <div class="kart-alan" id="kartAlan" data-baslik="Karta Zgłoszenia" hidden>
-              <p>Następnie Wyślij Obraz Karty Na Ten Sam Czat.</p>
               <img id="kartOn" alt="Karta Zgłoszenia">
-              <button type="button" class="dg birincil" id="kartGonder">Wyślij Kartę</button>
             </div>
             <div class="bitti-dg" style="margin-top:var(--s4)">
               <button class="dg" onclick="location.href='anasayfa.html'">Strona Główna</button>
@@ -1281,16 +1282,21 @@ function talepMetni(){
   });
 })();
 
+/* 29.12: tek dugme. Kart once siteye yuklenir, baglantisi mesaja eklenir; yukleme olmazsa mesaj yine acilir. */
 document.getElementById('bitir').addEventListener('click', function(){
+  var b = this; if(b.disabled) return;
   var d = new Date();
   document.getElementById('refNo').textContent =
     'MD-' + ik(d.getDate()) + ik(d.getMonth() + 1) + '-' + Math.floor(100 + Math.random() * 900);
-  /* 26.12: talep hazir metinle studyonun WhatsApp'ina gider; Gonder'e musteri basar */
-  var adres = 'https://wa.me/905333608956?text=' + encodeURIComponent(talepMetni());
-  document.getElementById('waGonder').href = adres;
-  window.open(adres, '_blank', 'noopener');
-  git(5);
-  kartHazirla();
+  var not = document.querySelector('.kart-not'), eski = not.textContent;
+  b.disabled = true; not.textContent = not.dataset.hazir;
+  window.kartYukle().then(function(url){
+    var adres = 'https://wa.me/905333608956?text=' + encodeURIComponent(talepMetni() + (url ? '\n\n' + url : ''));
+    document.getElementById('waGonder').href = adres;
+    b.disabled = false; not.textContent = eski;
+    git(5);
+    if(!window.open(adres, '_blank')) location.href = adres;
+  });
 });
 
 cizSecimler();
@@ -1497,7 +1503,7 @@ var BAYRAK = {
 })();
 
 </script>
-<script src="../talep-karti.js?v=2812c"></script>
+<script src="../talep-karti.js?v=2912"></script>
 <script>requestAnimationFrame(function(){document.documentElement.classList.add("rv-hazir");});</script>
 </body>
 </html>

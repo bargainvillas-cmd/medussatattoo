@@ -733,3 +733,4 @@ PL.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Wybór Wzoru Tatuażu N
 
 # 29.12 talep karti
 PL.update({'Referans Fotoğraf Ekle (İsteğe Bağlı)': 'Dodaj Zdjęcie Referencyjne (Opcjonalnie)', 'Fotoğrafı Kaldır': 'Usuń Zdjęcie', 'Talep Kartı': 'Karta Zgłoszenia', 'Ardından Kart Resmini Aynı Sohbete Gönderin.': 'Następnie Wyślij Obraz Karty Na Ten Sam Czat.', 'Kart Resmini Gönder': 'Wyślij Kartę', 'Ne Düşündüğünüzü Yazın. Referans Fotoğrafınızı Aşağıdan Ekleyebilirsiniz.': 'Napisz, co Masz na Myśli. Zdjęcie Referencyjne Dodasz Poniżej.', 'Saat|Dakika|,': 'Godz|Min|,'})
+PL.update({'Kartınız Hazırlanıyor…': 'Przygotowujemy Twoją Kartę…', 'Kartınız Ve Referans Fotoğrafınız 30 Gün Saklanır, Sonra Silinir.': 'Karta I Zdjęcie Referencyjne Są Przechowywane 30 Dni, Potem Usuwane.'})

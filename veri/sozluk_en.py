@@ -815,3 +815,4 @@ EN.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Choosing A Tattoo Desig
 
 # 29.12 talep karti
 EN.update({'Referans Fotoğraf Ekle (İsteğe Bağlı)': 'Add A Reference Photo (Optional)', 'Fotoğrafı Kaldır': 'Remove Photo', 'Talep Kartı': 'Request Card', 'Ardından Kart Resmini Aynı Sohbete Gönderin.': 'Then Send The Card Image To The Same Chat.', 'Kart Resmini Gönder': 'Send The Card Image', 'Ne Düşündüğünüzü Yazın. Referans Fotoğrafınızı Aşağıdan Ekleyebilirsiniz.': "Tell us what you're thinking. You can add a reference photo below.", 'Saat|Dakika|,': 'Hours|Minutes|.'})
+EN.update({'Kartınız Hazırlanıyor…': 'Preparing Your Card…', 'Kartınız Ve Referans Fotoğrafınız 30 Gün Saklanır, Sonra Silinir.': 'Your Card And Reference Photo Are Kept For 30 Days, Then Deleted.'})

@@ -751,3 +751,4 @@ SV.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Välj Tatueringsmotiv P
 
 # 29.12 talep karti
 SV.update({'Referans Fotoğraf Ekle (İsteğe Bağlı)': 'Lägg Till Referensbild (Valfritt)', 'Fotoğrafı Kaldır': 'Ta Bort Bilden', 'Talep Kartı': 'Förfrågningskort', 'Ardından Kart Resmini Aynı Sohbete Gönderin.': 'Skicka Sedan Kortbilden I Samma Chatt.', 'Kart Resmini Gönder': 'Skicka Kortbilden', 'Ne Düşündüğünüzü Yazın. Referans Fotoğrafınızı Aşağıdan Ekleyebilirsiniz.': 'Skriv vad du tänker dig. Du kan lägga till en referensbild nedan.', 'Saat|Dakika|,': 'Timmar|Minuter|,'})
+SV.update({'Kartınız Hazırlanıyor…': 'Ditt Kort Förbereds…', 'Kartınız Ve Referans Fotoğrafınız 30 Gün Saklanır, Sonra Silinir.': 'Ditt Kort Och Referensfoto Sparas I 30 Dagar Och Raderas Sedan.'})

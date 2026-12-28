@@ -1,10 +1,10 @@
 /* ---------- Talep karti: telefonda canvas ile 1080 px JPEG (sunucuya yuk yok). Kartta telefon ve e-posta YOK. ---------- */
 (function(){
-  var foto = null, kart = null;
+  var foto = null;
   var F = 'Montserrat, Arial, sans-serif';
   var sec = document.getElementById('fotoSec'), gir = document.getElementById('foto'),
       kutu = document.getElementById('fotoKutu'), img = document.getElementById('fotoOn'),
-      sil = document.getElementById('fotoSil'), dg = document.getElementById('kartGonder'),
+      sil = document.getElementById('fotoSil'),
       alan = document.getElementById('kartAlan'), on = document.getElementById('kartOn');
   sec.addEventListener('click', function(){ gir.click(); });
   gir.addEventListener('change', function(){
@@ -102,18 +102,41 @@
     }); });
   }
 
-  /* Son adima gecince kart onceden hazirlanir; dugmede bekleme olmaz (iPhone paylasimi dokunusa bagli) */
-  window.kartHazirla = function(){
-    var v = veri(); kart = null; alan.hidden = true;
-    if(!navigator.share || !navigator.canShare) return;
-    kartCiz(v).then(function(b){
-      var f = new File([b], 'medussa-talep-' + v.ref + '.jpg', {type: 'image/jpeg'});
-      var d = {files: [f], text: 'Medussa Tattoo · ' + v.baslik + ' · ' + v.ref};
-      if(!navigator.canShare(d)) return;
-      kart = d; if(on.src) URL.revokeObjectURL(on.src); on.src = URL.createObjectURL(b); alan.hidden = false;
-    }).catch(function(){});
+  /* sohbet on izlemesi: 1200x630 (WhatsApp baglanti resmi) */
+  function onCiz(v){
+    return new Promise(function(ok, hata){
+      var W = 1200, H = 630, c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = W; c.height = H;
+      x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
+      var sol = 0;
+      if(foto){
+        sol = 480; x.fillStyle = '#F3F0F9'; x.fillRect(0, 0, sol, H - 80);
+        var o = Math.min((sol - 40) / foto.naturalWidth, (H - 120) / foto.naturalHeight), fw = foto.naturalWidth*o, fh = foto.naturalHeight*o;
+        x.drawImage(foto, (sol - fw)/2, (H - 80 - fh)/2, fw, fh);
+      }
+      var cx = sol + (W - sol)/2, en = W - sol - 80;
+      var sat = v.alanlar.map(function(a){ return a.v; });
+      var y = (H - 80 - (130 + sat.length * 58)) / 2 + 40;
+      x.fillStyle = '#2E109B'; sigdir(x, 'MEDUSSA TATTOO', en, 52, '700'); orta(x, 'MEDUSSA TATTOO', cx, y);
+      x.fillStyle = '#1F1B2E'; sigdir(x, v.ref + (v.ad ? ' · ' + v.ad : ''), en, 32, '600'); orta(x, v.ref + (v.ad ? ' · ' + v.ad : ''), cx, y + 62);
+      sat.forEach(function(t, i){ x.fillStyle = '#1F1B2E'; sigdir(x, t, en, 38, '600'); orta(x, t, cx, y + 140 + i*58); });
+      x.fillStyle = '#2E109B'; x.fillRect(0, H - 80, W, 80);
+      x.fillStyle = '#FFFFFF'; x.font = '600 28px ' + F; orta(x, 'Alanya · Since 2002 · medussatattoo.com', W/2, H - 40);
+      c.toBlob(function(b){ b ? ok(b) : hata(new Error('bos')); }, 'image/jpeg', 0.9);
+    });
+  }
+
+  /* karti cizer, siteye yukler; baglantiyi dondurur, olmazsa bos */
+  window.kartYukle = function(){
+    var v = veri(); alan.hidden = true;
+    var is = kartCiz(v).then(function(k){
+      if(on.src) URL.revokeObjectURL(on.src); on.src = URL.createObjectURL(k); alan.hidden = false;
+      return onCiz(v).then(function(o){
+        var f = new FormData();
+        f.append('kart', k, 'kart.jpg'); f.append('on', o, 'on.jpg'); f.append('ref', v.ref);
+        return fetch('/kart.php', {method: 'POST', body: f}).then(function(r){ return r.ok ? r.json() : {}; });
+      });
+    }).then(function(j){ return (j && j.url) || ''; }).catch(function(){ return ''; });
+    return Promise.race([is, new Promise(function(ok){ setTimeout(function(){ ok(''); }, 8000); })]);
   };
-  dg.addEventListener('click', function(){
-    if(kart) navigator.share(kart).catch(function(){ /* vazgecildi; yazili mesaj dugmesi ustte duruyor */ });
-  });
 })();
