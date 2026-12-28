@@ -744,3 +744,6 @@ RU.update({
 
 # Polaroid galeri yazilari (28.12)
 RU.update({'Karşılama Alanı': 'Ресепшен', 'Piercing Bölümü': 'Зона Пирсинга', 'Tattoo Tabelası': 'Вывеска Тату', 'Piercing Tabelası': 'Вывеска Пирсинга', 'Medusa Rölyefi': 'Барельеф Медузы', 'Model Duvarı': 'Стена Эскизов', 'Göbek Takıları': 'Украшения Для Пупка', 'Barbell Takıları': 'Украшения-Штанги', 'Medusa Detayı': 'Деталь Медузы', 'Stüdyomuzun Simgesi': 'Символ Нашей Студии'})
+
+# Katalog gorselleri (28.12)
+RU.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Выбор Эскиза Тату На Планшете В Студии', 'Tablette Dijital Dövme Kataloğu': 'Цифровой Каталог Тату На Планшете', 'Tabletten Model Seçimi · Yakında': 'Выбор Эскиза На Планшете · Скоро', 'Dijital Katalog · Yakında': 'Каталог · Скоро'})

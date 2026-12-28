@@ -744,3 +744,6 @@ DE.update({
 
 # Polaroid galeri yazilari (28.12)
 DE.update({'Karşılama Alanı': 'Empfang', 'Piercing Bölümü': 'Piercingbereich', 'Tattoo Tabelası': 'Tattoo-Schild', 'Piercing Tabelası': 'Piercing-Schild', 'Medusa Rölyefi': 'Medusa-Relief', 'Model Duvarı': 'Motivwand', 'Göbek Takıları': 'Nabelschmuck', 'Barbell Takıları': 'Barbell-Schmuck', 'Medusa Detayı': 'Medusa-Detail', 'Stüdyomuzun Simgesi': 'Unser Studiosymbol'})
+
+# Katalog gorselleri (28.12)
+DE.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Tattoo-Motiv Im Studio Am Tablet Wählen', 'Tablette Dijital Dövme Kataloğu': 'Digitaler Tattoo-Katalog Auf Dem Tablet', 'Tabletten Model Seçimi · Yakında': 'Motivwahl Am Tablet · Bald', 'Dijital Katalog · Yakında': 'Digitaler Katalog · Bald'})

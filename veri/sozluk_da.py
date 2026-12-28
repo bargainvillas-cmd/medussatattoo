@@ -744,3 +744,6 @@ DA.update({
 
 # Polaroid galeri yazilari (28.12)
 DA.update({'Karşılama Alanı': 'Receptionen', 'Piercing Bölümü': 'Piercingdisken', 'Tattoo Tabelası': 'Tattooskiltet', 'Piercing Tabelası': 'Piercingskiltet', 'Medusa Rölyefi': 'Medusarelief', 'Model Duvarı': 'Motivvæggen', 'Göbek Takıları': 'Navlesmykker', 'Barbell Takıları': 'Barbellsmykker', 'Medusa Detayı': 'Medusadetalje', 'Stüdyomuzun Simgesi': 'Studiets Symbol'})
+
+# Katalog gorselleri (28.12)
+DA.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Vælg Tatoveringsmotiv På Tablet I Studiet', 'Tablette Dijital Dövme Kataloğu': 'Digitalt Tatoveringskatalog På Tablet', 'Tabletten Model Seçimi · Yakında': 'Vælg Motiv På Tablet · Snart', 'Dijital Katalog · Yakında': 'Digitalt Katalog · Snart'})

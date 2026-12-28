@@ -744,3 +744,6 @@ FI.update({
 
 # Polaroid galeri yazilari (28.12)
 FI.update({'Karşılama Alanı': 'Vastaanotto', 'Piercing Bölümü': 'Lävistysalue', 'Tattoo Tabelası': 'Tatuointikyltti', 'Piercing Tabelası': 'Lävistyskyltti', 'Medusa Rölyefi': 'Medusareliefi', 'Model Duvarı': 'Malliseinä', 'Göbek Takıları': 'Napakorut', 'Barbell Takıları': 'Tankokorut', 'Medusa Detayı': 'Medusan Yksityiskohta', 'Stüdyomuzun Simgesi': 'Studion Tunnus'})
+
+# Katalog gorselleri (28.12)
+FI.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Tatuointimallin Valinta Tabletilla Studiossa', 'Tablette Dijital Dövme Kataloğu': 'Digitaalinen Tatuointikuvasto Tabletilla', 'Tabletten Model Seçimi · Yakında': 'Valitse Malli Tabletilla · Pian', 'Dijital Katalog · Yakında': 'Digikuvasto · Pian'})

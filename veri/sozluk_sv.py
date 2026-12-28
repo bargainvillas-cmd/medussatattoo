@@ -744,3 +744,6 @@ SV.update({
 
 # Polaroid galeri yazilari (28.12)
 SV.update({'Karşılama Alanı': 'Receptionen', 'Piercing Bölümü': 'Piercingdisken', 'Tattoo Tabelası': 'Tattooskylten', 'Piercing Tabelası': 'Piercingskylten', 'Medusa Rölyefi': 'Medusarelief', 'Model Duvarı': 'Motivväggen', 'Göbek Takıları': 'Navelsmycken', 'Barbell Takıları': 'Barbellsmycken', 'Medusa Detayı': 'Medusadetalj', 'Stüdyomuzun Simgesi': 'Studions Symbol'})
+
+# Katalog gorselleri (28.12)
+SV.update({'Stüdyoda Tabletten Dövme Modeli Seçimi': 'Välj Tatueringsmotiv På Surfplatta I Studion', 'Tablette Dijital Dövme Kataloğu': 'Digital Tatueringskatalog På Surfplatta', 'Tabletten Model Seçimi · Yakında': 'Välj Motiv På Surfplatta · Snart', 'Dijital Katalog · Yakında': 'Digital Katalog · Snart'})
