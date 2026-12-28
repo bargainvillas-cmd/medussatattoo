@@ -162,3 +162,9 @@ Sorun veya bekleyen karar varsa satır ⚠️ ile başlar. **Var olan satırlara
 2026-12-28 14:30 · WEB · Hakkımızda: ofis fotoğrafları işlendi, 10 Polaroid kart, 9 dil · 81 görünümde hizalama hatası 0 · SIRADAKİ: canlıya alınca ölç
 2026-12-28 15:17 · WEB · Hakkımızda: kart fare üzerine gelince kalkıyor, Randevu Al adres düğmesiyle aynı hizada; alt bilgideki örnek tasarım yazısı 9 dilden kaldırıldı · 81 görünümde hata 0, 5 kapı temiz · SIRADAKİ: canlıya alınca ölç
 2026-12-28 18:08 · WEB · Hakkımızda: 3 ofis fotoğrafı yenilendi, tabletli 2 katalog görseli 'Yakında' yazısıyla alta eklendi, 9 dil · 99 görünümde hata 0, 5 kapı temiz · SIRADAKİ: onay, canlıya alınca ölç
+
+## 29.12 birleşik yükleme (randevu + telefon/tablet)
+- Telefon/tablet denetimi, WhatsApp talep kartı, telefonda son adım (özet üstte, gönder düğmesi altta sabit) tek pakette.
+- Randevu tasarımı KİLİTLİ: claude/KILITLI-RANDEVU-29-ARALIK-2026.md
+- TUZAK: css/js yolu "?v=" alınca ceviri.py dil klasörlerine "../" eklemiyordu; artık ekliyor. Yeni ortak .js dosyası eklenirse ceviri.py'ye yazılmalı.
+- Elle yalnız dil sayfasını değiştirme: metin sözlüğe girmezse yeniden üretimde Türkçeye döner.

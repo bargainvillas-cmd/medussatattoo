@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2812c">
 <style>
 /* ===== HİJYEN sayfası ===== */
 .hj-ust{padding:var(--s7) 0 var(--s6);text-align:center;}
@@ -380,7 +380,7 @@
     <div class="wrap">
       <div class="bol-bas">
         <h2>Kullandığımız Malzemeler</h2>
-        <p>Yeşil Etiketli Olanlar Her Müşteri için Yeni Açılır ve İşlem Sonunda Tıbbi Atık Kutusuna Gider.</p>
+        <p>Yeşil Etiketli Olanlar Her Müşteri İçin Yeni Açılır ve İşlem Sonunda Tıbbi Atık Kutusuna Gider.</p>
       </div>
       <div class="mlz" id="malzemeler"></div>
     </div>
@@ -391,7 +391,7 @@
     <div class="wrap">
       <div class="bol-bas">
         <h2>Sizin Hakkınız</h2>
-        <p>Bunları İstemek için Özür Dilemenize Gerek Yok. Soran Müşteri Bizim için İyi Müşteridir.</p>
+        <p>Bunları İstemek İçin Özür Dilemenize Gerek Yok. Soran Müşteri Bizim İçin İyi Müşteridir.</p>
       </div>
       <div class="haklar" id="haklar"></div>
     </div>
@@ -472,7 +472,7 @@
         <a href="portfolyo.html#semboller">Mandala Dövme</a>
       </div>
       <div class="ft-sut">
-        <b>Piercing</b>
+        <b lang="en">Piercing</b>
         <a href="piercing.html">Alanya Piercing</a>
         <a href="piercing.html">Helix Piercing Alanya</a>
         <a href="piercing.html">Kulak Piercing Çeşitleri</a>
@@ -531,7 +531,7 @@
   </div>
 </footer>
 
-<script src="site.js"></script>
+<script src="site.js?v=2812c"></script>
 <script>
 /* ======================================================================
    HİJYEN — içerik
@@ -541,25 +541,25 @@
 
 var SUREC = [
   {b:'Kabin ve Yüzey Temizliği', ic:'<svg viewBox="0 0 24 24"><rect x="4.4" y="9.4" width="15.2" height="10.2" rx="2.4"/><path d="M8.4 9.4V6.2a2 2 0 0 1 2-2h3.2a2 2 0 0 1 2 2v3.2"/><path d="M9.4 13.4h5.2"/></svg>',
-   m:'Her müşteriden sonra koltuk, çalışma tezgâhı, lamba kolu ve kapı kolu <b>Yüzey Dezenfektanıyla</b> siliniyor. Koltuk tek kullanımlık örtüyle kaplanıyor, örtü sizin önünüzde açılıyor.',
+   m:'Her Müşteriden Sonra Koltuk, Çalışma Tezgâhı, Lamba Kolu ve Kapı Kolu <b>Yüzey Dezenfektanıyla</b> Siliniyor. Koltuk Tek Kullanımlık Örtüyle Kaplanıyor, Örtü Sizin Önünüzde Açılıyor.',
    et:['Her Müşteriden Sonra','Önünüzde Yapılır']},
   {b:'Artist Hazırlığı', ic:'<svg viewBox="0 0 24 24"><path d="M8 11.4V5.8a1.5 1.5 0 0 1 3 0v5M11 10.4V4.6a1.5 1.5 0 0 1 3 0v5.8M14 10.8V6.4a1.5 1.5 0 0 1 3 0v7.4c0 3.6-2.2 6.4-5.4 6.4-3 0-4.6-1.8-5.6-4.2L5 12.6a1.5 1.5 0 0 1 2.6-1.4z"/></svg>',
-   m:'Artist ellerini <b>Cerrahi Sabunla</b> Yıkar, Dezenfektan Uygular ve <b>Nitril Eldiven</b> giyer. Lateks alerjisi bildirenlerde lateks hiçbir aşamada kullanılmaz. Eldiven işlem sırasında kirlenirse değiştirilir.',
+   m:'Artist Ellerini <b>Cerrahi Sabunla</b> Yıkar, Dezenfektan Uygular ve <b>Nitril Eldiven</b> Giyer. Lateks Alerjisi Bildirenlerde Lateks Hiçbir Aşamada Kullanılmaz. Eldiven İşlem Sırasında Kirlenirse Değiştirilir.',
    et:['Nitril Eldiven','Lateks Alternatifi Var']},
   {b:'Malzeme Açılışı', ic:'<svg viewBox="0 0 24 24"><path d="M4.4 8.6l7.6-4 7.6 4-7.6 4z"/><path d="M4.4 8.6v7l7.6 4 7.6-4v-7"/><path d="M12 12.6v7"/></svg>',
-   m:'İğne, kartuş, mürekkep kabı ve aplikatörler <b>Kapalı Steril Ambalajından Önünüzde Açılır</b>. Ambalajın üzerinde son kullanma tarihi ve sterilizasyon göstergesi bulunur. Açılmış bir paketi kabul etmek zorunda değilsiniz.',
+   m:'İğne, Kartuş, Mürekkep Kabı ve Aplikatörler <b>Kapalı Steril Ambalajından Önünüzde Açılır</b>. Ambalajın Üzerinde Son Kullanma Tarihi ve Sterilizasyon Göstergesi Bulunur. Açılmış Bir Paketi Kabul Etmek Zorunda Değilsiniz.',
    et:['Önünüzde Açılır','Son Kullanma Tarihli']},
   {b:'Cilt Hazırlığı', ic:'<svg viewBox="0 0 24 24"><path d="M12 3.4c3.4 4 5.4 6.6 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-2.8 2-5.4 5.4-9.4z"/><path d="M9.6 13.4a2.4 2.4 0 0 0 2.4 2.4"/></svg>',
-   m:'İşlem yapılacak bölge <b>Tek Kullanımlık Jiletle</b> traş edilir, antiseptik solüsyonla temizlenir. Şablon tek kullanımlık transfer kâğıdıyla uygulanır.',
+   m:'İşlem Yapılacak Bölge <b>Tek Kullanımlık Jiletle</b> Traş Edilir, Antiseptik Solüsyonla Temizlenir. Şablon Tek Kullanımlık Transfer Kâğıdıyla Uygulanır.',
    et:['Tek Kullanımlık Jilet','Antiseptik']},
   {b:'İşlem', ic:'<svg viewBox="0 0 24 24"><path d="M4 20l5-5M9.5 14.5l-1.4-1.4M19.6 4.4l-6.4 6.4 1.4 1.4 6.4-6.4z"/><path d="M12.8 7.2l4 4"/></svg>',
-   m:'Makine <b>Bariyer Filmiyle</b> Kaplanır, Kablo ve Pedal Örtülür. Mürekkep Her Müşteri için Ayrı Kaba Dökülür, Kalan Mürekkep <b>Asla Şişeye Geri Konmaz</b>, atılır.',
+   m:'Makine <b>Bariyer Filmiyle</b> Kaplanır, Kablo ve Pedal Örtülür. Mürekkep Her Müşteri İçin Ayrı Kaba Dökülür, Kalan Mürekkep <b>Asla Şişeye Geri Konmaz</b>, Atılır.',
    et:['Bariyer Film','Mürekkep Geri Dönmez']},
   {b:'Atık ve Sterilizasyon', ic:'<svg viewBox="0 0 24 24"><path d="M5.4 7.4h13.2l-1 12.2a1.6 1.6 0 0 1-1.6 1.4H8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M3.6 7.4h16.8M9.4 7.4V4.6h5.2v2.8"/><path d="M10 11.4v5.4M14 11.4v5.4"/></svg>',
-   m:'İğneler delici-kesici tıbbi atık kutusuna atılır, kutular lisanslı firmayla imha edilir. Tekrar kullanılan metal parçalar ultrasonik temizlikten sonra <b>134°C Otoklavda</b> sterilize edilir; her çevrimde gösterge şeridi saklanır.',
+   m:'İğneler Delici-kesici Tıbbi Atık Kutusuna Atılır, Kutular Lisanslı Firmayla İmha Edilir. Tekrar Kullanılan Metal Parçalar Ultrasonik Temizlikten Sonra <b>134°C Otoklavda</b> Sterilize Edilir; Her Çevrimde Gösterge Şeridi Saklanır.',
    et:['Tıbbi Atık','134°C Otoklav','Kayıt Tutulur']},
   {b:'Kapatma ve Bakım', ic:'<svg viewBox="0 0 24 24"><path d="M12 3.6l7.2 3.2v5.4c0 3.8-3 6.6-7.2 7.8-4.2-1.2-7.2-4-7.2-7.8V6.8z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>',
-   m:'Bölge steril örtüyle kapatılır. Kendi dilinizde yazılı bakım talimatı ve bakım seti verilir. <b>30 Gün Boyunca</b> mesajla takip ederiz; kızarıklık, akıntı ya da şüpheli bir durumda hemen yanıt veririz.',
+   m:'Bölge Steril Örtüyle Kapatılır. Kendi Dilinizde Yazılı Bakım Talimatı ve Bakım Seti Verilir. <b>30 Gün Boyunca</b> Mesajla Takip Ederiz; Kızarıklık, Akıntı ya da Şüpheli Bir Durumda Hemen Yanıt Veririz.',
    et:['9 Dilde Talimat','30 Gün Takip']}
 ];
 
@@ -573,19 +573,19 @@ document.getElementById('surec').innerHTML = SUREC.map(function(a, i){
 
 var MALZEME = [
   {b:'İğne ve Kartuş', tek:true,
-   m:'Steril Ambalajlı, Tek Kullanımlık. Her Müşteri için Yeni Açılır, İşlem Sonunda Tıbbi Atık Kutusuna Gider.',
+   m:'Steril Ambalajlı, Tek Kullanımlık. Her Müşteri İçin Yeni Açılır, İşlem Sonunda Tıbbi Atık Kutusuna Gider.',
    ic:'<svg viewBox="0 0 24 24"><path d="M4 20l5-5M9.5 14.5l-1.4-1.4M19.6 4.4l-6.4 6.4 1.4 1.4 6.4-6.4z"/><path d="M12.8 7.2l4 4"/></svg>'},
   {b:'Nitril Eldiven', tek:true,
-   m:'Lateks İçermez. Alerjisi Olanlar için Güvenli. Kirlendiğinde İşlem Ortasında da Değiştirilir.',
+   m:'Lateks İçermez. Alerjisi Olanlar İçin Güvenli. Kirlendiğinde İşlem Ortasında da Değiştirilir.',
    ic:'<svg viewBox="0 0 24 24"><path d="M7 20.4V9.6a1.6 1.6 0 0 1 3.2 0V4.8a1.6 1.6 0 0 1 3.2 0v4.8a1.6 1.6 0 0 1 3.2 0v3.2l-1 7.6z"/></svg>'},
   {b:'Mürekkep', tek:true,
-   m:'AB Uyumlu, Vegan Sertifikalı. Her Müşteri için Ayrı Kaba Dökülür, Artan Mürekkep Şişeye Geri Konmaz.',
+   m:'AB Uyumlu, Vegan Sertifikalı. Her Müşteri İçin Ayrı Kaba Dökülür, Artan Mürekkep Şişeye Geri Konmaz.',
    ic:'<svg viewBox="0 0 24 24"><path d="M8.4 3.6h7.2v3.2l2.4 3.6v8.4a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 18.8v-8.4l2.4-3.6z"/><path d="M6 13.6h12"/></svg>'},
   {b:'Bariyer Film', tek:true,
    m:'Makine, Kablo, Pedal ve Lamba Kolu Örtülür. İşlem Bitince Sökülür ve Atılır.',
    ic:'<svg viewBox="0 0 24 24"><rect x="3.4" y="5.4" width="17.2" height="13.2" rx="2.4"/><path d="M3.4 9.4h17.2M8.4 9.4v9.2"/></svg>'},
   {b:'Otoklav', tek:false,
-   m:'134°C Buhar Sterilizasyonu. Metal Tutacaklar ve Aletler için. Her Çevrimin Gösterge Şeridi Dosyalanır.',
+   m:'134°C Buhar Sterilizasyonu. Metal Tutacaklar ve Aletler İçin. Her Çevrimin Gösterge Şeridi Dosyalanır.',
    ic:'<svg viewBox="0 0 24 24"><rect x="3.6" y="6.4" width="16.8" height="12" rx="2.6"/><circle cx="9" cy="12.4" r="2.6"/><path d="M14.4 10h3.2M14.4 13.2h3.2M14.4 16h2"/></svg>'},
   {b:'Ultrasonik Temizleyici', tek:false,
    m:'Otoklava Girmeden Önce Aletlerin Mekanik Temizliği. Gözle Görülmeyen Kalıntıları Çözer.',
@@ -621,13 +621,13 @@ document.getElementById('haklar').innerHTML = HAKLAR.map(function(h){
 
 var BELGELER = [
   {b:'İşyeri Açma ve Çalışma Ruhsatı',
-   m:'Alanya Belediyesi. Dövme ve Piercing Faaliyeti için Verilen Ruhsat.',
+   m:'Alanya Belediyesi. Dövme ve Piercing Faaliyeti İçin Verilen Ruhsat.',
    ic:'<svg viewBox="0 0 24 24"><path d="M14 3.4H6.6A1.6 1.6 0 0 0 5 5v14a1.6 1.6 0 0 0 1.6 1.6h10.8A1.6 1.6 0 0 0 19 19V8.4z"/><path d="M14 3.4V8.4h5"/><path d="M8.4 13h7.2M8.4 16.2h4.4"/></svg>'},
   {b:'Hijyen Eğitimi Belgesi',
    m:'Üç Artistin de Hijyen Eğitimi Sertifikası Bulunur. Yenileme Tarihleri Takip Edilir.',
    ic:'<svg viewBox="0 0 24 24"><circle cx="12" cy="9.4" r="5"/><path d="M8.4 13.8L7 20.6l5-2.4 5 2.4-1.4-6.8"/></svg>'},
   {b:'Tıbbi Atık Sözleşmesi',
-   m:'Lisanslı Firma ile Düzenli Toplama Sözleşmesi. Tutanaklar Dosyalanır.',
+   m:'Lisanslı Firma İle Düzenli Toplama Sözleşmesi. Tutanaklar Dosyalanır.',
    ic:'<svg viewBox="0 0 24 24"><path d="M5.4 7.4h13.2l-1 12.2a1.6 1.6 0 0 1-1.6 1.4H8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M3.6 7.4h16.8M9.4 7.4V4.6h5.2v2.8"/></svg>'},
   {b:'Otoklav Bakım Kayıtları',
    m:'Cihazın Periyodik Bakımı ve Her Çevrimin Gösterge Kayıtları Saklanır.',

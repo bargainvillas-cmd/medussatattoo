@@ -239,7 +239,7 @@ window.medussaDilYolu = function(yeni){
     dur();
   });
 
-  /* 24.12 — "Orijinali göster" açıp kapatan düğme buradan kaldırıldı.
+  /* 24.12 — "Orijinali Göster" açıp kapatan düğme buradan kaldırıldı.
      Artık .yk-ac bir bağlantı: Google'daki yorum listesini yeni sekmede
      açar. Tıklanınca kayan şerit dursun, dönen slider okuyanı kaçırmasın. */
   ray.addEventListener('click', function(e){
@@ -490,6 +490,16 @@ window.medussaDilYolu = function(yeni){
     // :has desteklemeyen motorlar icin yedek: body'ye sinif ekle.
     // CSS tarafi body:has(.dil-serit.acik) ile ayni dolguyu verir.
     document.body.classList.add('serit-var');
+    // 28.12: serit, randevu "Devam" dugmesini ortuyordu. Seridin gercek
+    // yuksekligi CSS'e verilir; alta yapisik dugmeler onun ustune cikar.
+    var olc = function(){
+      if(serit.offsetHeight) document.documentElement.style.setProperty('--serit-h', serit.offsetHeight + 'px');
+    };
+    olc(); window.addEventListener('resize', olc);
+    kapat.addEventListener('click', function(){
+      window.removeEventListener('resize', olc);
+      document.documentElement.style.removeProperty('--serit-h');
+    });
   }
   if(document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', kur);
@@ -518,4 +528,18 @@ window.medussaDilYolu = function(yeni){
   document.addEventListener('click', sonra);
   if(window.MutationObserver) new MutationObserver(sonra).observe(document.body, {childList:true, subtree:true});
   diz();
+})();
+
+/* 28.12: telefonda alt alta iki dugmenin ikonlari ayni dikey cizgide (yazilar oynamaz) */
+(function ikonHizala(){
+  function uygula(){
+    document.querySelectorAll('.slide .acts').forEach(function(a){
+      var ik = a.querySelectorAll('a.btn > .ic'); if(ik.length < 2) return;
+      ik[1].style.position = 'relative'; ik[1].style.left = '0px';
+      if(innerWidth > 600) return;
+      ik[1].style.left = (ik[0].offsetLeft - ik[1].offsetLeft) + 'px';
+    });
+  }
+  uygula(); addEventListener('resize', uygula);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(uygula);
 })();

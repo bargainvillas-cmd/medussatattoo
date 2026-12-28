@@ -53,8 +53,8 @@ def uret_dil(kod, sozluk, rapor=True):
             pass  # iskelet dışarıdaysa dokunma
 
         # 2) ortak dosyalar bir üst klasörde
-        s = s.replace('href="site.css"', 'href="../site.css"')
-        s = s.replace('src="site.js"',   'src="../site.js"')
+        s = re.sub(r'href="(site\.css(?:\?v=\w+)?)"', r'href="../\1"', s)
+        s = re.sub(r'src="((?:site|talep-karti)\.js(?:\?v=\w+)?)"', r'src="../\1"', s)
         s = s.replace('src="foto/',      'src="../foto/')
         s = s.replace('href="foto/',     'href="../foto/')
 
@@ -84,7 +84,7 @@ def uret_dil(kod, sozluk, rapor=True):
                            lambda m, c=ceviri: c.replace("'", "\\'"), s)
 
         # çok satıra sarılmış paragraflar: boşluk farkını yok sayarak dene
-        # 24.12: eşik 40'tı; ", atılır." / "Artist ellerini" gibi satır arasına
+        # 24.12: eşik 40'tı; ", Atılır." / "Artist Ellerini" gibi satır arasına
         # bölünmüş kısa parçalar hiç çevrilmiyordu. (>)...(<) çapası tam metin
         # düğümü şartı koyduğu için kısa metinde de güvenli.
         for tr, ceviri in ciftler:
@@ -113,6 +113,10 @@ def uret_dil(kod, sozluk, rapor=True):
             kacik = tr.replace("'", "\\'")
             if kacik != tr and kacik in s:
                 s = s.replace(kacik, ceviri.replace("'", "\\'"))
+
+        # 28.12: Turkcede buyuk harf icin konan lang=en, ceviri baska dile donunce kalmasin
+        if kod != 'tr':
+            s = re.sub(r'<b lang="en">(?!Piercing<)', '<b>', s)
 
         if kod == 'en':
             s = re.sub(r'(>\s*)4,7(?=\s*(<|·))', lambda m: m.group(1) + '4.7', s)

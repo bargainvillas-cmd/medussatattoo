@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=2812c">
 <style>
 /* ===== RANDEVU AKIŞI ===== */
 .rv-sayfa{padding:var(--s6) 0 var(--s7);background:var(--bg-soft);min-height:70vh;}
@@ -333,6 +333,18 @@
 .akis .ak:first-child .n{padding-left:1px;}.akis b{font-size:14.5px;}.akis .ak div span{font-size:13px;margin-top:2px;}
 #s4 .oz-not{background:#fff;border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 1px 2px rgba(31,27,46,.06),0 4px 10px rgba(31,27,46,.10);padding:20px 16px;color:#5313AE;text-align:center;}
 #s4 .oz-not p{margin:0;color:#5313AE;text-wrap:balance;}#s4 .oz-not b{color:#5313AE;}
+
+/* ---------- 28.12: talep karti ---------- */
+.foto-sat{display:flex;flex-direction:column;align-items:center;gap:var(--s3);margin-top:var(--s4);text-align:center;}
+.foto-sat [hidden],.kart-alan[hidden]{display:none;}
+.foto-kutu{display:flex;flex-direction:column;align-items:center;gap:var(--s3);}
+.foto-kutu img{max-width:200px;max-height:200px;border-radius:12px;border:1px solid var(--line-strong);display:block;}
+.kart-alan{display:flex;flex-direction:column;align-items:center;gap:var(--s3);margin-top:var(--s5);text-align:center;}
+.kart-alan p{margin:0;max-width:34ch;font-size:13.5px;line-height:1.55;color:var(--ink);text-wrap:balance;}
+.kart-alan img{width:240px;max-width:100%;border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow-up);display:block;}
+.bitti-dg .dg,.foto-sat .dg,.kart-alan .dg{width:280px;max-width:100%;height:48px;margin:0;}
+#s5 .bitti-dg{flex-direction:column;align-items:center;}
+#s5 .bitti-dg .dg{text-decoration:none;}
 </style>
 <!-- SEO:BAS -->
 <title>Tattoo Termin In Alanya Buchen | Medussa Tattoo</title>
@@ -568,7 +580,7 @@
             </div>
             <div class="al genis">
               <label for="fikir">Das Motiv, das Sie im Kopf Haben</label>
-              <textarea id="fikir" maxlength="800" placeholder="Schreiben Sie, was Ihnen vorschwebt. Wenn Sie ein Referenzbild haben, können Sie es nach der Terminbestätigung per WhatsApp schicken."></textarea>
+              <textarea id="fikir" maxlength="800" placeholder="Schreiben Sie, was Ihnen vorschwebt. Ein Referenzfoto können Sie unten hinzufügen."></textarea>
               <span class="ipuc">Ihr Tätowierer Liest das Vor Dem Termin und Ruft An, Falls Etwas zu Klären ist.</span>
               <div class="dikte-sat" id="dikteSat" hidden>
                 <button type="button" class="dg dikte" id="dikte" aria-pressed="false" data-yaz="Text Diktieren" data-dur="Stoppen" data-engel="Mikrofon Blockiert. Bitte in den Browsereinstellungen Erlauben." data-hata="Spracheingabe Fehlgeschlagen. Bitte Erneut Versuchen.">
@@ -577,6 +589,11 @@
                 </button>
                 <span class="dikte-not" id="dikteNot" role="status">Ihre Stimme Kann vom Spracherkennungsdienst Ihres Browsers Verarbeitet Werden.</span>
               </div>
+            <div class="foto-sat">
+              <input type="file" id="foto" accept="image/*" hidden>
+              <button type="button" class="dg" id="fotoSec">Referenzfoto Hinzufügen (Optional)</button>
+              <div class="foto-kutu" id="fotoKutu" hidden><img id="fotoOn" alt=""><button type="button" class="dg" id="fotoSil">Foto Entfernen</button></div>
+            </div>
             </div>
           </div>
 
@@ -649,6 +666,14 @@
                 <span class="ic"><svg class="wa-sim" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" stroke="none" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.7L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2z"/><path fill="#fff" stroke="none" d="M9.3 7.1c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.2 2.4.9 2.9.7 3.4.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3l-1.9-.9c-.3-.1-.5-.2-.7.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2z"/></svg></span>
                 <span>Per WhatsApp Senden</span>
               </a>
+              
+            </div>
+            <div class="kart-alan" id="kartAlan" data-baslik="Anfragekarte" hidden>
+              <p>Senden Sie Dann Das Kartenbild In Denselben Chat.</p>
+              <img id="kartOn" alt="Anfragekarte">
+              <button type="button" class="dg birincil" id="kartGonder">Kartenbild Senden</button>
+            </div>
+            <div class="bitti-dg" style="margin-top:var(--s4)">
               <button class="dg" onclick="location.href='anasayfa.html'">Startseite</button>
             </div>
           </div>
@@ -719,7 +744,7 @@
         <a href="portfolyo.html#semboller">Mandala-Tattoo</a>
       </div>
       <div class="ft-sut">
-        <b>Piercing</b>
+        <b lang="en">Piercing</b>
         <a href="piercing.html">Piercing in Alanya</a>
         <a href="piercing.html">Helix Piercing Alanya</a>
         <a href="piercing.html">Arten von Ohrpiercings</a>
@@ -778,7 +803,7 @@
   </div>
 </footer>
 
-<script src="../site.js"></script>
+<script src="../site.js?v=2812c"></script>
 <script>
 /* ======================================================================
    RANDEVU AKIŞI
@@ -864,12 +889,21 @@ function adimlarYaz(){
   }).join('');
 }
 
+/* 28.12: telefonda son adimda once ozet okunur, gonder dugmesi en altta */
+var SON_DG = document.querySelector('#s4 .adim-dg');
+function dugmeYeri(n){
+  if(n === 4 && innerWidth <= 980) document.querySelector('.rv-duzen').appendChild(SON_DG);
+  else document.getElementById('s4').appendChild(SON_DG);
+  SON_DG.hidden = (n !== 4);
+  document.body.classList.toggle('son-adim', n === 4);
+}
 function git(n){
   adim = n;
   for(var i = 1; i <= 5; i++){
     document.getElementById('s' + i).hidden = (i !== n);
   }
   adimlarYaz();
+  dugmeYeri(n);
   if(innerWidth <= 980) kaydir(document.getElementById('adimlar'));
   else window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -1250,6 +1284,7 @@ document.getElementById('bitir').addEventListener('click', function(){
   document.getElementById('waGonder').href = adres;
   window.open(adres, '_blank', 'noopener');
   git(5);
+  kartHazirla();
 });
 
 cizSecimler();
@@ -1424,6 +1459,7 @@ var BAYRAK = {
 })();
 
 </script>
+<script src="../talep-karti.js?v=2812c"></script>
 <script>requestAnimationFrame(function(){document.documentElement.classList.add("rv-hazir");});</script>
 </body>
 </html>

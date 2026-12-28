@@ -1051,3 +1051,120 @@ body a.trust span.nk{color:#fff;}
 /* iletişim: WhatsApp düğmesi okunur yeşil (beyaz yazı 4,5:1) */
 body .il-dug a.ana{background:#178841;border-color:#12743A;}
 body .il-dug a.ana:hover{background:#147A39;}
+/* 28.12: uzun dillerde randevu düğmesinin yazısı dar telefonda taşıyordu */
+@media (max-width:370px){
+  body .cta-top{font-size:0;width:44px;padding:0;justify-content:center;gap:0;}
+  body .cta-top .ic{width:19px;height:19px;margin-right:0;}
+  body .cta-top .ic svg{width:19px;height:19px;}
+}
+@media (min-width:371px) and (max-width:429px){
+  html:is([lang=pl],[lang=nb],[lang=ru],[lang=de]) .cta-top{font-size:11.5px;padding-left:8px;padding-right:8px;}
+  html:is([lang=pl],[lang=nb],[lang=ru],[lang=de]) .cta-top .ic{margin-right:4px;}
+  html:is([lang=pl],[lang=nb],[lang=ru],[lang=de]) .nav > .in{gap:6px;}
+}
+/* 28.12: uzun yorumcu adı "…" ile kesiliyordu; tarih alt satırda durur.
+   Bütün kartlarda aynı olduğu için alt bloklar yine hizalı kalır */
+body .yk-kim{flex-direction:column;align-items:flex-start;gap:2px;}
+body .yk-kim b{max-width:100%;}
+
+/* 28.12: portfolyo — süzgeçler nefes alsın, hepsi aynı boyda ve tek satır yazı */
+@media (min-width:600px){
+  body .suzgecler{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+  body .suzgecler > .cip{flex:0 0 calc((100% - 24px)/3);min-height:44px;padding:0 8px;}
+}
+@media (min-width:900px){ body .suzgecler > .cip{flex-basis:calc((100% - 36px)/4);} }
+@media (min-width:1060px){ body .suzgecler > .cip{flex-basis:200px;} }
+@media (max-width:599px){
+  body .suzgecler{gap:12px;}
+  body .suzgecler > .cip{flex:0 0 172px;font-size:12.5px;gap:5px;padding:0 6px;}
+}
+/* 28.12: portfolyo kartının altı — eşit düğmeler, karta ortalı */
+body .is-et{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 10px;}
+body .is-et .etiketler{display:contents;}
+body .is-et i, body .is-et .takip{flex:0 0 calc((100% - 10px)/2);max-width:150px;width:auto;min-width:0;
+  height:32px;margin:0;padding:0 6px;box-sizing:border-box;justify-content:center;white-space:nowrap;}
+body .is-et .takip span{display:inline;}
+@media (hover:none) and (pointer:coarse){ body .is-et .takip::after{top:-7px;bottom:-7px;} }
+@media (min-width:600px) and (max-width:899px){ body .suzgecler > .cip{font-size:12.5px;gap:5px;padding:0 6px;} }
+
+/* 28.12 aksami — telefon + tablet ikinci tur (gozle inceleme) */
+body:has(.dil-serit.acik){padding-bottom:var(--serit-h,160px);}
+body:has(.dil-serit.acik:not(.menu-acik)) .adim-dg{bottom:var(--serit-h,0px);}
+@media (max-width:1059px){
+  /* ust serit: uc dugme ayni yukseklik */
+  body .nav-ac{width:44px;height:44px;}
+  body .lang-sar .lang{height:44px;}
+}
+@media (max-width:980px){
+  /* alt bilgi: ad, tanitim ve simgeler ayni eksende */
+  body .ft-marka{justify-content:center;}
+  body .ft-ust > p{text-align:center;margin-left:auto;margin-right:auto;}
+}
+@media (min-width:761px) and (max-width:980px){
+  body .uyg-et{margin:0 0 var(--s3);}
+}
+@media (min-width:600px){
+  /* bakim: gun sutunu her satirda ayni genislik, yazilar tek cizgide */
+  body .bk .gun{width:104px;}
+}
+@media (max-width:860px){
+  body .hj-foto img{max-width:420px;margin:0 auto;}
+  body .hj-foto figcaption{text-align:center;margin:0 auto;}
+  body .kp-dg > a{height:48px;min-height:48px;box-sizing:border-box;}
+}
+/* 28.12: kalan uc tasma — hijyen dugmeleri her genislikte ayni boy,
+   piercing bolge dugmeleri ve Rusca suzgec adi sigsin */
+body .kp-dg > a{height:48px;min-height:48px;box-sizing:border-box;}
+@media (min-width:600px) and (max-width:699px){ body .pr-k ul > li{flex:0 0 calc((100% - 8px)/2);} }
+@media (max-width:599px){ body .suzgecler > .cip{padding:0 4px;} }
+/* 28.12: telefon menusu tek sol cizgi (Ana Sayfa, Hijyen, Hakkimizda, Iletisim 12px iceride kaliyordu) */
+body .nav.acik .links > a{padding-left:0;padding-right:0;}
+/* 28.12: kapali gun ve saat soluk degil, ustu cizili ve cercevesiz (silik yazi yok kurali) */
+body .tg:disabled, body .st:disabled{opacity:1;text-decoration:line-through;text-decoration-thickness:1px;background:transparent;border-color:transparent;box-shadow:none;}
+/* 28.12: kapali gun yazisi siyah (silik degil) */
+body .tg:disabled, body .st:disabled{color:var(--ink);}
+/* 28.12: tablet ve telefon — ad, e-posta alanlari da telefon ve tasarim kutusu kadar genis */
+@media (max-width:959px){ body .alanlar > .al{grid-column:1 / -1;} }
+/* 28.12: tablette takvim dev kutular olmasin, adim ekrana sigsin */
+@media (min-width:600px) and (max-width:959px){
+  body .rv-takvim{max-width:460px;margin-left:auto;margin-right:auto;}
+  body .saatler{justify-content:center;}
+}
+/* 28.12: tablette alt cagri dugmeleri basligin sol cizgisinde (saga yasli kaliyordu) */
+@media (min-width:600px) and (max-width:959px){ body .son .in > .acts{justify-content:flex-start;margin-left:0;width:100%;} }
+
+/* ---------- 28.12 mobil istekleri ---------- */
+@media (max-width:600px){
+  body .slide.solid .kicker,body .slide.solid h2,body .slide.solid p.sub{position:relative;top:-72px;}
+  body .slide.solid #kmpFoto ~ .veil{background:rgba(20,12,34,.22);}
+  body .slide.solid{overflow:hidden;}
+  body .slide.solid #kmpFoto[src*="karsilama"]{transform:scale(1.4);transform-origin:top center;}
+  body .slide.solid h2,body .slide.solid p.sub{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65),0 2px 14px rgba(0,0,0,.55);}
+  body .slide.solid .acts>a.btn:not(.gold){background:rgba(20,12,34,.55);}
+}
+@media (max-width:980px){
+  .ozet .oz-bas{text-align:center;}
+  .ozet .oz-sat{flex-direction:column;align-items:center;gap:2px;}
+  .ozet .oz-sat .l{flex:0 0 auto;text-align:center;color:var(--ink);}
+  .ozet .oz-sat .v{flex:0 0 auto;text-align:center;}
+  .ozet .oz-not{text-align:center;}
+  body .rv-duzen > .adim-dg{position:static;margin:0;width:100%;}
+}
+#ozSure::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;}
+
+/* 28.12 son adim: ozet ustte, gonder dugmesi altta sabit */
+@media (max-width:980px){
+  body.son-adim .rv-duzen > .ozet{order:-1;}
+  body.son-adim .rv-duzen > .adim-dg{transform:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;box-shadow:none;border:0;padding:0;}
+  body.son-adim .rv-duzen > .adim-dg::after{display:none;}
+  body.son-adim #bitir{position:fixed;z-index:60;left:var(--s3);right:var(--s3);width:auto;margin:0;
+    bottom:calc(var(--s3) + env(safe-area-inset-bottom,0px));
+    box-shadow:0 0 0 var(--s3) #fff,0 0 22px var(--s3) rgba(31,27,46,.14);}
+  body.son-adim .ozet .oz-ic{padding-bottom:0;}
+  body.son-adim .ozet .oz-sat:last-child{padding-top:22.33px;}
+  body.son-adim{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
+  body.son-adim .dil-serit.acik{display:none;}
+  body.son-adim:has(.dil-serit.acik){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
+}

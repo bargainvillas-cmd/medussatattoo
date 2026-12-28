@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=2812c">
 <style>
 /* ===== PORTFOLYO ===== */
 .pf-ust{padding:var(--s7) 0 var(--s5);text-align:center;}
@@ -474,7 +474,7 @@
   </div>
 </footer>
 
-<script src="../site.js"></script>
+<script src="../site.js?v=2812c"></script>
 <script>
 /* ======================================================================
    PORTFOLYO
@@ -764,6 +764,7 @@ function suzgecYaz(){
   document.querySelectorAll('#suzgecler .cip').forEach(function(b){
     b.addEventListener('click', function(){
       secili = this.dataset.t;
+      history.replaceState(null, '', secili === 'hepsi' ? location.pathname + location.search : '#' + secili);
       gosterilen = 0;
       document.getElementById('isler').innerHTML = '';
       suzgecYaz(); ekle();
@@ -856,8 +857,47 @@ var ucGozlemci = new IntersectionObserver(function(g){
 }, {rootMargin: '900px 0px'});
 ucGozlemci.observe(document.getElementById('yukleUcu'));
 
+/* 28.12: ana sayfa, stiller ve alt bilgi bağlantıları portfolyo.html#cicek
+   biçiminde gelir; adresteki kategori okunmadığı için "Kaikki" açılıyordu. */
+function capaSec(){
+  var k = location.hash.slice(1);
+  if(k === 'hepsi' || !TEMA_AD[k]) return false;
+  secili = k;
+  return true;
+}
+function izgarayaGit(davranis){
+  var cubuk = document.querySelector('.suz-bar');
+  var alan  = document.querySelector('.pf-alan');
+  if(cubuk) cubuk.classList.remove('gizli');
+  var mY = parseInt(getComputedStyle(document.documentElement)
+             .getPropertyValue('--menu-y'), 10) || 65;
+  var cY = cubuk ? cubuk.offsetHeight : 0;
+  var hedef = alan.getBoundingClientRect().top + window.pageYOffset - mY - cY - 14;
+  window.scrollTo({top: Math.max(0, hedef), behavior: davranis});
+  /* telefonda süzgeç satırı yana kayar ve aşağı inince gizlenir:
+     seçili kategori ekranda görünsün */
+  setTimeout(function(){
+    var ray = document.getElementById('suzgecler');
+    var sec = ray.querySelector('.cip.on');
+    if(sec){
+      var r = ray.getBoundingClientRect(), c = sec.getBoundingClientRect();
+      ray.scrollLeft += c.left - r.left - (r.width - c.width) / 2;
+    }
+    if(cubuk) cubuk.classList.remove('gizli');
+  }, davranis === 'smooth' ? 800 : 400);
+}
+var capadan = capaSec();
 suzgecYaz();
 ekle();
+if(capadan) window.addEventListener('load', function(){
+  setTimeout(function(){ izgarayaGit('instant'); }, 60);
+});
+window.addEventListener('hashchange', function(){
+  if(!capaSec()) return;
+  gosterilen = 0;
+  document.getElementById('isler').innerHTML = '';
+  suzgecYaz(); ekle(); izgarayaGit('smooth');
+});
 
 /* ------------------------------------------------------------------
    SÜZGEÇ ÇUBUĞU — aşağı kaydırınca gizlenir, yukarı kaydırınca gelir

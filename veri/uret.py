@@ -47,7 +47,7 @@ DIL_AD = {
        'da':'tanskasta','no':'norjasta','sv':'ruotsista','pl':'puolasta','cs':'tšekistä','uk':'ukrainasta'},
 }
 
-DEVAM = {'tr':'Devamını oku','en':'Read more','da':'Læs mere','ru':'Читать далее',
+DEVAM = {'tr':'Devamını Oku','en':'Read more','da':'Læs mere','ru':'Читать далее',
          'de':'Mehr lesen','sv':'Läs mer','no':'Les mer','fi':'Lue lisää','pl':'Czytaj dalej'}
 
 def yorum_metni(y):
@@ -70,9 +70,9 @@ def yorum_metni(y):
 
 SOZ = {
  'tr': dict(baslik="Müşterilerimiz Ne Diyor?",
-            alt="Google'daki %d yorumun tamamı burada — düzenlenmeden, filtrelenmeden." % TOPLAM_YORUM,
-            yorum="Google Yorumu", gor="Google'da Gör", onceki="Önceki yorum", sonraki="Sonraki yorum",
-            cevrildi="%s çevrildi", orjAc="Orijinali göster", orjKapa="Orijinali gizle",
+            alt="Google'daki %d Yorumun Tamamı Burada — Düzenlenmeden, Filtrelenmeden." % TOPLAM_YORUM,
+            yorum="Google Yorumu", gor="Google'da Gör", onceki="Önceki Yorum", sonraki="Sonraki Yorum",
+            cevrildi="%s çevrildi", orjAc="Orijinali Göster", orjKapa="Orijinali Gizle",
             puanlama="Puan",
             yildiz='%d / 5 Yıldız'),
  'en': dict(baslik="What Our Clients Say",
@@ -159,7 +159,7 @@ def kart(y, i):
                  % DEVAM.get(DIL, 'Read more'))
     if cev:
         # 24.12: kartta iki şey yazıyordu — "İngilizceden çevrildi" etiketi ve
-        # ayrıca "Orijinali göster" düğmesi. Tek link yeter: yorum zaten
+        # ayrıca "Orijinali Göster" düğmesi. Tek link yeter: yorum zaten
         # sayfanın dilinde, altında tek bir "Orijinalini Gör" bağlantısı durur.
         # Hangi dilden çevrildiği bilgisi linkin aria-label'ında kalır:
         # ekranda yer kaplamaz ama ekran okuyucu ve arama motoru görür.
