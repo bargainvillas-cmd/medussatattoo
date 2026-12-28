@@ -1,3 +1,17 @@
+/* 28.12 — betiğin yazdığı metinler sayfa dilinde */
+var MS_METIN = {
+  tr:['Geçişi Başlat','Geçişi Durdur','Kısalt','Devamını Oku'],
+  en:['Start Slideshow','Pause Slideshow','Show Less','Read More'],
+  sv:['Starta Bildspelet','Pausa Bildspelet','Visa Mindre','Läs Mer'],
+  nb:['Start Lysbildefremvisning','Sett Lysbildefremvisning På Pause','Vis Mindre','Les Mer'],
+  da:['Start Diasshow','Sæt Diasshow På Pause','Vis Mindre','Læs Mere'],
+  fi:['Käynnistä Diaesitys','Keskeytä Diaesitys','Näytä Vähemmän','Lue Lisää'],
+  ru:['Запустить Слайд-шоу','Остановить Слайд-шоу','Свернуть','Читать Далее'],
+  de:['Diashow Starten','Diashow Anhalten','Weniger Anzeigen','Mehr Lesen'],
+  pl:['Uruchom Pokaz','Wstrzymaj Pokaz','Zwiń','Czytaj Więcej'],
+};
+function msM(i){ return (MS_METIN[document.documentElement.lang] || MS_METIN.en)[i]; }
+
 /* =====================================================================
    MEDUSSA WEB — ortak davranış
    Dil menüsü, mobil menü, slider. Elemanı olmayan sayfada sessizce durur.
@@ -64,7 +78,7 @@
   function durdur(d){
     duruk=d;
     picon.innerHTML = d ? '<path d="M8.5 5.5l9 6.5-9 6.5z"/>' : '<path d="M9.5 5.5v13M14.5 5.5v13"/>';
-    pauseBtn.setAttribute('aria-label', d ? 'Geçişi başlat' : 'Geçişi durdur');
+    pauseBtn.setAttribute('aria-label', msM(d ? 0 : 1));
     if(d){ clearInterval(timer); cancelAnimationFrame(raf); }
     else { kur(); cizgi(); }
   }
@@ -145,6 +159,7 @@ window.medussaDilYolu = function(yeni){
       list=document.getElementById('langList'),
       kod=document.getElementById('langKod');
   if(!btn||!list) return;
+  if(kod && btn.getAttribute('aria-label')) btn.setAttribute('aria-label', kod.textContent.trim() + ' – ' + btn.getAttribute('aria-label'));
   function kapat(){ list.classList.remove('acik'); btn.setAttribute('aria-expanded','false'); }
   btn.addEventListener('click',function(e){
     e.stopPropagation();
@@ -220,7 +235,7 @@ window.medussaDilYolu = function(yeni){
     if(!v) return;
     var kart = v.closest('.yk'), acik = kart.classList.toggle('acik');
     v.setAttribute('aria-expanded', String(acik));
-    v.textContent = acik ? 'Kısalt' : 'Devamını oku';
+    v.textContent = msM(acik ? 2 : 3);
     dur();
   });
 
@@ -479,4 +494,28 @@ window.medussaDilYolu = function(yeni){
   if(document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', kur);
   else kur();
+})();
+
+/* 28.12 — eksik kalan son satır ortalanır (telefon, tablet) */
+(function(){
+  var SEC = '.pr-izgara,#isler.izgara,.ar-izgara,.belgeler,.gc-kim,.haklar,.st-izgara,.bk-yapma ul,#bolgeler';
+  function diz(){
+    document.querySelectorAll(SEC).forEach(function(g){
+      [].forEach.call(g.children, function(c){ c.style.translate = ''; });
+      var cs = getComputedStyle(g);
+      if(innerWidth >= 1200 || cs.display !== 'grid') return;
+      var k = [].filter.call(g.children, function(c){ return c.offsetParent !== null; });
+      var kol = cs.gridTemplateColumns.split(' ').filter(function(x){ return parseFloat(x) > 0; });
+      var r = k.length % kol.length;
+      if(kol.length < 2 || !r) return;
+      var kay = (kol.length - r) * (parseFloat(kol[0]) + (parseFloat(cs.columnGap) || 0)) / 2;
+      k.slice(-r).forEach(function(c){ c.style.translate = kay + 'px 0'; });
+    });
+  }
+  var bekle;
+  function sonra(){ clearTimeout(bekle); bekle = setTimeout(diz, 60); }
+  addEventListener('load', diz); addEventListener('resize', sonra);
+  document.addEventListener('click', sonra);
+  if(window.MutationObserver) new MutationObserver(sonra).observe(document.body, {childList:true, subtree:true});
+  diz();
 })();

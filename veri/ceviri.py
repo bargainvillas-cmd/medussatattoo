@@ -114,6 +114,9 @@ def uret_dil(kod, sozluk, rapor=True):
             if kacik != tr and kacik in s:
                 s = s.replace(kacik, ceviri.replace("'", "\\'"))
 
+        if kod == 'en':
+            s = re.sub(r'(>\s*)4,7(?=\s*(<|·))', lambda m: m.group(1) + '4.7', s)
+
         # 4) aktif dil göstergesi
         s = s.replace('<span id="langKod">TR</span>',
                       '<span id="langKod">%s</span>' % kod.upper(), 1)

@@ -117,6 +117,7 @@
     <a class="cta-top" href="randevu.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10.2h16.8"/><path d="M8.3 3.4v3.5M15.7 3.4v3.5"/><path d="M8.6 14.2l2 2 4.4-4.4"/></svg></span>Book Tid</a>
   </div>
 </header>
+<main>
 
 <!-- SLIDER -->
 <section class="slider" id="slider" aria-roledescription="carousel" aria-label="Fremhævet">
@@ -145,18 +146,19 @@
     </article>
 
     <article class="slide solid" data-sure="4000">
+      <img id="kmpFoto" src="../foto/studyo-ic-mekan-model-duvari.jpg" alt="" decoding="async">
       <div class="veil"></div>
       <div class="takvim" aria-hidden="true">
-        <span class="ay">December</span>
-        <span class="gun">27</span>
+        <span class="ay" id="kmpAy"></span>
+        <span class="gun" id="kmpGun"></span>
         <span class="not">Sidste Dag</span>
       </div>
       <div class="copy"><div class="inner">
-        <span class="kicker gold buyuk"><span class="ki"><svg viewBox="0 0 24 24"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="3.2"/><path d="M3.4 10.2h17.2"/><path d="M8.2 3.4v3.6M15.8 3.4v3.6"/><path d="M8.4 14.4h2M13.6 14.4h2M8.4 17.4h2"/></svg></span>Denne Uge · Til 27. December</span>
+        <span class="kicker gold buyuk"><span class="ki"><svg viewBox="0 0 24 24"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="3.2"/><path d="M3.4 10.2h17.2"/><path d="M8.2 3.4v3.6M15.8 3.4v3.6"/><path d="M8.4 14.4h2M13.6 14.4h2M8.4 17.4h2"/></svg></span><span id="kmpTarih"></span></span>
         <h2>10 % Rabat på Fine Line-tatoveringer</h2>
         <p class="sub">Gem Kuponen, Vælg Din Tid. Rabatten Gives i Studiet Efter Arbejdet.</p>
         <div class="acts">
-          <a class="btn gold" href="randevu.html">
+          <a class="btn gold" id="kmpKupon" href="randevu.html?kupon=fine10">
             <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9.5V7a1.8 1.8 0 0 1 1.8-1.8h12.4A1.8 1.8 0 0 1 20 7v2.5a2.5 2.5 0 0 0 0 5V17a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 17v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14 8.5l-4 7"/></svg></span>
             Hent Kuponen
           </a>
@@ -164,6 +166,36 @@
         </div>
       </div></div>
     </article>
+<script>
+/* 28.12 — haftalık kampanya: tarih canlı saatten (Türkiye), görsel her hafta değişir */
+var KMP = {
+  tr:['Bu Hafta · Son Gün {d}'],
+  en:['This Week · Until {d}'],
+  sv:['Denna Vecka · Till {d}'],
+  nb:['Denne Uken · Til {d}'],
+  da:['Denne Uge · Til {d}'],
+  fi:['Tällä Viikolla · {d} Asti'],
+  ru:['На Этой Неделе · До {d}'],
+  de:['Diese Woche · Bis {d}'],
+  pl:['W Tym Tygodniu · Do {d}'],
+};
+(function(){
+  var dil = document.documentElement.lang || 'tr';
+  var p = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');
+  var bugun = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+  var pazar = new Date(bugun.getTime() + ((7 - bugun.getUTCDay()) % 7) * 864e5);
+  var yerel = dil === 'en' ? 'en-GB' : dil;
+  function b(s){ return s.charAt(0).toLocaleUpperCase(yerel) + s.slice(1); }
+  function f(o){ o.timeZone = 'UTC'; return new Intl.DateTimeFormat(yerel, o).format(pazar).split(' ').map(b).join(' '); }
+  document.getElementById('kmpTarih').textContent = (KMP[dil] || KMP.en)[0].replace('{d}', f({day:'numeric', month:'long'}));
+  document.getElementById('kmpGun').textContent = pazar.getUTCDate();
+  document.getElementById('kmpAy').textContent = f({month:'long'});
+  var FOTO = ['studyo-ic-mekan-model-duvari','studyo-medusa-rolyefi','studyo-ic-mekan-karsilama','studyo-ic-mekan-piercing-bolumu'];
+  var img = document.getElementById('kmpFoto');
+  var hafta = Math.floor((pazar.getTime() / 864e5) / 7);
+  img.src = img.getAttribute('src').replace(/[^\/]+$/, FOTO[hafta % FOTO.length] + '.jpg');
+})();
+</script>
 
     <article class="slide" data-sure="4000">
       <img src="../foto/alanya-tattoo-studyo-ic-mekan.jpg" alt="Medussa Tattoo-studiet" width="1440" height="560" decoding="async">
@@ -205,7 +237,7 @@
     <button class="pause" id="pause" aria-label="Sæt Visningen på Pause">
       <svg viewBox="0 0 24 24" id="picon"><path d="M9.5 5.5v13M14.5 5.5v13"/></svg>
     </button>
-    <a class="trust" href="#yorumlar" aria-label="Læs Kundeanmeldelser"><span class="yildiz"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg></span><b>4,7</b><span class="nk">·</span><span class="ad">119 Anmeldelser</span><span class="ayr"></span><span class="ad">Siden 2002</span><span class="dis"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></span></a>
+    <a class="trust" href="#yorumlar"><span class="yildiz"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg></span><b>4,7</b><span class="nk">·</span><span class="ad">119 Anmeldelser</span><span class="ayr"></span><span class="ad">Siden 2002</span><span class="dis"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></span></a>
   </div>
 </section>
 
@@ -282,7 +314,7 @@
 </section>
 
 <!-- GERÇEK İŞLER -->
-<section class="sec soft">
+<section class="sec soft" hidden><!-- 28.12: stüdyo fotoğrafları gelene kadar gizli (görseller hazır/stok) -->
   <div class="wrap">
     <div class="sec-head">
       <h2 data-seo="isler">Vores Tatoveringer I Alanya</h2>
@@ -445,6 +477,7 @@
   </div>
 </section>
 
+</main>
 <footer class="foot">
   <div class="wrap">
 

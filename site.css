@@ -968,3 +968,86 @@ body .ml .mt p{align-self:start;}
 
 /* 26.12 SEO: ana başlık H1, eski slogan alt satır */
 .slide p.sl-alt{font-size:var(--f-lg);font-weight:600;color:#fff;margin:0 0 var(--s2);text-shadow:0 1px 8px rgba(0,0,0,.35);}
+
+/* 28.12 — telefon/tablet denetimi düzeltmeleri */
+/* düğme yazıları "…" ile kesilmesin: gerekirse iki satır */
+.cip > .ad{white-space:normal;overflow:visible;text-overflow:clip;text-align:center;line-height:1.2;overflow-wrap:break-word;hyphens:auto;min-width:0;}
+.cip{padding-top:4px;padding-bottom:4px;}
+@media (max-width:1199px){
+  .cip{--cip-y:44px;}
+  .suzgecler .cip{--cip-y:44px;padding-top:0;padding-bottom:0;}
+  .ft-sut a{display:flex;align-items:center;min-height:44px;}
+  .cta-top{white-space:nowrap;}
+}
+
+/* 28.12 — 2. tur: hizalar, dokunma alanları, küçük yazılar */
+@media (max-width:1199px){
+  body .pr-k ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+  body .pr-k ul > li{flex:0 0 calc((100% - 16px)/3);}
+  .tema b{min-height:2.5em;display:flex;align-items:center;}
+  body .hk{align-content:start;align-items:start;}
+  .pause,.nav-ac,.lang,.yrm-ok{position:relative;}
+  .pause::after{content:"";position:absolute;inset:-6px;}
+  .nav-ac::after,.lang::after,.yrm-ok::after{content:"";position:absolute;inset:-3px;}
+  .dot{height:44px;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.34)) center/100% 4px no-repeat;border-radius:0;}
+  .dot:hover,.dot.on{background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.42)) center/100% 4px no-repeat;}
+  .dot i{top:20px;bottom:20px;}
+  .yk-ac,.pr-hij .git,a.trust{min-height:44px;display:inline-flex;align-items:center;}
+  .yk-dev{position:relative;}
+  .yk-dev::after{content:"";position:absolute;left:-6px;right:-6px;top:-13px;bottom:-13px;}
+  body .is-et .takip{min-width:44px;justify-content:center;}
+  body .is-et .takip::after{top:-10px;bottom:-10px;}
+  body .st dt,body .bk .gun .br,body .bl-rz{font-size:11.5px;}
+  .logo .nm small{font-size:11px;letter-spacing:.1em;}
+}
+@media (min-width:600px) and (max-width:959px){
+  body #bolgeler{display:flex;flex-wrap:wrap;justify-content:center;}
+  body #bolgeler > .cip{flex:0 0 calc((100% - 4 * var(--s2))/5);}
+}
+/* telefonda süzgeçler tek satır, yana kayar (eskiden ekranın %40'ını kaplıyordu) */
+@media (max-width:599px){
+  body .suzgecler{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:var(--s2);padding:2px 0;}
+  body .suzgecler::-webkit-scrollbar{display:none;}
+  body .suzgecler > .cip{flex:0 0 auto;--cip-y:44px;padding:0 var(--s3);}
+  body .suzgecler > .cip > .ad{white-space:nowrap;}
+}
+.ml p,.ml h3{min-width:0;overflow-wrap:anywhere;hyphens:auto;}
+body a.trust span.nk{opacity:1;}
+@media (max-width:1199px){
+  body .hk-adres .yol{min-height:44px;}
+  body .dil-serit a.gec{min-height:44px;}
+  body nav.links a{min-height:44px;}
+}
+@media (min-width:371px) and (max-width:429px){ html[lang=de] .cta-top{font-size:11.5px;padding-left:8px;padding-right:8px;gap:4px;} html[lang=de] .nav > .in{gap:6px;} }
+@media (max-width:767px){ a.trust{display:none;} }
+/* açılışta zıplama: sonradan dolan bölümlere yer ayır */
+.adimlar{min-height:32px;}
+.pf-alan{min-height:100vh;}
+@media (max-width:959px){ .rv-kart{min-height:100vh;} }
+@media (max-width:599px){ .suzgecler{min-height:48px;} }
+body a.trust span.nk{color:#fff;}
+@media (max-width:1199px){ body .mbas{min-height:44px;} }
+@media (min-width:600px) and (max-width:900px){ body .ml{column-gap:6px;} }
+/* randevu: seçenekler hazır olmadan gösterme (yarım hâlde görünüp zıplamasın) */
+.rv-duzen{visibility:hidden;animation:rvgor 0s 3s forwards;}
+.rv-hazir .rv-duzen{visibility:visible;animation:none;}
+@keyframes rvgor{to{visibility:visible;}}
+@media (max-width:1199px){
+  body .yrm-ozet a.btn{min-height:44px;}
+  body .nav .logo{min-width:44px;}
+  body .cta-top{min-width:44px;min-height:44px;}
+}
+/* hijyen hakları: ikon, başlığın ilk satırıyla aynı eksende */
+@media (max-width:1199px){ body .hk .ic{margin-top:-6px;} }
+/* haftalık kampanya: yazı fotoğraf üstünde okunsun */
+.slide.solid #kmpFoto ~ .veil{background:linear-gradient(rgba(24,9,82,.84),rgba(46,16,155,.88));}
+/* portfolyo kartı: uzun dillerde etiket ile Takip Et üst üste binmesin */
+@media (max-width:1199px){
+  body .is-et{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
+  body .is-et .etiketler{flex:1 1 140px;min-width:0;justify-content:flex-start;}
+  body .is-et .takip{margin-left:auto;}
+  body .yk.acik .yk-m{flex:0 0 auto;min-height:max-content;height:auto;}
+}
+/* iletişim: WhatsApp düğmesi okunur yeşil (beyaz yazı 4,5:1) */
+body .il-dug a.ana{background:#178841;border-color:#12743A;}
+body .il-dug a.ana:hover{background:#147A39;}

@@ -99,8 +99,9 @@
 .tg:focus-visible{outline:2px solid var(--violet);outline-offset:1px;}
 .tg.on{background:var(--violet);border-color:var(--violet);color:#fff;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22);}
+.tg.on:hover:not(:disabled){background:var(--violet-deep);border-color:var(--violet-deep);}
 .tg:disabled{opacity:.34;cursor:not-allowed;}
-.tg i{width:4px;height:4px;border-radius:999px;background:var(--violet);display:block;}
+.tg i{width:5px;height:5px;border-radius:999px;background:#1B7F3B;display:block;}
 .tg.on i{background:#fff;}
 .tg:disabled i{display:none;}
 
@@ -114,6 +115,7 @@
 .st:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
 .st.on{background:var(--violet);border-color:var(--violet);color:#fff;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22), var(--shadow);}
+.st.on:hover:not(:disabled){background:var(--violet-deep);border-color:var(--violet-deep);}
 .st:disabled{opacity:.34;cursor:not-allowed;text-decoration:line-through;}
 
 /* form alanları */
@@ -1053,6 +1055,21 @@ document.querySelectorAll('[data-git]').forEach(function(b){
   });
 });
 
+/* 28.12 — form uyarıları sayfa dilinde (eskiden 8 dilde Türkçe çıkıyordu) */
+var UYARI = {
+  tr:['Lütfen Adınızı Ve Soyadınızı Yazın.','Lütfen Telefon Numaranızı Yazın.','E-posta Adresi Geçerli Görünmüyor.','Devam Etmek İçin İki Kutuyu Da İşaretlemeniz Gerekiyor.','{c} İçin Numara {n} Haneli Olmalı. Şu An {m} Hane Yazdınız.','Ülke Bulunamadı'],
+  en:['Please Enter Your Full Name.','Please Enter Your Phone Number.','This Email Address Does Not Look Valid.','Please Tick Both Boxes To Continue.','{c} Numbers Have {n} Digits. You Entered {m}.','No Country Found'],
+  sv:['Ange Ditt För- Och Efternamn.','Ange Ditt Telefonnummer.','E-postadressen Verkar Inte Vara Giltig.','Markera Båda Rutorna För Att Fortsätta.','{c}: Numret Ska Ha {n} Siffror. Du Har Skrivit {m}.','Inget Land Hittades'],
+  nb:['Skriv Inn Fornavn Og Etternavn.','Skriv Inn Telefonnummeret Ditt.','E-postadressen Ser Ikke Gyldig Ut.','Kryss Av Begge Boksene For Å Fortsette.','{c}: Nummeret Skal Ha {n} Sifre. Du Har Skrevet {m}.','Fant Ikke Landet'],
+  da:['Skriv Dit For- Og Efternavn.','Skriv Dit Telefonnummer.','E-mailadressen Ser Ikke Gyldig Ud.','Sæt Kryds I Begge Felter For At Fortsætte.','{c}: Nummeret Skal Have {n} Cifre. Du Har Skrevet {m}.','Intet Land Fundet'],
+  fi:['Kirjoita Etu- Ja Sukunimesi.','Kirjoita Puhelinnumerosi.','Sähköpostiosoite Ei Näytä Kelvolliselta.','Valitse Molemmat Ruudut Jatkaaksesi.','{c}: Numerossa Tulee Olla {n} Numeroa. Kirjoitit {m}.','Maata Ei Löytynyt'],
+  ru:['Пожалуйста, Введите Имя И Фамилию.','Пожалуйста, Введите Номер Телефона.','Адрес Электронной Почты Указан Неверно.','Чтобы Продолжить, Отметьте Оба Пункта.','{c}: Номер Должен Содержать {n} Цифр. Вы Ввели {m}.','Страна Не Найдена'],
+  de:['Bitte Geben Sie Vor- Und Nachnamen Ein.','Bitte Geben Sie Ihre Telefonnummer Ein.','Diese E-Mail-Adresse Scheint Ungültig Zu Sein.','Bitte Markieren Sie Beide Kästchen, Um Fortzufahren.','{c}: Die Nummer Muss {n} Ziffern Haben. Sie Haben {m} Eingegeben.','Kein Land Gefunden'],
+  pl:['Wpisz Imię I Nazwisko.','Wpisz Numer Telefonu.','Adres E-mail Wygląda Na Nieprawidłowy.','Zaznacz Oba Pola, Aby Kontynuować.','{c}: Numer Musi Mieć {n} Cyfr. Wpisano {m}.','Nie Znaleziono Kraju'],
+};
+var SAYFA_DILI = document.documentElement.lang || 'tr';
+function uy(i){ return (UYARI[SAYFA_DILI] || UYARI.en)[i]; }
+
 function bilgileriDogrula(){
   var sorun = null;
 
@@ -1060,7 +1077,7 @@ function bilgileriDogrula(){
   var alAd = ad.closest('.al');
   if(ad.value.trim().split(/\s+/).filter(Boolean).length < 2){
     alAd.classList.add('hata');
-    not(alAd, 'Lütfen Adınızı ve Soyadınızı Yazın.');
+    not(alAd, uy(0));
     sorun = sorun || alAd;
   } else { alAd.classList.remove('hata'); }
 
@@ -1068,7 +1085,7 @@ function bilgileriDogrula(){
     var alTel = document.getElementById('tel').closest('.al');
     if(!document.getElementById('tel').value.trim()){
       alTel.classList.add('hata');
-      not(alTel, 'Lütfen Telefon Numaranızı Yazın.');
+      not(alTel, uy(1));
     }
     sorun = sorun || alTel;
   }
@@ -1077,7 +1094,7 @@ function bilgileriDogrula(){
   var alEp = ep.closest('.al');
   if(ep.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ep.value.trim())){
     alEp.classList.add('hata');
-    not(alEp, 'E-posta Adresi Geçerli Görünmüyor.');
+    not(alEp, uy(2));
     sorun = sorun || alEp;
   } else { alEp.classList.remove('hata'); }
 
@@ -1089,7 +1106,7 @@ function bilgileriDogrula(){
       kutular.className = 'onay-uyari';
       kkv.closest('.onay-kutu').insertAdjacentElement('afterend', kutular);
     }
-    kutular.textContent = 'Devam Etmek İçin İki Kutuyu da İşaretlemeniz Gerekiyor.';
+    kutular.textContent = uy(3);
     kutular.hidden = false;
     sorun = sorun || kkv.closest('.onay-kutu');
   } else if(kutular){ kutular.hidden = true; }
@@ -1144,6 +1161,25 @@ function not(al, metin){
 }
 
 /* etiketler sayfadan okunur: mesaj kendiliginden musterinin dilinde olur */
+var KUPON_YAZI = {
+  tr:['Kupon: İnce Çizgi Dövmede %10 · Kod'],
+  en:['Coupon: 10% Off Fine Line · Code'],
+  sv:['Kupong: 10 % På Fine Line · Kod'],
+  nb:['Kupong: 10 % På Fine Line · Kode'],
+  da:['Kupon: 10 % På Fine Line · Kode'],
+  fi:['Kuponki: Fine Line -10 % · Koodi'],
+  ru:['Купон: Fine Line −10 % · Код'],
+  de:['Gutschein: 10 % Auf Fine Line · Code'],
+  pl:['Kupon: Fine Line −10 % · Kod'],
+};
+function kuponSatiri(){
+  if(!/[?&]kupon=fine10/.test(location.search)) return '';
+  var p = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');
+  var g = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+  var s = new Date(g.getTime() + ((7 - g.getUTCDay()) % 7) * 864e5);
+  var iki = function(n){ return (n < 10 ? '0' : '') + n; };
+  return (KUPON_YAZI[document.documentElement.lang] || KUPON_YAZI.en)[0] + ' FINE-' + iki(s.getUTCDate()) + iki(s.getUTCMonth()+1);
+}
 function talepMetni(){
   function yazi(sec){ var e = document.querySelector(sec); return e ? e.textContent.trim() : ''; }
   var satir = ['Medussa Tattoo · ' + yazi('.oz-bas h3') + ' · ' + yazi('#refNo'), ''];
@@ -1159,6 +1195,7 @@ function talepMetni(){
     var deger = id === 'tel' && window.telTam ? window.telTam() : el.value.trim();
     satir.push((et ? et.textContent.trim() + ': ' : '') + deger);
   });
+  if(kuponSatiri()) satir.push(kuponSatiri());
   return satir.join('\n');
 }
 
@@ -1310,14 +1347,14 @@ var BAYRAK = {
     dogrula(false);
   }
   function ciz(filtre){
-    var f = (filtre || '').toLocaleLowerCase('tr');
+    var f = (filtre || '').toLocaleLowerCase(document.documentElement.lang || 'tr');
     var bulunan = ULKELER.filter(function(u){
-      return !f || u.ad.toLocaleLowerCase('tr').indexOf(f) === 0
-             || u.ad.toLocaleLowerCase('tr').indexOf(f) > -1
+      return !f || u.ad.toLocaleLowerCase(document.documentElement.lang || 'tr').indexOf(f) === 0
+             || u.ad.toLocaleLowerCase(document.documentElement.lang || 'tr').indexOf(f) > -1
              || u.k.toLowerCase().indexOf(f) === 0
              || ('+' + u.kod).indexOf(f) === 0 || u.kod.indexOf(f) === 0;
     });
-    if(!bulunan.length){ liste.innerHTML = '<p class="ulke-bos">Ülke Bulunamadı</p>'; return; }
+    if(!bulunan.length){ liste.innerHTML = '<p class="ulke-bos">' + uy(5) + '</p>'; return; }
     liste.innerHTML = bulunan.map(function(u){
       return '<button type="button" role="option" data-k="' + u.k + '"' +
              (u.k === secili.k ? ' class="ok" aria-selected="true"' : ' aria-selected="false"') + '>' +
@@ -1371,10 +1408,9 @@ var BAYRAK = {
       al.classList.add('hata');
       var not = al.querySelector('.hata-not');
       if(!not){ not = document.createElement('span'); not.className = 'hata-not'; al.appendChild(not); }
-      not.textContent = secili.ad + ' İçin Numara ' +
-        (secili.en === secili.boy ? secili.en + ' Haneli Olmalı.'
-                                  : secili.en + '–' + secili.boy + ' Haneli Olmalı.') +
-        ' Şu An ' + n.length + ' Hane Yazdınız.';
+      not.textContent = uy(4).replace('{c}', secili.ad)
+        .replace('{n}', secili.en === secili.boy ? secili.en : secili.en + '–' + secili.boy)
+        .replace('{m}', n.length);
     } else if(tamam || !n.length){
       al.classList.remove('hata');
     }
@@ -1389,5 +1425,6 @@ var BAYRAK = {
 })();
 
 </script>
+<script>requestAnimationFrame(function(){document.documentElement.classList.add("rv-hazir");});</script>
 </body>
 </html>
