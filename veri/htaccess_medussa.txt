@@ -22,5 +22,9 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(self)"
+# sayfalar her açılışta sunucudan sorulsun; telefon eski sayfayı göstermesin
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
 </IfModule>
 # MEDUSSA-SEO:SON

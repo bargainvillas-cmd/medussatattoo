@@ -170,4 +170,4 @@ Sorun veya bekleyen karar varsa satır ⚠️ ile başlar. **Var olan satırlara
 - Elle yalnız dil sayfasını değiştirme: metin sözlüğe girmezse yeniden üretimde Türkçeye döner.
 2026-12-29 01:45 · SITE · Randevu formu: telefonda ilk 3 adimda ozet gizli, otomatik doldurmada cift ulke kodu duzeltildi, ziyaretcinin ulkesi secili ve listede basta, 1-2 harfle arama, secenek araligi 12 px, fotograf dugmelerine ikon (9 dil). 5 kapi temiz. · SIRADAKI: push + sunucu + gercek telefon denemesi
 
-2026-12-30 10:05 · RANDEVU SAYFASI · Tek sayfa akış kilitlendi: alt bölüm, menü ve Book Now yok (yalnız logo + dil); bilgiler otomatik dolunca tasarım kutusuna kayar; son adım yalnız özet (isim + bayrak) + gönder + geri · 9 dil, 5 kapı temiz · SIRADAKİ: gerçek telefonda deneme; aydınlatma metni sayfası yok (Privacy Notice ana sayfaya gidiyor)
+2026-12-30 11:05 · RANDEVU SAYFASI · Bilgiler dolunca tasarim kutusu en uste gelir, altindaki her sey ayni ekranda (Geri/Devam yan yana); .html icin Cache-Control no-cache (yayin_kur.sh uygular) · 9 dil 360x660 olculdu, 5 kapi temiz · SIRADAKI: gercek telefonda deneme
