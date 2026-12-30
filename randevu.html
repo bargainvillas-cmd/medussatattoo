@@ -399,6 +399,47 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TattooParlor","@id":"https://medussatattoo.com/#studyo","name":"Medussa Tattoo Alanya","url":"https://medussatattoo.com/","image":"https://medussatattoo.com/foto/og-medussa-tattoo-alanya.jpg","logo":"https://medussatattoo.com/foto/medussa-tattoo-logo.png","foundingDate":"2002","priceRange":"$$","currenciesAccepted":"TRY, EUR","paymentAccepted":"Nakit, Kredi Kartı, Havale","address":{"@type":"PostalAddress","streetAddress":"Şekerhane Mahallesi, Müftüler Sokak No: 9/1","addressLocality":"Alanya","addressRegion":"Antalya","postalCode":"07400","addressCountry":"TR"},"areaServed":[{"@type":"City","name":"Alanya"},{"@type":"AdministrativeArea","name":"Antalya"}],"sameAs":["https://www.instagram.com/medussatattooalanya/"],"knowsLanguage":["tr","en","sv","nb","da","fi","ru","de","pl"],"telephone":"+905333608956","geo":{"@type":"GeoCoordinates","latitude":36.5416787,"longitude":31.9986397},"hasMap":"https://www.google.com/maps/search/?api=1&query=Medussa+Tattoo+Alanya&query_place_id=ChIJxUszy3CY3BQRp5Zh-h6ioTs","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Dövme"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Piercing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Dövme Kapatma"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Dövme Rötuşu"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://medussatattoo.com/"},{"@type":"ListItem","position":2,"name":"Dövme Randevusu Al","item":"https://medussatattoo.com/randevu.html"}]}</script>
 <!-- SEO:SON -->
+<style>
+/* 30.12: randevu tek sayfa — alt bölüm, menü ve dil şeridi yok; üstte logo + dil */
+footer.foot,.dil-serit,header.nav nav.links,header.nav .nav-ac,header.nav .cta-top{display:none!important}
+body:not(.son-adim){padding-bottom:0!important}
+header.nav .lang-sar{margin-left:auto}
+header.nav .lang-sar .lang{min-width:136px;justify-content:center}
+header.nav .lang-list{min-width:100%;width:max-content}
+.rv-sayfa{padding-bottom:var(--s4);min-height:100vh;min-height:100svh}
+label[for=fikir],label[for=fikir]+textarea+.ipuc{display:block;text-align:center}
+.foto-sat #fotoSec{width:100%}
+#s4>.sec-grup{display:none}
+.ozet .oz-sat.oz-ad,.ozet .not-son{display:none}
+body.son-adim .ozet .oz-sat.oz-ad{display:flex}
+body.son-adim .ozet .not-once{display:none}
+body.son-adim .ozet .not-son{display:inline}
+.oz-ad .v{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ozet .oz-sat .ub,.ozet .oz-sat .ub svg,.ozet .oz-sat .ub img{width:21px;height:14px;display:block;border-radius:2px}
+#bitir{white-space:nowrap}
+@media (min-width:981px){
+  .oz-ad .v{justify-content:flex-end;margin-left:auto}
+  #s4 .adim-dg{flex-wrap:wrap;justify-content:center}
+  #s4 .adim-dg .kart-not{flex-basis:100%}
+}
+@media (min-width:600px) and (max-width:980px){
+  body.son-adim .rv-duzen > .adim-dg{flex-direction:column-reverse;align-items:stretch}
+}
+@media (max-width:980px){
+  body.son-adim .rv-kart{display:none}
+  body.son-adim .ozet .oz-ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s4);padding-top:var(--s1);padding-bottom:var(--s3)}
+  body.son-adim .ozet .oz-sat{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s1);margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+  body.son-adim .ozet .oz-ad{grid-column:1/-1}
+  body.son-adim .ozet .oz-sat:last-child{padding-top:10px}
+  body.son-adim .ozet .oz-sat:nth-child(2){order:2}
+  body.son-adim .ozet .oz-sat:nth-child(5){order:3}
+  body.son-adim .ozet .oz-sat:nth-child(4){order:4}
+  body.son-adim .ozet .oz-sat:nth-child(7){order:5}
+  body.son-adim .ozet .oz-sat:nth-child(3){order:6;grid-column:1/-1}
+  body.son-adim .ozet .oz-sat:nth-child(6){order:7;grid-column:1/-1;border-bottom:0}
+  body.son-adim .ozet .oz-not{margin-bottom:var(--s3)}
+}
+</style>
 </head>
 <body>
 
@@ -692,6 +733,7 @@
       <aside class="ozet">
         <div class="oz-bas"><h3>Randevu Özeti</h3></div>
         <div class="oz-ic">
+          <div class="oz-sat oz-ad"><span class="l">Ad Soyad</span><span class="v"><span class="ub" id="ozBayrak"></span><span id="ozAd"></span></span></div>
           <div class="oz-sat"><span class="l">İşlem</span><span class="v" id="ozIslem">—</span></div>
           <div class="oz-sat"><span class="l">Boyut</span><span class="v" id="ozBoyut">—</span></div>
           <div class="oz-sat"><span class="l">Bölge</span><span class="v bos" id="ozBolge">Seçilmedi</span></div>
@@ -700,7 +742,7 @@
           <div class="oz-sat"><span class="l">Süre</span><span class="v" id="ozSure" data-bir="Saat|Dakika|,">—</span></div>
         </div>
         <p class="oz-not">
-          <b>Randevu Ücretsizdir.</b> Onayınız Olmadan Hiçbir İşlem Başlamaz.
+          <b>Randevu Ücretsizdir.</b> <span class="not-once">Onayınız Olmadan Hiçbir İşlem Başlamaz.</span><span class="not-son">Aynı Gün Dönüyoruz. 48 Saat Öncesine Kadar Ücretsiz Değişiklik.</span>
         </p>
       </aside>
 
@@ -911,6 +953,10 @@ function git(n){
   }
   adimlarYaz();
   dugmeYeri(n);
+  if(n === 4){
+    document.getElementById('ozAd').textContent = document.getElementById('ad').value.trim();
+    document.getElementById('ozBayrak').innerHTML = document.getElementById('ulkeBayrak').innerHTML;
+  }
   if(innerWidth <= 980) kaydir(document.getElementById('adimlar'));
   else window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -1505,5 +1551,33 @@ var BAYRAK = {
 </script>
 <script src="talep-karti.js?v=2912"></script>
 <script>requestAnimationFrame(function(){document.documentElement.classList.add("rv-hazir");});</script>
+<script>
+/* 30.12: telefonda bilgiler dolunca tasarım kutusu ekrana gelir.
+   Otomatik doldurma: iki alan aynı anda dolar. Elle yazan: e-postadan çıkınca. */
+(function(){
+  var ad=document.getElementById('ad'), tel=document.getElementById('tel'), ep=document.getElementById('eposta');
+  var hedef=document.querySelector('label[for="fikir"]');
+  if(!ad||!tel||!ep||!hedef) return;
+  var oldu=false, son={};
+  function kay(){
+    if(oldu || innerWidth>980) return;
+    if(!ad.value.trim() || tel.value.replace(/\D/g,'').length<7 && !/.+@.+\..+/.test(ep.value)) return;
+    oldu=true; kaydir(hedef);
+  }
+  [ad,tel,ep].forEach(function(el){
+    el.addEventListener('input', function(){
+      var t=Date.now(); son[el.id]=t;
+      var ayni=[ad,tel,ep].filter(function(x){return x.value && t-(son[x.id]||0)<300;}).length;
+      if(ayni>1) setTimeout(kay,200);
+    });
+  });
+  ep.addEventListener('change', function(){
+    setTimeout(function(){
+      var a=document.activeElement;
+      if(a!==ad && a!==tel && /.+@.+\..+/.test(ep.value) && tel.value) kay();
+    },80);
+  });
+})();
+</script>
 </body>
 </html>

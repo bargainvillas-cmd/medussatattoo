@@ -193,6 +193,7 @@ RU = {
     'Portre, Hayvan, Göz Ve Detaylı Nesneler.': 'Портреты, животные, глаза и детализированные предметы.',
     'İsim, Tarih, Alıntı, Anlamlı Tek Kelime.': 'Имя, дата, цитата, одно слово, которое что-то значит.',
     'Onayınız Olmadan Hiçbir İşlem Başlamaz.': 'Без вашего согласия ничего не начинается.',
+    'Aynı Gün Dönüyoruz. 48 Saat Öncesine Kadar Ücretsiz Değişiklik.': 'Отвечаем в Тот Же День. Бесплатное Изменение До 48 Часов До Визита.',
     '18 Yaşından Küçüklere İşlem Yapılmıyor': 'Мы Не Делаем Тату И Проколы Людям Младше 18 Лет',
     'Alkollü ya da Kokulu Ürün Kullanmayın.': 'Никакого Спирта И Ароматизированных Средств.',
     'Medussa Tattoo Sitesine Götüren QR Kod': 'QR-код на сайт Medussa Tattoo',

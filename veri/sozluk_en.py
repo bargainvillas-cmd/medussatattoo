@@ -220,6 +220,7 @@ EN = {
     'Portre, Hayvan, Göz Ve Detaylı Nesneler.': 'Portraits, Animals, Eyes and Detailed Objects.',
     'İsim, Tarih, Alıntı, Anlamlı Tek Kelime.': 'A Name, a Date, a Quote, One Word That Means Something.',
     'Onayınız Olmadan Hiçbir İşlem Başlamaz.': 'Nothing Starts Without Your Approval.',
+    'Aynı Gün Dönüyoruz. 48 Saat Öncesine Kadar Ücretsiz Değişiklik.': 'We Reply the Same Day. Free Changes Up to 48 Hours Before.',
     '18 Yaşından Küçüklere İşlem Yapılmıyor': 'We Do Not Tattoo or Pierce Anyone Under 18',
     'Alkollü ya da Kokulu Ürün Kullanmayın.': 'No Alcohol-Based or Scented Products.',
     'Medussa Tattoo Sitesine Götüren QR Kod': 'QR Code Linking to the Medussa Tattoo Site',

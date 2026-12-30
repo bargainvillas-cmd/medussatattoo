@@ -193,6 +193,7 @@ FI = {
     'Portre, Hayvan, Göz Ve Detaylı Nesneler.': 'Muotokuvat, eläimet, silmät ja yksityiskohtaiset esineet.',
     'İsim, Tarih, Alıntı, Anlamlı Tek Kelime.': 'Nimi, päivämäärä, sitaatti, yksi sana jolla on merkitys.',
     'Onayınız Olmadan Hiçbir İşlem Başlamaz.': 'Mitään Ei Aloiteta Ilman Suostumustasi.',
+    'Aynı Gün Dönüyoruz. 48 Saat Öncesine Kadar Ücretsiz Değişiklik.': 'Vastaamme Samana Päivänä. Maksuton Muutos 48 Tuntia Ennen Asti.',
     '18 Yaşından Küçüklere İşlem Yapılmıyor': 'Emme Tatuoi Emmekä Lävistä Alle 18-Vuotiaita',
     'Alkollü ya da Kokulu Ürün Kullanmayın.': 'Ei Alkoholipitoisia Tai Hajustettuja Tuotteita.',
     'Medussa Tattoo Sitesine Götüren QR Kod': 'QR-koodi Medussa Tattoon Sivustolle',

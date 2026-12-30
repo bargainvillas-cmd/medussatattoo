@@ -193,6 +193,7 @@ SV = {
     'Portre, Hayvan, Göz Ve Detaylı Nesneler.': 'Porträtt, djur, ögon och detaljrika föremål.',
     'İsim, Tarih, Alıntı, Anlamlı Tek Kelime.': 'Ett namn, ett datum, ett citat, ett ord som betyder något.',
     'Onayınız Olmadan Hiçbir İşlem Başlamaz.': 'Ingenting Börjar Utan Ditt Godkännande.',
+    'Aynı Gün Dönüyoruz. 48 Saat Öncesine Kadar Ücretsiz Değişiklik.': 'Vi Svarar Samma Dag. Gratis Ändring Fram Till 48 Timmar Före.',
     '18 Yaşından Küçüklere İşlem Yapılmıyor': 'Vi Tatuerar Och Piercar Ingen Under 18 År',
     'Alkollü ya da Kokulu Ürün Kullanmayın.': 'Inga Alkoholbaserade Eller Parfymerade Produkter.',
     'Medussa Tattoo Sitesine Götüren QR Kod': 'QR-kod till Medussa Tattoos Webbplats',

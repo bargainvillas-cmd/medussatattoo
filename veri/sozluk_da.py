@@ -193,6 +193,7 @@ DA = {
     'Portre, Hayvan, Göz Ve Detaylı Nesneler.': 'Portrætter, dyr, øjne og detaljerede genstande.',
     'İsim, Tarih, Alıntı, Anlamlı Tek Kelime.': 'Et navn, en dato, et citat, ét ord der betyder noget.',
     'Onayınız Olmadan Hiçbir İşlem Başlamaz.': 'Intet Starter Uden Din Godkendelse.',
+    'Aynı Gün Dönüyoruz. 48 Saat Öncesine Kadar Ücretsiz Değişiklik.': 'Vi Svarer Samme Dag. Gratis Ændring Indtil 48 Timer Før.',
     '18 Yaşından Küçüklere İşlem Yapılmıyor': 'Vi Tatoverer Og Piercer Ingen Under 18 År',
     'Alkollü ya da Kokulu Ürün Kullanmayın.': 'Ingen Alkoholbaserede Eller Parfumerede Produkter.',
     'Medussa Tattoo Sitesine Götüren QR Kod': 'QR-kode til Medussa Tattoos Hjemmeside',
